@@ -75,9 +75,70 @@ def trim(obj, depth=0):
     return obj
 
 
+def num(x):
+    try:
+        v = float(str(x).strip().rstrip(">"))
+        return v
+    except (TypeError, ValueError):
+        return None
+
+
+def compact_track(tl):
+    """GDACS timeline -> list of points: observed (fc False) then latest forecast (fc True)."""
+    items = ((tl or {}).get("channel") or {}).get("item") or []
+    if isinstance(items, dict):
+        items = [items]
+    pts = []
+    for it in items:
+        lat, lon = num(it.get("latitude")), num(it.get("longitude"))
+        if lat is None or lon is None:
+            continue
+        ws, wg = num(it.get("wind_speed")), num(it.get("wind_gusts"))
+        st = it.get("storm_status")
+        st = st[0] if isinstance(st, list) and st else st
+        when = None
+        try:
+            when = datetime.strptime(it.get("advisory_datetime", ""), "%d %b %Y %H:%M").strftime("%Y-%m-%dT%H:%MZ")
+        except ValueError:
+            pass
+        pr = num(it.get("pressure"))
+        pts.append({"t": when, "lat": round(lat, 2), "lon": round(lon, 2),
+                    "wind": round(ws * 3.6) if ws else None, "gust": round(wg * 3.6) if wg else None,
+                    "pressure": round(pr) if pr else None, "status": st,
+                    "fc": str(it.get("actual")).lower() != "true", "now": str(it.get("current")).lower() == "true",
+                    "adv": it.get("advisory_number"), "country": it.get("country") or "",
+                    "pop39": int(num(it.get("pop39")) or 0), "pop74": int(num(it.get("pop74")) or 0)})
+    obs = [p for p in pts if not p["fc"]]
+    last_adv = max((p["adv"] for p in pts if p["fc"]), default=None, key=lambda a: num(a) or 0)
+    fc = [p for p in pts if p["fc"] and p["adv"] == last_adv]
+    return obs + fc
+
+
+def add_rain(track):
+    """Model rainfall (Open-Meteo) on the day the storm centre is forecast at each forecast point."""
+    fc = [p for p in track if p["fc"] and p["t"]][:10]
+    if not fc:
+        return
+    lat = ",".join(str(p["lat"]) for p in fc)
+    lon = ",".join(str(p["lon"]) for p in fc)
+    try:
+        r = get(f"https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}"
+                "&daily=precipitation_sum,wind_gusts_10m_max&forecast_days=10&timezone=UTC", timeout=60, tries=2)
+    except Exception as exc:
+        print("rain along track failed:", exc)
+        return
+    r = r if isinstance(r, list) else [r]
+    for p, loc in zip(fc, r):
+        d = loc.get("daily") or {}
+        day = p["t"][:10]
+        if day in d.get("time", []):
+            i = d["time"].index(day)
+            p["rain_mm"] = d["precipitation_sum"][i]
+
+
 def event_detail(eid):
-    """Track timeline (observed + forecast points), affected places and rain/overview maps."""
-    out = {"source_agency": None, "timeline": None, "locations": None, "images": {}, "episode": None}
+    """Track (observed + forecast), affected places and rain/overview maps for one storm."""
+    out = {"source_agency": None, "track": [], "places": [], "images": {}, "affected": []}
     if not eid:
         return out
     try:
@@ -87,26 +148,26 @@ def event_detail(eid):
         return out
     p = ev.get("properties", {})
     out["source_agency"] = p.get("source")
-    out["affected"] = p.get("affectedcountries") or []
+    out["affected"] = [c.get("countryname") or c.get("name") for c in (p.get("affectedcountries") or []) if isinstance(c, dict)]
     imgs = p.get("images") or {}
-    out["images"] = {k: imgs.get(k) for k in ("rainaccumulationmap", "rainmap", "overviewmap", "overviewmap_zoom",
-                                                "cloudmap", "storm_surge_maxheight") if isinstance(imgs.get(k), str) and "{" not in imgs.get(k)}
+    out["images"] = {k: imgs.get(k) for k in ("rainaccumulationmap", "rainmap", "overviewmap")
+                     if isinstance(imgs.get(k), str) and "{" not in imgs.get(k)}
     res = ((p.get("impacts") or [{}])[0] or {}).get("resource") or {}
-    for key in ("timeline", "locations"):
-        u = res.get(key)
-        if u:
-            try:
-                out[key] = trim(get(u, timeout=60, tries=2))
-            except Exception as exc:
-                print(key, "failed:", exc)
-    eps = p.get("episodes") or []
-    if eps and (eps[-1] or {}).get("details"):
+    if res.get("timeline"):
         try:
-            ep = get(eps[-1]["details"], timeout=60, tries=2)
-            epp = ep.get("properties", ep) if isinstance(ep, dict) else {}
-            out["episode"] = trim({k: v for k, v in epp.items() if k not in ("images", "htmldescription", "geometry")})
+            out["track"] = compact_track(get(res["timeline"], timeout=90, tries=2))
+            add_rain(out["track"])
         except Exception as exc:
-            print("episode failed:", exc)
+            print("timeline failed:", exc)
+    if res.get("locations"):
+        try:
+            loc = get(res["locations"], timeout=60, tries=2)
+            rows = loc if isinstance(loc, list) else (loc.get("features") or loc.get("locations") or loc.get("data") or [])
+            for r in rows[:25]:
+                r = r.get("properties", r) if isinstance(r, dict) else {}
+                out["places"].append({k: v for k, v in r.items() if isinstance(v, (str, int, float)) and len(str(v)) < 80})
+        except Exception as exc:
+            print("locations failed:", exc)
     return out
 
 
