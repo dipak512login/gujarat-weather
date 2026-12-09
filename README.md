@@ -1,25 +1,35 @@
-# ગુજરાત હવામાન અને ખેડૂત સલાહ — Gujarat weather and farmer advice
+# ગુજરાત હવામાન — Gujarat Weather
 
-An internal prototype dashboard: fog, temperature, humidity, wind and rain forecasts for every Gujarat district, with simple rabi-season advice for farmers, in Gujarati and English.
+An internal prototype for a newsroom weather page: every Gujarat district, in Gujarati and English, with an Everyday view for audiences and a Farmer view.
 
-## How it works
+## What's on the page
 
-- `index.html` is the whole dashboard. It reads `data/forecast.json`; if that file is missing it shows labelled sample data.
-- `.github/workflows/update-forecast.yml` runs every 3 hours. It calls Open-Meteo through `scripts/fetch_forecast.py` and commits a fresh `data/forecast.json`.
-- To run an update now: **Actions → Update forecast → Run workflow**.
+- **Today:** current conditions, feels-like temperature, UV, air quality (US AQI), visibility, and plain-language action cards (fog, cold, heat, UV, air quality, rain, wind; in Farmer mode also spraying, irrigation, crop disease, frost).
+- **Next 24 hours** and **7-day** forecast per district.
+- **Farmer view:** hour-by-hour spraying window, soil moisture and soil temperature with status badges, evapotranspiration (ET₀), solar energy, growing degree days, 30-day rainfall, crop advice.
+- **All of Gujarat:** colour tile map by alert, temperature, rain, fog, AQI, UV or wind, plus districts grouped by advice.
+- **Official alerts:** live CAP alerts for Gujarat from NDMA's SACHET system. Never mock data: if the feed can't be read, the page says so.
+- **Cyclone tracker:** live tropical cyclones from GDACS, with track, forecast track, uncertainty cone and wind areas on a map.
 
-## Turn on the website (one time)
+## Data (refreshed by GitHub Actions, `.github/workflows/update-forecast.yml`)
 
-**Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main`, folder `/ (root)` → Save.**
-The site appears at `https://<your-username>.github.io/gujarat-weather/` within a few minutes.
+| File | Source | Script | How often |
+|---|---|---|---|
+| `data/summary.json` | Open-Meteo forecast + air quality | `scripts/fetch_weather.py` | every 3 hours |
+| `data/d/<district>.json` | Open-Meteo hourly, next 48 h | `scripts/fetch_weather.py` | every 3 hours |
+| `data/alerts.json` | NDMA SACHET CAP feed | `scripts/fetch_alerts.py` | hourly |
+| `data/cyclones.json` | GDACS tropical cyclone API | `scripts/fetch_cyclones.py` | hourly |
 
-## Open-Meteo API key (optional, for commercial use)
+Run all now: **Actions → Update forecast → Run workflow**.
 
-The free Open-Meteo tier needs no key but is for non-commercial use only. With a commercial plan, add the key as a secret, never in code:
-**Settings → Secrets and variables → Actions → New repository secret → Name: `OPENMETEO_API_KEY`.** The update job then uses the commercial endpoint automatically.
+## Website
 
-## Before any public use
+**Settings → Pages → Deploy from a branch → `main` / `(root)`.** The page is `index.html` (plain HTML/JS, no build step; the map library loads only when the cyclone section is opened).
 
-- The farmer-advice rules are listed at the bottom of the page. Have an agriculture expert review them, and check them against IMD agromet advisories.
-- Get editorial and technical approval before using this under any organisation's name.
-- Weather data: [Open-Meteo.com](https://open-meteo.com/), CC BY 4.0.
+## Open-Meteo API key (for commercial use)
+
+The free tier is non-commercial only. With a commercial plan, add **Settings → Secrets and variables → Actions → `OPENMETEO_API_KEY`**; the scripts then use the commercial endpoints.
+
+## Before public use
+
+Have an agriculture expert review the advice rules (listed at the bottom of the page), check them against IMD agromet advisories, and get editorial approval. Credits: Open-Meteo (CC BY 4.0), CAMS, NDMA SACHET, GDACS, OpenStreetMap.

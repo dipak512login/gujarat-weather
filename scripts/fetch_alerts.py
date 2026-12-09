@@ -26,6 +26,10 @@ NAMES = ["gujarat", "ગુજરાત", "kutch", "kachchh", "ahmedabad", "ahma
          "jamnagar", "junagadh", "kheda", "mahisagar", "mehsana", "mahesana", "morbi", "narmada", "navsari",
          "panchmahal", "panch mahals", "patan", "porbandar", "rajkot", "sabarkantha", "sabar kantha",
          "surat", "surendranagar", "tapi", "vadodara", "valsad", "vav-tharad", "vav tharad", "tharad"]
+NAMES += ["કચ્છ", "અમદાવાદ", "અમરેલી", "આણંદ", "અરવલ્લી", "બનાસકાંઠા", "ભરૂચ", "ભાવનગર", "બોટાદ",
+          "છોટા ઉદેપુર", "દાહોદ", "ડાંગ", "દ્વારકા", "ગાંધીનગર", "ગીર સોમનાથ", "જામનગર", "જૂનાગઢ", "ખેડા",
+          "મહીસાગર", "મહેસાણા", "મોરબી", "નર્મદા", "નવસારી", "પંચમહાલ", "પાટણ", "પોરબંદર", "રાજકોટ",
+          "સાબરકાંઠા", "સુરત", "સુરેન્દ્રનગર", "તાપી", "વડોદરા", "વલસાડ", "થરાદ"]
 # Words that also name places outside Gujarat: only count them next to "Gujarat".
 AMBIGUOUS = {"patan", "dang", "anand", "narmada", "tapi", "surat"}
 
@@ -90,7 +94,7 @@ def rss_items(body):
     text = body.decode("utf-8", "replace")
     blocks = re.findall(r"<item\b.*?</item>", text, flags=re.S | re.I)
     if not blocks:
-        return None
+        return html_items(text)
     items = []
     for b in blocks:
         el = ET.Element("item")
@@ -100,6 +104,22 @@ def rss_items(body):
                 val = re.sub(r"^<!\[CDATA\[|\]\]>$", "", m.group(1).strip())
                 sub = ET.SubElement(el, tag.lower())
                 sub.text = val.replace("&amp;", "&")
+        items.append(el)
+    return items
+
+
+def html_items(text):
+    """SACHET sometimes serves the feed as an HTML page: one link per CAP file, then its date."""
+    found = re.findall(r'<a href="([^"]*FetchXMLFile\?identifier=[^"]+)">(.*?)</a>.*?<span class="comments">(.*?)</span>',
+                       text, flags=re.S | re.I)
+    if not found:
+        return None
+    items = []
+    for link, title, date in found:
+        el = ET.Element("item")
+        for tag, val in (("link", link), ("title", title), ("pubdate", date), ("guid", link)):
+            sub = ET.SubElement(el, tag)
+            sub.text = re.sub(r"\s+", " ", val.replace("&amp;", "&")).strip()
         items.append(el)
     return items
 
@@ -114,7 +134,7 @@ def main():
         return
     items = rss_items(body)
     if items is None:
-        snippet = re.sub(r"\s+", " ", body[:6000].decode("utf-8", "replace"))
+        snippet = re.sub(r"\s+", " ", body[:200].decode("utf-8", "replace"))
         out["error"] = "Feed answered but was not RSS"
         out["debug"] = snippet
         save("data/alerts.json", out)
@@ -122,8 +142,11 @@ def main():
     now = datetime.now(timezone.utc)
     seen = set()
     cap_ok = 0
-    for item in items[:250]:
+    for item in items[:300]:
         title, desc, link = first(item, "title"), first(item, "description"), first(item, "link")
+        pub = parse_time(first(item, "pubdate"))
+        if pub and pub.tzinfo and (now - pub).days > 4:
+            continue
         alert = None
         if link:
             try:
