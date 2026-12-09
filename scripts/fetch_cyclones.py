@@ -9,6 +9,7 @@ Nothing is invented: if GDACS can't be read, "ok" is false and the list is empty
 LIVE API: https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=TC
 For official Indian warnings the authority is IMD's RSMC New Delhi (rsmcnewdelhi.imd.gov.in).
 """
+import os
 from datetime import datetime, timedelta, timezone
 
 from common import get, now_iso, save
@@ -136,6 +137,31 @@ def add_rain(track):
             p["rain_mm"] = d["precipitation_sum"][i]
 
 
+IMG_DIR = "data/img"
+KEPT_IMAGES = set()
+
+
+def save_image(url, stem):
+    """GDACS doesn't let other sites show its images, so keep a copy beside the page."""
+    try:
+        body = get(url, raw=True, timeout=60, tries=2)
+    except Exception as exc:
+        print("image failed:", url, exc)
+        return None
+    kind = "png" if body[:8] == b"\x89PNG\r\n\x1a\n" else "jpg" if body[:3] == b"\xff\xd8\xff" else "gif" if body[:4] == b"GIF8" else None
+    if not kind or len(body) > 3_000_000:
+        print("not an image or too big:", url)
+        return None
+    os.makedirs(IMG_DIR, exist_ok=True)
+    path = f"{IMG_DIR}/{stem}.{kind}"
+    old = open(path, "rb").read() if os.path.exists(path) else None
+    if old != body:
+        with open(path, "wb") as f:
+            f.write(body)
+    KEPT_IMAGES.add(os.path.basename(path))
+    return path
+
+
 def event_detail(eid):
     """Track (observed + forecast), affected places and rain/overview maps for one storm."""
     out = {"source_agency": None, "track": [], "places": [], "images": {}, "affected": []}
@@ -150,8 +176,14 @@ def event_detail(eid):
     out["source_agency"] = p.get("source")
     out["affected"] = [c.get("countryname") or c.get("name") for c in (p.get("affectedcountries") or []) if isinstance(c, dict)]
     imgs = p.get("images") or {}
-    out["images"] = {k: imgs.get(k) for k in ("rainaccumulationmap", "rainmap", "overviewmap")
-                     if isinstance(imgs.get(k), str) and "{" not in imgs.get(k)}
+    out["images"] = {}
+    for k in ("rainaccumulationmap", "rainmap", "overviewmap"):
+        u = imgs.get(k)
+        if not isinstance(u, str) or "{" in u or not u.startswith("http"):
+            continue
+        local_path = save_image(u, f"{eid}_{k}")
+        if local_path:
+            out["images"][k] = local_path
     res = ((p.get("impacts") or [{}])[0] or {}).get("resource") or {}
     if res.get("timeline"):
         try:
@@ -220,6 +252,11 @@ def main():
         })
     out["ok"] = True
     save("data/cyclones.json", out)
+    # remove images of storms that are no longer active
+    if os.path.isdir(IMG_DIR):
+        for f in os.listdir(IMG_DIR):
+            if f not in KEPT_IMAGES:
+                os.remove(os.path.join(IMG_DIR, f))
 
 
 if __name__ == "__main__":
