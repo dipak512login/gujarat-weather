@@ -76,17 +76,52 @@ def parse_cap(xml_bytes):
     }
 
 
+class Item(dict):
+    """A feed item read without a strict XML parser (some feeds contain stray '&')."""
+
+
+def rss_items(body):
+    try:
+        rss = ET.fromstring(body)
+        items = [e for e in rss.iter() if local(e.tag) == "item"]
+        return items if items or local(rss.tag) in ("rss", "rdf", "feed") else None
+    except ET.ParseError:
+        pass
+    text = body.decode("utf-8", "replace")
+    blocks = re.findall(r"<item\b.*?</item>", text, flags=re.S | re.I)
+    if not blocks:
+        return None
+    items = []
+    for b in blocks:
+        el = ET.Element("item")
+        for tag in ("title", "link", "description", "pubDate", "author", "guid", "category"):
+            m = re.search(rf"<{tag}[^>]*>(.*?)</{tag}>", b, flags=re.S | re.I)
+            if m:
+                val = re.sub(r"^<!\[CDATA\[|\]\]>$", "", m.group(1).strip())
+                sub = ET.SubElement(el, tag.lower())
+                sub.text = val.replace("&amp;", "&")
+        items.append(el)
+    return items
+
+
 def main():
     out = {"checked_at": now_iso(), "ok": False, "source": "NDMA SACHET (CAP)", "feed": FEED, "alerts": []}
     try:
-        rss = ET.fromstring(get(FEED, raw=True, timeout=45))
+        body = get(FEED, raw=True, timeout=45)
     except Exception as exc:
         out["error"] = f"Feed could not be read: {type(exc).__name__}"
         save("data/alerts.json", out)
         return
-    items = [e for e in rss.iter() if local(e.tag) == "item"]
+    items = rss_items(body)
+    if items is None:
+        snippet = re.sub(r"\s+", " ", body[:160].decode("utf-8", "replace"))
+        out["error"] = "Feed answered but was not RSS"
+        out["debug"] = snippet
+        save("data/alerts.json", out)
+        return
     now = datetime.now(timezone.utc)
     seen = set()
+    cap_ok = 0
     for item in items[:250]:
         title, desc, link = first(item, "title"), first(item, "description"), first(item, "link")
         alert = None
@@ -94,6 +129,7 @@ def main():
             try:
                 alert = parse_cap(get(link, raw=True, timeout=30, tries=2))
                 alert["link"] = link
+                cap_ok += 1
             except Exception as exc:
                 print("CAP read failed:", link, exc)
             time.sleep(0.15)
@@ -115,6 +151,7 @@ def main():
         out["alerts"].append(alert)
     out["ok"] = True
     out["feed_items"] = len(items)
+    out["cap_read"] = cap_ok
     save("data/alerts.json", out)
 
 

@@ -40,6 +40,30 @@ def round_coords(c):
     return [round_coords(x) for x in c]
 
 
+def thin(coords, keep=150):
+    """Round to 2 decimals and drop vertices so a ring has at most `keep` points."""
+    if not coords:
+        return coords
+    if isinstance(coords[0], (int, float)):
+        return [round(coords[0], 2), round(coords[1], 2)]
+    if isinstance(coords[0][0], (int, float)):
+        step = max(1, len(coords) // keep)
+        pts = coords[::step]
+        if pts[-1] != coords[-1]:
+            pts.append(coords[-1])
+        return [[round(x, 2), round(y, 2)] for x, y, *_ in pts]
+    return [thin(c, keep) for c in coords]
+
+
+def wanted(props):
+    """Keep the storm centre, track segments, the uncertainty cone and the overall wind areas."""
+    cls = str(props.get("Class", ""))
+    label = str(props.get("polygonlabel", ""))
+    if cls == "Point_Centroid" or cls.startswith("Line_") or cls == "Poly_Cones":
+        return True
+    return cls.startswith("Poly_") and label.endswith("km/h")
+
+
 def main():
     out = {"checked_at": now_iso(), "ok": False, "source": "GDACS (EC-JRC / UN-OCHA)", "storms": []}
     today = datetime.now(timezone.utc).date()
@@ -65,11 +89,11 @@ def main():
                 feats = []
                 for gf in g.get("features", []):
                     gg = gf.get("geometry") or {}
-                    if not gg.get("type"):
-                        continue
                     gp = gf.get("properties", {})
+                    if not gg.get("type") or not wanted(gp):
+                        continue
                     feats.append({"type": "Feature",
-                                  "geometry": {"type": gg["type"], "coordinates": round_coords(gg.get("coordinates", []))},
+                                  "geometry": {"type": gg["type"], "coordinates": thin(gg.get("coordinates", []))},
                                   "properties": {k: gp.get(k) for k in ("Class", "class", "polygonlabel", "forecast",
                                                                          "trackdate", "todate", "windspeed", "alertlevel",
                                                                          "name", "description") if k in gp}})
