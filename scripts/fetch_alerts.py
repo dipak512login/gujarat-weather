@@ -114,7 +114,7 @@ def main():
         return
     items = rss_items(body)
     if items is None:
-        snippet = re.sub(r"\s+", " ", body[:160].decode("utf-8", "replace"))
+        snippet = re.sub(r"\s+", " ", body[:6000].decode("utf-8", "replace"))
         out["error"] = "Feed answered but was not RSS"
         out["debug"] = snippet
         save("data/alerts.json", out)
