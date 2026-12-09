@@ -145,7 +145,34 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
   <div><div class="map" id="map"></div><div class="legend" id="mapLeg"></div></div>
   <div><h3 id="grpTitle" style="margin-bottom:10px"></h3><div class="groups" id="groups"></div></div>
  </div>
- <details style="margin-top:20px"><summary id="tblSum"></summary><div class="scroll"><table id="tbl"><thead></thead><tbody></tbody></table></div></details>
+</div></section>
+
+<style>
+.dt{border-collapse:separate;border-spacing:3px;width:100%;font-size:14px}
+.dt th{font-size:13px;color:var(--mut);font-weight:600;padding:6px 6px;white-space:nowrap;text-align:center;cursor:pointer;user-select:none;background:var(--bg)}
+.dt th[aria-sort]::after{content:" ↓"}.dt th[aria-sort=ascending]::after{content:" ↑"}
+.dt td{padding:7px 8px;border-radius:7px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:500;border:0}
+.dt td:first-child,.dt th:first-child{text-align:left;position:sticky;left:0;z-index:1;background:var(--bg);font-weight:600}
+.dt td.ic{padding:2px}.dt td.ic svg{width:26px;height:26px;vertical-align:middle}
+.dt tbody tr{cursor:pointer}.dt tbody tr:hover td:first-child{color:var(--band)}
+.dt tr.on td:first-child{box-shadow:inset 4px 0 0 var(--mus)}
+</style>
+<section class="band" id="dtable"><div class="wrap">
+ <h2 id="dtTitle"></h2><p class="sub" id="dtSub"></p>
+ <div class="chips" id="dtDay"></div>
+ <div class="scroll" style="margin-top:12px"><table class="dt" id="dt"><thead></thead><tbody></tbody></table></div>
+ <div class="legend" id="dtLeg"></div>
+</div></section>
+
+<style>
+.bul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:6px}
+.bcard{border-radius:16px;padding:18px 20px;background:var(--bg);border:1px solid var(--line);border-top:6px solid var(--c)}
+.bcard h3{margin-bottom:8px}.bcard p{margin:0 0 10px;font-size:16px;line-height:1.6}.bcard ul{margin:0;padding-left:20px}.bcard li{margin-bottom:6px}
+.bbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+</style>
+<section class="band alt" id="bulletin"><div class="wrap">
+ <div class="bbar"><div><h2 id="buTitle"></h2><p class="sub" id="buSub" style="margin-bottom:0"></p></div><button type="button" id="buCopy"></button></div>
+ <div class="bul" id="bul" style="margin-top:14px"></div>
 </div></section>
 
 <style>
@@ -162,17 +189,39 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 </div></section>
 
 <style>
-.cy{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;margin-top:14px}
+.cy{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;margin-top:14px;align-items:start}
 @media(max-width:900px){.cy{grid-template-columns:minmax(0,1fr)}}
-#cyMap{height:clamp(320px,52vh,480px);border-radius:14px;background:light-dark(#dfe9ef,#16222b);display:flex;align-items:center;justify-content:center;color:var(--mut)}
-.storms{display:grid;gap:10px;align-content:start}.storm{border:1px solid var(--line);border-left:7px solid var(--s);border-radius:12px;padding:12px 14px;cursor:pointer;text-align:left;background:var(--bg);min-height:0}
-.storm b{font-size:17px}.storm p{margin:2px 0 0;font-size:14px;color:var(--mut)}
+.lmap{height:clamp(340px,58vh,520px);border-radius:14px;background:light-dark(#dfe9ef,#16222b);display:flex;align-items:center;justify-content:center;color:var(--mut)}
+.cb{border:1px solid var(--line);border-radius:16px;background:var(--bg);padding:16px 18px;border-top:7px solid var(--s)}
+.cb select{width:100%;min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px;margin-bottom:12px}
+.cb h3{font-size:21px}.cb .kv{margin:12px 0}.cb p{margin:8px 0;font-size:15px}
+.ft{font-size:13px;width:100%;border-collapse:collapse;margin-top:6px}.ft th,.ft td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.ft th:first-child,.ft td:first-child{text-align:left;position:static;background:none}
+.ft tr.obs td{color:var(--mut)}.ft td.w{border-radius:6px;font-weight:600}
+.imgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:10px}.imgs figure{margin:0}.imgs img{width:100%;border-radius:10px;border:1px solid var(--line);background:var(--card)}.imgs figcaption{font-size:12px;color:var(--mut)}
+.prio{display:inline-block;background:var(--mus);color:#1b1a0e;border-radius:999px;padding:0 9px;font-size:12px;font-weight:600;margin-left:6px;vertical-align:2px}
 </style>
 <section class="band alt" id="cyclones"><div class="wrap">
  <h2 id="cyTitle"></h2><p class="sub" id="cySub"></p>
  <div class="chips" id="cyCtl"></div>
- <div class="cy"><div id="cyMap"></div><div class="storms" id="storms"></div></div>
+ <div class="cy"><div class="lmap" id="cyMap"></div><div id="cyBul"></div></div>
  <div class="legend" id="cyLeg"></div>
+</div></section>
+
+<style>
+.ww{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;margin-top:14px;align-items:start}
+@media(max-width:900px){.ww{grid-template-columns:minmax(0,1fr)}}
+.wlist{display:grid;gap:8px;max-height:560px;overflow:auto;padding-right:4px}
+.wg{border:1px solid var(--line);border-left:7px solid var(--s);border-radius:12px;background:var(--bg)}
+.wg summary{padding:8px 12px;min-height:44px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.wg summary b{font-size:15px}.wg summary span{font-size:13px;color:var(--mut);text-align:right}
+.wi{padding:8px 12px;border-top:1px solid var(--line);font-size:14px}.wi p{margin:3px 0}.wi a{color:inherit}
+.srcl{font-size:14px;color:var(--mut);margin-top:10px}
+</style>
+<section class="band" id="world"><div class="wrap">
+ <h2 id="wwTitle"></h2><p class="sub" id="wwSub"></p>
+ <div class="chips" id="wwReg"></div>
+ <div class="chips" id="wwSev" style="margin-top:8px"></div>
+ <div class="ww"><div class="lmap" id="wwMap"></div><div><div class="wlist" id="wwList"></div><div class="srcl" id="wwSrc"></div></div></div>
 </div></section>
 
 <style>
@@ -195,6 +244,14 @@ const D=[
 
 // ---- Words ------------------------------------------------------------------------------
 const T={gu:{
+ cyPick:'સિસ્ટમ પસંદ કરો',cyIndia:'ભારત પ્રાથમિકતા',cyNowW:'હાલનો પવન',cyGust:'ઝાપટાં',cyMove:'ગતિ અને દિશા',cyPeak:'આગાહીમાં મહત્તમ પવન',cyPress:'કેન્દ્રનું દબાણ',cySrc:'સ્રોત',
+ cyWhere:'ક્યાં જઈ રહ્યું છે',cyImpact:'અસર: પવન, વરસાદ, વિસ્તાર',cyFcT:'માર્ગ અને આગાહી',cyCols:['સમય','સ્થાન','પવન km/h','ઝાપટાં','શ્રેણી (અંદાજ)','વરસાદ mm*'],cyNoFc:'આ સિસ્ટમની આગાહીનો માર્ગ ઉપલબ્ધ નથી.',
+ cyImgRain:'અત્યાર સુધીનો વરસાદ',cyImgRainF:'વરસાદની આગાહી',cyImgCloud:'વાદળ / ઉપગ્રહ ચિત્ર',cyOff:'સત્તાવાર ચેતવણી',cyNote:'* વરસાદ: તે દિવસે તે સ્થળનો Open-Meteo મોડેલ અંદાજ, માત્ર સૂચક. શ્રેણી પવનની ઝડપ પરથી અંદાજિત છે; સત્તાવાર વર્ગીકરણ ચેતવણી કેન્દ્રનું માન્ય ગણવું.',cyFc:'આગાહી',
+ wwT:'દુનિયામાં ગંભીર હવામાન ચેતવણીઓ',wwS:'USA, યુરોપ અને આફ્રિકાની સત્તાવાર હવામાન સેવાઓની ચાલુ ચેતવણીઓ (CAP). દર કલાકે અપડેટ.',wwSevere:'ગંભીર + અતિ ગંભીર',wwNone:'આ પસંદગી માટે હાલ કોઈ ચેતવણી નથી.',
+ dtT:'જિલ્લાવાર રંગીન કોષ્ટક',dtS:'પવન, ધુમ્મસ, વરસાદ, તાપમાન અને વધુ: દરેક ખાનાનો રંગ તેનું સ્તર બતાવે છે. મથાળા પર ટૅપ કરી ક્રમ બદલો.',
+ dc:{name:'જિલ્લો',ic:'',tmin:'લઘુ °C',tmax:'મહ °C',feel:'અનુભવાતું °C',rainp:'વરસાદ %',rainmm:'વરસાદ mm',wind:'પવન km/h',gust:'ઝાપટાં km/h',dir:'દિશા',rh:'ભેજ %',fog:'ધુમ્મસ',vis:'દૃશ્યતા',uv:'UV',aqi:'AQI',alert:'ખેડૂત ચેતવણી'},
+ buT:'હવામાન બુલેટિન',buS:'આગાહીના આંકડા પરથી આપોઆપ લખાયેલું. પ્રકાશિત કરતાં પહેલાં તપાસો અને સંપાદિત કરો.',copy:'લખાણ કૉપી કરો',copied:'કૉપી થયું',
+ bu1:'ગુજરાત: આજનું હવામાન',bu2:'શહેરો',bu3:'ખેડૂતો માટે',
  brand:'ગુજરાત હવામાન',live:'લાઇવ',old:'જૂનો ડેટા',load:'લોડ થાય છે…',upd:'અપડેટ',all:'સામાન્ય',farm:'ખેડૂત',other:'English',
  feels:'અનુભવાતું',hl:(h,l)=>`આજે મહત્તમ ${h}° · લઘુતમ ${l}°`,
  st:{hum:'ભેજ',wind:'પવન',rain:'વરસાદ શક્યતા',uv:'UV',aqi:'હવાની ગુણવત્તા',vis:'દૃશ્યતા'},
@@ -215,7 +272,7 @@ const T={gu:{
  alAll:'બધી',sev:{Extreme:'અતિ ગંભીર',Severe:'ગંભીર',Moderate:'મધ્યમ',Minor:'હળવી',Unknown:'અજ્ઞાત'},
  alNone:'હાલ ગુજરાત માટે કોઈ સત્તાવાર ચેતવણી નથી.',alErr:'સત્તાવાર ચેતવણીઓ હમણાં લાવી શકાઈ નથી. સીધું જુઓ:',alChecked:'છેલ્લે તપાસ્યું',
  f:{urg:'તાકીદ',area:'વિસ્તાર',from:'શરૂ',to:'પૂરું',by:'જારી કરનાર'},startsIn:'શરૂ થશે',endsIn:'પૂરું થશે',src:'મૂળ ચેતવણી',
- cyT:'વાવાઝોડા (ચક્રવાત) ટ્રેકર',cyS:'દુનિયાના ચાલુ ચક્રવાત, GDACS પ્રમાણે. ભારત માટે સત્તાવાર ચેતવણી IMD આપે છે.',
+ cyT:'ચક્રવાત, હરિકેન અને ટાયફૂન ટ્રેકર',cyS:'દુનિયાભરના ચાલુ ચક્રવાત, હરિકેન અને ટાયફૂન, GDACS પ્રમાણે. ભારત નજીકના વાવાઝોડા પહેલાં. ભારત માટે સત્તાવાર ચેતવણી IMD આપે છે.',
  nio:'અરબી સમુદ્ર / બંગાળની ખાડી',world:'આખી દુનિયા',cyNone:'હાલ ઉત્તર હિંદ મહાસાગરમાં (અરબી સમુદ્ર કે બંગાળની ખાડીમાં) કોઈ ચાલુ ચક્રવાત નથી.',cyNoneW:'હાલ દુનિયામાં કોઈ ચાલુ ચક્રવાત નથી.',cyErr:'ચક્રવાતની માહિતી હમણાં લાવી શકાઈ નથી.',
  maxw:'મહત્તમ પવન',pos:'સ્થાન',mapLoad:'નકશો લોડ થાય છે…',cyLeg:['ઘન રેખા: અત્યાર સુધીનો માર્ગ','તૂટક રેખા: અંદાજિત માર્ગ','રાખોડી: અનિશ્ચિતતાનો શંકુ','પીળો/નારંગી/લાલ: 60/90/120 km/h પવનનો વિસ્તાર'],
  hrs:'કલાક',now:'હમણાં',
@@ -223,6 +280,14 @@ const T={gu:{
  dir:['ઉત્તર','ઈશાન','પૂર્વ','અગ્નિ','દક્ષિણ','નૈઋત્ય','પશ્ચિમ','વાયવ્ય'],
  aqiC:['સારી','મધ્યમ','સંવેદનશીલ લોકો માટે નુકસાનકારક','નુકસાનકારક','ખૂબ નુકસાનકારક','જોખમી'],uvC:['ઓછું','મધ્યમ','વધુ','ખૂબ વધુ','અતિશય']
 },en:{
+ cyPick:'Choose a system',cyIndia:'India priority',cyNowW:'Wind now',cyGust:'Gusts',cyMove:'Movement',cyPeak:'Peak forecast wind',cyPress:'Central pressure',cySrc:'Source',
+ cyWhere:'Where it is going',cyImpact:'Impact: wind, rain, areas',cyFcT:'Track and forecast',cyCols:['Time','Position','Wind km/h','Gusts','Category (approx.)','Rain mm*'],cyNoFc:'No forecast track is available for this system.',
+ cyImgRain:'Rain so far',cyImgRainF:'Rain forecast',cyImgCloud:'Clouds / satellite',cyOff:'Official warnings',cyNote:'* Rain: Open-Meteo model estimate at that spot on that day, indicative only. Category is estimated from wind speed; the warning centre\'s own classification is authoritative.',cyFc:'forecast',
+ wwT:'Severe weather warnings around the world',wwS:'Active warnings from official weather services in the USA, Europe and Africa (CAP). Updated hourly.',wwSevere:'Severe + Extreme',wwNone:'No warnings for this selection right now.',
+ dtT:'District colour table',dtS:'Wind, fog, rain, temperature and more: each cell\'s colour shows its level. Tap a heading to sort.',
+ dc:{name:'District',ic:'',tmin:'Min °C',tmax:'Max °C',feel:'Feels °C',rainp:'Rain %',rainmm:'Rain mm',wind:'Wind km/h',gust:'Gusts km/h',dir:'Direction',rh:'RH %',fog:'Fog',vis:'Visibility',uv:'UV',aqi:'AQI',alert:'Farm alert'},
+ buT:'Weather bulletin',buS:'Written automatically from the forecast numbers. Check and edit before publishing.',copy:'Copy text',copied:'Copied',
+ bu1:'Gujarat: today\'s weather',bu2:'Cities',bu3:'For farmers',
  brand:'Gujarat Weather',live:'Live',old:'Old data',load:'Loading…',upd:'Updated',all:'Everyday',farm:'Farmer',other:'ગુજરાતી',
  feels:'Feels like',hl:(h,l)=>`Today high ${h}° · low ${l}°`,
  st:{hum:'Humidity',wind:'Wind',rain:'Rain chance',uv:'UV',aqi:'Air quality',vis:'Visibility'},
@@ -243,7 +308,7 @@ const T={gu:{
  alAll:'All',sev:{Extreme:'Extreme',Severe:'Severe',Moderate:'Moderate',Minor:'Minor',Unknown:'Unknown'},
  alNone:'No active official alerts for Gujarat right now.',alErr:'Official alerts could not be fetched just now. Check directly:',alChecked:'Last checked',
  f:{urg:'Urgency',area:'Area',from:'From',to:'Until',by:'Issued by'},startsIn:'starts in',endsIn:'ends in',src:'Original alert',
- cyT:'Cyclone tracker',cyS:'Active tropical cyclones worldwide, from GDACS. For India, IMD issues the official warnings.',
+ cyT:'Cyclone, hurricane and typhoon tracker',cyS:'Active tropical cyclones, hurricanes and typhoons worldwide, from GDACS. Storms near India come first. For India, IMD issues the official warnings.',
  nio:'Arabian Sea / Bay of Bengal',world:'Whole world',cyNone:'No active cyclone in the North Indian Ocean (Arabian Sea or Bay of Bengal) right now.',cyNoneW:'No active tropical cyclone anywhere right now.',cyErr:'Cyclone data could not be fetched just now.',
  maxw:'Max wind',pos:'Position',mapLoad:'Loading map…',cyLeg:['Solid line: track so far','Dashed line: forecast track','Grey: cone of uncertainty','Yellow/orange/red: 60/90/120 km/h wind areas'],
  hrs:'hours',now:'Now',
@@ -285,7 +350,7 @@ const A={
 // ---- State ------------------------------------------------------------------------------
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 let L=store.get('gw-lang')||'gu',MODE=store.get('gw-mode')||'all',sel=Math.max(0,D.findIndex(d=>d.slug===store.get('gw-d')));if(sel<0||!store.get('gw-d'))sel=10;
-let S=null,H={},AL=null,CY=null,day=0,met='alert',alF='all',cyB='nio',map=null,mapLayer=null,leafletReq=null;
+let S=null,H={},AL=null,CY=null,day=0,met='alert',alF='all',cyB='all',map=null,mapLayer=null,leafletReq=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const t=k=>T[L][k];const nm=i=>L==='gu'?D[i].gu:D[i].en;const loc=()=>L==='gu'?'gu-IN':'en-IN';
@@ -415,16 +480,85 @@ const MET={
  uv:{v:(k,i)=>g(k,'uv_index_max',i),col:v=>['#7cc47f','#f2d23a','#f39a32','#e04a3a','#8f3f97'][uvLv(Math.round(v))],txt:v=>Math.round(v),leg:()=>T[L].uvC.map((s,j)=>[['#7cc47f','#f2d23a','#f39a32','#e04a3a','#8f3f97'][j],s])},
  wind:{v:(k,i)=>g(k,'wind_speed_10m_max',i),col:v=>mix('#eef0e4','#3d4f63',v/35),txt:v=>Math.round(v),leg:()=>[['#eef0e4','0'],['#3d4f63','35 km/h']]}
 };
-function renderState(){$('stTitle').textContent=t('stT');$('stSub').textContent=t('stS');$('grpTitle').textContent=t('grpT');$('tblSum').textContent=t('tbl');if(!S)return;
+function renderState(){$('stTitle').textContent=t('stT');$('stSub').textContent=t('stS');$('grpTitle').textContent=t('grpT');if(!S)return;
  const times=S.data[0].daily.time;if(MET[met].today)day=0;
  $('dayCtl').innerHTML=times.map((d,i)=>`<button class="chip" type="button" data-day="${i}" aria-pressed="${i===day}"${MET[met].today&&i>0?' disabled':''}>${esc(i===0?t('today'):dlab(d))}</button>`).join('');
  $('metCtl').innerHTML=Object.keys(MET).map(m=>`<button class="chip" type="button" data-met="${m}" aria-pressed="${m===met}">${esc(T[L].m[m])}</button>`).join('');
  const M=MET[met];$('map').innerHTML=D.map((d,k)=>{const v=M.v(k,day),bg=v==null?'#cccccc':M.col(v);return `<button class="tile${k===sel?' on':''}" type="button" data-k="${k}" style="grid-column:${d.c+1};grid-row:${d.r+1};background:${bg};color:${ink(bg)}" title="${esc(nm(k))}" aria-label="${esc(nm(k))}"><span class="n">${esc(nm(k))}</span><span class="v num">${v==null?'—':esc(M.txt(v))}</span></button>`}).join('');
  $('mapLeg').innerHTML=M.leg().map(a=>`<span><i style="background:${a[0]}"></i>${esc(a[1])}</span>`).join('');
  const grp={};D.forEach((_,k)=>advs(k,day).forEach(a=>(grp[a]=grp[a]||[]).push(nm(k))));
- $('groups').innerHTML=Object.keys(A).filter(a=>grp[a]).sort((a,b)=>A[b].l-A[a].l).map(a=>`<div class="grp sev${A[a].l}"><b>${esc(A[a][L][0])}</b> <span class="mut num">(${grp[a].length})</span><p>${esc(A[a][L][1])}</p><div class="who">${esc(grp[a].join(', '))}</div></div>`).join('');
- document.querySelector('#tbl thead').innerHTML='<tr>'+t('cols').map(x=>`<th>${esc(x)}</th>`).join('')+'</tr>';
- document.querySelector('#tbl tbody').innerHTML=D.map((d,k)=>[k,nm(k)]).sort((a,b)=>a[1].localeCompare(b[1],L)).map(([k,n])=>`<tr data-k="${k}"><td>${esc(n)}</td>${['temperature_2m_min','temperature_2m_max','relative_humidity_2m_max','wind_speed_10m_max','precipitation_probability_max','uv_index_max'].map(f=>`<td class="num">${r1(g(k,f,day))}</td>`).join('')}<td class="num">${day===0?esc((S.data[k].aqi||{}).us_aqi??'—'):'—'}</td><td>${esc(T[L].fog[fogL(k,day)])}</td></tr>`).join('')}
+ $('groups').innerHTML=Object.keys(A).filter(a=>grp[a]).sort((a,b)=>A[b].l-A[a].l).map(a=>`<div class="grp sev${A[a].l}"><b>${esc(A[a][L][0])}</b> <span class="mut num">(${grp[a].length})</span><p>${esc(A[a][L][1])}</p><div class="who">${esc(grp[a].join(', '))}</div></div>`).join('');}
+
+
+// ---- District colour table ----------------------------------------------------------------
+let sortK='name',sortDir=1;
+const visCol=v=>v==null?null:v<200?'#d63a2a':v<1000?'#f08a24':v<4000?'#f2d23a':'#cfe8d6';
+const DT=[
+ {k:'name',v:k=>nm(k),txt:k=>nm(k)},
+ {k:'ic',v:k=>g(k,'weather_code',day),ic:1},
+ {k:'tmin',v:k=>g(k,'temperature_2m_min',day),col:v=>mix('#2b5ea7','#f3d27a',(v-6)/16),f:r1},
+ {k:'tmax',v:k=>g(k,'temperature_2m_max',day),col:v=>mix('#f6e7b0','#c8402f',(v-24)/16),f:r1},
+ {k:'feel',v:k=>g(k,'apparent_temperature_max',day),col:v=>mix('#f6e7b0','#c8402f',(v-24)/16),f:r1},
+ {k:'rainp',v:k=>g(k,'precipitation_probability_max',day)||0,col:v=>mix('#f2f6fb','#1f5fa8',v/100),f:r0},
+ {k:'rainmm',v:k=>g(k,'precipitation_sum',day)||0,col:v=>mix('#f2f6fb','#163f7a',Math.min(1,v/50)),f:r1},
+ {k:'wind',v:k=>g(k,'wind_speed_10m_max',day),col:v=>mix('#eef3e6','#4a3d8f',v/40),f:r0},
+ {k:'gust',v:k=>g(k,'wind_gusts_10m_max',day),col:v=>mix('#eef3e6','#4a3d8f',v/60),f:r0},
+ {k:'dir',v:k=>g(k,'wind_direction_10m_dominant',day),txt:k=>dirTxt(g(k,'wind_direction_10m_dominant',day))},
+ {k:'rh',v:k=>g(k,'relative_humidity_2m_max',day),col:v=>mix('#f1f7f5','#17675d',(v-40)/60),f:r0},
+ {k:'fog',v:k=>fogL(k,day),col:v=>['#eef2f4','#9fb2bf','#4b6070'][v],txt:k=>T[L].fog[fogL(k,day)]},
+ {k:'vis',v:k=>day===0?(S.data[k].current||{}).visibility??null:null,col:visCol,txt:k=>{const v=day===0?(S.data[k].current||{}).visibility:null;return v==null?'—':v>=1000?r1(v/1000)+' km':r0(v)+' m'}},
+ {k:'uv',v:k=>g(k,'uv_index_max',day),col:v=>['#7cc47f','#f2d23a','#f39a32','#e04a3a','#8f3f97'][uvLv(Math.round(v))],f:r0},
+ {k:'aqi',v:k=>day===0?(S.data[k].aqi||{}).us_aqi??null:null,col:v=>aqiCol[aqiLv(v)],f:v=>v},
+ {k:'alert',v:k=>lvl(k,day),col:v=>sevCol[v],txt:k=>T[L].lvS[lvl(k,day)]}
+];
+function renderTable(){$('dtTitle').textContent=t('dtT');$('dtSub').textContent=t('dtS');if(!S)return;const times=S.data[0].daily.time;
+ $('dtDay').innerHTML=times.map((d,i)=>`<button class="chip" type="button" data-day="${i}" aria-pressed="${i===day}">${esc(i===0?t('today'):dlab(d))}</button>`).join('');
+ const dc=T[L].dc;$('dt').querySelector('thead').innerHTML='<tr>'+DT.map(c=>`<th data-sort="${c.k}"${sortK===c.k?` aria-sort="${sortDir>0?'ascending':'descending'}"`:''}>${esc(dc[c.k])}</th>`).join('')+'</tr>';
+ const col=DT.find(c=>c.k===sortK)||DT[0];const rows=D.map((_,k)=>k).sort((a,b)=>{const x=col.v(a),y=col.v(b);if(x==null)return 1;if(y==null)return-1;return(typeof x==='string'?x.localeCompare(y,L):x-y)*sortDir});
+ $('dt').querySelector('tbody').innerHTML=rows.map(k=>`<tr data-k="${k}"${k===sel?' class="on"':''}>`+DT.map(c=>{if(c.ic){const code=c.v(k);return `<td class="ic" title="${esc(wtxt(code))}"><svg><use href="#${icon(code,1)}"/></svg></td>`}
+  const v=c.v(k),bg=c.col&&v!=null?c.col(v):null,tx=c.txt?c.txt(k):(v==null?'—':c.f(v));return `<td${bg?` style="background:${bg};color:${ink(bg)}"`:''}>${esc(tx)}</td>`}).join('')+'</tr>').join('');
+ $('dtLeg').innerHTML=`<span><i style="background:#2b5ea7"></i>${L==='gu'?'ઠંડું':'Cold'}</span><span><i style="background:#c8402f"></i>${L==='gu'?'ગરમ':'Hot'}</span><span><i style="background:#1f5fa8"></i>${L==='gu'?'વરસાદ':'Rain'}</span><span><i style="background:#4a3d8f"></i>${L==='gu'?'પવન':'Wind'}</span><span><i style="background:#4b6070"></i>${L==='gu'?'ધુમ્મસ':'Fog'}</span>`+(day>0?`<span>${L==='gu'?'દૃશ્યતા અને AQI ફક્ત આજ માટે.':'Visibility and AQI are for today only.'}</span>`:'')}
+
+// ---- Written bulletin (template text from the numbers; an editor should check it) ----------
+const CITIES=[10,29,20,17,25,16,5,23];
+function listN(ks){const n=ks.map(nm);if(n.length<=1)return n.join('');return n.slice(0,-1).join(', ')+(L==='gu'?' અને ':' and ')+n[n.length-1]}
+function bulletin(){const capL=(ks,n=6)=>ks.length<=n?listN(ks):(L==='gu'?`${ks.length} જિલ્લા (જેમ કે ${ks.slice(0,n).map(nm).join(', ')})`:`${ks.length} districts (including ${ks.slice(0,n).map(nm).join(', ')})`);const idx=D.map((_,k)=>k),gu=L==='gu',f=x=>Math.round(x);
+ const by=(fld,dir,i=0)=>idx.reduce((b,k)=>g(k,fld,i)!=null&&(b==null||(dir<0?g(k,fld,i)<g(b,fld,i):g(k,fld,i)>g(b,fld,i)))?k:b,null);
+ const hot=by('temperature_2m_max',1),cold=by('temperature_2m_min',-1),hotL=by('temperature_2m_max',-1),coldH=by('temperature_2m_min',1);
+ const rainK=idx.filter(k=>(g(k,'precipitation_probability_max',0)||0)>=40),fogK=idx.filter(k=>fogL(k,0)>=1||fogL(k,1)>=1),windK=by('wind_speed_10m_max',1);
+ const aqK=idx.filter(k=>((S.data[k].aqi||{}).us_aqi||0)>100);
+ const avgMin=i=>idx.reduce((s,k)=>s+(g(k,'temperature_2m_min',i)||0),0)/idx.length,dN=Math.min(3,S.data[0].daily.time.length-1),dm=avgMin(dN)-avgMin(0);
+ const rainLater=idx.filter(k=>[1,2,3].some(i=>(g(k,'precipitation_probability_max',i)||0)>=40));
+ const date=dlab(S.data[0].daily.time[0],{weekday:'long',day:'numeric',month:'long'}),dayN=dlab(S.data[0].daily.time[dN],{weekday:'long'});
+ const mx=k=>f(g(k,'temperature_2m_max',0)),mn=k=>f(g(k,'temperature_2m_min',0));
+ const o=[];
+ o.push(gu?`${date}. ${rainK.length?`${capL(rainK)}માં વરસાદની શક્યતા છે; બાકીના ગુજરાતમાં હવામાન સૂકું રહેશે.`:'આખા ગુજરાતમાં હવામાન સૂકું રહેવાની ધારણા છે.'} દિવસનું તાપમાન ${mx(hotL)}° થી ${mx(hot)}° વચ્ચે રહેશે, સૌથી વધુ ${nm(hot)}માં. રાત્રિનું તાપમાન ${mn(cold)}° થી ${mn(coldH)}°; સૌથી ઠંડું ${nm(cold)} (${mn(cold)}°).`
+  :`${date}. ${rainK.length?`Rain is possible in ${capL(rainK)}; the rest of Gujarat stays dry.`:'Dry weather is expected across Gujarat.'} Daytime temperatures will range from ${mx(hotL)}° to ${mx(hot)}°, highest in ${nm(hot)}. Nights: ${mn(cold)}° to ${mn(coldH)}°, coldest in ${nm(cold)} (${mn(cold)}°).`);
+ o.push(fogK.length?(gu?`ધુમ્મસ: ${capL(fogK)}માં વહેલી સવારે ધુમ્મસ કે ઝાકળની શક્યતા. વાહનચાલકો સાવચેતી રાખે.`:`Fog: mist or fog is possible in the early morning in ${capL(fogK)}. Drivers should take care.`):(gu?'ખાસ ધુમ્મસની શક્યતા નથી.':'No significant fog is expected.'));
+ o.push(gu?`પવન: મોટે ભાગે હળવો; સૌથી વધુ ${nm(windK)}માં (${f(g(windK,'wind_speed_10m_max',0))} km/h સુધી, ઝાપટાં ${f(g(windK,'wind_gusts_10m_max',0))} km/h).`:`Wind: mostly light; strongest in ${nm(windK)} (up to ${f(g(windK,'wind_speed_10m_max',0))} km/h, gusts ${f(g(windK,'wind_gusts_10m_max',0))} km/h).`);
+ o.push(aqK.length?(gu?`હવાની ગુણવત્તા: ${capL(aqK)}માં AQI 100 થી વધુ છે; દમ અને હૃદયના દર્દીઓ, બાળકો અને વૃદ્ધો બહાર લાંબી કસરત ટાળે.`:`Air quality: AQI is above 100 in ${capL(aqK)}; people with asthma or heart disease, children and the elderly should limit long outdoor exercise.`):(gu?'હવાની ગુણવત્તા મોટે ભાગે સંતોષકારક છે.':'Air quality is mostly satisfactory.'));
+ const trend=Math.abs(dm)<1.5?(gu?'લગભગ સ્થિર':'about steady'):dm>0?(gu?'થોડું વધશે':'rising'):(gu?'ઘટશે':'falling');
+ o.push(gu?`આગામી દિવસો: રાત્રિનું તાપમાન ${trend} (રાજ્યની સરેરાશ લઘુતમ આજે ${f(avgMin(0))}°, ${dayN} સુધીમાં ${f(avgMin(dN))}°). ${rainLater.length?`${capL(rainLater)}માં વરસાદની શક્યતા.`:'વરસાદની કોઈ ખાસ શક્યતા નથી.'}`
+  :`Coming days: night temperatures ${trend} (state average minimum ${f(avgMin(0))}° today, ${f(avgMin(dN))}° by ${dayN}). ${rainLater.length?`Rain possible in ${capL(rainLater)}.`:'No significant rain expected.'}`);
+ const c=CITIES.map(k=>{const a=(S.data[k].aqi||{}).us_aqi;return gu?`${nm(k)}: ${wtxt(g(k,'weather_code',0))}, ${mn(k)}°–${mx(k)}°, વરસાદ ${f(g(k,'precipitation_probability_max',0)||0)}%, UV ${f(g(k,'uv_index_max',0))}${a!=null?`, AQI ${a} (${T[L].aqiC[aqiLv(a)]})`:''}.`
+  :`${nm(k)}: ${wtxt(g(k,'weather_code',0))}, ${mn(k)}°–${mx(k)}°, rain ${f(g(k,'precipitation_probability_max',0)||0)}%, UV ${f(g(k,'uv_index_max',0))}${a!=null?`, AQI ${a} (${T[L].aqiC[aqiLv(a)]})`:''}.`});
+ const has=key=>idx.filter(k=>advs(k,0).includes(key));
+ const windF=[...has('wind'),...has('storm')],dis=[...has('disease'),...has('damp')],cld=[...has('cold'),...has('frost')],good=has('good');
+ const et=idx.reduce((s,k)=>s+(g(k,'et0_fao_evapotranspiration',0)||0),0)/idx.length,r30=idx.reduce((s,k)=>s+((S.data[k].past30||{}).rain_mm||0),0)/idx.length;
+ const fm=[];
+ fm.push(gu?(windF.length?`છંટકાવ: ${capL(windF)}માં પવનને કારણે છંટકાવ ટાળો; ${good.length} જિલ્લામાં ખેતીકામ માટે અનુકૂળ દિવસ.`:`છંટકાવ: મોટા ભાગના જિલ્લામાં પવન હળવો છે; ${good.length} જિલ્લામાં ખેતીકામ માટે અનુકૂળ દિવસ. છંટકાવ સવારે ઝાકળ સુકાય પછી કરો.`)
+  :(windF.length?`Spraying: avoid spraying in ${capL(windF)} because of wind; ${good.length} districts have a good day for field work.`:`Spraying: winds are light in most districts; ${good.length} districts have a good day for field work. Spray after the morning dew dries.`));
+ if(dis.length)fm.push(gu?`રોગ પર નજર: ${capL(dis)}માં ધુમ્મસ/ભેજથી જીરુંમાં ચરમી-કાળિયો અને ઘઉંમાં ગેરુનું જોખમ. દવા પહેલાં કૃષિ વિજ્ઞાન કેન્દ્રની સલાહ લો.`:`Disease watch: fog or humidity in ${capL(dis)} raises the risk of blight in cumin and rust in wheat. Ask your Krishi Vigyan Kendra before spraying.`);
+ if(cld.length)fm.push(gu?`ઠંડી: ${capL(cld)}માં રાત્રે 10°C કે ઓછું; પશુઓ અને ધરુવાડિયાનું રક્ષણ કરો.`:`Cold: nights at or below 10°C in ${capL(cld)}; protect livestock and nurseries.`);
+ fm.push(gu?`પાણી: સરેરાશ બાષ્પીભવન ${r1(et)} મિમી/દિવસ. ${rainLater.length||rainK.length?'કેટલાક જિલ્લામાં વરસાદની શક્યતા હોવાથી પિયત પહેલાં આગાહી જુઓ.':'વરસાદની શક્યતા ન હોવાથી પાકની અવસ્થા પ્રમાણે પિયતનું આયોજન કરો.'} છેલ્લા 30 દિવસનો સરેરાશ વરસાદ: ${r1(r30)} મિમી.`
+  :`Water: evaporation averages ${r1(et)} mm/day. ${rainLater.length||rainK.length?'Rain is possible in some districts, so check the forecast before irrigating.':'With no rain expected, plan irrigation by crop stage.'} Average rain in the last 30 days: ${r1(r30)} mm.`);
+ fm.push(gu?'આ સામાન્ય માર્ગદર્શન છે; IMD ની કૃષિ-હવામાન સલાહ અને સ્થાનિક કૃષિ અધિકારી સાથે મેળવો.':'This is general guidance; check it against IMD agromet advisories and your local agriculture officer.');
+ return {o,c,fm}}
+function renderBulletin(){$('buTitle').textContent=t('buT');$('buSub').textContent=t('buS');$('buCopy').textContent=t('copy');if(!S)return;
+ const b=bulletin();$('bul').innerHTML=`<div class="bcard" style="--c:var(--band)"><h3>${esc(t('bu1'))}</h3>${b.o.map(p=>`<p>${esc(p)}</p>`).join('')}</div>
+ <div class="bcard" style="--c:#2f7fd1"><h3>${esc(t('bu2'))}</h3><ul>${b.c.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>
+ <div class="bcard" style="--c:var(--mus)"><h3>${esc(t('bu3'))}</h3><ul>${b.fm.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`}
+function bulletinText(){const b=bulletin();return [t('buT')+' — '+t('brand'),'',t('bu1'),...b.o,'',t('bu2'),...b.c.map(x=>'• '+x),'',t('bu3'),...b.fm.map(x=>'• '+x),'','Data: Open-Meteo, CAMS'].join('\n')}
 
 function capSev(s){return{Extreme:3,Severe:2,Moderate:1,Minor:0}[s]??1}
 function until(iso){if(!iso)return'';const d=new Date(iso);if(isNaN(d))return'';const ms=d-Date.now(),hh=Math.round(Math.abs(ms)/36e5);return hh<48?`${hh} ${t('hrs')}`:d.toLocaleString(loc(),{day:'numeric',month:'short',hour:'numeric'})}
@@ -443,38 +577,102 @@ function renderAlerts(){$('alTitle').textContent=t('alT');$('alSub').textContent
   <div><dt>${esc(on?t('f').from:t('f').to)}</dt><dd>${esc(on?t('startsIn')+' '+until(a.onset):a.expires?t('endsIn')+' '+until(a.expires):'—')}</dd></div><div><dt>${esc(t('f').by)}</dt><dd>${esc(a.sender||'—')}</dd></div></dl>
   ${a.description?`<p>${esc(a.description)}</p>`:''}${a.instruction?`<p><b>${esc(a.instruction)}</b></p>`:''}${safe?`<p><a href="${esc(safe)}" target="_blank" rel="noopener">${esc(t('src'))}</a></p>`:''}</article>`}).join('')+`<div>${checked}</div>`}
 
-const BAS={'North Indian Ocean':'ઉત્તર હિંદ મહાસાગર','West Pacific':'પશ્ચિમ પ્રશાંત મહાસાગર','East/Central Pacific':'પૂર્વ/મધ્ય પ્રશાંત મહાસાગર','Atlantic':'એટલાન્ટિક મહાસાગર','South-West Indian Ocean':'દક્ષિણ-પશ્ચિમ હિંદ મહાસાગર','Australia / South Pacific':'ઓસ્ટ્રેલિયા / દક્ષિણ પ્રશાંત','Other':'અન્ય'};
+const BAS={'North Indian Ocean':'ઉત્તર હિંદ મહાસાગર (અરબી સમુદ્ર / બંગાળની ખાડી)','West Pacific':'પશ્ચિમ પ્રશાંત મહાસાગર','East/Central Pacific':'પૂર્વ/મધ્ય પ્રશાંત મહાસાગર','Atlantic':'એટલાન્ટિક મહાસાગર','South-West Indian Ocean':'દક્ષિણ-પશ્ચિમ હિંદ મહાસાગર','Australia / South Pacific':'ઓસ્ટ્રેલિયા / દક્ષિણ પ્રશાંત','Other':'અન્ય'};
 const basinName=b=>L==='gu'?(BAS[b]||b):b;
-function storms(){if(!CY||!CY.ok)return[];return CY.storms.filter(s=>cyB==='all'||s.basin==='North Indian Ocean')}
+// Official warning centre per basin
+const OFF={'North Indian Ocean':['IMD RSMC New Delhi','https://rsmcnewdelhi.imd.gov.in/'],'Atlantic':['US National Hurricane Center','https://www.nhc.noaa.gov/'],'East/Central Pacific':['US National Hurricane Center / CPHC','https://www.nhc.noaa.gov/'],'West Pacific':['JMA (RSMC Tokyo) / JTWC','https://www.jma.go.jp/bosai/map.html#contents=typhoon&lang=en'],'South-West Indian Ocean':['Météo-France La Réunion','https://meteofrance.re/fr/cyclone'],'Australia / South Pacific':['Bureau of Meteorology / Fiji Met','https://www.bom.gov.au/cyclone/'],'Other':['GDACS','https://www.gdacs.org/']};
+const KIND={'North Indian Ocean':['ચક્રવાત','Cyclone'],'South-West Indian Ocean':['ચક્રવાત','Cyclone'],'Australia / South Pacific':['ચક્રવાત','Cyclone'],'Atlantic':['હરિકેન','Hurricane'],'East/Central Pacific':['હરિકેન','Hurricane'],'West Pacific':['ટાયફૂન','Typhoon'],'Other':['ચક્રવાત','Tropical cyclone']};
+// Approximate category from wind (km/h). IMD scale for the North Indian Ocean, Saffir-Simpson elsewhere.
+function category(w,basin){if(w==null)return'';const gu=L==='gu';
+ if(basin==='North Indian Ocean'){const c=[[221,'સુપર ચક્રવાતી તોફાન','Super Cyclonic Storm'],[166,'અત્યંત તીવ્ર ચક્રવાતી તોફાન','Extremely Severe Cyclonic Storm'],[118,'અતિ તીવ્ર ચક્રવાતી તોફાન','Very Severe Cyclonic Storm'],[89,'તીવ્ર ચક્રવાતી તોફાન','Severe Cyclonic Storm'],[62,'ચક્રવાતી તોફાન','Cyclonic Storm'],[50,'ડીપ ડિપ્રેશન','Deep Depression'],[0,'ડિપ્રેશન','Depression']].find(x=>w>=x[0]);return gu?c[1]:c[2]}
+ const c=[[252,'કેટેગરી 5','Category 5'],[209,'કેટેગરી 4','Category 4'],[178,'કેટેગરી 3','Category 3'],[154,'કેટેગરી 2','Category 2'],[119,'કેટેગરી 1','Category 1'],[63,'ઉષ્ણકટિબંધીય તોફાન','Tropical Storm'],[0,'ઉષ્ણકટિબંધીય ડિપ્રેશન','Tropical Depression']].find(x=>w>=x[0]);return gu?c[1]:c[2]}
+const windCol=w=>w==null?'#ccc':w>=178?'#7b1fa2':w>=119?'#d63a2a':w>=89?'#f08a24':w>=62?'#f2c230':'#7cc47f';
+function hav(a,b){const R=6371,r=x=>x*Math.PI/180,dl=r(b.lat-a.lat),dn=r(b.lon-a.lon);const h=Math.sin(dl/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+function bearing(a,b){const r=x=>x*Math.PI/180,y=Math.sin(r(b.lon-a.lon))*Math.cos(r(b.lat)),x=Math.cos(r(a.lat))*Math.sin(r(b.lat))-Math.sin(r(a.lat))*Math.cos(r(b.lat))*Math.cos(r(b.lon-a.lon));return(Math.atan2(y,x)*180/Math.PI+360)%360}
+const ll=(la,lo)=>la==null?'—':`${Math.abs(la).toFixed(1)}°${la>=0?'N':'S'} ${Math.abs(lo).toFixed(1)}°${lo>=0?'E':'W'}`;
+const utcT=s=>{if(!s)return'—';const d=new Date(s.replace('Z',':00Z'));return isNaN(d)?s:d.toLocaleString(loc(),{weekday:'short',day:'numeric',month:'short',hour:'numeric',timeZone:'Asia/Kolkata'})+' IST'};
+const fmtPop=n=>n>=1e6?(n/1e6).toFixed(1)+(L==='gu'?' મિલિયન':' million'):n>=1e3?Math.round(n/1e3)+(L==='gu'?' હજાર':' thousand'):String(n);
+let cySel=null;
+function storms(){if(!CY||!CY.ok)return[];const pri=s=>s.basin==='North Indian Ocean'?0:1;return CY.storms.filter(s=>cyB==='all'||s.basin==='North Indian Ocean').sort((a,b)=>pri(a)-pri(b)||(b.max_wind_kmh||0)-(a.max_wind_kmh||0))}
+function stormInfo(s){const tr=s.track||[],obs=tr.filter(p=>!p.fc),fc=tr.filter(p=>p.fc),cur=obs[obs.length-1]||{lat:s.lat,lon:s.lon,wind:null};
+ let mv=null;if(obs.length>=2){const a=obs[obs.length-2],b=cur,hrs=(new Date(b.t.replace('Z',':00Z'))-new Date(a.t.replace('Z',':00Z')))/36e5;if(hrs>0){const d=hav(a,b);mv={dir:bearing(a,b),kmh:d/hrs}}}
+ const peak=fc.reduce((m,p)=>p.wind!=null&&(!m||p.wind>m.wind)?p:m,null),end=fc[fc.length-1];
+ const pop39=Math.max(0,...tr.map(p=>p.pop39||0)),pop74=Math.max(0,...tr.map(p=>p.pop74||0));
+ const lands=[...new Set([...tr.map(p=>p.country).filter(Boolean),...(s.affected||[])])];const rainMax=Math.max(0,...fc.map(p=>p.rain_mm||0));
+ return{tr,obs,fc,cur,mv,peak,end,pop39,pop74,lands,rainMax}}
 function renderCyclones(){$('cyTitle').textContent=t('cyT');$('cySub').textContent=t('cyS');
- $('cyCtl').innerHTML=[['nio',t('nio')],['all',t('world')]].map(([k,l])=>`<button class="chip" type="button" data-cyb="${k}" aria-pressed="${cyB===k}">${esc(l)}</button>`).join('');
+ $('cyCtl').innerHTML=[['all',t('world')],['nio',t('nio')]].map(([k,l])=>`<button class="chip" type="button" data-cyb="${k}" aria-pressed="${cyB===k}">${esc(l)}</button>`).join('');
  $('cyLeg').innerHTML=t('cyLeg').map((s,i)=>`<span><i style="background:${['#c0392b','#c0392b','#9aa5ae','#f2c230'][i]}${i===1?';opacity:.5':''}"></i>${esc(s)}</span>`).join('');
- const box=$('storms');if(!CY){box.innerHTML=`<div class="empty">${esc(t('load'))}</div>`;return}
+ const box=$('cyBul');if(!CY){box.innerHTML=`<div class="empty">${esc(t('load'))}</div>`;return}
  if(!CY.ok){box.innerHTML=`<div class="empty">${esc(t('cyErr'))} <a href="https://www.gdacs.org/" target="_blank" rel="noopener">gdacs.org</a></div>`;return}
- const list=storms(),alertSev={Green:0,Orange:2,Red:3};
- const imd=`<a href="https://rsmcnewdelhi.imd.gov.in/" target="_blank" rel="noopener">IMD RSMC New Delhi</a>`;
- box.innerHTML=(list.length?list.map(s=>`<button type="button" class="storm sev${alertSev[s.alert]??1}" data-storm="${esc(s.id)}"><b>${esc(s.name)}</b><p>${esc(basinName(s.basin))} · ${esc(s.severity_text||'')}</p><p class="num">${esc(t('maxw'))}: ${s.max_wind_kmh??'—'} km/h · ${esc(t('pos'))}: ${s.lat!=null?Math.abs(s.lat).toFixed(1)+(s.lat>=0?'°N':'°S')+' '+Math.abs(s.lon).toFixed(1)+(s.lon>=0?'°E':'°W'):'—'}</p><p>GDACS: ${esc(s.alert||'')}</p></button>`).join('')
-  :`<div class="empty">${esc(cyB==='nio'?t('cyNone'):t('cyNoneW'))}</div>`)+`<p class="mut" style="font-size:14px;margin:4px 0 0">${imd} · <a href="https://www.gdacs.org/" target="_blank" rel="noopener">GDACS</a></p>`;
+ const list=storms();if(!list.length){box.innerHTML=`<div class="empty">${esc(cyB==='nio'?t('cyNone'):t('cyNoneW'))}</div><p class="srcl"><a href="https://rsmcnewdelhi.imd.gov.in/" target="_blank" rel="noopener">IMD RSMC New Delhi</a> · <a href="https://www.gdacs.org/" target="_blank" rel="noopener">GDACS</a></p>`;drawMap();return}
+ if(!list.some(s=>String(s.id)===String(cySel)))cySel=list[0].id;const s=list.find(x=>String(x.id)===String(cySel)),I=stormInfo(s),gu=L==='gu';
+ const kind=(KIND[s.basin]||KIND.Other)[gu?0:1],off=OFF[s.basin]||OFF.Other,alertSev={Green:0,Orange:2,Red:3}[s.alert]??1;
+ const nio=s.basin==='North Indian Ocean';
+ const sel=list.length>1?`<label for="cySel" class="mut" style="font-size:14px">${esc(t('cyPick'))} (${list.length})</label><select id="cySel">${list.map(x=>`<option value="${esc(x.id)}"${String(x.id)===String(cySel)?' selected':''}>${esc(x.name)} · ${esc(basinName(x.basin))}${x.basin==='North Indian Ocean'?' ★':''}</option>`).join('')}</select>`:'';
+ const kv=[[t('cyNowW'),I.cur.wind!=null?I.cur.wind+' km/h':'—'],[t('cyGust'),I.cur.gust!=null?I.cur.gust+' km/h':'—'],[t('pos'),ll(I.cur.lat,I.cur.lon)],[t('cyMove'),I.mv?`${dirTxt(I.mv.dir)} ${Math.round(I.mv.kmh)} km/h`:'—'],[t('cyPeak'),I.peak?`${I.peak.wind} km/h`:'—'],[t('cyPress'),I.cur.pressure?I.cur.pressure+' hPa':'—']];
+ const where=I.end?(gu?`આગાહી મુજબ ${kind} ${dirTxt(bearing(I.cur,I.end))} તરફ આગળ વધશે અને ${utcT(I.end.t)} સુધીમાં ${ll(I.end.lat,I.end.lon)} પાસે પહોંચશે${I.peak?`; સૌથી વધુ પવન ${I.peak.wind} km/h (${utcT(I.peak.t)}) ની ધારણા`:''}. અંતે: ${category(I.end.wind,s.basin)}.`
+  :`The ${kind.toLowerCase()} is forecast to head ${dirTxt(bearing(I.cur,I.end))}, reaching ${ll(I.end.lat,I.end.lon)} by ${utcT(I.end.t)}${I.peak?`; peak winds of ${I.peak.wind} km/h expected around ${utcT(I.peak.t)}`:''}. By then: ${category(I.end.wind,s.basin)}.`):t('cyNoFc');
+ const impact=gu?`${I.lands.length?`અસરગ્રસ્ત/નજીકના દેશો: ${I.lands.join(', ')}. `:'હાલની આગાહીમાં માર્ગ જમીનથી દૂર છે. '}${I.pop39?`આશરે ${fmtPop(I.pop39)} લોકો 63 km/h થી વધુ પવનના વિસ્તારમાં${I.pop74?`, ${fmtPop(I.pop74)} લોકો 119 km/h થી વધુ પવનમાં`:''}.`:'તોફાની પવનના વિસ્તારમાં વસ્તી નથી (GDACS અંદાજ).'} ${I.rainMax?`માર્ગ પર મોડેલ વરસાદ: દિવસના ${Math.round(I.rainMax)} મિમી સુધી.`:''}`
+  :`${I.lands.length?`Countries affected or nearby: ${I.lands.join(', ')}. `:'The current forecast track stays away from land. '}${I.pop39?`About ${fmtPop(I.pop39)} people in areas of winds above 63 km/h${I.pop74?`, ${fmtPop(I.pop74)} above 119 km/h`:''}.`:'No population in storm-force winds (GDACS estimate).'} ${I.rainMax?`Model rain along the path: up to ${Math.round(I.rainMax)} mm a day.`:''}`;
+ const rows=I.tr.filter((p,i)=>p.fc||i>=I.obs.length-3).map(p=>`<tr class="${p.fc?'':'obs'}"><td>${esc(utcT(p.t))}${p.now?' ●':''}</td><td>${esc(ll(p.lat,p.lon))}</td><td class="w" style="background:${windCol(p.wind)};color:${ink(windCol(p.wind))}">${p.wind??'—'}</td><td>${p.gust??'—'}</td><td style="text-align:left">${esc(category(p.wind,s.basin))}</td><td>${p.rain_mm!=null?Math.round(p.rain_mm):'—'}</td></tr>`).join('');
+ const im=s.images||{},imgs=[['rainaccumulationmap',t('cyImgRain')],['rainmap',t('cyImgRainF')],['overviewmap',t('cyImgCloud')]].filter(([k])=>/^https:\/\//.test(im[k]||'')).map(([k,c])=>`<figure><a href="${esc(im[k])}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(im[k])}" alt="${esc(c)}"></a><figcaption>${esc(c)} (GDACS)</figcaption></figure>`).join('');
+ box.innerHTML=`<div class="cb sev${alertSev}">${sel}<h3>${esc(kind)} ${esc(s.name)}${nio?`<span class="prio">${esc(t('cyIndia'))}</span>`:''}</h3>
+ <p class="mut" style="margin:2px 0">${esc(basinName(s.basin))} · ${esc(category(I.cur.wind,s.basin))} · GDACS ${esc(s.alert||'')} · ${esc(t('cySrc'))}: ${esc(s.source_agency||'—')}</p>
+ <div class="kv">${kv.map(x=>`<div><span>${esc(x[0])}</span><b class="num" style="font-size:18px">${esc(x[1])}</b></div>`).join('')}</div>
+ <h3 style="font-size:16px">${esc(t('cyWhere'))}</h3><p>${esc(where)}</p>
+ <h3 style="font-size:16px">${esc(t('cyImpact'))}</h3><p>${esc(impact)}</p>
+ <h3 style="font-size:16px">${esc(t('cyFcT'))}</h3><div class="scroll"><table class="ft"><thead><tr>${t('cyCols').map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
+ ${imgs?`<div class="imgs">${imgs}</div>`:''}
+ <p class="srcl">${esc(t('cyOff'))}: <a href="${esc(off[1])}" target="_blank" rel="noopener">${esc(off[0])}</a>${/^https:\/\//.test(s.report||'')?` · <a href="${esc(s.report)}" target="_blank" rel="noopener">GDACS report</a>`:''}. ${esc(t('cyNote'))}</p></div>`;
  drawMap()}
 
-// Leaflet loads only when the cyclone section comes into view (saves data on slow phones).
+// Leaflet loads only when a map section comes into view (saves data on slow phones).
 function needLeaflet(){if(window.L&&window.L.map)return Promise.resolve();if(leafletReq)return leafletReq;
  leafletReq=new Promise((res,rej)=>{const c=document.createElement('link');c.rel='stylesheet';c.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.appendChild(c);
   const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';s.onload=res;s.onerror=rej;document.body.appendChild(s)});return leafletReq}
+function baseMap(el,center,z){const Lf=window.L,m=Lf.map(el,{worldCopyJump:true,scrollWheelZoom:false}).setView(center,z);Lf.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:8,attribution:'© OpenStreetMap'}).addTo(m);return m}
 function drawMap(){const el=$('cyMap');if(!el.dataset.go)return;if(!(window.L&&window.L.map)){el.textContent=t('mapLoad');needLeaflet().then(drawMap).catch(()=>{el.textContent=''});return}
- const Lf=window.L;if(!map){el.textContent='';map=Lf.map(el,{worldCopyJump:true,scrollWheelZoom:false}).setView([15,72],3);
-  Lf.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:8,attribution:'© OpenStreetMap'}).addTo(map)}
+ const Lf=window.L;if(!map){el.textContent='';map=baseMap(el,[15,72],2)}
  if(mapLayer)mapLayer.remove();mapLayer=Lf.featureGroup().addTo(map);
  Lf.circleMarker([D[sel].lat,D[sel].lon],{radius:6,color:'#1b5632',fillColor:'#e9b61b',fillOpacity:1,weight:2}).bindTooltip(nm(sel)).addTo(mapLayer);
- const list=storms(),pc={Poly_Green:'#f2c230',Poly_Orange:'#f08a24',Poly_Red:'#d63a2a'};const pts=[[D[sel].lat,D[sel].lon]];
- list.forEach(s=>{const gj=s.geometry;if(gj)Lf.geoJSON(gj,{filter:f=>f.geometry.type!=='Point',style:f=>{const c=f.properties.Class||'';if(c==='Poly_Cones')return{color:'#7f8c95',weight:1,fillColor:'#9aa5ae',fillOpacity:.18,dashArray:'4 4'};if(c.startsWith('Poly_'))return{color:pc[c]||'#999',weight:1,fillColor:pc[c]||'#999',fillOpacity:.22};return{color:'#c0392b',weight:3,dashArray:f.properties.forecast?'6 6':null,opacity:f.properties.forecast?.7:1}}}).addTo(mapLayer);
-  if(s.lat!=null){Lf.circleMarker([s.lat,s.lon],{radius:8,color:'#fff',weight:2,fillColor:'#c0392b',fillOpacity:1}).bindPopup(`<b>${esc(s.name)}</b><br>${esc(s.severity_text||'')}<br>${esc(t('maxw'))}: ${s.max_wind_kmh??'—'} km/h`).addTo(mapLayer);pts.push([s.lat,s.lon])}});
- if(cyB==='nio')map.fitBounds([[-5,45],[30,98]]);else if(pts.length>1)map.fitBounds(mapLayer.getBounds(),{padding:[20,20],maxZoom:5});else map.setView([15,72],2)}
+ const list=storms(),pc={Poly_Green:'#f2c230',Poly_Orange:'#f08a24',Poly_Red:'#d63a2a'};let focus=null;
+ list.forEach(s=>{const on=String(s.id)===String(cySel),gj=s.geometry;
+  if(gj)Lf.geoJSON(gj,{filter:f=>f.geometry.type!=='Point'&&(on||!String(f.properties.Class||'').startsWith('Poly_')),style:f=>{const c=f.properties.Class||'';if(c==='Poly_Cones')return{color:'#7f8c95',weight:1,fillColor:'#9aa5ae',fillOpacity:.18,dashArray:'4 4'};if(c.startsWith('Poly_'))return{color:pc[c]||'#999',weight:1,fillColor:pc[c]||'#999',fillOpacity:.22};return{color:'#c0392b',weight:on?3:2,dashArray:f.properties.forecast?'6 6':null,opacity:on?(f.properties.forecast?.75:1):.5}}}).addTo(mapLayer);
+  (s.track||[]).forEach(p=>{Lf.circleMarker([p.lat,p.lon],{radius:on?5:3,weight:1,color:'#fff',fillColor:windCol(p.wind),fillOpacity:p.fc?.75:1}).bindTooltip(`${esc(s.name)} · ${esc(utcT(p.t))} · ${p.wind??'—'} km/h${p.fc?' ('+esc(t('cyFc'))+')':''}`).addTo(mapLayer)});
+  if(s.lat!=null){const m=Lf.circleMarker([s.lat,s.lon],{radius:on?10:7,color:'#fff',weight:2,fillColor:'#c0392b',fillOpacity:1}).bindTooltip(s.name,{permanent:on,direction:'right'}).addTo(mapLayer);m.on('click',()=>{cySel=s.id;renderCyclones()})}
+  if(on)focus=s});
+ if(focus&&(focus.track||[]).length){map.fitBounds(focus.track.map(p=>[p.lat,p.lon]),{padding:[40,40],maxZoom:5})}else if(cyB==='nio')map.fitBounds([[-5,45],[30,98]]);else map.setView([15,72],2)}
 
-function renderFoot(){$('footIn').innerHTML=L==='gu'?`<h3>ડેટા ક્યાંથી આવે છે</h3><ul><li>હવામાન, જમીન અને બાષ્પીભવન: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0), દર 3 કલાકે. હવાની ગુણવત્તા: CAMS (Copernicus) via Open-Meteo, US AQI માપમાં.</li><li>સત્તાવાર ચેતવણી: NDMA ની <a href="https://sachet.ndma.gov.in/" target="_blank" rel="noopener">SACHET</a> (CAP), દર કલાકે.</li><li>ચક્રવાત: <a href="https://www.gdacs.org/" target="_blank" rel="noopener">GDACS</a> (EC-JRC/UN), દર કલાકે. ભારત માટે સત્તાવાર ચેતવણી: <a href="https://rsmcnewdelhi.imd.gov.in/" target="_blank" rel="noopener">IMD</a>.</li><li>જિલ્લાનું સ્થાન = જિલ્લા મથક. નકશો: © OpenStreetMap.</li></ul><h3>નિયમો</h3><ul><li>છંટકાવ: વરસાદ શક્યતા 40%+, પવન 15 km/h+ કે ઝાપટાં 25 km/h+ = ન કરો. પવન 2 થી ઓછો કે 12 થી વધુ, 32°C+, ભેજ 35% થી ઓછો કે રાત = સાવધાની.</li><li>જમીનનો ભેજ (3–9 સેમી): 12% થી ઓછો સૂકી, 35% થી વધુ ભીની (જમીનના પ્રકાર પ્રમાણે ફેર પડે). જમીનનું તાપમાન (6 સેમી) 15–25°C = રવી વાવણી માટે યોગ્ય.</li><li>વૃદ્ધિ ડિગ્રી-દિવસ: (મહત્તમ+લઘુતમ)/2 − 10°C, દરરોજનો સરવાળો.</li><li>ધુમ્મસ: દૃશ્યતા 1 કિમીથી ઓછી કે હવામાન કોડ 45/48.</li></ul><h3>મહત્ત્વની નોંધ</h3><p>આ આંતરિક પ્રોટોટાઇપ છે. પાક સલાહ સામાન્ય માર્ગદર્શન છે, દવા કે ડોઝની ભલામણ નથી; IMD ની કૃષિ-હવામાન સલાહ સાથે મેળવો. મફત Open-Meteo માત્ર બિન-વ્યાવસાયિક ઉપયોગ માટે છે.</p>`
- :`<h3>Where the data comes from</h3><ul><li>Weather, soil and evaporation: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0), every 3 hours. Air quality: CAMS (Copernicus) via Open-Meteo, on the US AQI scale.</li><li>Official alerts: NDMA's <a href="https://sachet.ndma.gov.in/" target="_blank" rel="noopener">SACHET</a> (CAP), hourly.</li><li>Cyclones: <a href="https://www.gdacs.org/" target="_blank" rel="noopener">GDACS</a> (EC-JRC/UN), hourly. Official warnings for India: <a href="https://rsmcnewdelhi.imd.gov.in/" target="_blank" rel="noopener">IMD</a>.</li><li>Each district = its headquarters town. Map: © OpenStreetMap.</li></ul><h3>Rules</h3><ul><li>Spraying: rain chance 40%+, wind 15 km/h+ or gusts 25 km/h+ = do not spray. Wind under 2 or over 12, 32°C+, humidity under 35% or night = caution.</li><li>Soil moisture (3–9 cm): under 12% dry, over 35% wet (varies with soil type). Soil temperature (6 cm) 15–25°C = good for rabi sowing.</li><li>Growing degree days: (max+min)/2 − 10°C, summed by day.</li><li>Fog: visibility under 1 km or weather code 45/48.</li></ul><h3>Important</h3><p>This is an internal prototype. Crop advice is general guidance, not a pesticide or dose recommendation; check it against IMD agromet advisories. The free Open-Meteo tier is for non-commercial use only.</p>`}
+// ---- World severe weather warnings ---------------------------------------------------------
+let WW=null,wwR='all',wwS='severe',wmap=null,wlayer=null;
+const REG={USA:['અમેરિકા (USA)','USA'],Europe:['યુરોપ','Europe'],Africa:['આફ્રિકા','Africa']};
+function wwAlerts(){if(!WW)return[];return WW.alerts.filter(a=>(wwR==='all'||a.region===wwR)&&(wwS==='all'||(wwS==='severe'?['Severe','Extreme'].includes(a.severity):a.severity===wwS)))}
+function wwGroups(){const g={};wwAlerts().forEach(a=>{const key=a.region==='USA'?'USA|'+a.event:a.region+'|'+a.country;(g[key]=g[key]||[]).push(a)});
+ return Object.entries(g).map(([k,v])=>({k,region:v[0].region,title:v[0].region==='USA'?v[0].event:v[0].country,items:v,top:Math.max(...v.map(a=>capSev(a.severity)))})).sort((a,b)=>b.top-a.top||b.items.length-a.items.length)}
+function renderWorld(){const gu=L==='gu';$('wwTitle').textContent=t('wwT');$('wwSub').textContent=t('wwS');
+ if(!WW){$('wwList').innerHTML=`<div class="empty">${esc(t('load'))}</div>`;return}
+ const cnt=r=>WW.alerts.filter(a=>(r==='all'||a.region===r)&&(wwS==='all'||(wwS==='severe'?['Severe','Extreme'].includes(a.severity):a.severity===wwS))).length;
+ $('wwReg').innerHTML=['all','USA','Europe','Africa'].map(r=>`<button class="chip" type="button" data-wwr="${r}" aria-pressed="${wwR===r}">${esc(r==='all'?t('alAll'):REG[r][gu?0:1])} (${cnt(r)})</button>`).join('');
+ $('wwSev').innerHTML=[['severe',t('wwSevere')],['Extreme',T[L].sev.Extreme],['Moderate',T[L].sev.Moderate],['all',t('alAll')]].map(([k,l])=>`<button class="chip" type="button" data-wws="${k}" aria-pressed="${wwS===k}">${esc(l)}</button>`).join('');
+ const gs=wwGroups();
+ $('wwList').innerHTML=gs.length?gs.map(g=>{const states=g.region==='USA'?[...new Set(g.items.flatMap(a=>a.states||[]))].slice(0,12).join(', '):'';
+  return `<details class="wg sev${g.top}"><summary><b>${esc(g.title)}</b><span>${esc(REG[g.region][gu?0:1])}${states?' · '+esc(states):''} · ${g.items.length}</span></summary>${g.items.slice(0,40).map(a=>{const link=/^https?:\/\//.test(a.link||'')?a.link:null;
+   return `<div class="wi"><p><span class="badge sev${capSev(a.severity)}">${esc(T[L].sev[a.severity]||a.severity)}</span> <b>${esc(a.region==='USA'?a.area:a.event)}</b></p>${a.region!=='USA'&&a.area?`<p class="mut">${esc(a.area)}</p>`:''}<p class="mut">${esc(a.expires?t('endsIn')+' '+until(a.expires):'')}${a.sender?' · '+esc(a.sender):''}</p>${a.instruction?`<p>${esc(a.instruction)}</p>`:a.description?`<p>${esc(a.description)}</p>`:''}${link?`<p><a href="${esc(link)}" target="_blank" rel="noopener">${esc(t('src'))}</a></p>`:''}</div>`}).join('')}</details>`}).join('')
+  :`<div class="empty">${esc(t('wwNone'))}</div>`;
+ const R=WW.regions||{},line=r=>{const x=R[r]||{};return `${REG[r][gu?0:1]}: ${x.ok?`${x.count??0} (${x.source}${x.feeds?`, ${x.feeds_ok}/${x.feeds} ${gu?'ફીડ':'feeds'}`:x.feeds_ok?`, ${x.feeds_ok} ${gu?'દેશ':'countries'}`:''})`:(gu?'ડેટા મળ્યો નથી':'not available')}`};
+ $('wwSrc').textContent=`${['USA','Europe','Africa'].map(line).join(' · ')} · ${t('alChecked')}: ${new Date(WW.checked_at).toLocaleString(loc(),{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}`;
+ drawWorld()}
+function drawWorld(){const el=$('wwMap');if(!el.dataset.go||!WW)return;if(!(window.L&&window.L.map)){el.textContent=t('mapLoad');needLeaflet().then(drawWorld).catch(()=>{el.textContent=''});return}
+ const Lf=window.L;if(!wmap){el.textContent='';wmap=baseMap(el,[25,0],2)}if(wlayer)wlayer.remove();wlayer=Lf.featureGroup().addTo(wmap);
+ const pts={};wwAlerts().forEach(a=>{if(a.lat==null)return;const key=a.region==='USA'?'US-'+(a.states||[''])[0]:a.country+'|'+(a.region==='Africa'?a.lat+','+a.lon:'');const p=pts[key]=pts[key]||{lat:a.lat,lon:a.lon,label:a.region==='USA'?(a.states||[''])[0]+', USA':a.country,items:[],top:0};p.items.push(a);p.top=Math.max(p.top,capSev(a.severity))});
+ Object.values(pts).forEach(p=>{const ev=[...new Set(p.items.map(a=>a.event))];Lf.circleMarker([p.lat,p.lon],{radius:Math.min(18,5+Math.sqrt(p.items.length)*3),color:'#fff',weight:1.5,fillColor:sevCol[p.top],fillOpacity:.9}).bindPopup(`<b>${esc(p.label)}</b><br>${p.items.length} · ${esc(ev.slice(0,6).join(', '))}`).addTo(wlayer)});
+ const b=wlayer.getBounds();if(wwR!=='all'&&b.isValid())wmap.fitBounds(b,{padding:[30,30],maxZoom:5});else wmap.setView([25,0],2)}
 
-function renderAll(){renderHeader();renderActions();renderHours();renderWeek();renderFarm();renderState();renderAlerts();renderCyclones();renderFoot()}
+function renderFoot(){$('footIn').innerHTML=L==='gu'?`<h3>ડેટા ક્યાંથી આવે છે</h3><ul><li>હવામાન, જમીન અને બાષ્પીભવન: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0), દર 3 કલાકે. હવાની ગુણવત્તા: CAMS (Copernicus) via Open-Meteo, US AQI માપમાં.</li><li>સત્તાવાર ચેતવણી: NDMA ની <a href="https://sachet.ndma.gov.in/" target="_blank" rel="noopener">SACHET</a> (CAP), દર કલાકે.</li><li>ચક્રવાત: <a href="https://www.gdacs.org/" target="_blank" rel="noopener">GDACS</a> (EC-JRC/UN), દર કલાકે. ભારત માટે સત્તાવાર ચેતવણી: <a href="https://rsmcnewdelhi.imd.gov.in/" target="_blank" rel="noopener">IMD</a>. માર્ગ પર વરસાદ: Open-Meteo મોડેલ.</li><li>દુનિયાની ચેતવણીઓ: US National Weather Service, MeteoAlarm (યુરોપ), આફ્રિકાની રાષ્ટ્રીય હવામાન સેવાઓ (WMO SWIC યાદી પ્રમાણે).</li><li>જિલ્લાનું સ્થાન = જિલ્લા મથક. નકશો: © OpenStreetMap.</li></ul><h3>નિયમો</h3><ul><li>છંટકાવ: વરસાદ શક્યતા 40%+, પવન 15 km/h+ કે ઝાપટાં 25 km/h+ = ન કરો. પવન 2 થી ઓછો કે 12 થી વધુ, 32°C+, ભેજ 35% થી ઓછો કે રાત = સાવધાની.</li><li>જમીનનો ભેજ (3–9 સેમી): 12% થી ઓછો સૂકી, 35% થી વધુ ભીની (જમીનના પ્રકાર પ્રમાણે ફેર પડે). જમીનનું તાપમાન (6 સેમી) 15–25°C = રવી વાવણી માટે યોગ્ય.</li><li>વૃદ્ધિ ડિગ્રી-દિવસ: (મહત્તમ+લઘુતમ)/2 − 10°C, દરરોજનો સરવાળો.</li><li>ધુમ્મસ: દૃશ્યતા 1 કિમીથી ઓછી કે હવામાન કોડ 45/48.</li></ul><h3>મહત્ત્વની નોંધ</h3><p>આ આંતરિક પ્રોટોટાઇપ છે. પાક સલાહ સામાન્ય માર્ગદર્શન છે, દવા કે ડોઝની ભલામણ નથી; IMD ની કૃષિ-હવામાન સલાહ સાથે મેળવો. મફત Open-Meteo માત્ર બિન-વ્યાવસાયિક ઉપયોગ માટે છે.</p>`
+ :`<h3>Where the data comes from</h3><ul><li>Weather, soil and evaporation: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0), every 3 hours. Air quality: CAMS (Copernicus) via Open-Meteo, on the US AQI scale.</li><li>Official alerts: NDMA's <a href="https://sachet.ndma.gov.in/" target="_blank" rel="noopener">SACHET</a> (CAP), hourly.</li><li>Cyclones: <a href="https://www.gdacs.org/" target="_blank" rel="noopener">GDACS</a> (EC-JRC/UN), hourly. Official warnings for India: <a href="https://rsmcnewdelhi.imd.gov.in/" target="_blank" rel="noopener">IMD</a>. Rain along the track: Open-Meteo model.</li><li>World warnings: US National Weather Service, MeteoAlarm (Europe), African national weather services (as listed by WMO SWIC).</li><li>Each district = its headquarters town. Map: © OpenStreetMap.</li></ul><h3>Rules</h3><ul><li>Spraying: rain chance 40%+, wind 15 km/h+ or gusts 25 km/h+ = do not spray. Wind under 2 or over 12, 32°C+, humidity under 35% or night = caution.</li><li>Soil moisture (3–9 cm): under 12% dry, over 35% wet (varies with soil type). Soil temperature (6 cm) 15–25°C = good for rabi sowing.</li><li>Growing degree days: (max+min)/2 − 10°C, summed by day.</li><li>Fog: visibility under 1 km or weather code 45/48.</li></ul><h3>Important</h3><p>This is an internal prototype. Crop advice is general guidance, not a pesticide or dose recommendation; check it against IMD agromet advisories. The free Open-Meteo tier is for non-commercial use only.</p>`}
+
+function renderAll(){renderHeader();renderActions();renderHours();renderWeek();renderFarm();renderState();renderTable();renderBulletin();renderAlerts();renderCyclones();renderWorld();renderFoot()}
 
 // ---- Data -------------------------------------------------------------------------------
 const J=p=>fetch(p+'?'+Math.floor(Date.now()/6e5),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status));
@@ -483,20 +681,27 @@ renderAll();
 J('data/summary.json').then(j=>{if(Array.isArray(j.data)&&j.data.length===D.length){S=j;renderAll()}}).catch(()=>{$('status').textContent='—'});
 loadDistrict();
 J('data/alerts.json').then(j=>{AL=j;renderAlerts()}).catch(()=>{AL={ok:false,checked_at:new Date().toISOString()};renderAlerts()});
+J('data/world_alerts.json').then(j=>{WW=j;renderWorld()}).catch(()=>{});
 J('data/cyclones.json').then(j=>{CY=j;renderCyclones()}).catch(()=>{CY={ok:false,storms:[]};renderCyclones()});
 new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){$('cyMap').dataset.go='1';drawMap();o.disconnect()}},{rootMargin:'300px'}).observe($('cyMap'));
+new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){$('wwMap').dataset.go='1';drawWorld();o.disconnect()}},{rootMargin:'300px'}).observe($('wwMap'));
 const ro=new ResizeObserver(drawHours);ro.observe($('hrFig'));
 
 function pick(k){sel=k;store.set('gw-d',D[k].slug);loadDistrict();renderAll()}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-mode],[data-day],[data-met],[data-alf],[data-cyb],[data-storm],.tile,tbody tr');if(!b)return;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mode],[data-day],[data-met],[data-alf],[data-cyb],[data-storm],[data-sort],[data-wwr],[data-wws],.tile,tbody tr');if(!b)return;
  if(b.dataset.mode){MODE=b.dataset.mode;store.set('gw-mode',MODE);renderAll();if(b.closest('#farmer'))$('farmer').scrollIntoView({behavior:'smooth'});return}
- if(b.dataset.day!=null){day=+b.dataset.day;renderState();return}
+ if(b.dataset.day!=null){day=+b.dataset.day;renderState();renderTable();return}
+ if(b.dataset.sort){const k=b.dataset.sort;if(sortK===k)sortDir=-sortDir;else{sortK=k;sortDir=k==='name'?1:-1}renderTable();return}
  if(b.dataset.met){met=b.dataset.met;renderState();return}
  if(b.dataset.alf){alF=b.dataset.alf;renderAlerts();return}
  if(b.dataset.cyb){cyB=b.dataset.cyb;renderCyclones();return}
+ if(b.dataset.wwr){wwR=b.dataset.wwr;renderWorld();return}
+ if(b.dataset.wws){wwS=b.dataset.wws;renderWorld();return}
  if(b.dataset.storm){const s=storms().find(x=>String(x.id)===b.dataset.storm);if(s&&map&&s.lat!=null)map.setView([s.lat,s.lon],5);return}
  if(b.dataset.k!=null){pick(+b.dataset.k);$('top').scrollIntoView({behavior:'smooth'})}});
 $('dSel').addEventListener('change',e=>pick(+e.target.value));
+document.addEventListener('change',e=>{if(e.target.id==='cySel'){cySel=e.target.value;renderCyclones()}});
+$('buCopy').addEventListener('click',async()=>{const tx=bulletinText();try{await navigator.clipboard.writeText(tx);$('buCopy').textContent=t('copied')}catch(e){const r=document.createRange();r.selectNodeContents($('bul'));const sl=getSelection();sl.removeAllRanges();sl.addRange(r)}setTimeout(()=>{$('buCopy').textContent=t('copy')},2500)});
 $('langBtn').addEventListener('click',()=>{L=L==='gu'?'en':'gu';store.set('gw-lang',L);renderAll()});
 }
 </script>

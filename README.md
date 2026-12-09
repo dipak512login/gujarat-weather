@@ -9,7 +9,9 @@ An internal prototype for a newsroom weather page: every Gujarat district, in Gu
 - **Farmer view:** hour-by-hour spraying window, soil moisture and soil temperature with status badges, evapotranspiration (ET₀), solar energy, growing degree days, 30-day rainfall, crop advice.
 - **All of Gujarat:** colour tile map by alert, temperature, rain, fog, AQI, UV or wind, plus districts grouped by advice.
 - **Official alerts:** live CAP alerts for Gujarat from NDMA's SACHET system. Never mock data: if the feed can't be read, the page says so.
-- **Cyclone tracker:** live tropical cyclones from GDACS, with track, forecast track, uncertainty cone and wind areas on a map.
+- **Cyclone, hurricane and typhoon tracker:** every active system worldwide (India first) from GDACS, with a bulletin per storm: wind, movement, forecast track table, impact (countries, people exposed), model rain along the path, GDACS rain and cloud maps, and the official warning centre.
+- **World warnings:** official severe-weather warnings for the USA (NWS), Europe (MeteoAlarm) and Africa (national met services via WMO SWIC), on a map and grouped list.
+- **District colour table** and an auto-written **weather bulletin** (state overview, cities, farmers) with a Copy button.
 
 ## Data (refreshed by GitHub Actions, `.github/workflows/update-forecast.yml`)
 
@@ -18,7 +20,8 @@ An internal prototype for a newsroom weather page: every Gujarat district, in Gu
 | `data/summary.json` | Open-Meteo forecast + air quality | `scripts/fetch_weather.py` | every 3 hours |
 | `data/d/<district>.json` | Open-Meteo hourly, next 48 h | `scripts/fetch_weather.py` | every 3 hours |
 | `data/alerts.json` | NDMA SACHET CAP feed | `scripts/fetch_alerts.py` | hourly |
-| `data/cyclones.json` | GDACS tropical cyclone API | `scripts/fetch_cyclones.py` | hourly |
+| `data/cyclones.json` | GDACS tropical cyclone API (+ Open-Meteo rain along track) | `scripts/fetch_cyclones.py` | hourly |
+| `data/world_alerts.json` | NWS, MeteoAlarm, African CAP feeds | `scripts/fetch_world.py` | hourly |
 
 Run all now: **Actions → Update forecast → Run workflow**.
 
