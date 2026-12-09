@@ -1,0 +1,102 @@
+"""Weather, soil and air quality for every Gujarat district, from Open-Meteo.
+
+Writes:
+  data/summary.json      all districts: current conditions, 7-day daily forecast,
+                         current air quality, last-30-days rain and growing degree days
+  data/d/<slug>.json     one district: next 48 hours, hour by hour (weather, soil, AQI)
+
+LIVE API: Open-Meteo forecast + air-quality APIs. With the repository secret
+OPENMETEO_API_KEY set, the commercial "customer-" endpoints are used instead.
+"""
+import os
+import urllib.parse
+from datetime import datetime, timedelta, timezone
+
+from common import DISTRICTS, get, now_iso, save
+
+KEY = os.environ.get("OPENMETEO_API_KEY", "").strip()
+FC = "https://customer-api.open-meteo.com/v1/forecast" if KEY else "https://api.open-meteo.com/v1/forecast"
+AQ = ("https://customer-air-quality-api.open-meteo.com/v1/air-quality" if KEY
+      else "https://air-quality-api.open-meteo.com/v1/air-quality")
+IST = timezone(timedelta(hours=5, minutes=30))
+
+LAT = ",".join(str(d[2]) for d in DISTRICTS)
+LON = ",".join(str(d[3]) for d in DISTRICTS)
+
+DAILY = ["weather_code", "temperature_2m_max", "temperature_2m_min", "apparent_temperature_max",
+         "apparent_temperature_min", "relative_humidity_2m_max", "relative_humidity_2m_min",
+         "dew_point_2m_mean", "wind_speed_10m_max", "wind_gusts_10m_max", "wind_direction_10m_dominant",
+         "precipitation_probability_max", "precipitation_sum", "uv_index_max",
+         "shortwave_radiation_sum", "et0_fao_evapotranspiration", "sunrise", "sunset"]
+CURRENT = ["temperature_2m", "apparent_temperature", "relative_humidity_2m", "dew_point_2m",
+           "wind_speed_10m", "wind_direction_10m", "wind_gusts_10m", "visibility", "weather_code",
+           "precipitation", "is_day"]
+HOURLY = ["temperature_2m", "apparent_temperature", "relative_humidity_2m", "dew_point_2m",
+          "precipitation_probability", "precipitation", "weather_code", "visibility",
+          "wind_speed_10m", "wind_gusts_10m", "wind_direction_10m", "uv_index", "is_day",
+          "soil_moisture_0_to_1cm", "soil_moisture_3_to_9cm", "soil_moisture_9_to_27cm",
+          "soil_temperature_0cm", "soil_temperature_6cm", "soil_temperature_18cm",
+          "shortwave_radiation", "et0_fao_evapotranspiration"]
+
+
+def url(base, **params):
+    if KEY:
+        params["apikey"] = KEY
+    params.setdefault("latitude", LAT)
+    params.setdefault("longitude", LON)
+    params.setdefault("timezone", "Asia/Kolkata")
+    return base + "?" + urllib.parse.urlencode(params, safe=",")
+
+
+def as_list(x):
+    return x if isinstance(x, list) else [x]
+
+
+def check(resp, what):
+    resp = as_list(resp)
+    if len(resp) != len(DISTRICTS):
+        raise SystemExit(f"{what}: expected {len(DISTRICTS)} locations, got {len(resp)}")
+    return resp
+
+
+def main():
+    daily = check(get(url(FC, daily=",".join(DAILY), current=",".join(CURRENT), forecast_days=7)), "daily")
+    hourly = check(get(url(FC, hourly=",".join(HOURLY), forecast_hours=48)), "hourly")
+    past = check(get(url(FC, daily="precipitation_sum,temperature_2m_max,temperature_2m_min",
+                         past_days=30, forecast_days=1)), "past")
+    try:
+        aq = check(get(url(AQ, current="us_aqi,pm2_5,pm10", hourly="us_aqi,pm2_5", forecast_days=3)), "aqi")
+    except Exception as exc:  # air quality is optional: keep going without it
+        print("air quality unavailable:", exc)
+        aq = [None] * len(DISTRICTS)
+
+    hour_now = datetime.now(IST).strftime("%Y-%m-%dT%H:00")
+    out = []
+    for i, (slug, name, _, _) in enumerate(DISTRICTS):
+        p = past[i]["daily"]
+        rain = [v or 0 for v in p["precipitation_sum"][:30]]
+        gdd = [max(0, ((hi or 0) + (lo or 0)) / 2 - 10)
+               for hi, lo in zip(p["temperature_2m_max"][:30], p["temperature_2m_min"][:30])]
+        a = aq[i] or {}
+        out.append({
+            "daily": daily[i]["daily"],
+            "current": daily[i].get("current"),
+            "aqi": a.get("current"),
+            "past30": {"rain_mm": round(sum(rain), 1), "rain_days": sum(1 for v in rain if v >= 2.5),
+                       "gdd_base10": round(sum(gdd), 1)},
+        })
+        # per-district hourly file, next 48 hours, with matching hourly AQI
+        h = hourly[i]["hourly"]
+        ah = (a.get("hourly") or {})
+        amap = {t: (ah.get("us_aqi", [None] * len(ah.get("time", [])))[k], ah.get("pm2_5", [None] * len(ah.get("time", [])))[k])
+                for k, t in enumerate(ah.get("time", [])) if t >= hour_now}
+        h["us_aqi"] = [amap.get(t, (None, None))[0] for t in h["time"]]
+        h["pm2_5"] = [amap.get(t, (None, None))[1] for t in h["time"]]
+        save(f"data/d/{slug}.json", {"fetched_at": now_iso(), "district": name, "hourly": h})
+
+    save("data/summary.json", {"fetched_at": now_iso(), "source": "Open-Meteo.com (CC BY 4.0); air quality: CAMS via Open-Meteo",
+                               "districts": [d[1] for d in DISTRICTS], "data": out})
+
+
+if __name__ == "__main__":
+    main()

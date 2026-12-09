@@ -2,13 +2,14 @@ name: Update forecast
 
 on:
   schedule:
-    - cron: "17 */3 * * *"   # every 3 hours (UTC)
+    - cron: "17 */3 * * *"   # weather every 3 hours (UTC)
+    - cron: "47 * * * *"     # alerts and cyclones every hour
   workflow_dispatch:          # "Run workflow" button in the Actions tab
   push:
     branches: [main]
     paths:
       - ".github/workflows/update-forecast.yml"
-      - "scripts/fetch_forecast.py"
+      - "scripts/**"
 
 permissions:
   contents: write
@@ -20,23 +21,34 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
-      - name: Fetch forecast from Open-Meteo
+      - name: Weather, soil and air quality (Open-Meteo)
+        if: github.event.schedule != '47 * * * *'
+        continue-on-error: true
         env:
           OPENMETEO_API_KEY: ${{ secrets.OPENMETEO_API_KEY }}
-        run: python3 scripts/fetch_forecast.py
+        run: python3 scripts/fetch_weather.py
+
+      - name: Official alerts (NDMA SACHET, CAP)
+        continue-on-error: true
+        run: python3 scripts/fetch_alerts.py
+
+      - name: Tropical cyclones (GDACS)
+        continue-on-error: true
+        run: python3 scripts/fetch_cyclones.py
 
       - name: Commit if changed
         run: |
           git config user.name "forecast-bot"
           git config user.email "forecast-bot@users.noreply.github.com"
-          git add data/forecast.json
+          git add data
           if git diff --cached --quiet; then
             echo "No change"
           else
-            git commit -m "Update forecast $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git commit -m "Update data $(date -u +'%Y-%m-%d %H:%M UTC')"
             git pull --rebase
             git push
           fi
