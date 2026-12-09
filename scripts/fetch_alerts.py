@@ -70,14 +70,41 @@ def parse_cap(xml_bytes):
     # prefer an English info block
     info = next((i for i in infos if first(i, "language").lower().startswith("en")), infos[0] if infos else root)
     areas = [first(a, "areadesc") for a in info.iter() if local(a.tag) == "area"]
+    lat, lon = centroid(info)
     return {
         "event": first(info, "event"), "severity": first(info, "severity"), "urgency": first(info, "urgency"),
         "certainty": first(info, "certainty"), "headline": first(info, "headline"),
         "description": first(info, "description"), "instruction": first(info, "instruction"),
         "area": "; ".join(a for a in areas if a), "sender": first(info, "sendername") or first(root, "sender"),
         "onset": first(info, "onset") or first(info, "effective"), "expires": first(info, "expires"),
-        "sent": first(root, "sent"), "identifier": first(root, "identifier"),
+        "sent": first(root, "sent"), "identifier": first(root, "identifier"), "lat": lat, "lon": lon,
     }
+
+
+def centroid(info):
+    """Rough centre of a CAP area: mean of polygon points, or a circle's centre."""
+    pts = []
+    for el in info.iter():
+        name = local(el.tag)
+        txt = (el.text or "").strip()
+        if not txt:
+            continue
+        if name == "polygon":
+            for pair in txt.split():
+                try:
+                    a, b = pair.split(",")[:2]
+                    pts.append((float(a), float(b)))
+                except ValueError:
+                    pass
+        elif name == "circle":
+            try:
+                a, b = txt.split()[0].split(",")[:2]
+                pts.append((float(a), float(b)))
+            except ValueError:
+                pass
+    if not pts:
+        return None, None
+    return round(sum(p[0] for p in pts) / len(pts), 2), round(sum(p[1] for p in pts) / len(pts), 2)
 
 
 class Item(dict):

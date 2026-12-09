@@ -64,6 +64,52 @@ def wanted(props):
     return cls.startswith("Poly_") and label.endswith("km/h")
 
 
+def trim(obj, depth=0):
+    """Keep JSON small: round floats, cap long lists."""
+    if isinstance(obj, float):
+        return round(obj, 3)
+    if isinstance(obj, list):
+        return [trim(x, depth + 1) for x in obj[:400]]
+    if isinstance(obj, dict):
+        return {k: trim(v, depth + 1) for k, v in obj.items()}
+    return obj
+
+
+def event_detail(eid):
+    """Track timeline (observed + forecast points), affected places and rain/overview maps."""
+    out = {"source_agency": None, "timeline": None, "locations": None, "images": {}, "episode": None}
+    if not eid:
+        return out
+    try:
+        ev = get(f"https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=TC&eventid={eid}", timeout=60, tries=2)
+    except Exception as exc:
+        print("event data failed:", exc)
+        return out
+    p = ev.get("properties", {})
+    out["source_agency"] = p.get("source")
+    out["affected"] = p.get("affectedcountries") or []
+    imgs = p.get("images") or {}
+    out["images"] = {k: imgs.get(k) for k in ("rainaccumulationmap", "rainmap", "overviewmap", "overviewmap_zoom",
+                                                "cloudmap", "storm_surge_maxheight") if isinstance(imgs.get(k), str) and "{" not in imgs.get(k)}
+    res = ((p.get("impacts") or [{}])[0] or {}).get("resource") or {}
+    for key in ("timeline", "locations"):
+        u = res.get(key)
+        if u:
+            try:
+                out[key] = trim(get(u, timeout=60, tries=2))
+            except Exception as exc:
+                print(key, "failed:", exc)
+    eps = p.get("episodes") or []
+    if eps and (eps[-1] or {}).get("details"):
+        try:
+            ep = get(eps[-1]["details"], timeout=60, tries=2)
+            epp = ep.get("properties", ep) if isinstance(ep, dict) else {}
+            out["episode"] = trim({k: v for k, v in epp.items() if k not in ("images", "htmldescription", "geometry")})
+        except Exception as exc:
+            print("episode failed:", exc)
+    return out
+
+
 def main():
     out = {"checked_at": now_iso(), "ok": False, "source": "GDACS (EC-JRC / UN-OCHA)", "storms": []}
     today = datetime.now(timezone.utc).date()
@@ -100,6 +146,7 @@ def main():
                 geom = {"type": "FeatureCollection", "features": feats}
             except Exception as exc:
                 print("geometry failed:", exc)
+        detail = event_detail(p.get("eventid"))
         name = p.get("eventname") or p.get("name") or "Tropical cyclone"
         wind = sev.get("severity") if str(sev.get("severityunit", "")).lower().startswith("km") else None
         out["storms"].append({
@@ -108,7 +155,7 @@ def main():
             "severity_text": sev.get("severitytext") or p.get("description"),
             "max_wind_kmh": round(wind) if isinstance(wind, (int, float)) else None,
             "countries": p.get("country") or "", "report": (p.get("url") or {}).get("report"),
-            "geometry": geom,
+            "geometry": geom, **detail,
         })
     out["ok"] = True
     save("data/cyclones.json", out)
