@@ -1,11 +1,6 @@
   attempt 1 failed for https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=TC&fromdate=2026-1: The read operation timed out
-  attempt 1 failed for https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=TC&eventid=1001353: HTTP Error 500: Internal Server Error
-  attempt 2 failed for https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=TC&eventid=1001353: The read operation timed out
-  attempt 1 failed for https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=TC&eventid=1001355&episo: The read operation timed out
-  attempt 2 failed for https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=TC&eventid=1001355&episo: The read operation timed out
-  attempt 1 failed for https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=TC&eventid=1001355: The read operation timed out
-  attempt 2 failed for https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=TC&eventid=1001355: HTTP Error 500: Internal Server Error
-event data failed: The read operation timed out
-geometry failed: The read operation timed out
-event data failed: HTTP Error 500: Internal Server Error
-saved data/cyclones.json (23 KB)
+  attempt 2 failed for https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=TC&fromdate=2026-1: The read operation timed out
+  attempt 1 failed for https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=TC&eventid=1001353: The read operation timed out
+  attempt 1 failed for https://www.gdacs.org/gdacsapi/api/export/gettimeline?id=828502: The read operation timed out
+  attempt 1 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=828528: HTTP Error 404: Not Found
+  attempt 2 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=828528: HTTP Error 404: Not Found
