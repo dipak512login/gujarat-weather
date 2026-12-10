@@ -87,91 +87,6 @@ button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{
 </div></section>
 
 <style>
-.hours{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(64px,1fr);gap:6px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
-.hr{background:var(--card);border-radius:12px;padding:8px 4px;text-align:center;font-size:14px;scroll-snap-align:start}
-.hr svg{width:30px;height:30px;display:block;margin:4px auto}.hr b{display:block;font-size:17px}.hr .r{color:#2f7fd1;font-weight:600}
-.week{display:grid;grid-template-columns:repeat(7,minmax(118px,1fr));gap:8px;overflow-x:auto;padding-bottom:6px}
-.dy{background:var(--card);border-radius:14px;padding:12px;font-size:14px;border-top:5px solid var(--s,var(--line))}
-.dy h3{font-size:16px}.dy svg{width:40px;height:40px;margin:6px 0}.dy .tt{font-size:20px;font-weight:600}.dy div{display:flex;justify-content:space-between;gap:6px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mut);margin-top:8px}.legend i{display:inline-block;width:14px;height:10px;border-radius:3px;vertical-align:0;margin-right:5px}
-</style>
-<style>
-.imdb{border:2px solid var(--band);border-radius:18px;padding:clamp(16px,2.4vw,24px);background:var(--bg)}
-.imdh{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
-.offi{display:inline-block;background:var(--band);color:#fff;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:600}
-.ot{border-collapse:separate;border-spacing:3px;width:100%;font-size:14px;margin-top:10px}
-.ot th{font-size:12.5px;color:var(--mut);font-weight:600;padding:5px 6px;white-space:nowrap;text-align:center}
-.ot td{padding:6px 8px;border-radius:7px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums;border:0}
-.ot td:first-child,.ot th:first-child{text-align:left;position:sticky;left:0;background:var(--bg);font-weight:600}
-.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin-top:16px}
-.doc{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:inherit;text-decoration:none;background:var(--card);min-height:44px}
-.doc b{display:block}.doc span{font-size:13px;color:var(--mut)}.doc:hover{border-color:var(--band)}
-</style>
-<section class="band" id="imd"><div class="wrap"><div class="imdb">
- <div class="imdh"><div><span class="offi">IMD</span> <h2 id="imdTitle" style="display:inline"></h2></div><span class="mut" id="imdDate" style="font-size:14px"></span></div>
- <p class="sub" id="imdSub"></p>
- <p id="imdHead" style="font-size:17px;font-weight:600;margin:0"></p>
- <div class="scroll"><table class="ot" id="imdTbl"><thead></thead><tbody></tbody></table></div>
- <p class="mut" id="imdNote" style="font-size:13px;margin:8px 0 0"></p>
- <h3 id="imdDocT" style="margin-top:18px"></h3>
- <div class="docs" id="imdDocs"></div>
-</div></div></section>
-
-<section class="band alt" id="next"><div class="wrap">
- <h2 id="hrTitle"></h2><p class="sub" id="hrSub"></p>
- <div class="fig" id="hrFig"><svg id="hrSvg" role="img" aria-label="24 hour temperature and rain chance"></svg></div>
- <div class="legend" id="hrLeg"></div>
- <div class="hours" id="hours" style="margin-top:14px"></div>
- <h2 id="wkTitle" style="margin-top:32px"></h2><p class="sub" id="wkSub"></p>
- <div class="week" id="week"></div>
-</div></section>
-
-<style>
-.mx{position:relative;border-radius:16px;overflow:hidden;background:#0d2236;margin-top:12px;touch-action:pan-y}
-.mx canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.mxbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
-.mxbar input[type=range]{flex:1 1 220px;accent-color:var(--band);min-height:44px}
-.mxt{font-weight:600;font-size:16px;min-width:15ch}@media(max-width:600px){.mxt{flex-basis:100%;order:5}}
-.mxleg{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);margin-top:6px;flex-wrap:wrap}
-.mxleg .bar{height:12px;flex:1 1 200px;border-radius:6px;min-width:160px}
-.mxread{position:absolute;left:10px;bottom:10px;background:rgba(10,20,30,.82);color:#fff;border-radius:10px;padding:8px 11px;font-size:13.5px;line-height:1.45;pointer-events:none;max-width:70%}
-.mxtag{position:absolute;right:10px;top:10px;background:rgba(10,20,30,.7);color:#fff;border-radius:8px;padding:4px 9px;font-size:12.5px;pointer-events:none}
-.mxmsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#cfe;text-align:center;padding:20px}
-.sat{margin-top:22px}.sat img{width:100%;max-height:78vh;object-fit:contain;border-radius:14px;display:block;background:#fff}
-</style>
-<section class="band" id="model"><div class="wrap">
- <h2 id="mmTitle"></h2><p class="sub" id="mmSub"></p>
- <div class="chips" id="mmModel"></div>
- <div class="chips" id="mmLayer" style="margin-top:8px"></div>
- <div class="chips" id="mmArea" style="margin-top:8px"></div>
- <div class="mx" id="mx"><canvas id="mxF"></canvas><canvas id="mxP"></canvas><canvas id="mxL"></canvas><div class="mxtag" id="mxTag"></div><div class="mxread" id="mxRead" hidden></div><div class="mxmsg" id="mxMsg"></div></div>
- <div class="mxbar"><button type="button" id="mxPlay" aria-label="Play">▶</button><button type="button" id="mxPrev" aria-label="Previous">‹</button><input type="range" id="mxT" min="0" max="0" value="0" aria-label="Time"><button type="button" id="mxNext" aria-label="Next">›</button><span class="mxt num" id="mxTime"></span></div>
- <div class="mxleg" id="mxLeg"></div>
- <p class="mut" id="mmNote" style="font-size:13px;margin:8px 0 0"></p>
- <div class="sat" id="sat"></div>
-</div></section>
-
-<style>
-.farm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
-.pnl{border:1px solid var(--line);border-radius:16px;padding:16px 18px}
-.pnl h3{margin-bottom:10px}
-.spray{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px;margin:10px 0 4px}
-.spray i{height:34px;border-radius:4px;background:var(--s)}
-.sprayT{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));font-size:12px;color:var(--mut)}
-.big{font-size:19px;font-weight:600;margin:4px 0}
-.badge{display:inline-block;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:600;background:var(--s);color:#15211a}
-.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:10px;align-items:center;margin:8px 0;font-size:15px}
-.meter{height:12px;border-radius:6px;background:var(--card);overflow:hidden}.meter i{display:block;height:100%;background:var(--s)}
-.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kv div{background:var(--card);border-radius:12px;padding:10px 12px}.kv span{display:block;font-size:13px;color:var(--mut)}.kv b{font-size:20px}
-.adv{list-style:none;margin:0;padding:0;display:grid;gap:8px}.adv li{background:var(--card);border-radius:10px;padding:10px 12px;border-left:5px solid var(--s)}
-.teaser{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--card);border-radius:16px;padding:16px 18px}
-</style>
-<section class="band" id="farmer"><div class="wrap">
- <h2 id="fmTitle"></h2><p class="sub" id="fmSub"></p>
- <div id="farmBody"></div>
-</div></section>
-
-<style>
 .main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start;margin-top:12px}
 @media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
 .gmap{position:relative;width:100%;aspect-ratio:1/0.8}@media(max-width:560px){.gmap{aspect-ratio:1/0.92;margin-inline:-8px;width:calc(100% + 16px)}}.gmap svg{position:absolute;inset:0;width:100%;height:100%}
@@ -194,6 +109,35 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
  </div>
 </div></section>
 
+<section class="band" id="next"><div class="wrap">
+ <h2 id="hrTitle"></h2><p class="sub" id="hrSub"></p>
+ <div class="fig" id="hrFig"><svg id="hrSvg" role="img" aria-label="24 hour temperature and rain chance"></svg></div>
+ <div class="legend" id="hrLeg"></div>
+ <div class="hours" id="hours" style="margin-top:14px"></div>
+ <h2 id="wkTitle" style="margin-top:32px"></h2><p class="sub" id="wkSub"></p>
+ <div class="week" id="week"></div>
+</div></section>
+
+<style>
+.farm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.pnl{border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.pnl h3{margin-bottom:10px}
+.spray{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px;margin:10px 0 4px}
+.spray i{height:34px;border-radius:4px;background:var(--s)}
+.sprayT{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));font-size:12px;color:var(--mut)}
+.big{font-size:19px;font-weight:600;margin:4px 0}
+.badge{display:inline-block;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:600;background:var(--s);color:#15211a}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.meter{height:12px;border-radius:6px;background:var(--card);overflow:hidden}.meter i{display:block;height:100%;background:var(--s)}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kv div{background:var(--card);border-radius:12px;padding:10px 12px}.kv span{display:block;font-size:13px;color:var(--mut)}.kv b{font-size:20px}
+.adv{list-style:none;margin:0;padding:0;display:grid;gap:8px}.adv li{background:var(--card);border-radius:10px;padding:10px 12px;border-left:5px solid var(--s)}
+.teaser{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--card);border-radius:16px;padding:16px 18px}
+</style>
+<section class="band alt" id="farmer"><div class="wrap">
+ <h2 id="fmTitle"></h2><p class="sub" id="fmSub"></p>
+ <div id="farmBody"></div>
+</div></section>
+
 <style>
 .dt{border-collapse:separate;border-spacing:3px;width:100%;font-size:14px}
 .dt th{font-size:13px;color:var(--mut);font-weight:600;padding:6px 6px;white-space:nowrap;text-align:center;cursor:pointer;user-select:none;background:var(--bg)}
@@ -212,12 +156,43 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 </div></section>
 
 <style>
+.hours{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(64px,1fr);gap:6px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
+.hr{background:var(--card);border-radius:12px;padding:8px 4px;text-align:center;font-size:14px;scroll-snap-align:start}
+.hr svg{width:30px;height:30px;display:block;margin:4px auto}.hr b{display:block;font-size:17px}.hr .r{color:#2f7fd1;font-weight:600}
+.week{display:grid;grid-template-columns:repeat(7,minmax(118px,1fr));gap:8px;overflow-x:auto;padding-bottom:6px}
+.dy{background:var(--card);border-radius:14px;padding:12px;font-size:14px;border-top:5px solid var(--s,var(--line))}
+.dy h3{font-size:16px}.dy svg{width:40px;height:40px;margin:6px 0}.dy .tt{font-size:20px;font-weight:600}.dy div{display:flex;justify-content:space-between;gap:6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mut);margin-top:8px}.legend i{display:inline-block;width:14px;height:10px;border-radius:3px;vertical-align:0;margin-right:5px}
+</style>
+<style>
+.imdb{border:2px solid var(--band);border-radius:18px;padding:clamp(16px,2.4vw,24px);background:var(--bg)}
+.imdh{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.offi{display:inline-block;background:var(--band);color:#fff;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:600}
+.ot{border-collapse:separate;border-spacing:3px;width:100%;font-size:14px;margin-top:10px}
+.ot th{font-size:12.5px;color:var(--mut);font-weight:600;padding:5px 6px;white-space:nowrap;text-align:center}
+.ot td{padding:6px 8px;border-radius:7px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums;border:0}
+.ot td:first-child,.ot th:first-child{text-align:left;position:sticky;left:0;background:var(--bg);font-weight:600}
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin-top:16px}
+.doc{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:inherit;text-decoration:none;background:var(--card);min-height:44px}
+.doc b{display:block}.doc span{font-size:13px;color:var(--mut)}.doc:hover{border-color:var(--band)}
+</style>
+<section class="band alt" id="imd"><div class="wrap"><div class="imdb">
+ <div class="imdh"><div><span class="offi">IMD</span> <h2 id="imdTitle" style="display:inline"></h2></div><span class="mut" id="imdDate" style="font-size:14px"></span></div>
+ <p class="sub" id="imdSub"></p>
+ <p id="imdHead" style="font-size:17px;font-weight:600;margin:0"></p>
+ <div class="scroll"><table class="ot" id="imdTbl"><thead></thead><tbody></tbody></table></div>
+ <p class="mut" id="imdNote" style="font-size:13px;margin:8px 0 0"></p>
+ <h3 id="imdDocT" style="margin-top:18px"></h3>
+ <div class="docs" id="imdDocs"></div>
+</div></div></section>
+
+<style>
 .bul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:6px}
 .bcard{border-radius:16px;padding:18px 20px;background:var(--bg);border:1px solid var(--line);border-top:6px solid var(--c)}
 .bcard h3{margin-bottom:8px}.bcard p{margin:0 0 10px;font-size:16px;line-height:1.6}.bcard ul{margin:0;padding-left:20px}.bcard li{margin-bottom:6px}
 .bbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 </style>
-<section class="band alt" id="bulletin"><div class="wrap">
+<section class="band" id="bulletin"><div class="wrap">
  <div class="bbar"><div><h2 id="buTitle"></h2><p class="sub" id="buSub" style="margin-bottom:0"></p></div><button type="button" id="buCopy"></button></div>
  <div class="bul" id="bul" style="margin-top:14px"></div>
 </div></section>
@@ -229,7 +204,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .al dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:6px 16px;margin:10px 0;font-size:14px}.al dt{color:var(--mut)}.al dd{margin:0;font-weight:500}
 .al p{margin:6px 0 0;font-size:15px}.al a{color:inherit}
 </style>
-<section class="band" id="alertsSec"><div class="wrap">
+<section class="band alt" id="alertsSec"><div class="wrap">
  <h2 id="alTitle"></h2><p class="sub" id="alSub"></p>
  <div class="chips" id="alCtl"></div>
  <div class="alerts" id="alerts"></div>
@@ -247,7 +222,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .imgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:10px}.imgs figure{margin:0}.imgs img{width:100%;border-radius:10px;border:1px solid var(--line);background:var(--card)}.imgs figcaption{font-size:12px;color:var(--mut)}
 .prio{display:inline-block;background:var(--mus);color:#1b1a0e;border-radius:999px;padding:0 9px;font-size:12px;font-weight:600;margin-left:6px;vertical-align:2px}
 </style>
-<section class="band alt" id="cyclones"><div class="wrap">
+<section class="band" id="cyclones"><div class="wrap">
  <h2 id="cyTitle"></h2><p class="sub" id="cySub"></p>
  <div class="chips" id="cyCtl"></div>
  <div class="cy"><div class="lmap" id="cyMap"></div><div id="cyBul"></div></div>
@@ -264,7 +239,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .wi{padding:8px 12px;border-top:1px solid var(--line);font-size:14px}.wi p{margin:3px 0}.wi a{color:inherit}
 .srcl{font-size:14px;color:var(--mut);margin-top:10px}
 </style>
-<section class="band" id="world"><div class="wrap">
+<section class="band alt" id="world"><div class="wrap">
  <h2 id="wwTitle"></h2><p class="sub" id="wwSub"></p>
  <div class="chips" id="wwReg"></div>
  <div class="chips" id="wwSev" style="margin-top:8px"></div>
@@ -295,9 +270,6 @@ const T={gu:{
  cyWhere:'ક્યાં જઈ રહ્યું છે',cyImpact:'અસર: પવન, વરસાદ, વિસ્તાર',cyFcT:'માર્ગ અને આગાહી',cyCols:['સમય','સ્થાન','પવન km/h','ઝાપટાં','શ્રેણી (અંદાજ)','વરસાદ mm*'],cyNoFc:'આ સિસ્ટમની આગાહીનો માર્ગ ઉપલબ્ધ નથી.',
  cyImgRain:'અત્યાર સુધીનો વરસાદ',cyImgRainF:'માર્ગ અને વરસાદનો નકશો',cyImgCloud:'માર્ગ, તારીખો અને પવનના વિસ્તાર',cyOff:'સત્તાવાર ચેતવણી',cyNote:'* વરસાદ: તે દિવસે તે સ્થળનો Open-Meteo મોડેલ અંદાજ, માત્ર સૂચક. શ્રેણી પવનની ઝડપ પરથી અંદાજિત છે; સત્તાવાર વર્ગીકરણ ચેતવણી કેન્દ્રનું માન્ય ગણવું.',cyFc:'આગાહી',
  wwT:'દુનિયામાં ગંભીર હવામાન ચેતવણીઓ',wwS:'USA, યુરોપ અને આફ્રિકાની સત્તાવાર હવામાન સેવાઓની ચાલુ ચેતવણીઓ (CAP). દર કલાકે અપડેટ.',wwSevere:'ગંભીર + અતિ ગંભીર',wwNone:'આ પસંદગી માટે હાલ કોઈ ચેતવણી નથી.',
- mmT:'અમારો હવામાન નકશો: 15 દિવસ',mmS:'ECMWF અને અમેરિકાના GFS મોડેલની આગાહી પરથી અમારો પોતાનો હલતો નકશો. સમય પટ્ટી ખસેડો કે ▶ દબાવો; નકશા પર ટૅપ કરી કોઈ પણ સ્થળના આંકડા જુઓ.',mmNote:'ડેટા: ECMWF (CC BY 4.0), NOAA GFS (જાહેર). દિવસમાં બે વાર અપડેટ. પહેલા 5 દિવસ દર 6 કલાક, પછી દર 12 કલાક. આ મોડેલની આગાહી છે; સત્તાવાર ચેતવણી માટે IMD જુઓ. દરિયાકાંઠો: Natural Earth.',
- mmLy:{wind:'પવન',rain:'વરસાદ',temp:'તાપમાન',pressure:'દબાણ',cloud:'વાદળ'},mmAr:{guj:'ગુજરાત',sea:'અરબી સમુદ્ર',india:'ભારત'},mmUnit:{wind:'km/h',rain:'મિમી/દિવસ',temp:'°C',pressure:'hPa',cloud:'%'},
- mxErr:'નકશાનો ડેટા હમણાં લોડ થયો નથી. થોડી વાર પછી ફરી પ્રયત્ન કરો.',mxNoModel:'આ મોડેલનો ડેટા હાલ ઉપલબ્ધ નથી.',satT:'IMD ઉપગ્રહ: છેલ્લા કલાકોનાં વાદળ',satS:'IMD ની INSAT ઉપગ્રહ તસવીરોનો ક્રમ, રોજ સવારે લાવેલો. ઇન્ફ્રારેડમાં સફેદ = ઊંચાં, ઠંડાં (વરસાદી) વાદળ.',satK:{ir1:'ઇન્ફ્રારેડ',ctbt:'વાદળની ટોચનું તાપમાન',wv:'ભેજ (વોટર વેપર)'},
  imdT:'IMD સત્તાવાર: આજનું અવલોકન',imdS:'હવામાન વિભાગ (IMD), અમદાવાદ કેન્દ્રનો આજનો અહેવાલ: સ્ટેશન પર ખરેખર માપેલું તાપમાન, ભેજ અને વરસાદ. સાથે અમારા મોડેલની આગાહી સાથે સરખામણી.',imdDocT:'IMD ના તાજા બુલેટિન અને ચેતવણી',
  imdCols:['સ્ટેશન','મહત્તમ (ગઈકાલે)','સામાન્યથી ફેર','લઘુતમ (આજે)','સામાન્યથી ફેર','ભેજ 08:30','ભેજ 17:30','વરસાદ','મોડેલ મહત્તમ','ફેર','મોડેલ લઘુતમ','ફેર'],
  imdNote:'લાલ = સામાન્યથી ગરમ, વાદળી = સામાન્યથી ઠંડું. "ફેર" = મોડેલ − IMD માપ (લીલો: 1.5° સુધી, પીળો: 3° સુધી, નારંગી: વધુ). સરખામણી ફક્ત જ્યાં સ્ટેશન જિલ્લા મથકે છે.',imdErr:'IMD નો આજનો અહેવાલ હમણાં વાંચી શકાયો નથી. સીધું જુઓ:',
@@ -340,9 +312,6 @@ const T={gu:{
  cyWhere:'Where it is going',cyImpact:'Impact: wind, rain, areas',cyFcT:'Track and forecast',cyCols:['Time','Position','Wind km/h','Gusts','Category (approx.)','Rain mm*'],cyNoFc:'No forecast track is available for this system.',
  cyImgRain:'Rain so far',cyImgRainF:'Track and rain map',cyImgCloud:'Track, dates and wind areas',cyOff:'Official warnings',cyNote:'* Rain: Open-Meteo model estimate at that spot on that day, indicative only. Category is estimated from wind speed; the warning centre\'s own classification is authoritative.',cyFc:'forecast',
  wwT:'Severe weather warnings around the world',wwS:'Active warnings from official weather services in the USA, Europe and Africa (CAP). Updated hourly.',wwSevere:'Severe + Extreme',wwNone:'No warnings for this selection right now.',
- mmT:'Our weather map: 15 days',mmS:'Our own animated map from the ECMWF and US GFS models. Drag the time bar or press ▶; tap the map for values at any spot.',mmNote:'Data: ECMWF (CC BY 4.0), NOAA GFS (public domain). Updated twice a day. Every 6 hours for the first 5 days, then every 12 hours. This is model forecast; see IMD for official warnings. Coastlines: Natural Earth.',
- mmLy:{wind:'Wind',rain:'Rain',temp:'Temperature',pressure:'Pressure',cloud:'Clouds'},mmAr:{guj:'Gujarat',sea:'Arabian Sea',india:'India'},mmUnit:{wind:'km/h',rain:'mm/day',temp:'°C',pressure:'hPa',cloud:'%'},
- mxErr:'Map data has not loaded just now. Please try again shortly.',mxNoModel:'Data for this model is not available right now.',satT:'IMD satellite: clouds over recent hours',satS:'IMD\'s INSAT satellite image sequence, fetched every morning. In infrared, white = high, cold (rain-bearing) cloud tops.',satK:{ir1:'Infrared',ctbt:'Cloud-top temperature',wv:'Water vapour'},
  imdT:'IMD official: observed today',imdS:'Today\'s report from the India Meteorological Department, Met Centre Ahmedabad: temperature, humidity and rain actually measured at stations, set beside our model forecast.',imdDocT:'Latest IMD bulletins and warnings',
  imdCols:['Station','Max (yesterday)','vs normal','Min (today)','vs normal','RH 08:30','RH 17:30','Rain','Model max','Diff','Model min','Diff'],
  imdNote:'Red = warmer than normal, blue = colder. "Diff" = model minus IMD measurement (green: within 1.5°, yellow: within 3°, orange: more). Compared only where the station is the district headquarters.',imdErr:'IMD\'s report for today could not be read just now. Check directly:',
@@ -591,91 +560,6 @@ function renderIMD(){const gu=L==='gu';$('imdTitle').textContent=t('imdT');$('im
   return `<tr>${`<td>${esc(s.station)}</td>`}${cell(s.max,s.max!=null?mix('#f6e7b0','#c8402f',(s.max-24)/16):null)}${cell(s.max_dep!=null?(s.max_dep>0?'+':'')+s.max_dep:null,depCol(s.max_dep))}${cell(s.min,s.min!=null?mix('#2b5ea7','#f3d27a',(s.min-6)/16):null)}${cell(s.min_dep!=null?(s.min_dep>0?'+':'')+s.min_dep:null,depCol(s.min_dep))}${cell(s.rh0830,s.rh0830!=null?mix('#f1f7f5','#17675d',(s.rh0830-40)/60):null)}${cell(s.rh1730,s.rh1730!=null?mix('#f1f7f5','#17675d',(s.rh1730-40)/60):null)}${cell(s.rain||'—',null)}${cell(mc.yday_max!=null?r1(mc.yday_max):null,null)}${cell(dmax!=null?(dmax>0?'+':'')+dmax:null,dcol(dmax))}${cell(mc.today_min!=null?r1(mc.today_min):null,null)}${cell(dmin!=null?(dmin>0?'+':'')+dmin:null,dcol(dmin))}</tr>`}).join('');
  $('imdNote').textContent=t('imdNote')}
 
-// ---- Our own model map: ECMWF / GFS, 15 days ------------------------------------------------
-// Data images are made twice a day by .github/workflows/models.yml and published on the "mapdata" branch.
-const MAPBASE='https://raw.githubusercontent.com/dipak512login/gujarat-weather/mapdata/';
-let MX={idx:null,model:'ecmwf',layer:'wind',area:'guj',t:0,play:null,cache:{},land:null,parts:[],raf:null,vis:false,read:null};
-const AREAS={guj:[67.6,75.0,19.6,25.2],sea:[55.5,80,4,28],india:[58,99,2,38]};
-const MXC=[['Ahmedabad','અમદાવાદ',23.02,72.57,'guj'],['Surat','સુરત',21.17,72.83,'guj'],['Vadodara','વડોદરા',22.31,73.18,'guj'],['Rajkot','રાજકોટ',22.3,70.8,'guj'],['Bhuj','ભુજ',23.24,69.67,'guj'],['Bhavnagar','ભાવનગર',21.76,72.15,'guj'],['Jamnagar','જામનગર',22.47,70.06,'guj'],['Palanpur','પાલનપુર',24.17,72.43,'guj'],
- ['Mumbai','મુંબઈ',19.08,72.88,'big'],['Delhi','દિલ્હી',28.61,77.21,'big'],['Kolkata','કોલકાતા',22.57,88.36,'big'],['Chennai','ચેન્નઈ',13.08,80.27,'big'],['Ahmedabad','અમદાવાદ',23.02,72.57,'big'],['Karachi','કરાચી',24.86,67.0,'big'],['Muscat','મસ્કત',23.59,58.38,'big'],['Colombo','કોલંબો',6.93,79.86,'big']];
-// colour scales: [value, colour]
-const PAL={wind:[[0,'#24356e'],[8,'#2d6fb0'],[16,'#36a3a4'],[25,'#5bbf6a'],[35,'#c9d53c'],[45,'#f0b030'],[60,'#ec6a2a'],[80,'#c8302a'],[110,'#87205e'],[150,'#4a124a']],
- temp:[[-5,'#3b2a8c'],[5,'#2f62c8'],[12,'#33a9c6'],[18,'#53c06a'],[24,'#d9d43a'],[29,'#f2a030'],[34,'#e0552a'],[40,'#b8203a'],[46,'#6e1040']],
- rain:[[0,'#1a3550'],[1,'#2a6aa0'],[5,'#3aa0e0'],[15,'#3fd0a0'],[35,'#e6e03a'],[64.5,'#f08a24'],[115.5,'#e0303a'],[204.5,'#b02ab0'],[300,'#ffffff']],
- pressure:[[985,'#4a1a7a'],[995,'#2f5fc0'],[1002,'#2fa8c0'],[1008,'#4cc070'],[1012,'#d8d43a'],[1016,'#f0a030'],[1022,'#d8502a'],[1030,'#9a1a3a']],
- cloud:[[0,'#1c3d62'],[30,'#4a6a8a'],[60,'#8a9cb0'],[85,'#c8d0d8'],[100,'#f0f2f5']]};
-const RANGE={wind:[0,150],temp:[-5,46],rain:[0,300],pressure:[985,1030],cloud:[0,100]};
-function lut(name){const p=PAL[name],[a,b]=RANGE[name],o=new Uint8ClampedArray(256*3),hx=c=>[1,3,5].map(j=>parseInt(c.slice(j,j+2),16));
- for(let i=0;i<256;i++){const v=a+(b-a)*i/255;let k=0;while(k<p.length-2&&v>p[k+1][0])k++;const [v0,c0]=p[k],[v1,c1]=p[k+1],f=Math.max(0,Math.min(1,(v-v0)/(v1-v0||1))),x=hx(c0),y=hx(c1);for(let j=0;j<3;j++)o[i*3+j]=x[j]+(y[j]-x[j])*f}return o}
-const LUTS={};Object.keys(PAL).forEach(k=>LUTS[k]=lut(k));
-function decodeImg(url){return new Promise((res,rej)=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);res(x.getImageData(0,0,im.width,im.height).data)};im.onerror=rej;im.src=url})}
-async function stepData(model,i){const key=model+i;if(MX.cache[key])return MX.cache[key];const v=MX.idx.made||'';
- const p=Promise.all([decodeImg(`${MAPBASE}${model}/a${String(i).padStart(3,'0')}.png?${v}`),decodeImg(`${MAPBASE}${model}/b${String(i).padStart(3,'0')}.png?${v}`)]).then(([a,b])=>{
-  const G=MX.idx.grid,n=G.nlat*G.nlon,S=MX.idx.scale,u=new Float32Array(n),vv=new Float32Array(n),t=new Float32Array(n),r=new Float32Array(n),p=new Float32Array(n),c=new Float32Array(n);
-  const sc=(x,[lo,hi])=>lo+(hi-lo)*x/255;for(let k=0;k<n;k++){u[k]=sc(a[k*4],S.u);vv[k]=sc(a[k*4+1],S.v);t[k]=sc(a[k*4+2],S.t);r[k]=(b[k*4]/255)**2*S.rain_sqrt_max;p[k]=sc(b[k*4+1],S.msl);c[k]=sc(b[k*4+2],S.cloud)}
-  return{u,v:vv,t,r,p,c}});MX.cache[key]=p;return p}
-function sample(f,lon,lat){const G=MX.idx.grid,x=(lon-G.lon0)/G.res,y=(G.lat0-lat)/G.res;if(x<0||y<0||x>G.nlon-1||y>G.nlat-1)return null;
- const x0=Math.floor(x),y0=Math.floor(y),x1=Math.min(x0+1,G.nlon-1),y1=Math.min(y0+1,G.nlat-1),fx=x-x0,fy=y-y0,W=G.nlon;
- return (f[y0*W+x0]*(1-fx)+f[y0*W+x1]*fx)*(1-fy)+(f[y1*W+x0]*(1-fx)+f[y1*W+x1]*fx)*fy}
-function view(){const el=$('mx'),W=el.clientWidth,[lo0,lo1,la0,la1]=AREAS[MX.area],k=Math.cos((la0+la1)/2*Math.PI/180);let H=Math.round(W*(la1-la0)/((lo1-lo0)*k));H=Math.max(300,Math.min(H,Math.round(window.innerHeight*0.72)));
- const sx=W/(lo1-lo0),sy=H/(la1-la0);return{W,H,lo0,lo1,la0,la1,px:(lo,la)=>[(lo-lo0)*sx,(la1-la)*sy],ll:(x,y)=>[lo0+x/sx,la1-y/sy]}}
-function sizeCanvas(c,V){const dpr=Math.min(1.5,window.devicePixelRatio||1);c.width=Math.round(V.W*dpr);c.height=Math.round(V.H*dpr);const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);return x}
-async function drawMX(){if(!MX.idx||!MX.vis)return;const m=MX.idx.models[MX.model];if(!m){$('mxMsg').textContent=t('mxNoModel');return}$('mxMsg').textContent='';
- const V=view();$('mx').style.height=V.H+'px';MX.V=V;let f;try{f=await stepData(MX.model,MX.t)}catch(e){$('mxMsg').textContent=t('mxErr');return}MX.f=f;
- // field
- const cx=sizeCanvas($('mxF'),V),step=V.W<500?3:4,w=Math.ceil(V.W/step),h=Math.ceil(V.H/step),img=new ImageData(w,h),LU=LUTS[MX.layer],[a,b]=RANGE[MX.layer];
- for(let j=0;j<h;j++)for(let i=0;i<w;i++){const [lo,la]=V.ll(i*step+step/2,j*step+step/2);let v;
-  if(MX.layer==='wind'){const uu=sample(f.u,lo,la),vv=sample(f.v,lo,la);v=uu==null?null:Math.hypot(uu,vv)*3.6}else v=sample({temp:f.t,rain:f.r,pressure:f.p,cloud:f.c}[MX.layer],lo,la);
-  const o=(j*w+i)*4;if(v==null){img.data[o+3]=0;continue}const q=Math.max(0,Math.min(255,Math.round((v-a)/(b-a)*255)));img.data[o]=LU[q*3];img.data[o+1]=LU[q*3+1];img.data[o+2]=LU[q*3+2];img.data[o+3]=255}
- const tmp=document.createElement('canvas');tmp.width=w;tmp.height=h;tmp.getContext('2d').putImageData(img,0,0);cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';const cell=V.W/((V.lo1-V.lo0)/MX.idx.grid.res);if('filter' in cx)cx.filter=`blur(${Math.min(14,Math.max(1,cell*0.35)).toFixed(1)}px)`;cx.drawImage(tmp,0,0,V.W,V.H);if('filter' in cx)cx.filter='none';
- drawLines(V);startParticles(V);
- const vt=m.valid[MX.t],d=new Date(vt.replace('Z',':00Z'));$('mxTime').textContent=d.toLocaleString(loc(),{weekday:'short',day:'numeric',month:'short',hour:'numeric',timeZone:'Asia/Kolkata'})+' IST';
- $('mxTag').textContent=`${MX.model==='ecmwf'?'ECMWF':'GFS'} · ${L==='gu'?'રન':'run'} ${m.run.slice(8,10)}/${m.run.slice(5,7)} ${m.run.slice(11,13)}Z · +${m.steps[MX.t]}h`;
- if(MX.read)readout(MX.read[0],MX.read[1])}
-function drawLines(V){const x=sizeCanvas($('mxL'),V);x.lineJoin='round';
- if(MX.land){x.strokeStyle='rgba(255,255,255,.85)';x.lineWidth=1.3;x.beginPath();MX.land.rings.forEach(r=>{r.forEach(([lo,la],i)=>{const [px,py]=V.px(lo,la);i?x.lineTo(px,py):x.moveTo(px,py)})});x.stroke()}
- if(GEO&&MX.area==='guj'){x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=.8;x.beginPath();GEO.districts.forEach(g=>g.rings.forEach(r=>r.forEach(([lo,la],i)=>{const [px,py]=V.px(lo,la);i?x.lineTo(px,py):x.moveTo(px,py)})));x.stroke()}
- const gu=L==='gu';x.font=`600 ${V.W<500?11:13}px "Hind Vadodara",system-ui,sans-serif`;
- MXC.filter(c=>c[4]===(MX.area==='guj'?'guj':'big')).forEach(c=>{const [px,py]=V.px(c[3],c[2]);if(px<0||py<0||px>V.W||py>V.H)return;x.fillStyle='#fff';x.beginPath();x.arc(px,py,3,0,7);x.fill();x.lineWidth=3;x.strokeStyle='rgba(0,0,0,.55)';x.strokeText(gu?c[1]:c[0],px+5,py-4);x.fillText(gu?c[1]:c[0],px+5,py-4)})}
-// wind particles (the "Windy" look); calm alternative under reduced motion
-function startParticles(V){cancelAnimationFrame(MX.raf);const c=$('mxP'),x=sizeCanvas(c,V),f=MX.f,reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- const n=Math.round(V.W*V.H/(MX.layer==='wind'?900:2200)),ps=[],spd=(V.W/(V.lo1-V.lo0))/111/3600*900;
- const rnd=()=>{const px=Math.random()*V.W,py=Math.random()*V.H;return{x:px,y:py,age:Math.random()*80|0}};for(let i=0;i<n;i++)ps.push(rnd());
- const col=MX.layer==='wind'?'rgba(255,255,255,.9)':'rgba(255,255,255,.55)';
- const tick=()=>{x.globalCompositeOperation='destination-in';x.fillStyle='rgba(0,0,0,.90)';x.fillRect(0,0,V.W,V.H);x.globalCompositeOperation='source-over';x.strokeStyle=col;x.lineWidth=MX.layer==='wind'?1.1:.8;x.beginPath();
-  for(const p of ps){const [lo,la]=V.ll(p.x,p.y),u=sample(f.u,lo,la),v=sample(f.v,lo,la);if(u==null||p.age++>90){Object.assign(p,rnd(),{age:0});continue}
-   const nx=p.x+u*spd,ny=p.y-v*spd;x.moveTo(p.x,p.y);x.lineTo(nx,ny);p.x=nx;p.y=ny;if(nx<0||ny<0||nx>V.W||ny>V.H)Object.assign(p,rnd(),{age:0})}
-  x.stroke();if(MX.vis&&!reduce)MX.raf=requestAnimationFrame(tick)};
- if(reduce){for(let k=0;k<12;k++)tick()}else tick()}
-function readout(px,py){const V=MX.V,f=MX.f;if(!V||!f)return;const [lo,la]=V.ll(px,py),u=sample(f.u,lo,la);if(u==null)return;const v=sample(f.v,lo,la),gu=L==='gu';
- const ws=Math.hypot(u,v)*3.6,dir=(Math.atan2(-u,-v)*180/Math.PI+360)%360,el=$('mxRead');el.hidden=false;
- el.innerHTML=`<b>${ll(la,lo)}</b><br>${esc(gu?'પવન':'Wind')}: ${Math.round(ws)} km/h ${esc(dirTxt(dir))}<br>${esc(gu?'તાપમાન':'Temp')}: ${r1(sample(f.t,lo,la))}°C<br>${esc(gu?'વરસાદ':'Rain')}: ${r1(sample(f.r,lo,la))} ${gu?'મિમી/દિવસ':'mm/day'}<br>${esc(gu?'દબાણ':'Pressure')}: ${Math.round(sample(f.p,lo,la))} hPa${MX.idx.models[MX.model].has_cloud?`<br>${esc(gu?'વાદળ':'Cloud')}: ${Math.round(sample(f.c,lo,la))}%`:''}`}
-function renderModel(){const gu=L==='gu';$('mmTitle').textContent=t('mmT');$('mmSub').textContent=t('mmS');$('mmNote').textContent=t('mmNote');
- const ms=MX.idx?Object.keys(MX.idx.models):['ecmwf','gfs'];
- $('mmModel').innerHTML=ms.map(k=>`<button class="chip" type="button" data-mxm="${k}" aria-pressed="${MX.model===k}">${k==='ecmwf'?'ECMWF':'GFS (NOAA)'}</button>`).join('');
- $('mmLayer').innerHTML=Object.keys(PAL).filter(k=>k!=='cloud'||!MX.idx||(MX.idx.models[MX.model]||{}).has_cloud).map(k=>`<button class="chip" type="button" data-mml="${k}" aria-pressed="${MX.layer===k}">${esc(T[L].mmLy[k])}</button>`).join('');
- $('mmArea').innerHTML=Object.keys(AREAS).map(k=>`<button class="chip" type="button" data-mma="${k}" aria-pressed="${MX.area===k}">${esc(T[L].mmAr[k])}</button>`).join('');
- const p=PAL[MX.layer],[a,b]=RANGE[MX.layer];$('mxLeg').innerHTML=`<span>${esc(T[L].mmUnit[MX.layer])}</span><span class="bar" style="background:linear-gradient(90deg,${p.map(([v,c])=>`${c} ${((v-a)/(b-a)*100).toFixed(1)}%`).join(',')})"></span><span class="num">${p.filter((_,i)=>i%2===0).map(x=>x[0]).join(' · ')}</span>`;
- if(!MX.idx){$('mxMsg').textContent=t('load');return}
- const m=MX.idx.models[MX.model];if(m){const T_=$('mxT');T_.max=m.steps.length-1;T_.value=MX.t}drawMX();renderSat()}
-function mxSetModel(k){const old=MX.idx.models[MX.model],nw=MX.idx.models[k];if(!nw)return;const vt=old?old.valid[MX.t]:null;MX.model=k;MX.t=vt?Math.max(0,nw.valid.findIndex(v=>v>=vt)):0;if(MX.t<0)MX.t=0;renderModel()}
-function mxPlay(on){clearInterval(MX.play);MX.play=null;$('mxPlay').textContent=on?'❚❚':'▶';if(!on)return;
- MX.play=setInterval(async()=>{const m=MX.idx.models[MX.model];MX.t=(MX.t+1)%m.steps.length;$('mxT').value=MX.t;stepData(MX.model,(MX.t+1)%m.steps.length);await drawMX()},900)}
-function initMX(){if(MX.started)return;MX.started=true;MX.vis=true;
- Promise.all([fetch(MAPBASE+'index.json?'+Math.floor(Date.now()/6e5)).then(r=>r.ok?r.json():Promise.reject()),J('geo/land.json').catch(()=>null)]).then(([i,land])=>{MX.idx=i;MX.land=land;if(!i.models[MX.model])MX.model=Object.keys(i.models)[0]||'ecmwf';renderModel()}).catch(()=>{$('mxMsg').textContent=t('mxErr')});
- fetch(MAPBASE+'sat/sat.json?'+Math.floor(Date.now()/6e5)).then(r=>r.ok?r.json():null).then(j=>{SAT=j;renderSat()}).catch(()=>{});
- new ResizeObserver(()=>{if(MX.idx)drawMX()}).observe($('mx'));
- new IntersectionObserver(es=>{const v=es.some(e=>e.isIntersecting);if(v!==MX.vis){MX.vis=v;if(v)drawMX();else{cancelAnimationFrame(MX.raf);mxPlay(false)}}}).observe($('mx'))}
-// ---- IMD satellite loop (fetched once each morning) -------------------------------------------
-let SAT=null,satK='ir1';
-function renderSat(){const box=$('sat'),gu=L==='gu';if(!SAT||!SAT.kinds||!Object.keys(SAT.kinds).length){box.innerHTML='';return}if(!SAT.kinds[satK])satK=Object.keys(SAT.kinds)[0];
- const fr=SAT.kinds[satK].frames,made=new Date(SAT.made).toLocaleString(loc(),{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'});
- box.innerHTML=`<h3>${esc(t('satT'))}</h3><p class="mut" style="font-size:14px;margin:4px 0 8px">${esc(t('satS'))}</p><div class="chips" style="margin-bottom:8px">${Object.keys(SAT.kinds).map(k=>`<button class="chip" type="button" data-satk="${k}" aria-pressed="${satK===k}">${esc(T[L].satK[k]||k)}</button>`).join('')}</div><img id="satImg" alt="${esc(t('satT'))}"><div class="mxbar"><button type="button" id="satPlay">❚❚</button><input type="range" id="satR" min="0" max="${fr.length-1}" value="0" aria-label="Frame"><span class="mxt num" id="satTime"></span></div><p class="mut" style="font-size:13px;margin:6px 0 0">${esc(gu?`સ્રોત: ભારત હવામાન વિભાગ (IMD), INSAT ઉપગ્રહ · લાવ્યા: ${made} IST`:`Source: India Meteorological Department (IMD), INSAT satellite · fetched ${made} IST`)} · <a href="${esc(SAT.kinds[satK].page)}" target="_blank" rel="noopener">IMD</a></p>`;
- for(const f of fr){const im=new Image();im.src=MAPBASE+f.file+'?'+SAT.made}
- let k=0,on=true;const show=()=>{$('satImg').src=MAPBASE+fr[k].file+'?'+SAT.made;$('satTime').textContent=`${k+1}/${fr.length}${k===fr.length-1?(gu?' · સૌથી નવું':' · latest'):''}`;$('satR').value=k};show();
- clearInterval(MX.satT);MX.satT=setInterval(()=>{if(!on||!MX.vis)return;k=(k+1)%fr.length;show()},650);
- $('satPlay').onclick=()=>{on=!on;$('satPlay').textContent=on?'❚❚':'▶'};$('satR').oninput=e=>{on=false;$('satPlay').textContent='▶';k=+e.target.value;show()}}
-
 // ---- Forecast confidence: ECMWF standard model vs ECMWF AI model ---------------------------
 function conf(k,i){const c=S&&S.data[k].cmp;if(!c||!c.ai||!c.ai.tmax)return null;const d=(a,b)=>a!=null&&b!=null?Math.abs(a-b):null;
  const dt=Math.max(d(c.ifs.tmax[i],c.ai.tmax[i])??0,d(c.ifs.tmin[i],c.ai.tmin[i])??0),r1v=c.ifs.rain[i]||0,r2v=c.ai.rain[i]||0,dr=Math.abs(r1v-r2v),wetAgree=(r1v>=1)===(r2v>=1);
@@ -906,7 +790,7 @@ function drawWorld(){const el=$('wwMap');if(!el.dataset.go||!WW)return;if(!(wind
 function renderFoot(){$('footIn').innerHTML=L==='gu'?`<h3>ડેટા ક્યાંથી આવે છે</h3><ul><li>હવામાન, જમીન અને બાષ્પીભવન: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0), દર 3 કલાકે. હવાની ગુણવત્તા: CAMS (Copernicus) via Open-Meteo, US AQI માપમાં.</li><li>સત્તાવાર ચેતવણી: NDMA ની <a href="https://sachet.ndma.gov.in/" target="_blank" rel="noopener">SACHET</a> (CAP), દર કલાકે.</li><li>ચક્રવાત: <a href="https://www.gdacs.org/" target="_blank" rel="noopener">GDACS</a> (EC-JRC/UN), દર કલાકે. ભારત માટે સત્તાવાર ચેતવણી: <a href="https://rsmcnewdelhi.imd.gov.in/" target="_blank" rel="noopener">IMD</a>. માર્ગ પર વરસાદ: Open-Meteo મોડેલ.</li><li>દુનિયાની ચેતવણીઓ: US National Weather Service, MeteoAlarm (યુરોપ), આફ્રિકાની રાષ્ટ્રીય હવામાન સેવાઓ (WMO SWIC યાદી પ્રમાણે).</li><li>જિલ્લાનું સ્થાન = જિલ્લા મથક. નકશો: © OpenStreetMap.</li></ul><h3>નિયમો</h3><ul><li>છંટકાવ: વરસાદ શક્યતા 40%+, પવન 15 km/h+ કે ઝાપટાં 25 km/h+ = ન કરો. પવન 2 થી ઓછો કે 12 થી વધુ, 32°C+, ભેજ 35% થી ઓછો કે રાત = સાવધાની.</li><li>જમીનનો ભેજ (3–9 સેમી): 12% થી ઓછો સૂકી, 35% થી વધુ ભીની (જમીનના પ્રકાર પ્રમાણે ફેર પડે). જમીનનું તાપમાન (6 સેમી) 15–25°C = રવી વાવણી માટે યોગ્ય.</li><li>વૃદ્ધિ ડિગ્રી-દિવસ: (મહત્તમ+લઘુતમ)/2 − 10°C, દરરોજનો સરવાળો.</li><li>ધુમ્મસ: દૃશ્યતા 1 કિમીથી ઓછી કે હવામાન કોડ 45/48.</li></ul><h3>મહત્ત્વની નોંધ</h3><p>આ આંતરિક પ્રોટોટાઇપ છે. પાક સલાહ સામાન્ય માર્ગદર્શન છે, દવા કે ડોઝની ભલામણ નથી; IMD ની કૃષિ-હવામાન સલાહ સાથે મેળવો. મફત Open-Meteo માત્ર બિન-વ્યાવસાયિક ઉપયોગ માટે છે.</p>`
  :`<h3>Where the data comes from</h3><ul><li>Weather, soil and evaporation: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0), every 3 hours. Air quality: CAMS (Copernicus) via Open-Meteo, on the US AQI scale.</li><li>Official alerts: NDMA's <a href="https://sachet.ndma.gov.in/" target="_blank" rel="noopener">SACHET</a> (CAP), hourly.</li><li>Cyclones: <a href="https://www.gdacs.org/" target="_blank" rel="noopener">GDACS</a> (EC-JRC/UN), hourly. Official warnings for India: <a href="https://rsmcnewdelhi.imd.gov.in/" target="_blank" rel="noopener">IMD</a>. Rain along the track: Open-Meteo model.</li><li>World warnings: US National Weather Service, MeteoAlarm (Europe), African national weather services (as listed by WMO SWIC).</li><li>Each district = its headquarters town. Map: © OpenStreetMap.</li></ul><h3>Rules</h3><ul><li>Spraying: rain chance 40%+, wind 15 km/h+ or gusts 25 km/h+ = do not spray. Wind under 2 or over 12, 32°C+, humidity under 35% or night = caution.</li><li>Soil moisture (3–9 cm): under 12% dry, over 35% wet (varies with soil type). Soil temperature (6 cm) 15–25°C = good for rabi sowing.</li><li>Growing degree days: (max+min)/2 − 10°C, summed by day.</li><li>Fog: visibility under 1 km or weather code 45/48.</li></ul><h3>Important</h3><p>This is an internal prototype. Crop advice is general guidance, not a pesticide or dose recommendation; check it against IMD agromet advisories. The free Open-Meteo tier is for non-commercial use only.</p>`}
 
-function renderAll(){renderHeader();renderActions();renderIMD();renderHours();renderWeek();renderFarm();renderState();renderTable();renderBulletin();renderModel();renderAlerts();renderCyclones();renderWorld();renderFoot()}
+function renderAll(){renderHeader();renderActions();renderIMD();renderHours();renderWeek();renderFarm();renderState();renderTable();renderBulletin();renderAlerts();renderCyclones();renderWorld();renderFoot()}
 
 // ---- Data -------------------------------------------------------------------------------
 const J=p=>fetch(p+'?'+Math.floor(Date.now()/6e5),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status));
@@ -925,17 +809,13 @@ new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){$('wwMap').da
 const ro=new ResizeObserver(drawHours);ro.observe($('hrFig'));
 
 function pick(k){sel=k;store.set('gw-d',D[k].slug);loadDistrict();renderAll()}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-mode],[data-day],[data-met],[data-alf],[data-cyb],[data-storm],[data-sort],[data-wwr],[data-wws],[data-mml],[data-mma],[data-mxm],[data-satk],.tile,.gmap path,tbody tr');if(!b)return;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mode],[data-day],[data-met],[data-alf],[data-cyb],[data-storm],[data-sort],[data-wwr],[data-wws],.tile,.gmap path,tbody tr');if(!b)return;
  if(b.dataset.mode){MODE=b.dataset.mode;store.set('gw-mode',MODE);renderAll();if(b.closest('#farmer'))$('farmer').scrollIntoView({behavior:'smooth'});return}
  if(b.dataset.day!=null){day=+b.dataset.day;renderState();renderTable();return}
  if(b.dataset.sort){const k=b.dataset.sort;if(sortK===k)sortDir=-sortDir;else{sortK=k;sortDir=k==='name'?1:-1}renderTable();return}
  if(b.dataset.met){met=b.dataset.met;renderState();return}
  if(b.dataset.alf){alF=b.dataset.alf;renderAlerts();return}
  if(b.dataset.cyb){cyB=b.dataset.cyb;renderCyclones();return}
- if(b.dataset.mml){MX.layer=b.dataset.mml;renderModel();return}
- if(b.dataset.mma){MX.area=b.dataset.mma;MX.read=null;$('mxRead').hidden=true;renderModel();return}
- if(b.dataset.mxm){mxSetModel(b.dataset.mxm);return}
- if(b.dataset.satk){satK=b.dataset.satk;renderSat();return}
  if(b.dataset.wwr){wwR=b.dataset.wwr;renderWorld();return}
  if(b.dataset.wws){wwS=b.dataset.wws;renderWorld();return}
  if(b.dataset.storm){const s=storms().find(x=>String(x.id)===b.dataset.storm);if(s&&map&&s.lat!=null)map.setView([s.lat,s.lon],5);return}
@@ -943,12 +823,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-mode],[dat
 $('dSel').addEventListener('change',e=>pick(+e.target.value));
 document.addEventListener('change',e=>{if(e.target.id==='cySel'){cySel=e.target.value;renderCyclones()}});
 $('buCopy').addEventListener('click',async()=>{const tx=bulletinText();try{await navigator.clipboard.writeText(tx);$('buCopy').textContent=t('copied')}catch(e){const r=document.createRange();r.selectNodeContents($('bul'));const sl=getSelection();sl.removeAllRanges();sl.addRange(r)}setTimeout(()=>{$('buCopy').textContent=t('copy')},2500)});
-$('mxT').addEventListener('input',e=>{MX.t=+e.target.value;drawMX()});
-$('mxPlay').addEventListener('click',()=>mxPlay(!MX.play));
-$('mxPrev').addEventListener('click',()=>{if(!MX.idx)return;MX.t=Math.max(0,MX.t-1);$('mxT').value=MX.t;drawMX()});
-$('mxNext').addEventListener('click',()=>{if(!MX.idx)return;const m=MX.idx.models[MX.model];MX.t=Math.min(m.steps.length-1,MX.t+1);$('mxT').value=MX.t;drawMX()});
-$('mx').addEventListener('click',e=>{const r=$('mx').getBoundingClientRect();MX.read=[e.clientX-r.left,e.clientY-r.top];readout(MX.read[0],MX.read[1])});
-new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){initMX();o.disconnect()}},{rootMargin:'200px'}).observe($('mx'));
 $('langBtn').addEventListener('click',()=>{L=L==='gu'?'en':'gu';store.set('gw-lang',L);renderAll()});
 }
 </script>
