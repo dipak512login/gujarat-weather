@@ -1,10 +1,8 @@
-  attempt 1 failed for https://www.gdacs.org/gdacsapi/api/export/gettimeline?id=828502: The read operation timed out
+  attempt 1 failed for https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=TC&eventid=1001353: The read operation timed out
   attempt 1 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=828528: HTTP Error 404: Not Found
   attempt 2 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=828528: HTTP Error 404: Not Found
   attempt 1 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=828587: HTTP Error 404: Not Found
   attempt 2 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=828587: HTTP Error 404: Not Found
-geometry failed: HTTP Error 400: Bad Request
-event data failed: The read operation timed out
-not an image or too big: https://www.gdacs.org/contentdata/resources/TC/1001355/JTWC/5/current_rain_1001355_5.png
 locations failed: HTTP Error 404: Not Found
-saved data/cyclones.json (17 KB)
+locations failed: HTTP Error 404: Not Found
+saved data/cyclones.json (46 KB)
