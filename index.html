@@ -818,11 +818,16 @@ function sayBar(k){const it=auItem(k),can=!!it||!!guVoice(),gu=L==='gu',on=playi
  const when=AU&&AU.when==='આવતીકાલે'?(gu?'આવતીકાલની':"tomorrow's"):(gu?'આજની':"today's");
  const lab=on?(gu?'⏸ રોકો':'⏸ Stop'):(gu?`▶ ${when} ચેતવણી સાંભળો`:`▶ Listen to ${when} alert (Gujarati)`);
  return `<div class="say">${can?`<button type="button" class="play" data-say="${k}" aria-label="${esc(lab)}">${esc(lab)}</button>`:''}<button type="button" class="wa" data-share="${k}">WhatsApp</button>${can?`<button type="button" class="auto" data-auto aria-pressed="${SND}" title="${esc(gu?'નકશા પર જિલ્લો દબાવતાં ચેતવણી બોલે':'Speak the alert when a district is tapped on the map')}">${SND?'🔊 '+(gu?'ચાલુ':'On'):'🔇 '+(gu?'બંધ':'Off')}</button>`:''}</div>`}
-function stopSay(){player.pause();if('speechSynthesis' in window)speechSynthesis.cancel();playing=-1}
-function playD(k){if(playing===k){stopSay();renderWhy();return}stopSay();const it=auItem(k);
- if(it){player.src='data/audio/'+D[k].slug+'.mp3?v='+it.v;player.play().catch(()=>{playing=-1;renderWhy()})}
- else{const v=guVoice();if(!v)return;const u=new SpeechSynthesisUtterance(sayText(k));u.voice=v;u.lang=v.lang;u.rate=.9;u.onend=()=>{playing=-1;renderWhy()};speechSynthesis.speak(u)}
- playing=k;renderWhy()}
+function stopSay(){sayTok++;player.pause();if('speechSynthesis' in window)speechSynthesis.cancel();playing=-1}
+let sayTok=0;
+function playMp3(k){const it=auItem(k);if(!it)return false;player.src='data/audio/'+D[k].slug+'.mp3?v='+it.v;player.play().catch(()=>{playing=-1;renderWhy()});return true}
+// Phone's own Gujarati voice first (instant, no download); the MP3 is the fallback for phones without one.
+function playD(k){if(playing===k){stopSay();renderWhy();return}stopSay();const tok=++sayTok,v=guVoice();playing=k;renderWhy();
+ const fallback=()=>{if(tok!==sayTok||playing!==k)return;sayTok++;if('speechSynthesis' in window)speechSynthesis.cancel();if(!playMp3(k)){playing=-1;renderWhy()}};
+ if(!v){fallback();return}
+ let started=false;const u=new SpeechSynthesisUtterance(sayText(k));u.voice=v;u.lang=v.lang;u.rate=.9;
+ u.onstart=()=>{started=true};u.onend=()=>{if(tok===sayTok&&playing===k){playing=-1;renderWhy()}};u.onerror=()=>{if(!started)fallback()};
+ speechSynthesis.speak(u);setTimeout(()=>{if(!started)fallback()},2500)}
 player.addEventListener('ended',()=>{playing=-1;renderWhy()});player.addEventListener('error',()=>{if(playing>=0){playing=-1;renderWhy()}});
 async function shareD(k){const it=auItem(k),url='https://gujarathavaman.in/?d='+D[k].slug,tx=sayText(k)+'\n'+url;
  if(it&&navigator.canShare){try{const b=await fetch('data/audio/'+D[k].slug+'.mp3?v='+it.v).then(r=>r.blob());const f=new File([b],D[k].slug+'-havaman.mp3',{type:'audio/mpeg'});
