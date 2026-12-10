@@ -201,6 +201,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .ot th{font-size:12.5px;color:var(--mut);font-weight:600;padding:5px 6px;white-space:nowrap;text-align:center}
 .ot td{padding:6px 8px;border-radius:7px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums;border:0}
 .ot td:first-child,.ot th:first-child{text-align:left;position:sticky;left:0;background:var(--bg);font-weight:600}
+.isum{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:8px}.isum li{background:var(--card);border-radius:12px;padding:10px 14px;font-size:16px;line-height:1.5}
 .docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin-top:16px}
 .doc{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:inherit;text-decoration:none;background:var(--card);min-height:44px}
 .doc b{display:block}.doc span{font-size:13px;color:var(--mut)}.doc:hover{border-color:var(--band)}
@@ -208,8 +209,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 <section class="band" id="imd"><div class="wrap"><div class="imdb">
  <div class="imdh"><div><span class="offi">IMD</span> <h2 id="imdTitle" style="display:inline"></h2></div><span class="mut" id="imdDate" style="font-size:14px"></span></div>
  <p class="sub" id="imdSub"></p>
- <p id="imdHead" style="font-size:17px;font-weight:600;margin:0"></p>
- <div class="scroll"><table class="ot" id="imdTbl"><thead></thead><tbody></tbody></table></div>
+ <ul class="isum" id="imdSum"></ul>
  <p class="mut" id="imdNote" style="font-size:13px;margin:8px 0 0"></p>
 </div></div></section>
 
@@ -284,18 +284,18 @@ const D=[
 
 // ---- Words ------------------------------------------------------------------------------
 const T={gu:{
- cyPick:'સિસ્ટમ પસંદ કરો',cyIndia:'ભારત પ્રાથમિકતા',cyNowW:'હાલનો પવન',cyGust:'ઝાપટાં',cyMove:'ગતિ અને દિશા',cyPeak:'આગાહીમાં મહત્તમ પવન',cyPress:'કેન્દ્રનું દબાણ',cySrc:'સ્રોત',
- cyWhere:'ક્યાં જઈ રહ્યું છે',cyImpact:'અસર: પવન, વરસાદ, વિસ્તાર',cyFcT:'માર્ગ અને આગાહી',cyCols:['સમય','સ્થાન','પવન km/h','ઝાપટાં','શ્રેણી (અંદાજ)','વરસાદ mm*'],cyNoFc:'આ સિસ્ટમની આગાહીનો માર્ગ ઉપલબ્ધ નથી.',
+ cyPick:'સિસ્ટમ પસંદ કરો',cyIndia:'ભારત પ્રાથમિકતા',cyNowW:'હાલનો પવન',cyGust:'પવનના આંચકા',cyMove:'ગતિ અને દિશા',cyPeak:'આગાહીમાં મહત્તમ પવન',cyPress:'કેન્દ્રનું દબાણ',cySrc:'સ્રોત',
+ cyWhere:'ક્યાં જઈ રહ્યું છે',cyImpact:'અસર: પવન, વરસાદ, વિસ્તાર',cyFcT:'માર્ગ અને આગાહી',cyCols:['સમય','સ્થાન','પવન km/h','પવનના આંચકા','શ્રેણી (અંદાજ)','વરસાદ mm*'],cyNoFc:'આ સિસ્ટમની આગાહીનો માર્ગ ઉપલબ્ધ નથી.',
  cyImgRain:'અત્યાર સુધીનો વરસાદ',cyImgRainF:'માર્ગ અને વરસાદનો નકશો',cyImgCloud:'માર્ગ, તારીખો અને પવનના વિસ્તાર',cyOff:'સત્તાવાર ચેતવણી',cyNote:'* વરસાદ: તે દિવસે તે સ્થળનો Open-Meteo મોડેલ અંદાજ, માત્ર સૂચક. શ્રેણી પવનની ઝડપ પરથી અંદાજિત છે; સત્તાવાર વર્ગીકરણ ચેતવણી કેન્દ્રનું માન્ય ગણવું.',cyFc:'આગાહી',
  wwT:'દુનિયામાં ગંભીર હવામાન ચેતવણીઓ',wwS:'USA, યુરોપ અને આફ્રિકાની સત્તાવાર હવામાન સેવાઓની ચાલુ ચેતવણીઓ (CAP). દર કલાકે અપડેટ.',wwSevere:'ગંભીર + અતિ ગંભીર',wwNone:'આ પસંદગી માટે હાલ કોઈ ચેતવણી નથી.',
- imdT:'IMD સત્તાવાર: આજનું અવલોકન',imdS:'હવામાન વિભાગ (IMD), અમદાવાદ કેન્દ્રનો આજનો અહેવાલ: સ્ટેશન પર ખરેખર માપેલું તાપમાન, ભેજ અને વરસાદ. સાથે અમારા મોડેલની આગાહી સાથે સરખામણી.',
+ imdT:'IMD સત્તાવાર: આજનું અવલોકન',imdS:'હવામાન વિભાગ (IMD), અમદાવાદ કેન્દ્રે સ્ટેશનો પર ખરેખર માપેલું તાપમાન અને વરસાદ: ટૂંકો સાર.',
  imdCols:['સ્ટેશન','મહત્તમ (ગઈકાલે)','સામાન્યથી ફેર','લઘુતમ (આજે)','સામાન્યથી ફેર','ભેજ 08:30','ભેજ 17:30','વરસાદ','મોડેલ મહત્તમ','ફેર','મોડેલ લઘુતમ','ફેર'],
  imdNote:'લાલ = સામાન્યથી ગરમ, વાદળી = સામાન્યથી ઠંડું. "ફેર" = મોડેલ − IMD માપ (લીલો: 1.5° સુધી, પીળો: 3° સુધી, નારંગી: વધુ). સરખામણી ફક્ત જ્યાં સ્ટેશન જિલ્લા મથકે છે.',imdErr:'IMD નો આજનો અહેવાલ હમણાં વાંચી શકાયો નથી. સીધું જુઓ:',
  conf:['ભરોસો ઊંચો','ભરોસો મધ્યમ','ભરોસો ઓછો'],confT:'આગાહીનો ભરોસો',confH:'ECMWF નું સામાન્ય મોડેલ અને AI મોડેલ કેટલાં સહમત છે',
  
  whyT:'આ ચેતવણી કેમ: આગાહીના આંકડા પરથી',whyW:'કારણ',mapNote:'જિલ્લાની સીમાઓ અંદાજિત છે (જાહેર ડેટા પરથી); સત્તાવાર નકશો નથી. જિલ્લા પર ટૅપ કરો.',
  dtT:'જિલ્લાવાર રંગીન કોષ્ટક',dtS:'પવન, ધુમ્મસ, વરસાદ, તાપમાન અને વધુ: દરેક ખાનાનો રંગ તેનું સ્તર બતાવે છે. મથાળા પર ટૅપ કરી ક્રમ બદલો.',
- dc:{name:'જિલ્લો',ic:'',tmin:'લઘુ °C',tmax:'મહ °C',feel:'અનુભવાતું °C',rainp:'વરસાદ %',rainmm:'વરસાદ mm',wind:'પવન km/h',gust:'ઝાપટાં km/h',dir:'દિશા',rh:'ભેજ %',fog:'ધુમ્મસ',vis:'દૃશ્યતા',uv:'UV',aqi:'AQI',alert:'ખેડૂત ચેતવણી',conf:'ભરોસો'},
+ dc:{name:'જિલ્લો',ic:'',tmin:'લઘુ °C',tmax:'મહ °C',feel:'અનુભવાતું °C',rainp:'વરસાદ %',rainmm:'વરસાદ mm',wind:'પવન km/h',gust:'આંચકા km/h',dir:'દિશા',rh:'ભેજ %',fog:'ધુમ્મસ',vis:'દૃશ્યતા',uv:'UV',aqi:'AQI',alert:'ખેડૂત ચેતવણી',conf:'ભરોસો'},
  buT:'હવામાન બુલેટિન',buS:'આગાહીના આંકડા પરથી આપોઆપ લખાયેલું. પ્રકાશિત કરતાં પહેલાં તપાસો અને સંપાદિત કરો.',copy:'લખાણ કૉપી કરો',copied:'કૉપી થયું',
  bu1:'ગુજરાત: આજનું હવામાન',bu2:'શહેરો',bu3:'ખેડૂતો માટે',
  brand:'ગુજરાત હવામાન',live:'લાઇવ',old:'જૂનો ડેટા',load:'લોડ થાય છે…',upd:'અપડેટ',all:'સામાન્ય',farm:'ખેડૂત',other:'English',
@@ -321,7 +321,7 @@ const T={gu:{
  nio:'અરબી સમુદ્ર / બંગાળની ખાડી',world:'આખી દુનિયા',cyNone:'હાલ ઉત્તર હિંદ મહાસાગરમાં (અરબી સમુદ્ર કે બંગાળની ખાડીમાં) કોઈ ચાલુ ચક્રવાત નથી.',cyNoneW:'હાલ દુનિયામાં કોઈ ચાલુ ચક્રવાત નથી.',cyErr:'ચક્રવાતની માહિતી હમણાં લાવી શકાઈ નથી.',
  maxw:'મહત્તમ પવન',pos:'સ્થાન',mapLoad:'નકશો લોડ થાય છે…',cyLeg:['ઘન રેખા: અત્યાર સુધીનો માર્ગ','તૂટક રેખા: અંદાજિત માર્ગ','રાખોડી: અનિશ્ચિતતાનો શંકુ','પીળો/નારંગી/લાલ: 60/90/120 km/h પવનનો વિસ્તાર'],
  hrs:'કલાક',now:'હમણાં',
- wc:{0:'સાફ આકાશ',1:'મોટે ભાગે સાફ',2:'આંશિક વાદળછાયું',3:'વાદળછાયું',45:'ધુમ્મસ',48:'ધુમ્મસ',51:'ઝરમર',53:'ઝરમર',55:'ઝરમર',61:'હળવો વરસાદ',63:'વરસાદ',65:'ભારે વરસાદ',80:'ઝાપટાં',81:'ઝાપટાં',82:'ભારે ઝાપટાં',95:'ગાજવીજ સાથે વરસાદ',96:'ગાજવીજ, કરા',99:'ગાજવીજ, કરા'},
+ wc:{0:'સાફ આકાશ',1:'મોટે ભાગે સાફ',2:'આંશિક વાદળછાયું',3:'વાદળછાયું',45:'ધુમ્મસ',48:'ધુમ્મસ',51:'ઝરમર',53:'ઝરમર',55:'ઝરમર',61:'હળવો વરસાદ',63:'વરસાદ',65:'ભારે વરસાદ',80:'વરસાદનાં ઝાપટાં',81:'વરસાદનાં ઝાપટાં',82:'ભારે ઝાપટાં',95:'ગાજવીજ સાથે વરસાદ',96:'ગાજવીજ, કરા',99:'ગાજવીજ, કરા'},
  dir:['ઉત્તર','ઈશાન','પૂર્વ','અગ્નિ','દક્ષિણ','નૈઋત્ય','પશ્ચિમ','વાયવ્ય'],
  aqiC:['સારી','મધ્યમ','સંવેદનશીલ લોકો માટે નુકસાનકારક','નુકસાનકારક','ખૂબ નુકસાનકારક','જોખમી'],uvC:['ઓછું','મધ્યમ','વધુ','ખૂબ વધુ','અતિશય']
 },en:{
@@ -329,7 +329,7 @@ const T={gu:{
  cyWhere:'Where it is going',cyImpact:'Impact: wind, rain, areas',cyFcT:'Track and forecast',cyCols:['Time','Position','Wind km/h','Gusts','Category (approx.)','Rain mm*'],cyNoFc:'No forecast track is available for this system.',
  cyImgRain:'Rain so far',cyImgRainF:'Track and rain map',cyImgCloud:'Track, dates and wind areas',cyOff:'Official warnings',cyNote:'* Rain: Open-Meteo model estimate at that spot on that day, indicative only. Category is estimated from wind speed; the warning centre\'s own classification is authoritative.',cyFc:'forecast',
  wwT:'Severe weather warnings around the world',wwS:'Active warnings from official weather services in the USA, Europe and Africa (CAP). Updated hourly.',wwSevere:'Severe + Extreme',wwNone:'No warnings for this selection right now.',
- imdT:'IMD official: observed today',imdS:'Today\'s report from the India Meteorological Department, Met Centre Ahmedabad: temperature, humidity and rain actually measured at stations, set beside our model forecast.',
+ imdT:'IMD official: observed today',imdS:'What the India Meteorological Department, Met Centre Ahmedabad, actually measured at its stations: a short summary.',
  imdCols:['Station','Max (yesterday)','vs normal','Min (today)','vs normal','RH 08:30','RH 17:30','Rain','Model max','Diff','Model min','Diff'],
  imdNote:'Red = warmer than normal, blue = colder. "Diff" = model minus IMD measurement (green: within 1.5°, yellow: within 3°, orange: more). Compared only where the station is the district headquarters.',imdErr:'IMD\'s report for today could not be read just now. Check directly:',
  conf:['High confidence','Medium confidence','Low confidence'],confT:'Forecast confidence',confH:'How closely ECMWF\'s standard model and its AI model agree',
@@ -369,18 +369,28 @@ const T={gu:{
 
 // Plain-language cards. Severity 0 green, 1 yellow, 2 orange, 3 red (IMD colours).
 const C={
- fog:{gu:['ધુમ્મસ',(a,b,v)=>`${a}–${b} દરમિયાન ધુમ્મસ; દૃશ્યતા ${v} સુધી ઘટી શકે. વાહન ધીમે અને લો-બીમ લાઇટ સાથે ચલાવો.`],en:['Fog',(a,b,v)=>`Fog ${a}–${b}; visibility may drop to ${v}. Drive slowly with low-beam lights.`]},
- cold:{gu:['ઠંડી રાત',v=>`રાત્રે તાપમાન ${v}° સુધી. વૃદ્ધો અને બાળકોને ગરમ રાખો.`],en:['Cold night',v=>`Night temperature down to ${v}°. Keep elderly people and children warm.`]},
- heat:{gu:['ગરમી',v=>`તાપમાન ${v}° સુધી. બપોરે તડકો ટાળો અને પાણી પીતા રહો.`],en:['Heat',v=>`Up to ${v}°. Avoid midday sun and keep drinking water.`]},
- uv:{gu:['તેજ તડકો (UV)',(v,a,b)=>`UV ${v}, ${a}–${b} સૌથી વધુ. ટોપી, છાંયો અને સનસ્ક્રીન વાપરો.`],en:['Strong sun (UV)',(v,a,b)=>`UV ${v}, highest ${a}–${b}. Use a hat, shade and sunscreen.`]},
- aqi:{gu:['હવાની ગુણવત્તા',(v,c)=>`AQI ${v} (${c}). દમ, હૃદયના દર્દીઓ, બાળકો અને વૃદ્ધો બહાર લાંબી કસરત ટાળે.`],en:['Air quality',(v,c)=>`AQI ${v} (${c}). People with asthma or heart disease, children and the elderly should limit long outdoor exercise.`]},
- rain:{gu:['વરસાદ',(p,a,mm)=>`${a} આસપાસ વરસાદની ${p}% શક્યતા${mm?`, આશરે ${mm} મિમી`:''}. છત્રી સાથે રાખો.`],en:['Rain',(p,a,mm)=>`${p}% chance of rain around ${a}${mm?`, about ${mm} mm`:''}. Carry an umbrella.`]},
- wind:{gu:['જોરદાર પવન',v=>`ઝાપટાં ${v} km/h સુધી. છૂટી વસ્તુઓ બાંધી રાખો.`],en:['Strong wind',v=>`Gusts up to ${v} km/h. Secure loose objects.`]},
- calm:{gu:['હવામાન સામાન્ય',()=>'આગામી 24 કલાકમાં કોઈ ખાસ હવામાન ચિંતા નથી.'],en:['Weather is calm',()=>'No particular weather worries in the next 24 hours.']},
- irr:{gu:['પિયત',()=>'જમીનનો ઉપરનો ભાગ સૂકો છે અને વરસાદ નથી; પાકની જરૂર પ્રમાણે પિયતનું આયોજન કરો.'],en:['Irrigation',()=>'Topsoil is dry and no rain is expected; plan irrigation as your crop needs.']},
- dis:{gu:['પાકમાં રોગનું જોખમ',()=>'ધુમ્મસ/વધુ ભેજથી જીરુંમાં ચરમી-કાળિયો અને ઘઉંમાં ગેરુનું જોખમ. ખેતર તપાસો; દવા પહેલાં ગ્રામસેવક કે કૃષિ વિજ્ઞાન કેન્દ્રની સલાહ લો.'],en:['Crop disease risk',()=>'Fog or high humidity raises the risk of blight in cumin and rust in wheat. Check fields; ask your gram sevak or Krishi Vigyan Kendra before spraying.']},
- frost:{gu:['હિમનું જોખમ',v=>`તાપમાન ${v}° સુધી. સાંજે હળવું પિયત આપો, ધરુવાડિયું ઢાંકો.`],en:['Frost risk',v=>`Down to ${v}°. Give light irrigation in the evening; cover nurseries.`]}
+ fog:{gu:['ધુમ્મસ',(a,b,v)=>`${PL()} ${rngT(a,b)} ધુમ્મસ રહી શકે. રસ્તા પર ${v}થી દૂરનું જોવું મુશ્કેલ બનશે, એટલે વાહન ધીમે ચલાવો અને લો-બીમ લાઇટ ચાલુ રાખો.`],en:['Fog',(a,b,v)=>`Fog is likely ${PL()} ${rngT(a,b)}. You may not see further than ${v} on the road, so drive slowly with low-beam lights on.`]},
+ cold:{gu:['ઠંડી રાત',v=>`આગામી 24 કલાકમાં ${PL()} તાપમાન ${v} ડિગ્રી સુધી નીચે જશે. વૃદ્ધો અને બાળકોને ગરમ કપડાં પહેરાવો, અને પશુઓને રાત્રે બંધ જગ્યામાં રાખો.`],en:['Cold night',v=>`The temperature ${PL()} will fall to ${v}° in the next 24 hours. Keep elderly people and children warm, and keep livestock indoors at night.`]},
+ heat:{gu:['ગરમી',v=>`${PL()} તાપમાન ${v} ડિગ્રી સુધી જશે. બપોરે તડકામાં જવાનું ટાળો, અને પાણી પીતા રહો.`],en:['Heat',v=>`It will get as hot as ${v}° ${PL()}. Avoid the midday sun and keep drinking water.`]},
+ uv:{gu:['તેજ તડકો (UV)',(v,a,b)=>`${PL()} ${rngT(a,b)} તડકો ખૂબ તેજ રહેશે (UV ${v}). ટોપી પહેરો અને બને ત્યાં સુધી છાંયડામાં રહો.`],en:['Strong sun (UV)',(v,a,b)=>`The sun will be very strong ${PL()} ${rngT(a,b)} (UV ${v}). Wear a hat and stay in the shade where you can.`]},
+ aqi:{gu:['હવાની ગુણવત્તા',(v,c)=>`${PL()} હવાની ગુણવત્તા "${c}" છે (AQI ${v}). દમ કે હૃદયના દર્દીઓ, બાળકો અને વૃદ્ધો બહાર લાંબો સમય કસરત ન કરે.`],en:['Air quality',(v,c)=>`Air quality ${PL()} is "${c}" (AQI ${v}). People with asthma or heart disease, children and the elderly should avoid long outdoor exercise.`]},
+ rain:{gu:['વરસાદ',(p,a,mm)=>`${PL()} ${atT(a)} આસપાસ વરસાદ આવવાની ${p} ટકા શક્યતા છે${mm?`, અને આશરે ${mm} મિમી વરસાદ પડી શકે`:''}. બહાર જાઓ તો છત્રી સાથે રાખો.`],en:['Rain',(p,a,mm)=>`There is a ${p}% chance of rain ${PL()} around ${atT(a)}${mm?`, about ${mm} mm`:''}. Carry an umbrella if you go out.`]},
+ wind:{gu:['જોરદાર પવન',v=>`${PL()} પવનના આંચકા ${v} કિમી પ્રતિ કલાક સુધી પહોંચી શકે. છૂટી વસ્તુઓ, પતરાં અને શેડ બાંધી રાખો.`],en:['Strong wind',v=>`Gusts ${PL()} may reach ${v} km/h. Tie down loose objects, metal sheets and sheds.`]},
+ calm:{gu:['હવામાન સામાન્ય',()=>`આગામી 24 કલાકમાં ${PL()} હવામાનની કોઈ ખાસ ચિંતા નથી.`],en:['Weather is calm',()=>`No particular weather worries ${PL()} in the next 24 hours.`]},
+ irr:{gu:['પિયત',()=>`${PL()} જમીનનો ઉપરનો ભાગ સૂકો છે, અને આગામી બે દિવસ વરસાદ નથી. પાકની જરૂર પ્રમાણે પિયતનું આયોજન કરો.`],en:['Irrigation',()=>`The topsoil ${PL()} is dry and no rain is expected for two days. Plan irrigation as your crop needs.`]},
+ dis:{gu:['પાકમાં રોગનું જોખમ',()=>'ધુમ્મસ કે વધુ ભેજને કારણે પાન લાંબો સમય ભીનાં રહેશે, એટલે જીરુંમાં ચરમી અને ઘઉંમાં ગેરુ જેવો રોગ આવી શકે. ખેતર તપાસો, અને દવા છાંટતા પહેલાં ગ્રામસેવક કે કૃષિ વિજ્ઞાન કેન્દ્રની સલાહ લો.'],en:['Crop disease risk',()=>'Fog or high humidity will keep leaves wet for hours, so blight in cumin and rust in wheat can spread. Check your fields, and ask your gram sevak or Krishi Vigyan Kendra before spraying.']},
+ frost:{gu:['હિમનું જોખમ',v=>`${PL()} તાપમાન ${v} ડિગ્રી સુધી જઈ શકે, એટલે પાક પર હિમ જામી શકે. સાંજે હળવું પિયત આપો અને ધરુવાડિયું ઢાંકી દો.`],en:['Frost risk',v=>`The temperature ${PL()} may fall to ${v}°, so frost can form on crops. Give light irrigation in the evening and cover nurseries.`]}
 };
+// ---- Plain-language time and place for full-sentence alerts ----------------------------------
+const PL=(k=sel,lg=L)=>lg==='gu'?D[k].gu+'માં':'in '+D[k].en;
+const hrOf=t=>+String(t).slice(11,13),h12=h=>h%12||12;
+const POD=h=>h<4?'મોડી રાત્રે':h<12?'સવારે':h<16?'બપોરે':h<20?'સાંજે':'રાત્રે';
+const enH=h=>`${h12(h)} ${h<12?'AM':'PM'}`;
+const atT=(t,lg=L)=>{const h=hrOf(t);return lg==='gu'?`${POD(h)} ${h12(h)} વાગ્યે`:enH(h)};
+// a = first hour, b = last hour of the spell (the spell ends one hour after b)
+const rngT=(a,b,lg=L)=>{const x=hrOf(a),y=(hrOf(b)+1)%24;if(a===b)return lg==='gu'?`${POD(x)} ${h12(x)} વાગ્યાની આસપાસ`:`around ${enH(x)}`;
+ return lg==='gu'?`${POD(x)} ${h12(x)} વાગ્યાથી ${POD(y)!==POD(x)?POD(y)+' ':''}${h12(y)} વાગ્યા સુધી`:`from ${enH(x)} to ${enH(y)}`};
+
 // Day-level crop advice for the state view (same rules as before).
 //@rules{
 const A={
@@ -442,14 +452,14 @@ const lvl=(k,i)=>Math.max(0,...advs(k,i).map(a=>A[a].l));
 function actions(){const h=H[D[sel].slug];if(!h)return[];const n=Math.min(24,h.time.length),R=[...Array(n).keys()],out=[],c=L;
  const card=(key,sev,...args)=>out.push({sev,title:C[key][c][0],text:C[key][c][1](...args),key});
  const fogH=R.filter(i=>h.visibility[i]!=null&&h.visibility[i]<1000||h.weather_code[i]===45||h.weather_code[i]===48);
- if(fogH.length){const v=min(fogH.map(i=>h.visibility[i]));card('fog',v!=null&&v<200?3:2,hm(h.time[fogH[0]]),hm(h.time[fogH[fogH.length-1]]),v==null?'—':v>=1000?(v/1000).toFixed(1)+' km':Math.round(v/10)*10+' m')}
+ if(fogH.length){const v=min(fogH.map(i=>h.visibility[i]));card('fog',v!=null&&v<200?3:2,h.time[fogH[0]],h.time[fogH[fogH.length-1]],v==null?'—':v>=1000?(v/1000).toFixed(1)+' km':Math.round(v/10)*10+' m')}
  const tmin=min(R.map(i=>h.temperature_2m[i])),tmax=max(R.map(i=>h.temperature_2m[i]));
  if(MODE==='farm'&&tmin!=null&&tmin<=4)card('frost',3,r0(tmin));else if(tmin!=null&&tmin<=10)card('cold',tmin<=6?2:1,r0(tmin));
  if(tmax!=null&&tmax>=40)card('heat',tmax>=45?3:2,r0(tmax));
  const aq=max(R.map(i=>h.us_aqi[i]));if(aq!=null&&aq>100)card('aqi',aqiSev(aq),aq,T[L].aqiC[aqiLv(aq)]);
- const pp=R.map(i=>h.precipitation_probability[i]||0),pm=max(pp);if(pm>=30){const i=pp.indexOf(pm);card('rain',pm>=60?2:1,pm,hm(h.time[i]),r1(sum(R.map(j=>h.precipitation[j])))||0)}
+ const pp=R.map(i=>h.precipitation_probability[i]||0),pm=max(pp);if(pm>=30){const i=pp.indexOf(pm);card('rain',pm>=60?2:1,pm,h.time[i],r1(sum(R.map(j=>h.precipitation[j])))||0)}
  const gu=max(R.map(i=>h.wind_gusts_10m[i]));if(gu!=null&&gu>=40)card('wind',gu>=60?3:2,r0(gu));
- const uvs=R.map(i=>h.uv_index[i]),uvm=max(uvs);if(uvm!=null&&uvm>=6){const hi=R.filter(i=>uvs[i]>=6);card('uv',uvm>=8?2:1,r0(uvm),hm(h.time[hi[0]]),hm(h.time[hi[hi.length-1]]))}
+ const uvs=R.map(i=>h.uv_index[i]),uvm=max(uvs);if(uvm!=null&&uvm>=6){const hi=R.filter(i=>uvs[i]>=6);card('uv',uvm>=8?2:1,r0(uvm),h.time[hi[0]],h.time[hi[hi.length-1]])}
  if(MODE==='farm'){const sm=avg(h.soil_moisture_0_to_1cm,24),p48=sum(h.precipitation);if(sm!=null&&sm<0.12&&p48<1)card('irr',1);
   const fd=fogH.length>0||max(R.map(i=>h.relative_humidity_2m[i]))>=92;if(fd)card('dis',2)}
  if(!out.length)card('calm',0);return out.sort((a,b)=>b.sev-a.sev)}
@@ -505,7 +515,7 @@ function renderFarm(){$('fmTitle').textContent=t('fmT')+' · '+nm(sel);$('fmSub'
   <div class="spray">${sp.map((s,i)=>`<i class="sev${spSev[s]}" title="${esc(hm(h.time[i])+' · '+T[L].sp[s]+' · '+r0(h.wind_speed_10m[i])+' km/h')}"></i>`).join('')}</div>
   <div class="sprayT">${[0,3,6,9,12,15,18,21].map(i=>`<span>${i<n?esc(hm(h.time[i])):''}</span>`).join('')}</div>
   <div class="legend">${T[L].sp.map((s,i)=>`<span><i style="background:${sevCol[spSev[i]]}"></i>${esc(s)}</span>`).join('')}</div>
-  <p class="mut" style="font-size:14px;margin:8px 0 0">${esc(t('st').wind)}: ${r0(h.wind_speed_10m[0])} km/h ${esc(dirTxt(h.wind_direction_10m[0]))} · ${L==='gu'?'ઝાપટાં':'Gusts'} ${r0(h.wind_gusts_10m[0])} km/h · ${L==='gu'?'ઝાકળ બિંદુ':'Dew point'} ${r0(h.dew_point_2m[0])}°</p></div>`;
+  <p class="mut" style="font-size:14px;margin:8px 0 0">${esc(t('st').wind)}: ${r0(h.wind_speed_10m[0])} km/h ${esc(dirTxt(h.wind_direction_10m[0]))} · ${L==='gu'?'પવનના આંચકા':'Gusts'} ${r0(h.wind_gusts_10m[0])} km/h · ${L==='gu'?'ઝાકળ બિંદુ':'Dew point'} ${r0(h.dew_point_2m[0])}°</p></div>`;
  const smKeys=['soil_moisture_0_to_1cm','soil_moisture_3_to_9cm','soil_moisture_9_to_27cm'],stKeys=['soil_temperature_0cm','soil_temperature_6cm','soil_temperature_18cm'];
  const smv=smKeys.map(k=>avg(h[k],24)),stv=stKeys.map(k=>avg(h[k],24));
  const smLv=v=>v==null?1:v<0.12?0:v>0.35?2:1,smSev=[2,0,1];const gl=v=>v==null?1:v<15?0:v>25?2:1,gSev=[1,0,1];
@@ -557,21 +567,30 @@ const IMDL={
 };
 const linkCard=(k,sub)=>`<a class="doc" href="${esc(IMDL[k][0])}" target="_blank" rel="noopener"><b>${esc(IMDL[k][L==='gu'?1:2])}</b>${sub?`<span>${esc(sub)}</span>`:''}</a>`;
 const depCol=v=>v==null?null:v>=5?'#c8402f':v>=3?'#e0703a':v>=1.5?'#f3c26b':v<=-5?'#1f4f9a':v<=-3?'#3b74c4':v<=-1.5?'#9cc0ec':'#eef2ee';
-function renderIMD(){const gu=L==='gu';$('imdTitle').textContent=t('imdT');$('imdSub').textContent=t('imdS');
- if(!IMD){$('imdHead').textContent=t('load');return}
- const o=IMD.observed||{};
+const STG={AHMEDABAD:'અમદાવાદ',AMRELI:'અમરેલી',BARODA:'વડોદરા',VADODARA:'વડોદરા',BHAVNAGAR:'ભાવનગર',BHUJ:'ભુજ',DAMAN:'દમણ',DANG:'ડાંગ',DEESA:'ડીસા',DIU:'દીવ',DWARKA:'દ્વારકા',GANDHINAGAR:'ગાંધીનગર',JUNAGARH:'જૂનાગઢ',JUNAGADH:'જૂનાગઢ',KANDLA:'કંડલા',NALIYA:'નલિયા',OKHA:'ઓખા',PORBANDAR:'પોરબંદર',RAJKOT:'રાજકોટ',SURAT:'સુરત','SURAT KVK':'સુરત (KVK)',SURENDRANAGAR:'સુરેન્દ્રનગર',VALSAD:'વલસાડ',VERAVAL:'વેરાવળ',KESHOD:'કેશોદ',MAHUVA:'મહુવા',IDAR:'ઇડર',JAMNAGAR:'જામનગર',BHARUCH:'ભરૂચ',NAVSARI:'નવસારી',ANAND:'આણંદ'};
+const stN=s=>L==='gu'?(STG[(s.station||'').toUpperCase()]||s.station):s.station;
+// IMD observed: a short summary instead of a full station table.
+function renderIMD(){const gu=L==='gu';$('imdTitle').textContent=t('imdT');$('imdSub').textContent=t('imdS');const box=$('imdSum');
+ if(!IMD){box.innerHTML=`<li>${esc(t('load'))}</li>`;return}
+ const o=IMD.observed||{},src=`<a href="${esc(o.url||IMDL.now[0])}" target="_blank" rel="noopener">mausam.imd.gov.in</a>`;
  $('imdDate').textContent=(o.date?(gu?'અહેવાલ: ':'Report: ')+o.date+' · 08:30 IST · ':'')+t('alChecked')+': '+new Date(IMD.checked_at).toLocaleString(loc(),{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
- if(!o.ok||!(o.stations||[]).length){$('imdHead').textContent=t('imdErr');$('imdTbl').querySelector('thead').innerHTML='';$('imdTbl').querySelector('tbody').innerHTML='';$('imdNote').innerHTML=`<a href="${esc(o.url||IMDL.now[0])}" target="_blank" rel="noopener">mausam.imd.gov.in</a>`;return}
- const st=o.stations,hot=st.filter(s=>s.max!=null).sort((a,b)=>b.max-a.max)[0],cold=st.filter(s=>s.min!=null).sort((a,b)=>a.min-b.min)[0],wet=st.filter(s=>s.rain&&/\d/.test(s.rain)&&parseFloat(s.rain)>0);
- $('imdHead').textContent=gu?`IMD માપ: ગઈકાલે સૌથી ગરમ ${hot?hot.station+' '+hot.max+'°':'—'}; આજે સવારે સૌથી ઠંડું ${cold?cold.station+' '+cold.min+'°':'—'}. ${wet.length?`વરસાદ: ${wet.map(s=>s.station+' '+s.rain).join(', ')}.`:'કોઈ સ્ટેશન પર વરસાદ નથી.'}`
-  :`IMD measured: hottest yesterday ${hot?hot.station+' '+hot.max+'°':'—'}; coldest this morning ${cold?cold.station+' '+cold.min+'°':'—'}. ${wet.length?`Rain: ${wet.map(s=>s.station+' '+s.rain).join(', ')}.`:'No rain at any station.'}`;
- const cols=t('imdCols');$('imdTbl').querySelector('thead').innerHTML='<tr>'+cols.map(c=>`<th>${esc(c)}</th>`).join('')+'</tr>';
- const cell=(v,bg)=>`<td${bg?` style="background:${bg};color:${ink(bg)}"`:''}>${v==null?'—':esc(v)}</td>`;
- $('imdTbl').querySelector('tbody').innerHTML=st.map(s=>{const slug=ST2D[(s.station||'').toUpperCase()],k=slug?D.findIndex(d=>d.slug===slug):-1,mc=k>=0&&S?S.data[k].model_check||{}:{};
-  const dmax=mc.yday_max!=null&&s.max!=null?r1(mc.yday_max-s.max):null,dmin=mc.today_min!=null&&s.min!=null?r1(mc.today_min-s.min):null;
-  const dcol=v=>v==null?null:Math.abs(v)<=1.5?'#cfe8d6':Math.abs(v)<=3?'#f6e3a0':'#f4b38a';
-  return `<tr>${`<td>${esc(s.station)}</td>`}${cell(s.max,s.max!=null?mix('#f6e7b0','#c8402f',(s.max-24)/16):null)}${cell(s.max_dep!=null?(s.max_dep>0?'+':'')+s.max_dep:null,depCol(s.max_dep))}${cell(s.min,s.min!=null?mix('#2b5ea7','#f3d27a',(s.min-6)/16):null)}${cell(s.min_dep!=null?(s.min_dep>0?'+':'')+s.min_dep:null,depCol(s.min_dep))}${cell(s.rh0830,s.rh0830!=null?mix('#f1f7f5','#17675d',(s.rh0830-40)/60):null)}${cell(s.rh1730,s.rh1730!=null?mix('#f1f7f5','#17675d',(s.rh1730-40)/60):null)}${cell(s.rain||'—',null)}${cell(mc.yday_max!=null?r1(mc.yday_max):null,null)}${cell(dmax!=null?(dmax>0?'+':'')+dmax:null,dcol(dmax))}${cell(mc.today_min!=null?r1(mc.today_min):null,null)}${cell(dmin!=null?(dmin>0?'+':'')+dmin:null,dcol(dmin))}</tr>`}).join('');
- $('imdNote').textContent=t('imdNote')}
+ if(!o.ok||!(o.stations||[]).length){box.innerHTML=`<li>${esc(t('imdErr'))}</li>`;$('imdNote').innerHTML=(gu?'સ્ત્રોત: ':'Source: ')+src;return}
+ const st=o.stations,hot=st.filter(s=>s.max!=null).sort((a,b)=>b.max-a.max)[0],cold=st.filter(s=>s.min!=null).sort((a,b)=>a.min-b.min)[0],
+  wet=st.filter(s=>s.rain&&/\d/.test(s.rain)&&parseFloat(s.rain)>0),
+  dep=v=>v==null?'':gu?` (સામાન્ય કરતાં ${Math.abs(v)}° ${v>0?'વધુ':'ઓછું'})`:` (${Math.abs(v)}° ${v>0?'above':'below'} normal)`,
+  warm=st.filter(s=>(s.max_dep??0)>=3||(s.min_dep??0)>=3),cool=st.filter(s=>(s.max_dep??0)<=-3||(s.min_dep??0)<=-3),
+  ls=a=>a.map(stN).join(', ');
+ const L1=gu?`🌡️ ગઈકાલે સૌથી વધુ ગરમી ${stN(hot)}માં: ${hot.max}°${dep(hot.max_dep)}.`:`🌡️ Hottest yesterday: ${stN(hot)}, ${hot.max}°${dep(hot.max_dep)}.`;
+ const L2=gu?`❄️ આજે સવારે સૌથી વધુ ઠંડી ${stN(cold)}માં: ${cold.min}°${dep(cold.min_dep)}.`:`❄️ Coldest this morning: ${stN(cold)}, ${cold.min}°${dep(cold.min_dep)}.`;
+ const L3=wet.length?(gu?`☔ વરસાદ નોંધાયો: ${wet.map(s=>stN(s)+' '+s.rain+' મિમી').join(', ')}.`:`☔ Rain recorded: ${wet.map(s=>stN(s)+' '+s.rain+' mm').join(', ')}.`)
+  :(gu?'☔ છેલ્લા 24 કલાકમાં કોઈ સ્ટેશન પર વરસાદ નોંધાયો નથી.':'☔ No rain at any station in the last 24 hours.');
+ const L4=warm.length||cool.length?(gu?`📊 ${warm.length?`સામાન્ય કરતાં ઘણું ગરમ (3° કે વધુ): ${ls(warm)}.`:''}${warm.length&&cool.length?' ':''}${cool.length?`સામાન્ય કરતાં ઘણું ઠંડું: ${ls(cool)}.`:''}`
+   :`📊 ${warm.length?`Much warmer than normal (3°+): ${ls(warm)}.`:''}${warm.length&&cool.length?' ':''}${cool.length?`Much colder than normal: ${ls(cool)}.`:''}`)
+  :(gu?'📊 બધાં સ્ટેશન પર તાપમાન લગભગ સામાન્ય છે.':'📊 Temperatures are close to normal at all stations.');
+ const mine=st.find(s=>ST2D[(s.station||'').toUpperCase()]===D[sel].slug);
+ const L5=mine?(gu?`📍 ${stN(mine)}: ગઈકાલે મહત્તમ ${mine.max??'—'}°, આજે સવારે લઘુતમ ${mine.min??'—'}°${mine.rh0830!=null?`, સવારે ભેજ ${mine.rh0830}%`:''}.`:`📍 ${stN(mine)}: yesterday's high ${mine.max??'—'}°, this morning's low ${mine.min??'—'}°${mine.rh0830!=null?`, morning humidity ${mine.rh0830}%`:''}.`):'';
+ box.innerHTML=[L1,L2,L3,L4,L5].filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('');
+ $('imdNote').innerHTML=(gu?`IMD ના ${st.length} સ્ટેશનનું સવારે 8:30 નું માપ. સ્ત્રોત: `:`Measured at ${st.length} IMD stations at 08:30. Source: `)+src}
 
 // ---- Forecast confidence: ECMWF standard model vs ECMWF AI model ---------------------------
 function conf(k,i){const c=S&&S.data[k].cmp;if(!c||!c.ai||!c.ai.tmax)return null;const d=(a,b)=>a!=null&&b!=null?Math.abs(a-b):null;
@@ -609,7 +628,7 @@ function why(k,i,key){const gu=L==='gu',f=Math.round,tn=g(k,'temperature_2m_min'
   return fogT+(key==='disease'?(gu?' આવા વાતાવરણમાં પાન લાંબો સમય ભીનાં રહે છે; ત્યારે જીરુંમાં ચરમી અને ઘઉંમાં ગેરુ જેવા ફૂગજન્ય રોગ ફેલાય છે.':' Leaves stay wet for hours in these conditions, which is when fungal diseases such as cumin blight and wheat rust spread.'):'')}
  case'cold':case'frost':return gu?`લઘુતમ તાપમાન ${f(tn)}° સુધી ઘટે છે.${clr}${northWind?` ${dir} દિશાનો પવન ઉત્તર ભારત તરફથી ઠંડી, સૂકી હવા લાવે છે.`:''}${key==='frost'?' 4° કે ઓછા તાપમાને છોડ પર હિમ જામી શકે.':''}`
    :`The minimum falls to ${f(tn)}°.${clr}${northWind?` Winds from the ${dir} bring cool, dry air down from north India.`:''}${key==='frost'?' At 4° or below, frost can form on plants.':''}`;
- case'wind':case'storm':return gu?`પવન ${f(w)} km/h સુધી અને ઝાપટાં ${f(gs)} km/h સુધી, ${dir} દિશામાંથી.${coast?' ખુલ્લા દરિયાકાંઠે પવનને કોઈ અવરોધ નથી.':''} 15 km/h થી વધુ પવનમાં દવાનાં ટીપાં ઊડીને બીજે જાય છે.`
+ case'wind':case'storm':return gu?`પવન ${f(w)} km/h સુધી અને પવનના આંચકા ${f(gs)} km/h સુધી, ${dir} દિશામાંથી.${coast?' ખુલ્લા દરિયાકાંઠે પવનને કોઈ અવરોધ નથી.':''} 15 km/h થી વધુ પવનમાં દવાનાં ટીપાં ઊડીને બીજે જાય છે.`
    :`Winds up to ${f(w)} km/h with gusts of ${f(gs)} km/h, from the ${dir}.${coast?' The open coast leaves nothing to slow the wind.':''} Above about 15 km/h, spray droplets drift away from the crop.`;
  case'rain':case'shower':return gu?`મોડેલ ${f(p)}% શક્યતા અને આશરે ${r1(mm)} મિમી વરસાદ બતાવે છે; ભેજ ${f(rh)}% સુધી.${sea} આ વરસાદ પાછળની મોટી હવામાન પ્રણાલી (જેમ કે પશ્ચિમી વિક્ષેપ કે હળવું દબાણ) IMD ના બુલેટિનમાં જુઓ.`
    :`Forecast models give a ${f(p)}% chance, about ${r1(mm)} mm; humidity up to ${f(rh)}%.${sea} The larger weather system behind it (for example a western disturbance or a low-pressure area) is described in IMD's bulletin.`;
@@ -618,7 +637,7 @@ function why(k,i,key){const gu=L==='gu',f=Math.round,tn=g(k,'temperature_2m_min'
  case'good':return gu?`પવન હળવો (${f(w)} km/h), વરસાદની શક્યતા ${f(p)}%, ધુમ્મસ નથી: છાંટેલી દવા પાક પર જ રહે છે.`:`Light wind (${f(w)} km/h), ${f(p)}% rain chance and no fog: spray stays on the crop.`}
  return''}
 function renderWhy(){const box=$('why');if(!S){box.innerHTML='';return}const al=advs(sel,day),lv=lvl(sel,day);
- box.innerHTML=`<div class="why sev${lv}"><h3>${esc(nm(sel))} · ${esc(T[L].lv[lv])}</h3><p class="mut" style="margin:0 0 10px;font-size:14px">${esc(t('whyT'))} · ${esc(day===0?t('today'):dlab(S.data[0].daily.time[day]))}</p>${sayBar(sel)}<ul>${al.map(a=>`<li class="sev${A[a].l}"><b>${emo(a)}${esc(A[a][L][0])}</b><p>${esc(A[a][L][1])}</p><p class="r"><b>${esc(t('whyW'))}:</b> ${esc(why(sel,day,a))}</p></li>`).join('')}</ul></div>`}
+ box.innerHTML=`<div class="why sev${lv}"><h3>${esc(nm(sel))} · ${esc(T[L].lv[lv])}</h3><p class="mut" style="margin:0 0 10px;font-size:14px">${esc(t('whyT'))} · ${esc(day===0?t('today'):dlab(S.data[0].daily.time[day]))}</p>${sayBar(sel)}<ul>${fullAlerts(sel,day).map(x=>`<li class="sev${x.l}"><b><i class="emo" aria-hidden="true">${x.icon}</i>${esc(x.title)}</b><p style="font-size:16px">${esc(x.text)}</p><p class="r"><b>${esc(t('whyW'))}:</b> ${esc(why(sel,day,x.key))}</p></li>`).join('')||`<li class="sev0"><p style="font-size:16px">${esc(L==='gu'?`${PL(sel)} કોઈ ખાસ ચેતવણી નથી.`:`No particular warnings ${PL(sel)}.`)}</p></li>`}</ul></div>`}
 
 // ---- District colour table ----------------------------------------------------------------
 let sortK='name',sortDir=1;
@@ -666,7 +685,7 @@ function bulletin(){const capL=(ks,n=6)=>ks.length<=n?listN(ks):(L==='gu'?`${ks.
  o.push(gu?`${date}. ${rainK.length?`${capL(rainK)}માં વરસાદની શક્યતા છે; બાકીના ગુજરાતમાં હવામાન સૂકું રહેશે.`:'આખા ગુજરાતમાં હવામાન સૂકું રહેવાની ધારણા છે.'} દિવસનું તાપમાન ${mx(hotL)}° થી ${mx(hot)}° વચ્ચે રહેશે, સૌથી વધુ ${nm(hot)}માં. રાત્રિનું તાપમાન ${mn(cold)}° થી ${mn(coldH)}°; સૌથી ઠંડું ${nm(cold)} (${mn(cold)}°).`
   :`${date}. ${rainK.length?`Rain is possible in ${capL(rainK)}; the rest of Gujarat stays dry.`:'Dry weather is expected across Gujarat.'} Daytime temperatures will range from ${mx(hotL)}° to ${mx(hot)}°, highest in ${nm(hot)}. Nights: ${mn(cold)}° to ${mn(coldH)}°, coldest in ${nm(cold)} (${mn(cold)}°).`);
  o.push(fogK.length?(gu?`ધુમ્મસ: ${capL(fogK)}માં વહેલી સવારે ધુમ્મસ કે ઝાકળની શક્યતા. વાહનચાલકો સાવચેતી રાખે.`:`Fog: mist or fog is possible in the early morning in ${capL(fogK)}. Drivers should take care.`):(gu?'ખાસ ધુમ્મસની શક્યતા નથી.':'No significant fog is expected.'));
- o.push(gu?`પવન: મોટે ભાગે હળવો; સૌથી વધુ ${nm(windK)}માં (${f(g(windK,'wind_speed_10m_max',0))} km/h સુધી, ઝાપટાં ${f(g(windK,'wind_gusts_10m_max',0))} km/h).`:`Wind: mostly light; strongest in ${nm(windK)} (up to ${f(g(windK,'wind_speed_10m_max',0))} km/h, gusts ${f(g(windK,'wind_gusts_10m_max',0))} km/h).`);
+ o.push(gu?`પવન: મોટે ભાગે હળવો; સૌથી વધુ ${nm(windK)}માં (${f(g(windK,'wind_speed_10m_max',0))} km/h સુધી, પવનના આંચકા ${f(g(windK,'wind_gusts_10m_max',0))} km/h).`:`Wind: mostly light; strongest in ${nm(windK)} (up to ${f(g(windK,'wind_speed_10m_max',0))} km/h, gusts ${f(g(windK,'wind_gusts_10m_max',0))} km/h).`);
  o.push(aqK.length?(gu?`હવાની ગુણવત્તા: ${capL(aqK)}માં AQI 100 થી વધુ છે; દમ અને હૃદયના દર્દીઓ, બાળકો અને વૃદ્ધો બહાર લાંબી કસરત ટાળે.`:`Air quality: AQI is above 100 in ${capL(aqK)}; people with asthma or heart disease, children and the elderly should limit long outdoor exercise.`):(gu?'હવાની ગુણવત્તા મોટે ભાગે સંતોષકારક છે.':'Air quality is mostly satisfactory.'));
  const trend=Math.abs(dm)<1.5?(gu?'લગભગ સ્થિર':'about steady'):dm>0?(gu?'થોડું વધશે':'rising'):(gu?'ઘટશે':'falling');
  o.push(gu?`આગામી દિવસો: રાત્રિનું તાપમાન ${trend} (રાજ્યની સરેરાશ લઘુતમ આજે ${f(avgMin(0))}°, ${dayN} સુધીમાં ${f(avgMin(dN))}°). ${rainLater.length?`${capL(rainLater)}માં વરસાદની શક્યતા.`:'વરસાદની કોઈ ખાસ શક્યતા નથી.'}`
@@ -814,11 +833,60 @@ function drawWorld(){const el=$('wwMap');if(!el.dataset.go||!WW)return;if(!(wind
 
 function renderFoot(){const gu=L==='gu';$('footIn').innerHTML=(gu
  ?`<p class="mut" style="margin:0 0 10px;font-size:14px">ડેટા: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0), IMD, NDMA SACHET, GDACS, US NWS, MeteoAlarm. નકશા: Natural Earth; સરહદો ભારતના દૃષ્ટિકોણ પ્રમાણે (સત્તાવાર Survey of India નકશો નથી). આ સત્તાવાર IMD સેવા નથી; પાક સલાહ સામાન્ય માર્ગદર્શન છે, દવા કે ડોઝની ભલામણ નથી.</p>
-<details><summary>નિયમો: ચેતવણી કેવી રીતે નક્કી થાય છે</summary><ul><li>દવાનો છંટકાવ: વરસાદ શક્યતા 40%+, પવન 15 km/h+ કે ઝાપટાં 25 km/h+ = ન છાંટો. પવન 2 થી ઓછો કે 12 થી વધુ, 32°C+, ભેજ 35% થી ઓછો કે રાત = સાવધાની.</li><li>જમીનનો ભેજ (3–9 સેમી): 12% થી ઓછો સૂકી, 35% થી વધુ ભીની (જમીનના પ્રકાર પ્રમાણે ફેર પડે). જમીનનું તાપમાન (6 સેમી) 15–25°C = રવી વાવણી માટે યોગ્ય.</li><li>પિયત: આગામી 7 દિવસનો વરસાદ અને પાકનું બાષ્પીભવન (ET₀) સરખાવીને.</li><li>ધુમ્મસ: દૃશ્યતા 1 કિમીથી ઓછી કે હવામાન કોડ 45/48.</li><li>જિલ્લાનું સ્થાન = જિલ્લા મથક.</li></ul></details>`
+<details><summary>નિયમો: ચેતવણી કેવી રીતે નક્કી થાય છે</summary><ul><li>દવાનો છંટકાવ: વરસાદ શક્યતા 40%+, પવન 15 km/h+ કે પવનના આંચકા 25 km/h+ = ન છાંટો. પવન 2 થી ઓછો કે 12 થી વધુ, 32°C+, ભેજ 35% થી ઓછો કે રાત = સાવધાની.</li><li>જમીનનો ભેજ (3–9 સેમી): 12% થી ઓછો સૂકી, 35% થી વધુ ભીની (જમીનના પ્રકાર પ્રમાણે ફેર પડે). જમીનનું તાપમાન (6 સેમી) 15–25°C = રવી વાવણી માટે યોગ્ય.</li><li>પિયત: આગામી 7 દિવસનો વરસાદ અને પાકનું બાષ્પીભવન (ET₀) સરખાવીને.</li><li>ધુમ્મસ: દૃશ્યતા 1 કિમીથી ઓછી કે હવામાન કોડ 45/48.</li><li>જિલ્લાનું સ્થાન = જિલ્લા મથક.</li></ul></details>`
  :`<p class="mut" style="margin:0 0 10px;font-size:14px">Data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0), IMD, NDMA SACHET, GDACS, US NWS, MeteoAlarm. Maps: Natural Earth; borders shown from India's point of view (not an official Survey of India map). This is not an official IMD service; crop advice is general guidance, not a pesticide or dose recommendation.</p>
 <details><summary>Rules: how the alerts are decided</summary><ul><li>Pesticide spraying: rain chance 40%+, wind 15 km/h+ or gusts 25 km/h+ = do not spray. Wind under 2 or over 12, 32°C+, humidity under 35% or night = caution.</li><li>Soil moisture (3–9 cm): under 12% dry, over 35% wet (varies with soil type). Soil temperature (6 cm) 15–25°C = good for rabi sowing.</li><li>Irrigation: next 7 days' rain compared with crop evaporation (ET₀).</li><li>Fog: visibility under 1 km or weather code 45/48.</li><li>Each district = its headquarters town.</li></ul></details>`)}
 
 function renderAll(){renderHeader();renderActions();renderIMD();renderHours();renderWeek();renderFarm();renderState();renderTable();renderBulletin();renderAlerts();renderCyclones();renderWorld();renderFoot()}
+
+
+// ---- Full-sentence alerts for one district and day (map box, voice, WhatsApp) ---------------
+// Times come from the hourly forecast when it is loaded for that district (next 48 hours).
+function fullAlerts(k,i,lg=L){const gu=lg==='gu',P=PL(k,lg),f=Math.round,dt=S.data[0].daily.time,
+ W=gu?(i===0?'આજે':i===1?'આવતીકાલે':dlab(dt[i])+'ના રોજ'):(i===0?'Today':i===1?'Tomorrow':'On '+dlab(dt[i])),
+ tn=g(k,'temperature_2m_min',i),tx=g(k,'temperature_2m_max',i),w=g(k,'wind_speed_10m_max',i),gs=g(k,'wind_gusts_10m_max',i),
+ rp=g(k,'precipitation_probability_max',i)||0,mm=g(k,'precipitation_sum',i)||0,rh=g(k,'relative_humidity_2m_max',i),et=g(k,'et0_fao_evapotranspiration',i);
+ const h=H[D[k].slug],idx=h?h.time.map((t,j)=>t.startsWith(dt[i])?j:-1).filter(j=>j>=0):[];
+ const spell=c=>{const ok=idx.filter(j=>c(j));if(!ok.length)return null;let b=[ok[0],ok[0]],cur=[ok[0],ok[0]];
+  for(const j of ok.slice(1)){if(j===cur[1]+1)cur[1]=j;else{if(cur[1]-cur[0]>b[1]-b[0])b=cur;cur=[j,j]}}if(cur[1]-cur[0]>b[1]-b[0])b=cur;return rngT(h.time[b[0]],h.time[b[1]],lg)};
+ const fogR=h&&spell(j=>h.visibility[j]!=null&&h.visibility[j]<1000||h.weather_code[j]===45||h.weather_code[j]===48),
+  dewR=h&&spell(j=>h.relative_humidity_2m[j]>=95&&h.temperature_2m[j]-h.dew_point_2m[j]<=1.5),
+  sprR=h&&spell(j=>sprayAt(h,j)===0);
+ const isFog=fogR||(!idx.length&&fogL(k,i)===2),isDew=!isFog&&(dewR||fogL(k,i)>=1);
+ const rain7=dt.slice(i).reduce((a,_,j)=>a+(g(k,'precipitation_sum',i+j)||0),0);
+ const T1={
+  fog:gu?`${W} ${P} ધુમ્મસ આવવાની શક્યતા છે.${fogR?` ${fogR} ધુમ્મસ રહી શકે, અને રસ્તા પર દૂરનું જોવું મુશ્કેલ બનશે.`:' રસ્તા પર દૂરનું જોવું મુશ્કેલ બની શકે.'} વાહન ધીમે ચલાવો અને લાઇટ ચાલુ રાખો.`
+   :`${W} fog is likely ${P}.${fogR?` It may last ${fogR}, making it hard to see far on the roads.`:' It may be hard to see far on the roads.'} Drive slowly with your lights on.`,
+  dew:gu?`${W} ${dewR||'વહેલી સવારે'} ${P} ઝાકળ પડવાની શક્યતા છે.`:`${W} dew is likely ${P} ${dewR||'early in the morning'}.`,
+  hum:gu?`${W} ${P} હવામાં ભેજ વધારે રહેશે.`:`${W} the air ${P} will be very humid.`};
+ const wetT=isFog?T1.fog:isDew?T1.dew:T1.hum,wetN=isFog?(gu?'ધુમ્મસ':'Fog'):isDew?(gu?'ઝાકળ':'Dew'):(gu?'ભેજ':'Humidity');
+ const M={
+  disease:[isFog?'🌫️':'💧',gu?`${wetN} અને ભેજ: પાકમાં રોગનું જોખમ`:`${wetN} and damp: crop disease risk`,
+   wetT+(gu?` ભેજ ${f(rh)} ટકા સુધી રહેવાથી પાન લાંબો સમય ભીનાં રહેશે, એટલે જીરુંમાં ચરમી અને ઘઉંમાં ગેરુ જેવો રોગ આવી શકે. ખેતરમાં પાન તપાસો, અને દવા છાંટતા પહેલાં ગ્રામસેવક કે કૃષિ વિજ્ઞાન કેન્દ્રની સલાહ લો.`
+    :` With humidity up to ${f(rh)}%, leaves will stay wet for hours, so blight in cumin and rust in wheat can spread. Check the leaves, and ask your gram sevak or Krishi Vigyan Kendra before spraying.`)],
+  damp:[isFog?'🌫️':'💧',gu?`${wetN}: ભેજવાળું હવામાન`:`${wetN}: damp weather`,wetT+(gu?` ભેજ ${f(rh)} ટકા સુધી રહેશે. પાકમાં રોગનાં શરૂઆતનાં ચિહ્નો પર નજર રાખો.`:` Humidity will reach ${f(rh)}%. Watch crops for early signs of disease.`)],
+  cold:['❄️',gu?'ઠંડી':'Cold',gu?`${W} વહેલી સવારે ${P} ઠંડી રહેશે, અને તાપમાન ${f(tn)} ડિગ્રી સુધી નીચે જઈ શકે. પશુઓને રાત્રે બંધ અને હૂંફાળી જગ્યામાં રાખો, અને બાળકો તથા વૃદ્ધોને ગરમ કપડાં પહેરાવો.`
+   :`${W} it will be cold ${P} early in the morning, down to ${f(tn)}°. Keep livestock in a closed, warm place at night, and keep children and elderly people warmly dressed.`],
+  frost:['🧊',gu?'હિમનું જોખમ':'Frost risk',gu?`${W} વહેલી સવારે ${P} હિમ પડવાનું જોખમ છે. તાપમાન ${f(tn)} ડિગ્રી સુધી જઈ શકે, જેથી પાક પર બરફ જામી શકે. આગલી સાંજે હળવું પિયત આપો અને ધરુવાડિયું ઢાંકી દો.`
+   :`${W} there is a risk of frost ${P} early in the morning. It may fall to ${f(tn)}°, so ice can form on crops. Give light irrigation the evening before and cover nurseries.`],
+  rain:['☔',gu?'વરસાદ':'Rain',(()=>{const r=h&&spell(j=>(h.precipitation_probability[j]||0)>=40);return gu?`${W} ${P} વરસાદ આવવાની શક્યતા ${f(rp)} ટકા છે.${r?` ${r} દરમિયાન`:''} આશરે ${r1(mm)} મિમી વરસાદ પડી શકે. પિયત અને કાપણી મુલતવી રાખો, અને ખળામાં પડેલો પાક ઢાંકી દો.`
+   :`${W} there is a ${f(rp)}% chance of rain ${P}${r?`, mostly ${r}`:''}, about ${r1(mm)} mm. Put off irrigation and harvesting, and cover any produce left in the open.`})()],
+  shower:['🌦️',gu?'હળવો વરસાદ':'Light showers',(()=>{const r=h&&spell(j=>(h.precipitation_probability[j]||0)>=30);return gu?`${W} ${P} હળવા વરસાદની શક્યતા ${f(rp)} ટકા છે.${r?` ${r} દરમિયાન થોડાં ઝાપટાં પડી શકે.`:''} પિયત એક દિવસ રોકી રાખો.`
+   :`${W} there is a ${f(rp)}% chance of light showers ${P}${r?`, mostly ${r}`:''}. Hold irrigation for a day.`})()],
+  wind:['💨',gu?'પવન: દવા ન છાંટો':'Wind: avoid spraying',(()=>{const r=h&&spell(j=>h.wind_speed_10m[j]>=15);return gu?`${W} ${P} પવન વધારે રહેશે.${r?` ${r} દરમિયાન`:''} પવન ${f(w)} કિમી પ્રતિ કલાક સુધી ફૂંકાશે. આ સમયે દવા છાંટશો તો દવા ઊડીને બગડશે${sprR?`, એટલે દવાનો છંટકાવ ${sprR} કરો.`:'.'}`
+   :`${W} it will be windy ${P}, up to ${f(w)} km/h${r?` ${r}`:''}. Spray will drift and be wasted${sprR?`, so spray ${sprR} instead.`:'.'}`})()],
+  storm:['🌬️',gu?'જોરદાર પવન':'Strong wind',gu?`${W} ${P} જોરદાર પવનની શક્યતા છે. પવનના આંચકા ${f(gs)} કિમી પ્રતિ કલાક સુધી પહોંચી શકે. દવા ન છાંટો, અને શેડ તથા છાપરાં બાંધી રાખો.${COAST.has(D[k].slug)?' માછીમારો દરિયામાં જતાં પહેલાં સત્તાવાર ચેતવણી તપાસે.':''}`
+   :`${W} strong wind is likely ${P}, with gusts up to ${f(gs)} km/h. Do not spray, and tie down sheds and roofs.${COAST.has(D[k].slug)?' Fishermen should check official warnings before going to sea.':''}`],
+  heat:['🌡️',gu?'ગરમી':'Heat',(()=>{const r=h&&spell(j=>h.temperature_2m[j]>=38);return gu?`${W} ${P} ભારે ગરમી રહેશે.${r?` ${r} દરમિયાન`:''} તાપમાન ${f(tx)} ડિગ્રી સુધી જશે. આ સમયે ખેતરમાં કામ ટાળો, પૂરતું પાણી પીઓ, અને પશુઓને છાંયડામાં રાખો.`
+   :`${W} it will be very hot ${P}, up to ${f(tx)}°${r?` ${r}`:''}. Avoid field work then, drink plenty of water, and keep livestock in the shade.`})()],
+  dry:['☀️',gu?'સૂકી હવા: પિયત':'Dry air: irrigation',gu?`${W} હવા સૂકી અને તડકો તેજ રહેશે, એટલે પાક જમીનમાંથી આશરે ${r1(et)} મિમી પાણી ગુમાવશે.${rain7<2?' આ અઠવાડિયે વરસાદની શક્યતા નથી.':''} જમીનનો ભેજ જોઈને પિયતનું આયોજન કરો.`
+   :`${W} the air will be dry and the sun strong, so crops will lose about ${r1(et)} mm of water.${rain7<2?' No rain is expected this week.':''} Check soil moisture and plan irrigation.`],
+  good:['✅',gu?'ખેતીકામ માટે સારો દિવસ':'Good day for field work',gu?`${W} ${P} હવામાન સારું રહેશે. પવન હળવો છે અને વરસાદની શક્યતા નથી. દવાનો છંટકાવ અને ખેતીકામ માટે સારો દિવસ છે${sprR?`, ખાસ કરીને ${sprR}`:''}.`
+   :`${W} the weather ${P} will be good: light wind and no rain. A good day for spraying and field work${sprR?`, especially ${sprR}`:''}.`]
+ };
+ const al=advs(k,i).sort((a,b)=>A[b].l-A[a].l);
+ return al.map(a=>({key:a,l:A[a].l,icon:M[a][0],title:M[a][1],text:M[a][2]}))}
+function ensureH(k){const s=D[k].slug;if(H[s])return Promise.resolve();return J('data/d/'+s+'.json').then(j=>{H[s]=j.hourly}).catch(()=>{})}
 
 // ---- Gujarati voice alert: the phone's own text-to-speech (most listeners use Android) ----------
 let playing=-1,sayTok=0,noVoice=false,SND=store.get('gw-snd')!=='0';
@@ -827,25 +895,23 @@ const guVoice=()=>hasTTS&&speechSynthesis.getVoices().find(v=>/^gu/i.test(v.lang
 // After 6 pm the day is mostly over, so speak about tomorrow.
 const sayDay=()=>S&&new Date().getHours()>=18&&S.data[0].daily.time.length>1?1:0;
 const SITE='https://gujarathavaman.in/';
-function sayLines(k){const i=sayDay(),al=advs(k,i).sort((a,b)=>A[b].l-A[a].l).slice(0,3),tn=g(k,'temperature_2m_min',i),tx=g(k,'temperature_2m_max',i),rp=g(k,'precipitation_probability_max',i)||0;
- return al.map(a=>{let t=A[a].gu[0];if((a==='cold'||a==='frost')&&tn!=null)t+=`, ઓછામાં ઓછું ${Math.round(tn)} ડિગ્રી`;if(a==='heat'&&tx!=null)t+=`, ${Math.round(tx)} ડિગ્રી સુધી`;if(a==='rain'||a==='shower')t+=`, લગભગ ${Math.round(rp/10)*10} ટકા શક્યતા`;return [t,A[a].gu[1]]})}
-function sayText(k){const i=sayDay(),lines=sayLines(k),sp=x=>x.replace(/\//g,' અને ');
- return `${D[k].gu} જિલ્લો. ${i?'આવતીકાલે':'આજે'} હવામાન: ${T.gu.lv[lvl(k,i)]}. `+(lines.length?lines.map(x=>sp(x[0])+'. '+sp(x[1])).join(' '):'કોઈ ખાસ ચેતવણી નથી.')+' આ મોડેલનું અનુમાન છે; સત્તાવાર ચેતવણી માટે હવામાન વિભાગની સૂચના જુઓ. વધુ માહિતી: ગુજરાત હવામાન ડોટ ઇન.'}
+function sayText(k){const i=sayDay(),al=fullAlerts(k,i,'gu').slice(0,3);
+ return `${D[k].gu} જિલ્લો. ${i?'આવતીકાલે':'આજે'} હવામાન: ${T.gu.lv[lvl(k,i)]}. `+(al.length?al.map(x=>x.text).join(' '):`${PL(k,'gu')} કોઈ ખાસ ચેતવણી નથી.`)+' આ મોડેલનું અનુમાન છે; સત્તાવાર ચેતવણી માટે હવામાન વિભાગની સૂચના જુઓ. વધુ માહિતી: ગુજરાત હવામાન ડોટ ઇન.'}
 const WA='<svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-2.6-1.6 9.7 9.7 0 0 1-1.8-2.2c-.2-.3 0-.5.1-.7l.5-.6.3-.5a.6.6 0 0 0 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.4z"/></svg>';
 function sayBar(k){if(!S)return'';const gu=L==='gu',on=playing===k,i=sayDay(),when=i?(gu?'આવતીકાલની':"tomorrow's"):(gu?'આજની':"today's");
  const lab=on?(gu?'⏸ રોકો':'⏸ Stop'):(gu?`▶ ${when} ચેતવણી સાંભળો`:`▶ Listen to ${when} alert (Gujarati)`);
  return `<div class="say">${hasTTS?`<button type="button" class="play" data-say="${k}">${esc(lab)}</button>`:''}<button type="button" class="wa" data-share="${k}" aria-label="WhatsApp">${WA}WhatsApp</button>${hasTTS?`<button type="button" class="auto" data-auto aria-pressed="${SND}" title="${esc(gu?'નકશા પર જિલ્લો દબાવતાં ચેતવણી બોલે':'Speak the alert when a district is tapped on the map')}">${SND?'🔊 '+(gu?'ચાલુ':'On'):'🔇 '+(gu?'બંધ':'Off')}</button>`:''}</div>`+
   (noVoice?`<p class="novoice">${esc(gu?'આ ફોનમાં ગુજરાતી અવાજ નથી. ફોનના Settings માં "Text-to-speech" શોધો → Speech Services by Google → Install voice data → ગુજરાતી ડાઉનલોડ કરો.':'This phone has no Gujarati voice. In Settings search "Text-to-speech" → Speech Services by Google → Install voice data → download Gujarati.')}</p>`:'')}
 function stopSay(){sayTok++;if(hasTTS)speechSynthesis.cancel();playing=-1}
-function playD(k){if(playing===k){stopSay();renderWhy();return}stopSay();if(!hasTTS)return;const tok=++sayTok,v=guVoice();
+async function playD(k){if(playing===k){stopSay();renderWhy();return}stopSay();if(!hasTTS)return;const tok=++sayTok;await Promise.race([ensureH(k),new Promise(r=>setTimeout(r,1500))]);if(tok!==sayTok)return;const v=guVoice();
  const fail=()=>{if(tok!==sayTok)return;sayTok++;speechSynthesis.cancel();playing=-1;noVoice=true;renderWhy()};
  if(!v){fail();return}
  noVoice=false;playing=k;renderWhy();let started=false;const u=new SpeechSynthesisUtterance(sayText(k));u.voice=v;u.lang=v.lang;u.rate=.9;
  u.onstart=()=>{started=true};u.onend=()=>{if(tok===sayTok){playing=-1;renderWhy()}};u.onerror=()=>{if(!started)fail()};
  speechSynthesis.speak(u);setTimeout(()=>{if(!started)fail()},3000)}
 // WhatsApp opens directly with a short written alert and the district's own page link.
-function shareD(k){const i=sayDay(),url=SITE+D[k].slug+'/',lines=sayLines(k);
- const tx=`🌦️ ${D[k].gu} હવામાન (${i?'આવતીકાલે':'આજે'}): ${T.gu.lv[lvl(k,i)]}\n`+(lines.length?lines.map(x=>`• ${x[0]}: ${x[1]}`).join('\n'):'• કોઈ ખાસ ચેતવણી નથી.')+`\n\n🔊 ગુજરાતીમાં સાંભળો અને વધુ જુઓ: ${url}`;
+async function shareD(k){await Promise.race([ensureH(k),new Promise(r=>setTimeout(r,1500))]);const i=sayDay(),url=SITE+D[k].slug+'/',al=fullAlerts(k,i,'gu').slice(0,3);
+ const tx=`🌦️ *${D[k].gu} હવામાન (${i?'આવતીકાલે':'આજે'}): ${T.gu.lv[lvl(k,i)]}*\n\n`+(al.length?al.map(x=>`${x.icon} *${x.title}*\n${x.text}`).join('\n\n'):`${PL(k,'gu')} કોઈ ખાસ ચેતવણી નથી.`)+`\n\n🔊 ગુજરાતીમાં સાંભળો અને વધુ જુઓ: ${url}`;
  location.href='https://wa.me/?text='+encodeURIComponent(tx)}
 if(hasTTS){speechSynthesis.getVoices();speechSynthesis.addEventListener?.('voiceschanged',()=>renderWhy())}
 
