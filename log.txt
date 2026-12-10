@@ -1,0 +1,7 @@
+
+ECMWF run 2026-12-09 12:00:00+00:00 https://data.ecmwf.int/forecasts
+ecmwf steps written 41 cloud
+ecmwf 63s
+GFS run 2026-12-10 00:00:00+00:00
+gfs steps written 41 cloud
+gfs 49s

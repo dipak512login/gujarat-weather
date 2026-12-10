@@ -1,0 +1,15 @@
+https://satellite.imd.gov.in/ ERR HTTP Error 401: Unauthorized
+https://satellite.imd.gov.in/ImageArchive/index.html ERR HTTP Error 401: Unauthorized
+https://mausam.imd.gov.in/imd_latest/contents/satellite.php 200 text/html; charset=UTF-8 48476
+  js https://mausam.imd.gov.in/imd_latest/contents/js/main.js ERR HTTP Error 404: Not Found
+  js https://mausam.imd.gov.in/imd_latest/contents/js/select2.min.js ERR HTTP Error 404: Not Found
+  js https://mausam.imd.gov.in/imd_latest/contents/assets/dist/viewer.js 200 81604
+https://satellite.imd.gov.in/archive/ ERR HTTP Error 401: Unauthorized
+IMG https://mausam.imd.gov.in/Satellite/3Dasiasec_ir1.jpg 200 image/jpeg 672307
+IMG https://satellite.imd.gov.in/imgr/3Dasiasec_ir1.jpg ERR HTTP Error 401: Unauthorized
+IMG https://satellite.imd.gov.in/img/3Dasiasec_ir1.jpg ERR HTTP Error 401: Unauthorized
+IMG https://mausam.imd.gov.in/Satellite/3Rasiasec_ir1.jpg ERR HTTP Error 404: Not Found
+IMG https://satellite.imd.gov.in/imgr/globe_ir1.jpg ERR HTTP Error 401: Unauthorized
+IMG https://satellite.imd.gov.in/img/globe_ir1.jpg ERR HTTP Error 401: Unauthorized
+IMG https://mausam.imd.gov.in/Satellite/3Dasiasec_ir1BT.jpg ERR HTTP Error 404: Not Found
+IMG https://satellite.imd.gov.in/imgr/3Dasiasec_ir1_temp.jpg ERR HTTP Error 401: Unauthorized
