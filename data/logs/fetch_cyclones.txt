@@ -1,9 +1,12 @@
-  attempt 1 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=828528: HTTP Error 404: Not Found
-  attempt 2 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=828528: HTTP Error 404: Not Found
-  attempt 1 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=828587: HTTP Error 404: Not Found
-  attempt 2 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=828587: HTTP Error 404: Not Found
-not an image or too big: https://www.gdacs.org/contentdata/resources/TC/1001353/RSMC/28/current_rain_1001353_28.png
-locations failed: HTTP Error 404: Not Found
-not an image or too big: https://www.gdacs.org/contentdata/resources/TC/1001355/JTWC/5/current_rain_1001355_5.png
-locations failed: HTTP Error 404: Not Found
-saved data/cyclones.json (46 KB)
+  attempt 1 failed for https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=TC&fromdate=2026-1: The read operation timed out
+  attempt 1 failed for https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=TC&eventid=1001353&episo: HTTP Error 400: Bad Request
+  attempt 1 failed for https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=TC&eventid=1001353: The read operation timed out
+  attempt 2 failed for https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=TC&eventid=1001353: The read operation timed out
+  attempt 1 failed for https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=TC&eventid=1001355&episo: The read operation timed out
+  attempt 2 failed for https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=TC&eventid=1001355&episo: The read operation timed out
+  attempt 1 failed for https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=TC&eventid=1001355: The read operation timed out
+  attempt 2 failed for https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=TC&eventid=1001355: The read operation timed out
+event data failed: The read operation timed out
+geometry failed: The read operation timed out
+event data failed: The read operation timed out
+saved data/cyclones.json (23 KB)
