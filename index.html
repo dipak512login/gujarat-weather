@@ -156,6 +156,17 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 </div></section>
 
 <style>
+.bul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:6px}
+.bcard{border-radius:16px;padding:18px 20px;background:var(--bg);border:1px solid var(--line);border-top:6px solid var(--c)}
+.bcard h3{margin-bottom:8px}.bcard p{margin:0 0 10px;font-size:16px;line-height:1.6}.bcard ul{margin:0;padding-left:20px}.bcard li{margin-bottom:6px}
+.bbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+</style>
+<section class="band alt" id="bulletin"><div class="wrap">
+ <div class="bbar"><div><h2 id="buTitle"></h2><p class="sub" id="buSub" style="margin-bottom:0"></p></div><button type="button" id="buCopy"></button></div>
+ <div class="bul" id="bul" style="margin-top:14px"></div>
+</div></section>
+
+<style>
 .hours{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(64px,1fr);gap:6px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
 .hr{background:var(--card);border-radius:12px;padding:8px 4px;text-align:center;font-size:14px;scroll-snap-align:start}
 .hr svg{width:30px;height:30px;display:block;margin:4px auto}.hr b{display:block;font-size:17px}.hr .r{color:#2f7fd1;font-weight:600}
@@ -176,7 +187,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .doc{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:inherit;text-decoration:none;background:var(--card);min-height:44px}
 .doc b{display:block}.doc span{font-size:13px;color:var(--mut)}.doc:hover{border-color:var(--band)}
 </style>
-<section class="band alt" id="imd"><div class="wrap"><div class="imdb">
+<section class="band" id="imd"><div class="wrap"><div class="imdb">
  <div class="imdh"><div><span class="offi">IMD</span> <h2 id="imdTitle" style="display:inline"></h2></div><span class="mut" id="imdDate" style="font-size:14px"></span></div>
  <p class="sub" id="imdSub"></p>
  <p id="imdHead" style="font-size:17px;font-weight:600;margin:0"></p>
@@ -185,17 +196,6 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
  <h3 id="imdDocT" style="margin-top:18px"></h3>
  <div class="docs" id="imdDocs"></div>
 </div></div></section>
-
-<style>
-.bul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:6px}
-.bcard{border-radius:16px;padding:18px 20px;background:var(--bg);border:1px solid var(--line);border-top:6px solid var(--c)}
-.bcard h3{margin-bottom:8px}.bcard p{margin:0 0 10px;font-size:16px;line-height:1.6}.bcard ul{margin:0;padding-left:20px}.bcard li{margin-bottom:6px}
-.bbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-</style>
-<section class="band" id="bulletin"><div class="wrap">
- <div class="bbar"><div><h2 id="buTitle"></h2><p class="sub" id="buSub" style="margin-bottom:0"></p></div><button type="button" id="buCopy"></button></div>
- <div class="bul" id="bul" style="margin-top:14px"></div>
-</div></section>
 
 <style>
 .alerts{display:grid;gap:12px;margin-top:14px}
@@ -469,11 +469,11 @@ function drawHours(){const s=$('hrSvg'),h=H[D[sel].slug];if(!h){s.innerHTML='';r
  for(let i=0;i<n;i+=step){o+=`<circle cx="${x(i)}" cy="${y(temps[i])}" r="3.5" fill="#e07a1f"/><text x="${x(i)}" y="${y(temps[i])-9}" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">${Math.round(temps[i])}°</text><text x="${x(i)}" y="${Ht-6}" text-anchor="middle" font-size="12" fill="currentColor" opacity=".7">${esc(i===0?t('now'):hm(h.time[i]))}</text>`}
  for(let i=0;i<n;i++)o+=`<rect x="${x(i)-iw/n/2}" y="${pt}" width="${iw/n}" height="${ih}" fill="transparent"><title>${esc(hm(h.time[i]))} · ${r0(temps[i])}° · ${h.precipitation_probability[i]||0}%</title></rect>`;
  s.innerHTML=o}
-function renderHours(){$('hrTitle').textContent=t('hrT');$('hrSub').textContent=t('hrS');
+function renderHours(){$('hrTitle').textContent=t('hrT')+' · '+nm(sel);$('hrSub').textContent=t('hrS');
  $('hrLeg').innerHTML=`<span><i style="background:#e07a1f"></i>${esc(t('temp'))}</span><span><i style="background:#2f7fd1;opacity:.5"></i>${esc(t('rainp'))}</span>`;
  const h=H[D[sel].slug];drawHours();if(!h){$('hours').innerHTML=`<div class="empty">${esc(t('load'))}</div>`;return}
  $('hours').innerHTML=h.time.slice(0,24).map((tm,i)=>`<div class="hr"><span class="mut">${esc(i===0?t('now'):hm(tm))}</span><svg><use href="#${icon(h.weather_code[i],h.is_day[i])}"/></svg><b class="num">${r0(h.temperature_2m[i])}°</b><span class="r num">${r0(h.precipitation_probability[i]||0)}%</span><br><span class="mut num" style="font-size:12px">${r0(h.wind_speed_10m[i])} km/h</span></div>`).join('')}
-function renderWeek(){$('wkTitle').textContent=t('wkT');$('wkSub').textContent=t('wkS');if(!S)return;
+function renderWeek(){$('wkTitle').textContent=t('wkT')+' · '+nm(sel);$('wkSub').textContent=t('wkS');if(!S)return;
  const d=S.data[sel].daily;$('week').innerHTML=d.time.map((tm,i)=>{const lv=lvl(sel,i);return `<div class="dy sev${lv}"><h3>${esc(i===0?t('today'):dlab(tm,{weekday:'short'}))} <span class="mut" style="font-weight:400;font-size:13px">${esc(dlab(tm,{day:'numeric',month:'short'}))}</span></h3><svg><use href="#${icon(d.weather_code[i],1)}"/></svg><div><span class="tt num">${r0(d.temperature_2m_max[i])}°</span><span class="mut num">${r0(d.temperature_2m_min[i])}°</span></div><div class="mut" style="font-size:13px">${esc(wtxt(d.weather_code[i]))}</div><div><span style="color:#2f7fd1" class="num">${r0(d.precipitation_probability_max[i])}%</span><span class="num">${r1(d.precipitation_sum[i])} mm</span></div><div><span class="mut">UV</span><span class="num">${r0(d.uv_index_max[i])}</span></div>${MODE==='farm'?`<div><span class="mut">ET₀</span><span class="num">${r1(d.et0_fao_evapotranspiration[i])}</span></div>`:''}${(()=>{const c=conf(sel,i);return c==null?'':`<div title="${esc(t('confH'))}"><span class="badge" style="background:${confCol[c]};color:${ink(confCol[c])};font-size:12px">${esc(T[L].conf[c])}</span></div>`})()}</div>`}).join('')}
 
 function renderFarm(){$('fmTitle').textContent=t('fmT')+' · '+nm(sel);$('fmSub').textContent=t('fmS');const b=$('farmBody');
