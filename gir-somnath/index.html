@@ -298,7 +298,7 @@ const T={gu:{
  whyT:'આ ચેતવણી કેમ: આગાહીના આંકડા પરથી',whyW:'કારણ',mapNote:'જિલ્લાની સીમાઓ અંદાજિત છે (જાહેર ડેટા પરથી); સત્તાવાર નકશો નથી. જિલ્લા પર ટૅપ કરો.',
  dtT:'જિલ્લાવાર રંગીન કોષ્ટક',dtS:'પવન, ધુમ્મસ, વરસાદ, તાપમાન અને વધુ: દરેક ખાનાનો રંગ તેનું સ્તર બતાવે છે. મથાળા પર ટૅપ કરી ક્રમ બદલો.',
  dc:{name:'જિલ્લો',ic:'',tmin:'લઘુ °C',tmax:'મહ °C',feel:'અનુભવાતું °C',rainp:'વરસાદ %',rainmm:'વરસાદ mm',wind:'પવન km/h',gust:'આંચકા km/h',dir:'દિશા',rh:'ભેજ %',fog:'ધુમ્મસ',vis:'દૃશ્યતા',uv:'UV',aqi:'AQI',alert:'ખેડૂત ચેતવણી',conf:'ભરોસો'},
- buT:'હવામાન બુલેટિન',buS:'આગાહીના આંકડા પરથી આપોઆપ લખાયેલું. પ્રકાશિત કરતાં પહેલાં તપાસો અને સંપાદિત કરો.',copy:'લખાણ કૉપી કરો',copied:'કૉપી થયું',
+ buT:'હવામાન બુલેટિન',buS:'આગાહીના આંકડા પરથી આપોઆપ લખાયેલું છે.',copy:'લખાણ કૉપી કરો',copied:'કૉપી થયું',
  bu1:'ગુજરાત: આજનું હવામાન',bu2:'શહેરો',bu3:'ખેડૂતો માટે',
  brand:'ગુજરાત હવામાન',live:'લાઇવ',old:'જૂનો ડેટા',load:'લોડ થાય છે…',upd:'અપડેટ',all:'સામાન્ય',farm:'ખેડૂત',other:'English',
  feels:'અનુભવાતું',hl:(h,l)=>`આજે મહત્તમ ${h}° · લઘુતમ ${l}°`,
@@ -339,7 +339,7 @@ const T={gu:{
  whyT:'Why this alert: from the forecast numbers',whyW:'Why',mapNote:'District boundaries are approximate (public data), not an official map. Tap a district.',
  dtT:'District colour table',dtS:'Wind, fog, rain, temperature and more: each cell\'s colour shows its level. Tap a heading to sort.',
  dc:{name:'District',ic:'',tmin:'Min °C',tmax:'Max °C',feel:'Feels °C',rainp:'Rain %',rainmm:'Rain mm',wind:'Wind km/h',gust:'Gusts km/h',dir:'Direction',rh:'RH %',fog:'Fog',vis:'Visibility',uv:'UV',aqi:'AQI',alert:'Farm alert',conf:'Confidence'},
- buT:'Weather bulletin',buS:'Written automatically from the forecast numbers. Check and edit before publishing.',copy:'Copy text',copied:'Copied',
+ buT:'Weather bulletin',buS:'Written automatically from the forecast numbers.',copy:'Copy text',copied:'Copied',
  bu1:'Gujarat: today\'s weather',bu2:'Cities',bu3:'For farmers',
  brand:'Gujarat Weather',live:'Live',old:'Old data',load:'Loading…',upd:'Updated',all:'Everyday',farm:'Farmer',other:'ગુજરાતી',
  feels:'Feels like',hl:(h,l)=>`Today high ${h}° · low ${l}°`,
@@ -782,7 +782,7 @@ function renderCyclones(){$('cyTitle').textContent=t('cyT');$('cySub').textConte
  <h3 style="font-size:16px">${esc(t('cyImpact'))}</h3><p>${esc(impact)}</p>
  <h3 style="font-size:16px">${esc(t('cyFcT'))}</h3><div class="scroll"><table class="ft"><thead><tr>${t('cyCols').map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
  
- ${nio?`<div class="docs">${linkCard('cyc')}<a class="doc" href="https://mausam.imd.gov.in/backend/assets/cyclone_pdf/custom_bulletins/districts.pdf" target="_blank" rel="noopener"><b>${esc(gu?'IMD: જિલ્લા માટે ચક્રવાત બુલેટિન (PDF)':'IMD: cyclone bulletin for districts (PDF)')}</b></a><a class="doc" href="https://mausam.imd.gov.in/backend/assets/cyclone_pdf/custom_bulletins/ports.pdf" target="_blank" rel="noopener"><b>${esc(gu?'IMD: બંદરો માટે બુલેટિન (PDF)':'IMD: bulletin for ports (PDF)')}</b></a><a class="doc" href="https://rsmcnewdelhi.imd.gov.in/report.php?internal_menu=MjY" target="_blank" rel="noopener"><b>${esc(gu?'RSMC ચક્રવાત અહેવાલ':'RSMC cyclone reports')}</b></a></div>`:''}<p class="srcl">${esc(t('cyOff'))}: <a href="${esc(off[1])}" target="_blank" rel="noopener">${esc(off[0])}</a>${/^https:\/\//.test(s.report||'')?` · <a href="${esc(s.report)}" target="_blank" rel="noopener">GDACS report</a>`:''}. ${esc(t('cyNote'))}</p></div>`;
+ <p class="srcl">${esc(t('cyOff'))}: <a href="${esc(off[1])}" target="_blank" rel="noopener">${esc(off[0])}</a>${/^https:\/\//.test(s.report||'')?` · <a href="${esc(s.report)}" target="_blank" rel="noopener">GDACS report</a>`:''}. ${esc(t('cyNote'))}</p></div>`;
  drawMap()}
 
 // Leaflet loads only when a map section comes into view (saves data on slow phones).
