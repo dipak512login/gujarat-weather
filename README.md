@@ -46,4 +46,8 @@ The free tier is non-commercial only. With a commercial plan, add **Settings →
 
 ## Before public use
 
-Have an agriculture expert review the advice rules (listed at the bottom of the page), check them against IMD agromet advisories, and get editorial approval. Credits: Open-Meteo (CC BY 4.0), CAMS, NDMA SACHET, GDACS, OpenStreetMap.
+Have an agriculture expert review the advice rules (listed at the bottom of the page), check them against IMD agromet advisories, and get editorial approval. Credits: Open-Meteo (CC BY 4.0), CAMS, NDMA SACHET, GDACS, Natural Earth.
+
+## Maps and India's boundaries
+
+The cyclone and world-warning maps use **coastlines only** (Natural Earth, public domain, `geo/world-land.json`); no national borders are drawn, and no third-party map tiles are used. GDACS map images are not shown, because they draw borders. This avoids depicting Jammu & Kashmir or Ladakh in a way that differs from the Survey of India map. If borders are ever needed, use a Survey of India–compliant source (e.g. Survey of India / Bhuvan, or a licensed provider such as MapmyIndia) and have it checked by legal.

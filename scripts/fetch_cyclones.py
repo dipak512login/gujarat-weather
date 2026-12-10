@@ -176,8 +176,8 @@ def event_detail(eid):
     out["source_agency"] = p.get("source")
     out["affected"] = [c.get("countryname") or c.get("name") for c in (p.get("affectedcountries") or []) if isinstance(c, dict)]
     imgs = p.get("images") or {}
-    out["images"] = {}
-    for k in ("rainaccumulationmap", "rainmap", "overviewmap"):
+    out["images"] = {}   # GDACS map images are not used: they draw national borders (see README)
+    for k in ():
         u = imgs.get(k)
         if not isinstance(u, str) or "{" in u or not u.startswith("http"):
             continue
