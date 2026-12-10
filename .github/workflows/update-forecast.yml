@@ -30,25 +30,25 @@ jobs:
         continue-on-error: true
         env:
           OPENMETEO_API_KEY: ${{ secrets.OPENMETEO_API_KEY }}
-        run: python3 scripts/fetch_weather.py
+        run: mkdir -p data/logs && python3 scripts/fetch_weather.py > data/logs/fetch_weather.txt 2>&1; rc=$?; tail -c 4000 data/logs/fetch_weather.txt > data/logs/t && mv data/logs/t data/logs/fetch_weather.txt; exit $rc
 
       - name: IMD observations and bulletins (Met Centre Ahmedabad)
         continue-on-error: true
         timeout-minutes: 5
-        run: pip install --quiet pypdf && python3 scripts/fetch_imd.py
+        run: pip install --quiet pypdf && mkdir -p data/logs && python3 scripts/fetch_imd.py > data/logs/fetch_imd.txt 2>&1; rc=$?; tail -c 4000 data/logs/fetch_imd.txt > data/logs/t && mv data/logs/t data/logs/fetch_imd.txt; exit $rc
 
       - name: Official alerts (NDMA SACHET + IMD, CAP)
         continue-on-error: true
-        run: python3 scripts/fetch_alerts.py
+        run: mkdir -p data/logs && python3 scripts/fetch_alerts.py > data/logs/fetch_alerts.txt 2>&1; rc=$?; tail -c 4000 data/logs/fetch_alerts.txt > data/logs/t && mv data/logs/t data/logs/fetch_alerts.txt; exit $rc
 
       - name: World severe weather warnings (NWS, MeteoAlarm, African met services)
         continue-on-error: true
         timeout-minutes: 8
-        run: python3 scripts/fetch_world.py
+        run: mkdir -p data/logs && python3 scripts/fetch_world.py > data/logs/fetch_world.txt 2>&1; rc=$?; tail -c 4000 data/logs/fetch_world.txt > data/logs/t && mv data/logs/t data/logs/fetch_world.txt; exit $rc
 
       - name: Tropical cyclones (GDACS)
         continue-on-error: true
-        run: python3 scripts/fetch_cyclones.py
+        run: mkdir -p data/logs && python3 scripts/fetch_cyclones.py > data/logs/fetch_cyclones.txt 2>&1; rc=$?; tail -c 4000 data/logs/fetch_cyclones.txt > data/logs/t && mv data/logs/t data/logs/fetch_cyclones.txt; exit $rc
 
       - name: Commit if changed
         run: |
@@ -57,8 +57,12 @@ jobs:
           git add data
           if git diff --cached --quiet; then
             echo "No change"
-          else
-            git commit -m "Update data $(date -u +'%Y-%m-%d %H:%M UTC')"
-            git pull --rebase
-            git push
+            exit 0
           fi
+          git commit -m "Update data $(date -u +'%Y-%m-%d %H:%M UTC')"
+          for i in 1 2 3 4; do
+            if git pull --rebase -X theirs origin main && git push; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 7))
+          done
+          exit 1
