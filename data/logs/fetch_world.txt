@@ -1,5 +1,4 @@
-ss.xml,https://cap-sources.s3.amazonaws.: HTTP Error 404: Not Found
-  attempt 1 failed for https://cap-sources.s3.amazonaws.com/eg-ema-en/rss.xml,https://cap-sources.s3.amazonaws.co: HTTP Error 404: Not Found
+s.com/eg-ema-en/rss.xml,https://cap-sources.s3.amazonaws.co: HTTP Error 404: Not Found
   attempt 2 failed for https://cap-sources.s3.amazonaws.com/eg-ema-en/rss.xml,https://cap-sources.s3.amazonaws.co: HTTP Error 404: Not Found
   attempt 1 failed for https://cap-sources.s3.amazonaws.com/ls-lms-en/rss.xml,https://cap-sources.s3.amazonaws.co: HTTP Error 404: Not Found
   attempt 2 failed for https://cap-sources.s3.amazonaws.com/ls-lms-en/rss.xml,https://cap-sources.s3.amazonaws.co: HTTP Error 404: Not Found
@@ -7,10 +6,12 @@ ss.xml,https://cap-sources.s3.amazonaws.: HTTP Error 404: Not Found
   attempt 2 failed for https://cap-sources.s3.amazonaws.com/ly-nmc-en/rss.xml,https://cap-sources.s3.amazonaws.co: HTTP Error 404: Not Found
   attempt 1 failed for https://cap-sources.s3.amazonaws.com/mg-meteo-en/rss.xml,https://cap-sources.s3.amazonaws.: HTTP Error 404: Not Found
   attempt 2 failed for https://cap-sources.s3.amazonaws.com/mg-meteo-en/rss.xml,https://cap-sources.s3.amazonaws.: HTTP Error 404: Not Found
+  attempt 1 failed for https://www.metmalawi.gov.mw/api/cap/rss.xml: <urlopen error [Errno -2] Name or service not known>
   attempt 1 failed for https://www.malimeteo.ml/api/cap/rss.xml: <urlopen error [Errno -3] Temporary failure in name resolution>
   attempt 2 failed for https://www.malimeteo.ml/api/cap/rss.xml: <urlopen error [Errno -3] Temporary failure in name resolution>
   attempt 1 failed for https://cap-sources.s3.amazonaws.com/ng-nimet-en/rss.xml,https://cap-sources.s3.amazonaws.: HTTP Error 404: Not Found
   attempt 2 failed for https://cap-sources.s3.amazonaws.com/ng-nimet-en/rss.xml,https://cap-sources.s3.amazonaws.: HTTP Error 404: Not Found
+  attempt 1 failed for http://www.weathersa.co.za/Documents/Warnings/EC_CAP_SevereThunderstorms_20261210_103537.x: <urlopen error [Errno 111] Connection refused>
   attempt 1 failed for http://www.weathersa.co.za/Documents/Warnings/GP_CAP_SevereThunderstorms_20261210_074733.x: <urlopen error [Errno 111] Connection refused>
   attempt 1 failed for http://www.weathersa.co.za/Documents/Warnings/GP_CAP_SevereThunderstorms_20261210_074733.x: <urlopen error [Errno 111] Connection refused>
   attempt 1 failed for http://www.weathersa.co.za/Documents/Warnings/FS_CAP_SevereThunderstorms_20261209_104830.x: <urlopen error [Errno 111] Connection refused>
@@ -22,7 +23,6 @@ ss.xml,https://cap-sources.s3.amazonaws.: HTTP Error 404: Not Found
   attempt 1 failed for http://www.weathersa.co.za/Documents/Warnings/GP_CAP_SevereThunderstorms_20261209_082601.x: <urlopen error [Errno 111] Connection refused>
   attempt 1 failed for http://www.weathersa.co.za/Documents/Warnings/EC_CAP_SevereThunderstorms_20261208_123518.x: <urlopen error [Errno 111] Connection refused>
   attempt 1 failed for http://www.weathersa.co.za/Documents/Warnings/EC_CAP_SevereThunderstorms_20261208_123518.x: <urlopen error [Errno 111] Connection refused>
-  attempt 1 failed for http://www.weathersa.co.za/Documents/Warnings/KZN_CAP_SevereThunderstorms_20261208_120711.: <urlopen error [Errno 111] Connection refused>
   attempt 1 failed for https://cap-sources.s3.amazonaws.com/tn-meteo-en/rss.xml,https://cap-sources.s3.amazonaws.: HTTP Error 404: Not Found
   attempt 2 failed for https://cap-sources.s3.amazonaws.com/tn-meteo-en/rss.xml,https://cap-sources.s3.amazonaws.: HTTP Error 404: Not Found
-saved data/world_alerts.json (101 KB)
+saved data/world_alerts.json (100 KB)
