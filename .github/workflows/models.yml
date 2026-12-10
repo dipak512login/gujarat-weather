@@ -24,7 +24,7 @@ concurrency:
 jobs:
   models:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,9 +39,13 @@ jobs:
           git fetch --depth=1 origin mapdata && git worktree add /tmp/old origin/mapdata || mkdir -p /tmp/old
           mkdir -p out && cp -r /tmp/old/. out/ 2>/dev/null; rm -rf out/.git
 
-      - name: ECMWF + GFS, 15 days
+      - name: ECMWF, 15 days
         continue-on-error: true
-        run: python3 scripts/fetch_models.py out
+        run: rm -f out/log.txt; timeout 20m python3 scripts/fetch_models.py out ecmwf
+
+      - name: GFS, 15 days
+        continue-on-error: true
+        run: timeout 12m python3 scripts/fetch_models.py out gfs
 
       - name: IMD satellite
         continue-on-error: true

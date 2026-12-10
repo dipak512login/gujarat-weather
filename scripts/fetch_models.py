@@ -75,25 +75,66 @@ def grib_fields(path):
                 eccodes.codes_release(g)
 
 
+ECMWF_BASES = ["https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com", "https://data.ecmwf.int/forecasts"]
+
+
+def http(url, rng=None, timeout=60):
+    h = dict(UA)
+    if rng:
+        h["Range"] = f"bytes={rng[0]}-{rng[1]}"
+    with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=timeout) as r:
+        return r.read()
+
+
 def ecmwf(folder):
-    from ecmwf.opendata import Client
-    client = Client(source="aws")
-    run = client.latest(type="fc", step=360, param="2t")          # newest 00 or 12 UTC run that reaches day 15
-    log("ECMWF run", run)
-    params = ["10u", "10v", "2t", "msl", "tp", "tcc"]
-    path = "/tmp/ecmwf.grib2"
-    try:
-        client.retrieve(date=run, time=run.hour, type="fc", step=STEPS, param=params, target=path)
-    except Exception as exc:                                       # cloud cover not offered: go on without it
-        log("retrying without tcc:", exc)
-        params.remove("tcc")
-        client.retrieve(date=run, time=run.hour, type="fc", step=STEPS, param=params, target=path)
+    """ECMWF open data, read directly: for each step fetch the .index, then only the byte ranges we need."""
+    from concurrent.futures import ThreadPoolExecutor
+    want = {"10u", "10v", "2t", "msl", "tp", "tcc"}
+    now = datetime.now(timezone.utc)
+    run = base = None
+    for back in range(0, 60, 12):                                   # newest 00/12 UTC run with day 15 published
+        c = (now - timedelta(hours=back)).replace(minute=0, second=0, microsecond=0)
+        c = c.replace(hour=0 if c.hour < 12 else 12)
+        for b_ in ECMWF_BASES:
+            u = f"{b_}/{c:%Y%m%d}/{c:%H}z/ifs/0p25/oper/{c:%Y%m%d%H}0000-360h-oper-fc.index"
+            try:
+                http(u, timeout=30)
+                run, base = c, b_
+                break
+            except Exception:
+                continue
+        if run:
+            break
+    if not run:
+        raise RuntimeError("no complete ECMWF run found")
+    log("ECMWF run", run, base)
+
+    def one(step):
+        stem = f"{base}/{run:%Y%m%d}/{run:%H}z/ifs/0p25/oper/{run:%Y%m%d%H}0000-{step}h-oper-fc"
+        for attempt in range(3):
+            try:
+                lines = [json.loads(l) for l in http(stem + ".index").decode().splitlines() if l.strip()]
+                parts = [l for l in lines if l.get("param") in want and l.get("levtype") == "sfc"]
+                path = f"/tmp/ec_{step:03d}.grib2"
+                with open(path, "wb") as fh:
+                    for l in parts:
+                        fh.write(http(stem + ".grib2", (l["_offset"], l["_offset"] + l["_length"] - 1), timeout=90))
+                return step, path
+            except Exception as exc:
+                log(f"ECMWF step {step} attempt {attempt + 1}: {exc}")
+                time.sleep(5 * (attempt + 1))
+        return step, None
+
     data = {}
-    for name, step, start, arr in grib_fields(path):
-        data[(name, step)] = arr
-    os.remove(path)
+    with ThreadPoolExecutor(6) as pool:
+        for step, path in pool.map(one, STEPS):
+            if not path:
+                continue
+            for name, st, start, arr in grib_fields(path):
+                data[(name, step)] = arr
+            os.remove(path)
     names = {"u": "10u", "v": "10v", "t": "2t", "msl": "msl", "tp": "tp", "cloud": "tcc"}
-    return run.replace(tzinfo=timezone.utc), data, names, lambda tp: tp * 1000.0, lambda t: t - 273.15, lambda p: p / 100.0
+    return run, data, names, lambda tp: tp * 1000.0, lambda t: t - 273.15, lambda p: p / 100.0
 
 
 def gfs(folder):
@@ -148,8 +189,7 @@ def nomads(cycle, step, probe=False):
     raise RuntimeError(f"GFS f{step:03d} failed")
 
 
-def build(key, fetch):
-    folder = f"{OUT}/{key}"
+def build_into(key, fetch, folder):
     os.makedirs(folder, exist_ok=True)
     run, data, n, tp_mm, k2c, pa2hpa = fetch(folder)
     zeros = np.zeros((len(LATS), len(LONS)))
@@ -178,23 +218,39 @@ def build(key, fetch):
 
 
 def main():
+    only = sys.argv[2].split(",") if len(sys.argv) > 2 else ["ecmwf", "gfs"]
     os.makedirs(OUT, exist_ok=True)
-    index = {"made": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-             "grid": {"lat0": LAT_N, "lon0": LON_W, "res": RES, "nlat": len(LATS), "nlon": len(LONS)},
-             "scale": SCALE, "models": {},
-             "credit": {"ecmwf": "ECMWF IFS open data, CC BY 4.0", "gfs": "NOAA NCEP GFS, public domain"}}
+    try:
+        index = json.load(open(f"{OUT}/index.json"))                    # keep the other model's last good data
+    except Exception:
+        index = {"models": {}}
+    index.update({"made": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                  "grid": {"lat0": LAT_N, "lon0": LON_W, "res": RES, "nlat": len(LATS), "nlon": len(LONS)},
+                  "scale": SCALE,
+                  "credit": {"ecmwf": "ECMWF IFS open data, CC BY 4.0", "gfs": "NOAA NCEP GFS, public domain"}})
     for key, fn in (("ecmwf", ecmwf), ("gfs", gfs)):
+        if key not in only:
+            continue
         t0 = time.time()
         try:
-            index["models"][key] = build(key, fn)
+            tmp = f"{OUT}/_{key}"
+            import shutil
+            shutil.rmtree(tmp, ignore_errors=True)
+            res = build_into(key, fn, tmp)
+            if res["steps"]:
+                import shutil
+                shutil.rmtree(f"{OUT}/{key}", ignore_errors=True)
+                os.rename(tmp, f"{OUT}/{key}")
+                index["models"][key] = res
         except Exception as exc:
             log(key, "FAILED:", exc)
             log(traceback.format_exc()[-1500:])
         log(key, f"{time.time() - t0:.0f}s")
     with open(f"{OUT}/index.json", "w") as f:
         json.dump(index, f, separators=(",", ":"))
+    old = open(f"{OUT}/log.txt").read() if os.path.exists(f"{OUT}/log.txt") and len(only) == 1 and only[0] == "gfs" else ""
     with open(f"{OUT}/log.txt", "w") as f:
-        f.write("\n".join(LOG)[-20000:])
+        f.write((old + "\n" + "\n".join(LOG))[-20000:])
 
 
 if __name__ == "__main__":
