@@ -76,7 +76,7 @@ def grib_fields(path):
 
 
 def ecmwf(folder):
-    from ecmwf_opendata import Client
+    from ecmwf.opendata import Client
     client = Client(source="aws")
     run = client.latest(type="fc", step=360, param="2t")          # newest 00 or 12 UTC run that reaches day 15
     log("ECMWF run", run)
