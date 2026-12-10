@@ -1,3 +1,4 @@
+  attempt 1 failed for https://air-quality-api.open-meteo.com/v1/air-quality?current=us_aqi,pm2_5,pm10&hourly=us_: HTTP Error 429: Too Many Requests
 saved data/d/vav-tharad.json (6 KB)
 saved data/d/banaskantha.json (6 KB)
 saved data/d/kutch.json (6 KB)
