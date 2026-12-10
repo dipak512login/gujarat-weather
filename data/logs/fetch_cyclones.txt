@@ -1,13 +1,10 @@
-  attempt 1 failed for https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=TC&eventid=1001353&episo: The read operation timed out
+  attempt 1 failed for https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=TC&eventid=1001353&episo: HTTP Error 400: Bad Request
   attempt 2 failed for https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=TC&eventid=1001353&episo: The read operation timed out
-  attempt 1 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=828528: HTTP Error 404: Not Found
-  attempt 2 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=828528: HTTP Error 404: Not Found
-  attempt 1 failed for https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=TC&eventid=1001355&episo: The read operation timed out
-  attempt 2 failed for https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=TC&eventid=1001355&episo: HTTP Error 400: Bad Request
+  attempt 1 failed for https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=TC&eventid=1001353: The read operation timed out
+  attempt 2 failed for https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=TC&eventid=1001353: The read operation timed out
   attempt 1 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=828587: HTTP Error 404: Not Found
   attempt 2 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=828587: HTTP Error 404: Not Found
 geometry failed: The read operation timed out
+event data failed: The read operation timed out
 locations failed: HTTP Error 404: Not Found
-geometry failed: HTTP Error 400: Bad Request
-locations failed: HTTP Error 404: Not Found
-saved data/cyclones.json (10 KB)
+saved data/cyclones.json (16 KB)
