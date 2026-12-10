@@ -127,6 +127,21 @@ button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{
 </div></section>
 
 <style>
+.wmap{position:relative;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#123a5c,#1b5632);aspect-ratio:16/10;min-height:340px;margin-top:12px}
+.wmap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.wload{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;text-align:center;padding:16px}
+.wload button{background:var(--mus);color:#1b1a0e;border:0;font-weight:600;font-size:17px;padding:0 22px}
+@media(max-width:600px){.wmap{aspect-ratio:3/4}}
+</style>
+<section class="band" id="model"><div class="wrap">
+ <h2 id="mmTitle"></h2><p class="sub" id="mmSub"></p>
+ <div class="chips" id="mmLayer"></div>
+ <div class="chips" id="mmArea" style="margin-top:8px"></div>
+ <div class="wmap" id="wmap"><div class="wload"><p id="mmTap" style="margin:0;max-width:40ch"></p><button type="button" id="mmBtn"></button></div></div>
+ <p class="mut" id="mmNote" style="font-size:13px;margin:8px 0 0"></p>
+</div></section>
+
+<style>
 .farm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
 .pnl{border:1px solid var(--line);border-radius:16px;padding:16px 18px}
 .pnl h3{margin-bottom:10px}
@@ -270,6 +285,8 @@ const T={gu:{
  cyWhere:'ક્યાં જઈ રહ્યું છે',cyImpact:'અસર: પવન, વરસાદ, વિસ્તાર',cyFcT:'માર્ગ અને આગાહી',cyCols:['સમય','સ્થાન','પવન km/h','ઝાપટાં','શ્રેણી (અંદાજ)','વરસાદ mm*'],cyNoFc:'આ સિસ્ટમની આગાહીનો માર્ગ ઉપલબ્ધ નથી.',
  cyImgRain:'અત્યાર સુધીનો વરસાદ',cyImgRainF:'માર્ગ અને વરસાદનો નકશો',cyImgCloud:'માર્ગ, તારીખો અને પવનના વિસ્તાર',cyOff:'સત્તાવાર ચેતવણી',cyNote:'* વરસાદ: તે દિવસે તે સ્થળનો Open-Meteo મોડેલ અંદાજ, માત્ર સૂચક. શ્રેણી પવનની ઝડપ પરથી અંદાજિત છે; સત્તાવાર વર્ગીકરણ ચેતવણી કેન્દ્રનું માન્ય ગણવું.',cyFc:'આગાહી',
  wwT:'દુનિયામાં ગંભીર હવામાન ચેતવણીઓ',wwS:'USA, યુરોપ અને આફ્રિકાની સત્તાવાર હવામાન સેવાઓની ચાલુ ચેતવણીઓ (CAP). દર કલાકે અપડેટ.',wwSevere:'ગંભીર + અતિ ગંભીર',wwNone:'આ પસંદગી માટે હાલ કોઈ ચેતવણી નથી.',
+ mmT:'મોડેલ નકશો: પવન, વરસાદ, તાપમાન',mmS:'ECMWF મોડેલનો જીવંત, હલતો નકશો (Windy). સમયરેખા ખસેડી આગામી દિવસો જુઓ.',mmTap:'આ નકશો મોબાઇલ ડેટા વધુ વાપરે છે, એટલે ટૅપ કરશો ત્યારે જ લોડ થશે.',mmBtn:'નકશો બતાવો',mmNote:'નકશો અને ડેટા: windy.com (ECMWF મોડેલ). આ મોડેલની આગાહી છે, સત્તાવાર ચેતવણી માટે IMD જુઓ.',
+ mmLy:{wind:'પવન',rain:'વરસાદ',temp:'તાપમાન',clouds:'વાદળ',rh:'ભેજ',gust:'ઝાપટાં',pressure:'દબાણ',waves:'દરિયાનાં મોજાં'},mmAr:{guj:'ગુજરાત',sea:'અરબી સમુદ્ર',india:'ભારત'},
  imdT:'IMD સત્તાવાર: આજનું અવલોકન',imdS:'હવામાન વિભાગ (IMD), અમદાવાદ કેન્દ્રનો આજનો અહેવાલ: સ્ટેશન પર ખરેખર માપેલું તાપમાન, ભેજ અને વરસાદ. સાથે અમારા મોડેલની આગાહી સાથે સરખામણી.',imdDocT:'IMD ના તાજા બુલેટિન અને ચેતવણી',
  imdCols:['સ્ટેશન','મહત્તમ (ગઈકાલે)','સામાન્યથી ફેર','લઘુતમ (આજે)','સામાન્યથી ફેર','ભેજ 08:30','ભેજ 17:30','વરસાદ','મોડેલ મહત્તમ','ફેર','મોડેલ લઘુતમ','ફેર'],
  imdNote:'લાલ = સામાન્યથી ગરમ, વાદળી = સામાન્યથી ઠંડું. "ફેર" = મોડેલ − IMD માપ (લીલો: 1.5° સુધી, પીળો: 3° સુધી, નારંગી: વધુ). સરખામણી ફક્ત જ્યાં સ્ટેશન જિલ્લા મથકે છે.',imdErr:'IMD નો આજનો અહેવાલ હમણાં વાંચી શકાયો નથી. સીધું જુઓ:',
@@ -312,6 +329,8 @@ const T={gu:{
  cyWhere:'Where it is going',cyImpact:'Impact: wind, rain, areas',cyFcT:'Track and forecast',cyCols:['Time','Position','Wind km/h','Gusts','Category (approx.)','Rain mm*'],cyNoFc:'No forecast track is available for this system.',
  cyImgRain:'Rain so far',cyImgRainF:'Track and rain map',cyImgCloud:'Track, dates and wind areas',cyOff:'Official warnings',cyNote:'* Rain: Open-Meteo model estimate at that spot on that day, indicative only. Category is estimated from wind speed; the warning centre\'s own classification is authoritative.',cyFc:'forecast',
  wwT:'Severe weather warnings around the world',wwS:'Active warnings from official weather services in the USA, Europe and Africa (CAP). Updated hourly.',wwSevere:'Severe + Extreme',wwNone:'No warnings for this selection right now.',
+ mmT:'Model map: wind, rain, temperature',mmS:'A live, animated map of the ECMWF model (Windy). Drag the timeline to see the coming days.',mmTap:'This map uses a lot of mobile data, so it loads only when you tap.',mmBtn:'Show map',mmNote:'Map and data: windy.com (ECMWF model). This is model forecast; see IMD for official warnings.',
+ mmLy:{wind:'Wind',rain:'Rain',temp:'Temperature',clouds:'Clouds',rh:'Humidity',gust:'Gusts',pressure:'Pressure',waves:'Sea waves'},mmAr:{guj:'Gujarat',sea:'Arabian Sea',india:'India'},
  imdT:'IMD official: observed today',imdS:'Today\'s report from the India Meteorological Department, Met Centre Ahmedabad: temperature, humidity and rain actually measured at stations, set beside our model forecast.',imdDocT:'Latest IMD bulletins and warnings',
  imdCols:['Station','Max (yesterday)','vs normal','Min (today)','vs normal','RH 08:30','RH 17:30','Rain','Model max','Diff','Model min','Diff'],
  imdNote:'Red = warmer than normal, blue = colder. "Diff" = model minus IMD measurement (green: within 1.5°, yellow: within 3°, orange: more). Compared only where the station is the district headquarters.',imdErr:'IMD\'s report for today could not be read just now. Check directly:',
@@ -560,6 +579,16 @@ function renderIMD(){const gu=L==='gu';$('imdTitle').textContent=t('imdT');$('im
   return `<tr>${`<td>${esc(s.station)}</td>`}${cell(s.max,s.max!=null?mix('#f6e7b0','#c8402f',(s.max-24)/16):null)}${cell(s.max_dep!=null?(s.max_dep>0?'+':'')+s.max_dep:null,depCol(s.max_dep))}${cell(s.min,s.min!=null?mix('#2b5ea7','#f3d27a',(s.min-6)/16):null)}${cell(s.min_dep!=null?(s.min_dep>0?'+':'')+s.min_dep:null,depCol(s.min_dep))}${cell(s.rh0830,s.rh0830!=null?mix('#f1f7f5','#17675d',(s.rh0830-40)/60):null)}${cell(s.rh1730,s.rh1730!=null?mix('#f1f7f5','#17675d',(s.rh1730-40)/60):null)}${cell(s.rain||'—',null)}${cell(mc.yday_max!=null?r1(mc.yday_max):null,null)}${cell(dmax!=null?(dmax>0?'+':'')+dmax:null,dcol(dmax))}${cell(mc.today_min!=null?r1(mc.today_min):null,null)}${cell(dmin!=null?(dmin>0?'+':'')+dmin:null,dcol(dmin))}</tr>`}).join('');
  $('imdNote').textContent=t('imdNote')}
 
+// ---- Model map: official Windy embed (loaded only on tap, to save mobile data) --------------
+let mmL='wind',mmA='guj',mmOn=false;
+const MML=['wind','rain','temp','clouds','rh','gust','pressure','waves'];
+const MMA={guj:[22.4,71.5,7],sea:[17,68,5],india:[21,79,4]};
+function windyURL(){const [la,lo,z]=MMA[mmA],c=D[sel];return 'https://embed.windy.com/embed2.html?'+new URLSearchParams({lat:la,lon:lo,detailLat:c.lat,detailLon:c.lon,zoom:z,level:'surface',overlay:mmL,product:'ecmwf',menu:'',message:'true',marker:'true',calendar:'now',pressure:mmL==='pressure'?'true':'',type:'map',location:'coordinates',detail:'',metricWind:'km/h',metricTemp:'°C',radarRange:'-1'}).toString()}
+function renderModel(){const gu=L==='gu';$('mmTitle').textContent=t('mmT');$('mmSub').textContent=t('mmS');if($('mmTap')){$('mmTap').textContent=t('mmTap');$('mmBtn').textContent=t('mmBtn')}$('mmNote').textContent=t('mmNote');
+ $('mmLayer').innerHTML=MML.map(k=>`<button class="chip" type="button" data-mml="${k}" aria-pressed="${mmL===k}">${esc(T[L].mmLy[k])}</button>`).join('');
+ $('mmArea').innerHTML=Object.keys(MMA).map(k=>`<button class="chip" type="button" data-mma="${k}" aria-pressed="${mmA===k}">${esc(T[L].mmAr[k])}</button>`).join('');
+ if(mmOn){const f=$('wmap').querySelector('iframe'),u=windyURL();if(!f){$('wmap').innerHTML=`<iframe title="Windy" src="${esc(u)}" loading="lazy" allowfullscreen></iframe>`}else if(f.getAttribute('src')!==u)f.setAttribute('src',u)}}
+
 // ---- Forecast confidence: ECMWF standard model vs ECMWF AI model ---------------------------
 function conf(k,i){const c=S&&S.data[k].cmp;if(!c||!c.ai||!c.ai.tmax)return null;const d=(a,b)=>a!=null&&b!=null?Math.abs(a-b):null;
  const dt=Math.max(d(c.ifs.tmax[i],c.ai.tmax[i])??0,d(c.ifs.tmin[i],c.ai.tmin[i])??0),r1v=c.ifs.rain[i]||0,r2v=c.ai.rain[i]||0,dr=Math.abs(r1v-r2v),wetAgree=(r1v>=1)===(r2v>=1);
@@ -790,7 +819,7 @@ function drawWorld(){const el=$('wwMap');if(!el.dataset.go||!WW)return;if(!(wind
 function renderFoot(){$('footIn').innerHTML=L==='gu'?`<h3>ડેટા ક્યાંથી આવે છે</h3><ul><li>હવામાન, જમીન અને બાષ્પીભવન: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0), દર 3 કલાકે. હવાની ગુણવત્તા: CAMS (Copernicus) via Open-Meteo, US AQI માપમાં.</li><li>સત્તાવાર ચેતવણી: NDMA ની <a href="https://sachet.ndma.gov.in/" target="_blank" rel="noopener">SACHET</a> (CAP), દર કલાકે.</li><li>ચક્રવાત: <a href="https://www.gdacs.org/" target="_blank" rel="noopener">GDACS</a> (EC-JRC/UN), દર કલાકે. ભારત માટે સત્તાવાર ચેતવણી: <a href="https://rsmcnewdelhi.imd.gov.in/" target="_blank" rel="noopener">IMD</a>. માર્ગ પર વરસાદ: Open-Meteo મોડેલ.</li><li>દુનિયાની ચેતવણીઓ: US National Weather Service, MeteoAlarm (યુરોપ), આફ્રિકાની રાષ્ટ્રીય હવામાન સેવાઓ (WMO SWIC યાદી પ્રમાણે).</li><li>જિલ્લાનું સ્થાન = જિલ્લા મથક. નકશો: © OpenStreetMap.</li></ul><h3>નિયમો</h3><ul><li>છંટકાવ: વરસાદ શક્યતા 40%+, પવન 15 km/h+ કે ઝાપટાં 25 km/h+ = ન કરો. પવન 2 થી ઓછો કે 12 થી વધુ, 32°C+, ભેજ 35% થી ઓછો કે રાત = સાવધાની.</li><li>જમીનનો ભેજ (3–9 સેમી): 12% થી ઓછો સૂકી, 35% થી વધુ ભીની (જમીનના પ્રકાર પ્રમાણે ફેર પડે). જમીનનું તાપમાન (6 સેમી) 15–25°C = રવી વાવણી માટે યોગ્ય.</li><li>વૃદ્ધિ ડિગ્રી-દિવસ: (મહત્તમ+લઘુતમ)/2 − 10°C, દરરોજનો સરવાળો.</li><li>ધુમ્મસ: દૃશ્યતા 1 કિમીથી ઓછી કે હવામાન કોડ 45/48.</li></ul><h3>મહત્ત્વની નોંધ</h3><p>આ આંતરિક પ્રોટોટાઇપ છે. પાક સલાહ સામાન્ય માર્ગદર્શન છે, દવા કે ડોઝની ભલામણ નથી; IMD ની કૃષિ-હવામાન સલાહ સાથે મેળવો. મફત Open-Meteo માત્ર બિન-વ્યાવસાયિક ઉપયોગ માટે છે.</p>`
  :`<h3>Where the data comes from</h3><ul><li>Weather, soil and evaporation: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0), every 3 hours. Air quality: CAMS (Copernicus) via Open-Meteo, on the US AQI scale.</li><li>Official alerts: NDMA's <a href="https://sachet.ndma.gov.in/" target="_blank" rel="noopener">SACHET</a> (CAP), hourly.</li><li>Cyclones: <a href="https://www.gdacs.org/" target="_blank" rel="noopener">GDACS</a> (EC-JRC/UN), hourly. Official warnings for India: <a href="https://rsmcnewdelhi.imd.gov.in/" target="_blank" rel="noopener">IMD</a>. Rain along the track: Open-Meteo model.</li><li>World warnings: US National Weather Service, MeteoAlarm (Europe), African national weather services (as listed by WMO SWIC).</li><li>Each district = its headquarters town. Map: © OpenStreetMap.</li></ul><h3>Rules</h3><ul><li>Spraying: rain chance 40%+, wind 15 km/h+ or gusts 25 km/h+ = do not spray. Wind under 2 or over 12, 32°C+, humidity under 35% or night = caution.</li><li>Soil moisture (3–9 cm): under 12% dry, over 35% wet (varies with soil type). Soil temperature (6 cm) 15–25°C = good for rabi sowing.</li><li>Growing degree days: (max+min)/2 − 10°C, summed by day.</li><li>Fog: visibility under 1 km or weather code 45/48.</li></ul><h3>Important</h3><p>This is an internal prototype. Crop advice is general guidance, not a pesticide or dose recommendation; check it against IMD agromet advisories. The free Open-Meteo tier is for non-commercial use only.</p>`}
 
-function renderAll(){renderHeader();renderActions();renderIMD();renderHours();renderWeek();renderFarm();renderState();renderTable();renderBulletin();renderAlerts();renderCyclones();renderWorld();renderFoot()}
+function renderAll(){renderHeader();renderActions();renderIMD();renderHours();renderWeek();renderFarm();renderState();renderTable();renderBulletin();renderModel();renderAlerts();renderCyclones();renderWorld();renderFoot()}
 
 // ---- Data -------------------------------------------------------------------------------
 const J=p=>fetch(p+'?'+Math.floor(Date.now()/6e5),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status));
@@ -809,13 +838,15 @@ new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){$('wwMap').da
 const ro=new ResizeObserver(drawHours);ro.observe($('hrFig'));
 
 function pick(k){sel=k;store.set('gw-d',D[k].slug);loadDistrict();renderAll()}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-mode],[data-day],[data-met],[data-alf],[data-cyb],[data-storm],[data-sort],[data-wwr],[data-wws],.tile,.gmap path,tbody tr');if(!b)return;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mode],[data-day],[data-met],[data-alf],[data-cyb],[data-storm],[data-sort],[data-wwr],[data-wws],[data-mml],[data-mma],.tile,.gmap path,tbody tr');if(!b)return;
  if(b.dataset.mode){MODE=b.dataset.mode;store.set('gw-mode',MODE);renderAll();if(b.closest('#farmer'))$('farmer').scrollIntoView({behavior:'smooth'});return}
  if(b.dataset.day!=null){day=+b.dataset.day;renderState();renderTable();return}
  if(b.dataset.sort){const k=b.dataset.sort;if(sortK===k)sortDir=-sortDir;else{sortK=k;sortDir=k==='name'?1:-1}renderTable();return}
  if(b.dataset.met){met=b.dataset.met;renderState();return}
  if(b.dataset.alf){alF=b.dataset.alf;renderAlerts();return}
  if(b.dataset.cyb){cyB=b.dataset.cyb;renderCyclones();return}
+ if(b.dataset.mml){mmL=b.dataset.mml;renderModel();return}
+ if(b.dataset.mma){mmA=b.dataset.mma;renderModel();return}
  if(b.dataset.wwr){wwR=b.dataset.wwr;renderWorld();return}
  if(b.dataset.wws){wwS=b.dataset.wws;renderWorld();return}
  if(b.dataset.storm){const s=storms().find(x=>String(x.id)===b.dataset.storm);if(s&&map&&s.lat!=null)map.setView([s.lat,s.lon],5);return}
@@ -823,6 +854,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-mode],[dat
 $('dSel').addEventListener('change',e=>pick(+e.target.value));
 document.addEventListener('change',e=>{if(e.target.id==='cySel'){cySel=e.target.value;renderCyclones()}});
 $('buCopy').addEventListener('click',async()=>{const tx=bulletinText();try{await navigator.clipboard.writeText(tx);$('buCopy').textContent=t('copied')}catch(e){const r=document.createRange();r.selectNodeContents($('bul'));const sl=getSelection();sl.removeAllRanges();sl.addRange(r)}setTimeout(()=>{$('buCopy').textContent=t('copy')},2500)});
+$('mmBtn').addEventListener('click',()=>{mmOn=true;renderModel()});
 $('langBtn').addEventListener('click',()=>{L=L==='gu'?'en':'gu';store.set('gw-lang',L);renderAll()});
 }
 </script>

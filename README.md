@@ -18,6 +18,7 @@ An internal prototype for a newsroom weather page: every Gujarat district, in Gu
 - **Observed today:** IMD Met Centre Ahmedabad's 08:30 IST station report (`data/imd.json`, `scripts/fetch_imd.py`), set beside the model forecast.
 - **Bulletins:** latest Gujarat PDFs from Met Centre Ahmedabad with issue dates; files IMD has not updated are marked old.
 - **Alerts:** IMD's own CAP feed alongside NDMA SACHET.
+- **Model map:** official Windy embed (ECMWF), wind/rain/temperature/clouds/humidity/gusts/pressure/waves, loaded only on tap to save mobile data. Windy says embeds are meant for media; check its Terms of Use before public launch.
 - **Farmers:** links to IMD agromet bulletins, KALP, SANKALP and the Meghdoot app.
 
 ## Forecast model
