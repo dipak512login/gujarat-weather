@@ -5,7 +5,6 @@ Writes data/imd.json:
              max/min temperature with departure from normal, humidity, rainfall
   documents  latest official PDFs from Met Centre Ahmedabad (daily bulletin, agromet bulletin,
              extended range) with the issue date read from the PDF when possible
-  aws_test   whether IMD's automatic weather station site can be reached from here
 Nothing is invented: anything that can't be read is reported as not available.
 """
 import io
@@ -18,6 +17,7 @@ from common import UA, get, now_iso, save
 OBS_URL = "https://mausam.imd.gov.in/imd_latest/contents/Todaysweather_mc.php?id=9"
 DOCS = [
     ("daily", "https://mausam.imd.gov.in/ahmedabad/mcdata/daily.pdf"),
+    ("daily_report", "https://mausam.imd.gov.in/ahmedabad/mcdata/daily_report.pdf"),
     ("agromet", "https://mausam.imd.gov.in/ahmedabad/mcdata/agromet.pdf"),
     ("extended", "https://mausam.imd.gov.in/ahmedabad/mcdata/extended.pdf"),
 ]
@@ -70,7 +70,10 @@ def observed():
         stations.append({"station": r[0].title(), "max": num(r[1].split("(")[0]), "max_date": mx_date.group(1) if mx_date else None,
                          "max_dep": num(r[2]), "min": num(r[3]), "min_dep": num(r[4]),
                          "rh0830": num(r[5]), "rh1730": num(r[6]),
-                         "rain": (r[7] if len(r) > 7 else "").strip() or None})
+                         "rain": (r[7] if len(r) > 7 else "").strip() or None, "cells": len(r)})
+        st = stations[-1]
+        if st["max"] is not None and st["min"] is not None and st["min"] >= st["max"]:
+            st["min"] = st["min_dep"] = None   # impossible pair: the row did not parse as expected
     m = re.search(r"(\d{4}-\d{2}-\d{2})", html) or re.search(r"(\d{2}[-/.]\d{2}[-/.]\d{4})", html)
     return {"ok": bool(stations), "url": OBS_URL, "date": m.group(1) if m else None, "stations": stations,
             "header_sample": [r for r in p.rows if r and "station" in " ".join(r).lower()][:2]}
@@ -119,7 +122,6 @@ def main():
             out["documents"][key] = pdf_info(url)
         except Exception as exc:
             out["documents"][key] = {"url": url, "ok": False, "error": type(exc).__name__}
-    out["aws_test"] = aws_test()
     save("data/imd.json", out)
 
 

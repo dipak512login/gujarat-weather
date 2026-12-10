@@ -13,6 +13,17 @@ An internal prototype for a newsroom weather page: every Gujarat district, in Gu
 - **World warnings:** official severe-weather warnings for the USA (NWS), Europe (MeteoAlarm) and Africa (national met services via WMO SWIC), on a map and grouped list.
 - **District colour table** and an auto-written **weather bulletin** (state overview, cities, farmers) with a Copy button.
 
+## Official IMD section
+
+- **Observed today:** IMD Met Centre Ahmedabad's 08:30 IST station report (`data/imd.json`, `scripts/fetch_imd.py`), set beside the model forecast.
+- **Bulletins:** latest Gujarat PDFs from Met Centre Ahmedabad with issue dates; files IMD has not updated are marked old.
+- **Alerts:** IMD's own CAP feed alongside NDMA SACHET.
+- **Farmers:** links to IMD agromet bulletins, KALP, SANKALP and the Meghdoot app.
+
+## Forecast model
+
+Main model: **ECMWF IFS 9 km** via Open-Meteo (gaps such as UV filled by Open-Meteo's best match). Confidence badges compare it with **ECMWF's AI model (AIFS)**: high when temperatures agree within 1.5° and rain within ~2 mm.
+
 ## Data (refreshed by GitHub Actions, `.github/workflows/update-forecast.yml`)
 
 | File | Source | Script | How often |

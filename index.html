@@ -527,7 +527,7 @@ function renderState(){$('stTitle').textContent=t('stT');$('stSub').textContent=
 // ---- IMD official: observed stations, bulletins, links --------------------------------------
 let IMD=null;
 // IMD station -> district HQ whose forecast it can be compared with (only where the station is the HQ town)
-const ST2D={AHMEDABAD:'ahmedabad',RAJKOT:'rajkot',VADODARA:'vadodara',BARODA:'vadodara',SURAT:'surat',BHAVNAGAR:'bhavnagar',AMRELI:'amreli',PORBANDAR:'porbandar',BHUJ:'kutch',GANDHINAGAR:'gandhinagar',VALSAD:'valsad',DANG:'dang',VERAVAL:'gir-somnath',JAMNAGAR:'jamnagar',JUNAGADH:'junagadh',NAVSARI:'navsari',ANAND:'anand',HIMMATNAGAR:'sabarkantha',PALANPUR:'banaskantha',PATAN:'patan',MEHSANA:'mehsana',GODHRA:'panchmahal',DAHOD:'dahod',BHARUCH:'bharuch',SURENDRANAGAR:'surendranagar',MORBI:'morbi',BOTAD:'botad'};
+const ST2D={AHMEDABAD:'ahmedabad',RAJKOT:'rajkot',VADODARA:'vadodara',BARODA:'vadodara',SURAT:'surat',BHAVNAGAR:'bhavnagar',AMRELI:'amreli',PORBANDAR:'porbandar',BHUJ:'kutch',GANDHINAGAR:'gandhinagar',VALSAD:'valsad',DANG:'dang',VERAVAL:'gir-somnath',JAMNAGAR:'jamnagar',JUNAGADH:'junagadh',JUNAGARH:'junagadh',NAVSARI:'navsari',ANAND:'anand',HIMMATNAGAR:'sabarkantha',PALANPUR:'banaskantha',PATAN:'patan',MEHSANA:'mehsana',GODHRA:'panchmahal',DAHOD:'dahod',BHARUCH:'bharuch',SURENDRANAGAR:'surendranagar',MORBI:'morbi',BOTAD:'botad'};
 const IMDL={
  warn:['https://mausam.imd.gov.in/responsive/districtWiseWarningGIS.php','જિલ્લાવાર ચેતવણી (નકશો)','District-wise warnings (map)'],
  now:['https://mausam.imd.gov.in/ahmedabad/','IMD અમદાવાદ કેન્દ્ર','IMD Met Centre Ahmedabad'],
@@ -538,18 +538,18 @@ const IMDL={
  sank:['https://mausamsankalp.imd.gov.in/','SANKALP: 30 વર્ષનો વરસાદ ઇતિહાસ','SANKALP: 30-year rainfall history'],
  meg:['https://play.google.com/store/search?q=Meghdoot%20IMD&c=apps','મેઘદૂત એપ (ખેડૂતો માટે)','Meghdoot app for farmers']
 };
-const DOCN={daily:['દૈનિક હવામાન બુલેટિન (ગુજરાત)','Daily weather bulletin (Gujarat)'],agromet:['કૃષિ-હવામાન સલાહ બુલેટિન (ગુજરાત)','Agromet advisory bulletin (Gujarat)'],extended:['લાંબાગાળાની આગાહી (2 અઠવાડિયા)','Extended range forecast (2 weeks)']};
-function docCard(key){const d=IMD&&IMD.documents&&IMD.documents[key];if(!d)return'';const gu=L==='gu',iss=d.issued||(d.last_modified?new Date(d.last_modified).toLocaleDateString(loc(),{day:'numeric',month:'short',year:'numeric'}):'');
- return `<a class="doc" href="${esc(d.url)}" target="_blank" rel="noopener"><b>${esc(DOCN[key][gu?0:1])} (PDF)</b><span>${d.ok?esc((gu?'જારી: ':'Issued: ')+(iss||'—'))+(d.bulletin_no?' · '+esc((gu?'નં. ':'No. ')+d.bulletin_no):''):esc(gu?'હમણાં ખૂલતું નથી':'Not reachable just now')}</span></a>`}
+const DOCN={daily:['દૈનિક હવામાન બુલેટિન (ગુજરાત)','Daily weather bulletin (Gujarat)'],daily_report:['દૈનિક હવામાન અહેવાલ (ગુજરાત)','Daily weather report (Gujarat)'],agromet:['કૃષિ-હવામાન સલાહ બુલેટિન (ગુજરાત)','Agromet advisory bulletin (Gujarat)'],extended:['લાંબાગાળાની આગાહી (2 અઠવાડિયા)','Extended range forecast (2 weeks)']};
+function docCard(key){const d=IMD&&IMD.documents&&IMD.documents[key];if(!d)return'';const gu=L==='gu',age=d.last_modified?(Date.now()-new Date(d.last_modified))/864e5:0,stale=d.ok&&age>8,iss=d.issued||(d.last_modified?new Date(d.last_modified).toLocaleDateString(loc(),{day:'numeric',month:'short',year:'numeric'}):'');
+ return `<a class="doc" href="${esc(d.url)}" target="_blank" rel="noopener"${stale?' style="opacity:.7"':''}><b>${esc(DOCN[key][gu?0:1])} (PDF)</b><span>${stale?esc(gu?'જૂનું: IMD એ આ ફાઇલ અપડેટ કરી નથી · ':'Old: IMD has not updated this file · '):''}${d.ok?esc((gu?'જારી: ':'Issued: ')+(iss||'—'))+(d.bulletin_no?' · '+esc((gu?'નં. ':'No. ')+d.bulletin_no):''):esc(gu?'હમણાં ખૂલતું નથી':'Not reachable just now')}</span></a>`}
 const linkCard=(k,sub)=>`<a class="doc" href="${esc(IMDL[k][0])}" target="_blank" rel="noopener"><b>${esc(IMDL[k][L==='gu'?1:2])}</b>${sub?`<span>${esc(sub)}</span>`:''}</a>`;
 const depCol=v=>v==null?null:v>=5?'#c8402f':v>=3?'#e0703a':v>=1.5?'#f3c26b':v<=-5?'#1f4f9a':v<=-3?'#3b74c4':v<=-1.5?'#9cc0ec':'#eef2ee';
 function renderIMD(){const gu=L==='gu';$('imdTitle').textContent=t('imdT');$('imdSub').textContent=t('imdS');$('imdDocT').textContent=t('imdDocT');
- const docs=['daily','agromet','extended'].map(docCard).join('')+linkCard('warn')+linkCard('india')+linkCard('now');
+ const docs=['daily_report','daily','agromet','extended'].map(docCard).join('')+linkCard('warn')+linkCard('india')+linkCard('now');
  if(!IMD){$('imdHead').textContent=t('load');$('imdDocs').innerHTML=docs;return}
  $('imdDocs').innerHTML=docs;const o=IMD.observed||{};
  $('imdDate').textContent=(o.date?(gu?'અહેવાલ: ':'Report: ')+o.date+' · 08:30 IST · ':'')+t('alChecked')+': '+new Date(IMD.checked_at).toLocaleString(loc(),{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
  if(!o.ok||!(o.stations||[]).length){$('imdHead').textContent=t('imdErr');$('imdTbl').querySelector('thead').innerHTML='';$('imdTbl').querySelector('tbody').innerHTML='';$('imdNote').innerHTML=`<a href="${esc(o.url||IMDL.now[0])}" target="_blank" rel="noopener">mausam.imd.gov.in</a>`;return}
- const st=o.stations,hot=st.filter(s=>s.max!=null).sort((a,b)=>b.max-a.max)[0],cold=st.filter(s=>s.min!=null).sort((a,b)=>a.min-b.min)[0],wet=st.filter(s=>s.rain&&!/nil|^0(\.0)?$|^-+$/i.test(s.rain));
+ const st=o.stations,hot=st.filter(s=>s.max!=null).sort((a,b)=>b.max-a.max)[0],cold=st.filter(s=>s.min!=null).sort((a,b)=>a.min-b.min)[0],wet=st.filter(s=>s.rain&&/\d/.test(s.rain)&&parseFloat(s.rain)>0);
  $('imdHead').textContent=gu?`IMD માપ: ગઈકાલે સૌથી ગરમ ${hot?hot.station+' '+hot.max+'°':'—'}; આજે સવારે સૌથી ઠંડું ${cold?cold.station+' '+cold.min+'°':'—'}. ${wet.length?`વરસાદ: ${wet.map(s=>s.station+' '+s.rain).join(', ')}.`:'કોઈ સ્ટેશન પર વરસાદ નથી.'}`
   :`IMD measured: hottest yesterday ${hot?hot.station+' '+hot.max+'°':'—'}; coldest this morning ${cold?cold.station+' '+cold.min+'°':'—'}. ${wet.length?`Rain: ${wet.map(s=>s.station+' '+s.rain).join(', ')}.`:'No rain at any station.'}`;
  const cols=t('imdCols');$('imdTbl').querySelector('thead').innerHTML='<tr>'+cols.map(c=>`<th>${esc(c)}</th>`).join('')+'</tr>';
@@ -557,7 +557,7 @@ function renderIMD(){const gu=L==='gu';$('imdTitle').textContent=t('imdT');$('im
  $('imdTbl').querySelector('tbody').innerHTML=st.map(s=>{const slug=ST2D[(s.station||'').toUpperCase()],k=slug?D.findIndex(d=>d.slug===slug):-1,mc=k>=0&&S?S.data[k].model_check||{}:{};
   const dmax=mc.yday_max!=null&&s.max!=null?r1(mc.yday_max-s.max):null,dmin=mc.today_min!=null&&s.min!=null?r1(mc.today_min-s.min):null;
   const dcol=v=>v==null?null:Math.abs(v)<=1.5?'#cfe8d6':Math.abs(v)<=3?'#f6e3a0':'#f4b38a';
-  return `<tr>${`<td>${esc(s.station)}</td>`}${cell(s.max,mix('#f6e7b0','#c8402f',((s.max||24)-24)/16))}${cell(s.max_dep!=null?(s.max_dep>0?'+':'')+s.max_dep:null,depCol(s.max_dep))}${cell(s.min,mix('#2b5ea7','#f3d27a',((s.min||6)-6)/16))}${cell(s.min_dep!=null?(s.min_dep>0?'+':'')+s.min_dep:null,depCol(s.min_dep))}${cell(s.rh0830,mix('#f1f7f5','#17675d',((s.rh0830||40)-40)/60))}${cell(s.rh1730,mix('#f1f7f5','#17675d',((s.rh1730||40)-40)/60))}${cell(s.rain||'—',null)}${cell(mc.yday_max!=null?r1(mc.yday_max):null,null)}${cell(dmax!=null?(dmax>0?'+':'')+dmax:null,dcol(dmax))}${cell(mc.today_min!=null?r1(mc.today_min):null,null)}${cell(dmin!=null?(dmin>0?'+':'')+dmin:null,dcol(dmin))}</tr>`}).join('');
+  return `<tr>${`<td>${esc(s.station)}</td>`}${cell(s.max,s.max!=null?mix('#f6e7b0','#c8402f',(s.max-24)/16):null)}${cell(s.max_dep!=null?(s.max_dep>0?'+':'')+s.max_dep:null,depCol(s.max_dep))}${cell(s.min,s.min!=null?mix('#2b5ea7','#f3d27a',(s.min-6)/16):null)}${cell(s.min_dep!=null?(s.min_dep>0?'+':'')+s.min_dep:null,depCol(s.min_dep))}${cell(s.rh0830,s.rh0830!=null?mix('#f1f7f5','#17675d',(s.rh0830-40)/60):null)}${cell(s.rh1730,s.rh1730!=null?mix('#f1f7f5','#17675d',(s.rh1730-40)/60):null)}${cell(s.rain||'—',null)}${cell(mc.yday_max!=null?r1(mc.yday_max):null,null)}${cell(dmax!=null?(dmax>0?'+':'')+dmax:null,dcol(dmax))}${cell(mc.today_min!=null?r1(mc.today_min):null,null)}${cell(dmin!=null?(dmin>0?'+':'')+dmin:null,dcol(dmin))}</tr>`}).join('');
  $('imdNote').textContent=t('imdNote')}
 
 // ---- Forecast confidence: ECMWF standard model vs ECMWF AI model ---------------------------
