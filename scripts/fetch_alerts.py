@@ -151,29 +151,36 @@ def html_items(text):
     return items
 
 
-def main():
-    out = {"checked_at": now_iso(), "ok": False, "source": "NDMA SACHET (CAP)", "feed": FEED, "alerts": []}
+FEEDS = [  # (source tag, feed URL)
+    ("SACHET", FEED),
+    ("IMD", "https://cap-sources.s3.amazonaws.com/in-imd-en/rss.xml"),  # IMD's own CAP feed
+]
+
+
+def read_feed(tag, url, out, seen, now):
+    """Read one CAP feed; append Gujarat alerts to out["alerts"]. Returns a status dict."""
+    st = {"source": tag, "feed": url, "ok": False}
     try:
-        body = get(FEED, raw=True, timeout=45)
+        body = get(url, raw=True, timeout=45)
     except Exception as exc:
-        out["error"] = f"Feed could not be read: {type(exc).__name__}"
-        save("data/alerts.json", out)
-        return
+        st["error"] = f"Feed could not be read: {type(exc).__name__}"
+        return st
     items = rss_items(body)
     if items is None:
-        snippet = re.sub(r"\s+", " ", body[:200].decode("utf-8", "replace"))
-        out["error"] = "Feed answered but was not RSS"
-        out["debug"] = snippet
-        save("data/alerts.json", out)
-        return
-    now = datetime.now(timezone.utc)
-    seen = set()
+        st["error"] = "Feed answered but was not RSS"
+        st["debug"] = re.sub(r"\s+", " ", body[:200].decode("utf-8", "replace"))
+        return st
     cap_ok = 0
     for item in items[:300]:
         title, desc, link = first(item, "title"), first(item, "description"), first(item, "link")
-        pub = parse_time(first(item, "pubdate"))
+        pub = parse_time(first(item, "pubdate") or first(item, "updated") or first(item, "published"))
         if pub and pub.tzinfo and (now - pub).days > 4:
             continue
+        if not link:
+            for l in item.iter():
+                if local(l.tag) == "link" and l.get("href"):
+                    link = l.get("href")
+                    break
         alert = None
         if link:
             try:
@@ -194,14 +201,27 @@ def main():
         exp = parse_time(alert.get("expires"))
         if exp and exp.tzinfo and exp < now:
             continue
-        key = alert.get("identifier") or link or title
-        if key in seen:
+        key = (alert.get("headline") or "", alert.get("area") or "", alert.get("expires") or "") if tag != "SACHET" else alert.get("identifier") or link
+        if key in seen or (alert.get("identifier") and alert.get("identifier") in seen):
             continue
         seen.add(key)
+        if alert.get("identifier"):
+            seen.add(alert["identifier"])
+        alert["src"] = tag
         out["alerts"].append(alert)
-    out["ok"] = True
-    out["feed_items"] = len(items)
-    out["cap_read"] = cap_ok
+    st.update(ok=True, feed_items=len(items), cap_read=cap_ok)
+    return st
+
+
+def main():
+    out = {"checked_at": now_iso(), "ok": False, "source": "NDMA SACHET + IMD (CAP)", "alerts": [], "feeds": []}
+    now = datetime.now(timezone.utc)
+    seen = set()
+    for tag, url in FEEDS:
+        out["feeds"].append(read_feed(tag, url, out, seen, now))
+    out["ok"] = any(f["ok"] for f in out["feeds"])
+    if not out["ok"]:
+        out["error"] = "; ".join(f"{f['source']}: {f.get('error')}" for f in out["feeds"])
     save("data/alerts.json", out)
 
 

@@ -32,7 +32,12 @@ jobs:
           OPENMETEO_API_KEY: ${{ secrets.OPENMETEO_API_KEY }}
         run: python3 scripts/fetch_weather.py
 
-      - name: Official alerts (NDMA SACHET, CAP)
+      - name: IMD observations and bulletins (Met Centre Ahmedabad)
+        continue-on-error: true
+        timeout-minutes: 5
+        run: pip install --quiet pypdf && python3 scripts/fetch_imd.py
+
+      - name: Official alerts (NDMA SACHET + IMD, CAP)
         continue-on-error: true
         run: python3 scripts/fetch_alerts.py
 

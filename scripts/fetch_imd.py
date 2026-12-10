@@ -1,0 +1,127 @@
+"""Official IMD (India Meteorological Department) information for Gujarat.
+
+Writes data/imd.json:
+  observed   today's 08:30 IST report of IMD stations in Gujarat (Met Centre Ahmedabad):
+             max/min temperature with departure from normal, humidity, rainfall
+  documents  latest official PDFs from Met Centre Ahmedabad (daily bulletin, agromet bulletin,
+             extended range) with the issue date read from the PDF when possible
+  aws_test   whether IMD's automatic weather station site can be reached from here
+Nothing is invented: anything that can't be read is reported as not available.
+"""
+import io
+import re
+import urllib.request
+from html.parser import HTMLParser
+
+from common import UA, get, now_iso, save
+
+OBS_URL = "https://mausam.imd.gov.in/imd_latest/contents/Todaysweather_mc.php?id=9"
+DOCS = [
+    ("daily", "https://mausam.imd.gov.in/ahmedabad/mcdata/daily.pdf"),
+    ("agromet", "https://mausam.imd.gov.in/ahmedabad/mcdata/agromet.pdf"),
+    ("extended", "https://mausam.imd.gov.in/ahmedabad/mcdata/extended.pdf"),
+]
+AWS_URL = "http://aws.imd.gov.in:8091/state/GUJARAT"
+
+
+class Tables(HTMLParser):
+    """Collect every table row as a list of cell texts."""
+
+    def __init__(self):
+        super().__init__()
+        self.rows, self.row, self.cell, self.in_cell = [], None, [], False
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "tr":
+            self.row = []
+        elif tag in ("td", "th") and self.row is not None:
+            self.in_cell, self.cell = True, []
+
+    def handle_endtag(self, tag):
+        if tag in ("td", "th") and self.row is not None and self.in_cell:
+            self.row.append(re.sub(r"\s+", " ", "".join(self.cell)).strip())
+            self.in_cell = False
+        elif tag == "tr" and self.row is not None:
+            if any(self.row):
+                self.rows.append(self.row)
+            self.row = None
+
+    def handle_data(self, data):
+        if self.in_cell:
+            self.cell.append(data)
+
+
+def num(s):
+    m = re.search(r"-?\d+(\.\d+)?", s or "")
+    return float(m.group()) if m else None
+
+
+def observed():
+    html = get(OBS_URL, raw=True, timeout=60).decode("utf-8", "replace")
+    p = Tables()
+    p.feed(html)
+    stations = []
+    for r in p.rows:
+        if len(r) < 7 or not re.fullmatch(r"[A-Z][A-Z .()&-]{2,}", r[0] or ""):
+            continue
+        if r[0] in ("STATION", "STATION NAME"):
+            continue
+        mx_date = re.search(r"\((\d{1,2}/\d{1,2})\)", r[1])
+        stations.append({"station": r[0].title(), "max": num(r[1].split("(")[0]), "max_date": mx_date.group(1) if mx_date else None,
+                         "max_dep": num(r[2]), "min": num(r[3]), "min_dep": num(r[4]),
+                         "rh0830": num(r[5]), "rh1730": num(r[6]),
+                         "rain": (r[7] if len(r) > 7 else "").strip() or None})
+    m = re.search(r"(\d{4}-\d{2}-\d{2})", html) or re.search(r"(\d{2}[-/.]\d{2}[-/.]\d{4})", html)
+    return {"ok": bool(stations), "url": OBS_URL, "date": m.group(1) if m else None, "stations": stations,
+            "header_sample": [r for r in p.rows if r and "station" in " ".join(r).lower()][:2]}
+
+
+def pdf_info(url):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        body, lm = resp.read(), resp.headers.get("Last-Modified")
+    info = {"url": url, "ok": body[:4] == b"%PDF", "last_modified": lm, "bytes": len(body)}
+    try:
+        from pypdf import PdfReader
+        text = PdfReader(io.BytesIO(body)).pages[0].extract_text() or ""
+        t = re.sub(r"[ \t]+", " ", text)
+        m = (re.search(r"[Ii]ssued\s*on[:\s]*(\d{1,2}[-./]\d{1,2}[-./]\d{2,4})", t)
+             or re.search(r"[Dd]ate(?:\s*of\s*issue)?[:\s]*(\d{1,2}[-./]\d{1,2}[-./]\d{2,4})", t)
+             or re.search(r"(\d{1,2}[-./]\d{1,2}[-./]20\d{2})", t))
+        info["issued"] = m.group(1) if m else None
+        b = re.search(r"[Bb]ulletin\s*[Nn]o\.?\s*[:\-]?\s*([\w/.-]+)", t)
+        info["bulletin_no"] = b.group(1) if b else None
+    except Exception as exc:
+        info["text_error"] = type(exc).__name__
+    return info
+
+
+def aws_test():
+    try:
+        req = urllib.request.Request(AWS_URL, headers=UA)
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            body = resp.read(400000)
+            return {"ok": True, "status": resp.status, "type": resp.headers.get("Content-Type"), "bytes": len(body),
+                    "snippet": re.sub(r"\s+", " ", body[:600].decode("utf-8", "replace"))}
+    except Exception as exc:
+        return {"ok": False, "error": f"{type(exc).__name__}: {str(exc)[:120]}"}
+
+
+def main():
+    out = {"checked_at": now_iso(), "source": "India Meteorological Department, Met Centre Ahmedabad"}
+    try:
+        out["observed"] = observed()
+    except Exception as exc:
+        out["observed"] = {"ok": False, "url": OBS_URL, "error": type(exc).__name__}
+    out["documents"] = {}
+    for key, url in DOCS:
+        try:
+            out["documents"][key] = pdf_info(url)
+        except Exception as exc:
+            out["documents"][key] = {"url": url, "ok": False, "error": type(exc).__name__}
+    out["aws_test"] = aws_test()
+    save("data/imd.json", out)
+
+
+if __name__ == "__main__":
+    main()
