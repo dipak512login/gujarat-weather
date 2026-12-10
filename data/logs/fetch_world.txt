@@ -1,5 +1,4 @@
-ml,https://cap-sources.s3.amazonaws.: HTTP Error 404: Not Found
-  attempt 2 failed for https://cap-sources.s3.amazonaws.com/cm-meteo-en/rss.xml,https://cap-sources.s3.amazonaws.: HTTP Error 404: Not Found
+/cm-meteo-en/rss.xml,https://cap-sources.s3.amazonaws.: HTTP Error 404: Not Found
   attempt 1 failed for https://cap-sources.s3.amazonaws.com/eg-ema-en/rss.xml,https://cap-sources.s3.amazonaws.co: HTTP Error 404: Not Found
   attempt 2 failed for https://cap-sources.s3.amazonaws.com/eg-ema-en/rss.xml,https://cap-sources.s3.amazonaws.co: HTTP Error 404: Not Found
   attempt 1 failed for https://cap-sources.s3.amazonaws.com/ls-lms-en/rss.xml,https://cap-sources.s3.amazonaws.co: HTTP Error 404: Not Found
@@ -9,6 +8,7 @@ ml,https://cap-sources.s3.amazonaws.: HTTP Error 404: Not Found
   attempt 1 failed for https://cap-sources.s3.amazonaws.com/mg-meteo-en/rss.xml,https://cap-sources.s3.amazonaws.: HTTP Error 404: Not Found
   attempt 2 failed for https://cap-sources.s3.amazonaws.com/mg-meteo-en/rss.xml,https://cap-sources.s3.amazonaws.: HTTP Error 404: Not Found
   attempt 1 failed for https://www.metmalawi.gov.mw/api/cap/rss.xml: <urlopen error [Errno -2] Name or service not known>
+  attempt 2 failed for https://www.metmalawi.gov.mw/api/cap/rss.xml: <urlopen error [Errno -2] Name or service not known>
   attempt 1 failed for https://cap-sources.s3.amazonaws.com/ng-nimet-en/rss.xml,https://cap-sources.s3.amazonaws.: HTTP Error 404: Not Found
   attempt 2 failed for https://cap-sources.s3.amazonaws.com/ng-nimet-en/rss.xml,https://cap-sources.s3.amazonaws.: HTTP Error 404: Not Found
   attempt 1 failed for http://www.weathersa.co.za/Documents/Warnings/FS_CAP_SevereThunderstorms_20261209_104830.x: <urlopen error [Errno 111] Connection refused>
@@ -25,4 +25,4 @@ ml,https://cap-sources.s3.amazonaws.: HTTP Error 404: Not Found
   attempt 1 failed for http://www.weathersa.co.za/Documents/Warnings/FS_CAP_SevereThunderstorms_20261208_112021.x: <urlopen error [Errno 111] Connection refused>
   attempt 1 failed for https://cap-sources.s3.amazonaws.com/tn-meteo-en/rss.xml,https://cap-sources.s3.amazonaws.: HTTP Error 404: Not Found
   attempt 2 failed for https://cap-sources.s3.amazonaws.com/tn-meteo-en/rss.xml,https://cap-sources.s3.amazonaws.: HTTP Error 404: Not Found
-saved data/world_alerts.json (99 KB)
+saved data/world_alerts.json (100 KB)
