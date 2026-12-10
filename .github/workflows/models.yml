@@ -1,0 +1,59 @@
+name: Model map data
+
+on:
+  schedule:
+    - cron: "40 8 * * *"     # after the 00 UTC ECMWF/GFS runs are complete (14:10 IST)
+    - cron: "40 20 * * *"    # after the 12 UTC runs (02:10 IST)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/models.yml"
+      - "scripts/fetch_models.py"
+      - "scripts/fetch_satellite.py"
+      - "scripts/probe_satellite.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: models
+  cancel-in-progress: true
+
+jobs:
+  models:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Install
+        run: pip install --quiet eccodes ecmwf-opendata numpy pillow
+
+      - name: Keep last good data (if any)
+        continue-on-error: true
+        run: |
+          git fetch --depth=1 origin mapdata && git worktree add /tmp/old origin/mapdata || mkdir -p /tmp/old
+          mkdir -p out && cp -r /tmp/old/. out/ 2>/dev/null; rm -rf out/.git
+
+      - name: ECMWF + GFS, 15 days
+        continue-on-error: true
+        run: python3 scripts/fetch_models.py out
+
+      - name: IMD satellite
+        continue-on-error: true
+        run: |
+          python3 scripts/probe_satellite.py out || true
+          if [ -f scripts/fetch_satellite.py ]; then python3 scripts/fetch_satellite.py out; fi
+
+      - name: Publish to the mapdata branch (one commit, no history)
+        run: |
+          cd out
+          git init -q -b mapdata
+          git config user.name "forecast-bot"
+          git config user.email "forecast-bot@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Model map data $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" mapdata
