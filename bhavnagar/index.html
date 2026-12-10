@@ -615,7 +615,13 @@ function drawGuj(){const box=$('map');if(!GEO||!S){box.innerHTML=`<div class="em
   paths+=`<path d="${d}" fill="${bg}" data-k="${k}" class="${k===sel?'on':''}"><title>${esc(nm(k))}: ${v==null?'—':esc(M.txt(v))}</title></path>`;
   const nd=NUDGE[g.slug]||[0,0],[lx,ly]=P(g.label[0]+nd[0],g.label[1]+nd[1]),tiny=g.area<0.26,fc=ink(bg),st=fc==='#ffffff'?'rgba(0,0,0,.35)':'rgba(255,255,255,.6)';
   const nameSize=small?(tiny?9:10.5):(tiny?11:13),valSize=small?11:14;
-  labels+=small?`<text x="${lx.toFixed(1)}" y="${(ly+3).toFixed(1)}" text-anchor="middle" font-size="${tiny?8.5:10}" font-weight="600" fill="${fc}" stroke="${st}" stroke-width="2.2">${esc(nm(k))}</text>`:`<text x="${lx.toFixed(1)}" y="${(ly-2).toFixed(1)}" text-anchor="middle" font-size="${nameSize}" font-weight="600" fill="${fc}" stroke="${st}" stroke-width="2.5">${esc(nm(k))}</text><text x="${lx.toFixed(1)}" y="${(ly+valSize).toFixed(1)}" text-anchor="middle" font-size="${valSize}" font-weight="700" fill="${fc}" stroke="${st}" stroke-width="2.5">${v==null?'—':esc(M.txt(v))}</text>`});
+  // Numbers views (temperature, rain, wind, UV, AQI): every district shows its number.
+  // On a phone, small districts show only the number; their name is in the box and table.
+  const numV=!['alert','fog'].includes(met),val=v==null?'—':M.txt(v),T_=(y,fs,fw,tx)=>`<text x="${lx.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="${fs}" font-weight="${fw}" fill="${fc}" stroke="${st}" stroke-width="2.4">${esc(tx)}</text>`;
+  labels+=!small?T_(ly-2,nameSize,600,nm(k))+T_(ly+valSize,valSize,700,val)
+   :!numV?T_(ly+3,tiny?8.5:10,600,nm(k))
+   :tiny?T_(ly+4,11,700,val)
+   :T_(ly-1,9.5,600,nm(k))+T_(ly+10,11,700,val)});
  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${paths}${labels}</svg>`;
  $('mapNote').textContent=t('mapNote')}
 
