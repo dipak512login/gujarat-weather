@@ -33,12 +33,6 @@ jobs:
           OPENMETEO_API_KEY: ${{ secrets.OPENMETEO_API_KEY }}
         run: mkdir -p data/logs && python3 scripts/fetch_weather.py > data/logs/fetch_weather.txt 2>&1; rc=$?; tail -c 4000 data/logs/fetch_weather.txt > data/logs/t && mv data/logs/t data/logs/fetch_weather.txt; exit $rc
 
-      - name: Gujarati audio alert per district (only files whose words changed)
-        if: github.event.schedule != '47 * * * *'
-        continue-on-error: true
-        timeout-minutes: 8
-        run: pip install --quiet edge-tts gTTS imageio-ffmpeg && mkdir -p data/logs && { node scripts/audio_text.js && python3 scripts/make_audio.py; } > data/logs/make_audio.txt 2>&1; rc=$?; tail -c 4000 data/logs/make_audio.txt > data/logs/t && mv data/logs/t data/logs/make_audio.txt; exit $rc
-
       - name: IMD observations and bulletins (Met Centre Ahmedabad)
         continue-on-error: true
         timeout-minutes: 5
@@ -59,11 +53,15 @@ jobs:
         timeout-minutes: 6
         run: mkdir -p data/logs && python3 scripts/fetch_cyclones.py > data/logs/fetch_cyclones.txt 2>&1; rc=$?; tail -c 4000 data/logs/fetch_cyclones.txt > data/logs/t && mv data/logs/t data/logs/fetch_cyclones.txt; exit $rc
 
+      - name: District pages and sitemap (change only when index.html changes)
+        continue-on-error: true
+        run: python3 scripts/make_pages.py
+
       - name: Commit if changed
         run: |
           git config user.name "forecast-bot"
           git config user.email "forecast-bot@users.noreply.github.com"
-          git add data
+          git add -A
           if git diff --cached --quiet; then
             echo "No change"
             exit 0

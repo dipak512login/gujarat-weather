@@ -52,11 +52,11 @@ Have an agriculture expert review the advice rules (listed at the bottom of the 
 
 The cyclone and world-warning maps draw their own background from Natural Earth (public domain): land (`geo/world-land.json`), country borders from Natural Earth's **India point of view** edition (`geo/world-borders-ind.json`: all of Jammu & Kashmir and Ladakh, including PoK, Gilgit-Baltistan and Aksai Chin, and Arunachal Pradesh shown in India) and Indian state lines (`geo/india-states.json`, drawn only between two Indian states). No third-party map tiles are used. This is **not** an official Survey of India map; India's rules require political maps of India to match Survey of India's external boundary, so replace these files with Survey of India's Administrative Boundary Database when you get it.
 
-## Gujarati audio alerts
+## Gujarati voice alerts
 
-For people who can't read, every district has a short spoken alert (about 15–20 seconds) in Gujarati.
+For people who can't read, each district has a Listen button that speaks a short alert in Gujarati with the phone's own text-to-speech voice (most listeners use Android, which has a Gujarati voice from Google). Tapping a district on the map also speaks, unless switched off. The WhatsApp button opens WhatsApp directly with a short written alert and a link to that district's page. Links like `/jamnagar/` open that district.
 
-- `scripts/audio_text.js` writes the words. It reuses the page's own rules (the `//@rules{ … //@rules}` blocks in `index.html`), so the audio and the page always agree.
-- `scripts/make_audio.py` turns the words into `data/audio/<district>.mp3`, using Microsoft's neural Gujarati voice (edge-tts) with gTTS as a fallback. A file is remade only when its words change, which keeps the repository small.
-- After 6 pm IST the audio speaks about tomorrow.
-- The page has a Listen button, an on/off switch to speak when the map is tapped, and a WhatsApp button that sends the audio file. Links like `?d=jamnagar` open that district.
+## App and district pages
+
+- **Installable app:** `manifest.webmanifest`, `sw.js` and `icons/` let Android Chrome install the site as an app. The service worker always fetches fresh data first and shows the last saved copy when offline.
+- **District pages:** `scripts/make_pages.py` makes `/<district>/index.html` (for example `/jamnagar/`) with its own title and description, plus `sitemap.xml` and `robots.txt`. It runs in the workflow, so the pages follow any change to `index.html`.
