@@ -37,7 +37,7 @@ jobs:
         if: github.event.schedule != '47 * * * *'
         continue-on-error: true
         timeout-minutes: 8
-        run: pip install --quiet edge-tts gTTS && mkdir -p data/logs && { node scripts/audio_text.js && python3 scripts/make_audio.py; } > data/logs/make_audio.txt 2>&1; rc=$?; tail -c 4000 data/logs/make_audio.txt > data/logs/t && mv data/logs/t data/logs/make_audio.txt; exit $rc
+        run: pip install --quiet edge-tts gTTS imageio-ffmpeg && mkdir -p data/logs && { node scripts/audio_text.js && python3 scripts/make_audio.py; } > data/logs/make_audio.txt 2>&1; rc=$?; tail -c 4000 data/logs/make_audio.txt > data/logs/t && mv data/logs/t data/logs/make_audio.txt; exit $rc
 
       - name: IMD observations and bulletins (Met Centre Ahmedabad)
         continue-on-error: true

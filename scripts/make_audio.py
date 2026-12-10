@@ -32,12 +32,17 @@ ENGINES = {"edge": edge, "gtts": gtts}
 
 
 def shrink(path):
-    """Re-encode to 32 kbit/s mono: about 4 KB per second of speech."""
-    if not shutil.which("ffmpeg"):
-        return
+    """Re-encode to 24 kbit/s mono: about 3 KB per second of speech."""
+    exe = shutil.which("ffmpeg")
+    if not exe:
+        try:
+            import imageio_ffmpeg
+            exe = imageio_ffmpeg.get_ffmpeg_exe()
+        except Exception:  # noqa: BLE001
+            return
     tmp = path + ".tmp.mp3"
-    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", path, "-ac", "1", "-ar", "22050",
-                        "-b:a", "32k", tmp])
+    r = subprocess.run([exe, "-y", "-loglevel", "error", "-i", path, "-ac", "1", "-ar", "22050",
+                        "-b:a", "24k", tmp])
     if r.returncode == 0 and os.path.getsize(tmp) > 1000:
         os.replace(tmp, path)
     elif os.path.exists(tmp):
