@@ -10,6 +10,7 @@ on:
     paths:
       - ".github/workflows/update-forecast.yml"
       - "scripts/**"
+      - "index.html"
 
 permissions:
   contents: write
@@ -31,6 +32,12 @@ jobs:
         env:
           OPENMETEO_API_KEY: ${{ secrets.OPENMETEO_API_KEY }}
         run: mkdir -p data/logs && python3 scripts/fetch_weather.py > data/logs/fetch_weather.txt 2>&1; rc=$?; tail -c 4000 data/logs/fetch_weather.txt > data/logs/t && mv data/logs/t data/logs/fetch_weather.txt; exit $rc
+
+      - name: Gujarati audio alert per district (only files whose words changed)
+        if: github.event.schedule != '47 * * * *'
+        continue-on-error: true
+        timeout-minutes: 8
+        run: pip install --quiet edge-tts gTTS && mkdir -p data/logs && { node scripts/audio_text.js && python3 scripts/make_audio.py; } > data/logs/make_audio.txt 2>&1; rc=$?; tail -c 4000 data/logs/make_audio.txt > data/logs/t && mv data/logs/t data/logs/make_audio.txt; exit $rc
 
       - name: IMD observations and bulletins (Met Centre Ahmedabad)
         continue-on-error: true
