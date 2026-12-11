@@ -89,10 +89,33 @@ def main():
             return ""
         cards = "".join(f'<a class="latest" href="/news/{x["id"]}/"><img src="{html.escape(str(x.get("image", "")))}" alt="" loading="lazy">'
                         f'<span><small>📰 {head}</small><b>{html.escape(x["title"])}</b></span></a>' for x in items)
-        return cards + '<p style="margin:8px 0 0"><a href="/news/">બધા લેખ →</a></p>'
+        return ('<h3 style="margin:0 0 4px">📰 તાજા હવામાન સમાચાર</h3>' + cards +
+                '<p style="margin:8px 0 18px"><a href="/news/">બધા લેખ →</a></p>')
+
+    WD = ["સોમ", "મંગળ", "બુધ", "ગુરુ", "શુક્ર", "શનિ", "રવિ"]
+    MONS = ["જાન્યુ", "ફેબ્રુ", "માર્ચ", "એપ્રિ", "મે", "જૂન", "જુલા", "ઑગ", "સપ્ટે", "ઑક્ટો", "નવે", "ડિસે"]
+    dist_links = ('<h3 style="margin:0">જિલ્લાવાર હવામાન</h3><ul class="dlinks">'
+                  + "".join(f'<li><a href="/{s_}/">{html.escape(g_)}</a></li>' for s_, _, g_, *_ in sorted(dists, key=lambda d: d[2]))
+                  + '</ul><p style="margin:0 0 6px"><a href="/news/">📰 હવામાન લેખ</a> · <a href="/government-schemes/">🏛️ સરકારી યોજનાઓ</a> · '
+                    '<a href="/world/">🌍 દુનિયાની ચેતવણીઓ</a> · <a href="/about/">ℹ️ આ વેબસાઇટ વિશે</a> · <a href="/about/#privacy">ગોપનીયતા</a></p>')
+    src = src.replace("<!--DISTLINKS-->", dist_links, 1)
+
+    def week(slug):
+        """Seven days as plain text for the page HTML (the script redraws them as cards)."""
+        try:
+            dd = json.load(open(os.path.join(ROOT, "api", "v1", slug + ".json"), encoding="utf-8"))["district"]["daily"]
+        except Exception:  # noqa: BLE001
+            return ""
+        out = []
+        for x in dd:
+            d = datetime.fromisoformat(x["date"])
+            out.append(f'<div class="wd"><b>{WD[d.weekday()]} {d.day} {MONS[d.month-1]}</b> '
+                       f'{round(x["min_c"])}° / {round(x["max_c"])}° · વરસાદ {x["rain_chance_pct"] or 0}%'
+                       f'{" · " + html.escape(x["sky_gu"]) if x.get("sky_gu") else ""}</div>')
+        return "".join(out)
 
     # Home page
-    home = hero(src, DEFAULT).replace("<!--JSONLD-->", ld(website), 1).replace("<!--LATEST-->", latest_box(arts[:1], "તાજો લેખ"), 1)
+    home = hero(src, DEFAULT).replace("<!--WEEK-->", week(dists[DEFAULT][0]), 1).replace("<!--JSONLD-->", ld(website), 1).replace("<!--LATEST-->", latest_box(arts[:1], "તાજો લેખ"), 1)
     open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(home)
 
     hq = json.load(open(os.path.join(ROOT, "scripts", "hq.json"), encoding="utf-8"))
@@ -126,11 +149,20 @@ def main():
         p = re.sub(r'<meta property="og:description" content="[^"]*">',
                    f'<meta property="og:description" content="{html.escape(desc)}">', p, count=1)
         p = p.replace("<!--JSONLD-->", ld(page) + "\n" + ld(crumbs), 1)
-        p = hero(p, k)
+        p = hero(p, k).replace("<!--WEEK-->", week(slug), 1)
         mine = [x for x in arts if any(d[0] == slug for d in x.get("districts", []))][:3]
         p = p.replace("<!--LATEST-->", latest_box(mine, f"{gu}ના તાજા લેખ") if mine else latest_box(arts[:1], "તાજો લેખ"), 1)
         os.makedirs(os.path.join(ROOT, slug), exist_ok=True)
         open(os.path.join(ROOT, slug, "index.html"), "w", encoding="utf-8").write(p)
+
+    w = src.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="/">\n<meta name="gh-page" content="world">', 1)
+    w = re.sub(r"<title>.*?</title>", "<title>દુનિયામાં ગંભીર હવામાન ચેતવણીઓ | ગુજરાત હવામાન</title>", w, count=1)
+    w = w.replace('<meta name="robots" content="max-image-preview:large">', '<meta name="robots" content="noindex, follow">', 1)
+    w = w.replace('<link rel="canonical" href="https://gujarathavaman.in/">', f'<link rel="canonical" href="{SITE}world/">', 1)
+    for ph in ("<!--LATEST-->", "<!--WEEK-->", "<!--ACTS-->", "<!--JSONLD-->"):
+        w = w.replace(ph, "")
+    os.makedirs(os.path.join(ROOT, "world"), exist_ok=True)
+    open(os.path.join(ROOT, "world", "index.html"), "w", encoding="utf-8").write(w.replace("{{D}}", "ગુજરાત"))
 
     day = updated.date().isoformat()
     urls = [SITE] + [f"{SITE}{s}/" for s, *_ in dists]

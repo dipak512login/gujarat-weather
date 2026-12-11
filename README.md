@@ -76,3 +76,7 @@ For people who can't read, each district has a Listen button that speaks a short
 ## Government announcements for farmers
 
 `scripts/fetch_gov.py` reads Akashvani (All India Radio) Gujarati news search feeds every 3 hours and keeps farmer-related headlines (date, link; never rewritten) in `data/gov.json`. They appear in the farmer section and, when recent, at the end of the daily (last 24 h) and weekly (last 7 days) article drafts. PIB refuses automated readers from GitHub and the Gujarat government sites cannot be reached from GitHub's servers, so they are not used.
+
+## Page focus (search)
+
+Gujarat pages (home and districts) show only Gujarat and nearby seas. World warnings (USA, Europe, Africa) live on `/world/` (same template, `gh-page=world`, `noindex`), with a small link card on the Gujarat pages. Headings, today's alerts, the 7-day list, latest news and links to all 34 districts, About and Privacy are written into the HTML by `make_pages.py`. Times are shown in India time for every visitor.

@@ -106,6 +106,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{
 .act .k{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--mut);display:block;margin-bottom:4px}
 </style>
 <section class="band" id="today"><div class="wrap">
+ <h3 style="margin:0 0 4px">📰 તાજા હવામાન સમાચાર</h3><a class="latest" href="/news/2026-12-11-daily/"><img src="/news/img/2026-12-11-daily.png" alt="" loading="lazy"><span><small>📰 અમદાવાદના તાજા લેખ</small><b>આગામી ત્રણ દિવસમાં ઠંડી વધશે, આજે 21 જિલ્લાઓમાં ઝાકળ</b></span></a><p style="margin:8px 0 18px"><a href="/news/">બધા લેખ →</a></p>
  <h2 id="actTitle">અમદાવાદમાં આજે શું ધ્યાન રાખવું</h2><p class="sub" id="actSub">આગામી 24 કલાકની આગાહી પરથી સરળ સલાહ.</p>
  <div class="acts" id="acts"><div class="act"><b>અમદાવાદમાં આજે હવામાનની કોઈ ખાસ ચિંતા નથી.</b></div></div>
 </div></section>
@@ -144,7 +145,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
  <div class="legend" id="hrLeg"></div>
  <div class="hours" id="hours" style="margin-top:14px"></div>
  <h2 id="wkTitle" style="margin-top:32px">અમદાવાદનું આગામી 7 દિવસનું હવામાન</h2><p class="sub" id="wkSub">દિવસનું મહત્તમ અને લઘુતમ તાપમાન, વરસાદ અને UV.</p>
- <div class="week" id="week"></div>
+ <div class="week" id="week"><div class="wd"><b>શુક્ર 11 ડિસે</b> 20° / 30° · વરસાદ 0% · સાફ આકાશ</div><div class="wd"><b>શનિ 12 ડિસે</b> 20° / 29° · વરસાદ 0% · મોટે ભાગે સાફ</div><div class="wd"><b>રવિ 13 ડિસે</b> 19° / 28° · વરસાદ 0% · સાફ આકાશ</div><div class="wd"><b>સોમ 14 ડિસે</b> 17° / 28° · વરસાદ 0% · સાફ આકાશ</div><div class="wd"><b>મંગળ 15 ડિસે</b> 16° / 29° · વરસાદ 0% · સાફ આકાશ</div><div class="wd"><b>બુધ 16 ડિસે</b> 16° / 29° · વરસાદ 0% · મોટે ભાગે સાફ</div><div class="wd"><b>ગુરુ 17 ડિસે</b> 17° / 29° · વરસાદ 0% · આંશિક વાદળછાયું</div></div>
 </div></section>
 
 <style>
@@ -194,7 +195,6 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 <section class="band alt" id="bulletin"><div class="wrap">
  <div class="bbar"><div><h2 id="buTitle">હવામાન બુલેટિન</h2><p class="sub" id="buSub" style="margin-bottom:0">આગાહીના આંકડા પરથી આપોઆપ લખાયેલું છે.</p></div><span style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="buCopy"></button><button type="button" id="buWa" class="wabtn">WhatsApp</button></span></div>
  <div class="bul" id="bul" style="margin-top:14px"></div>
- <a class="latest" href="/news/2026-12-11-daily/"><img src="/news/img/2026-12-11-daily.png" alt="" loading="lazy"><span><small>📰 અમદાવાદના તાજા લેખ</small><b>આગામી ત્રણ દિવસમાં ઠંડી વધશે, આજે 21 જિલ્લાઓમાં ઝાકળ</b></span></a><p style="margin:8px 0 0"><a href="/news/">બધા લેખ →</a></p>
 </div></section>
 
 <style>
@@ -223,6 +223,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .totop{position:fixed;right:14px;bottom:18px;z-index:45;height:46px;padding:0 16px;border-radius:999px;font-weight:700;gap:6px;background:var(--band);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.3)}
 section.band{scroll-margin-top:56px}
 .wabtn{background:#25d366!important;color:#08311a!important;border-color:#1fb457!important;font-weight:700}.gsh{display:inline-flex;align-items:center;gap:4px;margin-left:10px;color:#128c4a;font-size:13px;font-weight:700;text-decoration:none}
+.dlinks{display:flex;flex-wrap:wrap;gap:6px 8px;margin:8px 0 14px;padding:0;list-style:none}.dlinks a{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);background:var(--card);font-size:15px}
 .isum{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:8px}.isum li{background:var(--card);border-radius:12px;padding:10px 14px;font-size:16px;line-height:1.5}
 .docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin-top:16px}
 .doc{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:inherit;text-decoration:none;background:var(--card);min-height:44px}
@@ -277,6 +278,10 @@ section.band{scroll-margin-top:56px}
 .wi{padding:8px 12px;border-top:1px solid var(--line);font-size:14px}.wi p{margin:3px 0}.wi a{color:inherit}
 .srcl{font-size:14px;color:var(--mut);margin-top:10px}
 </style>
+<section class="band alt" id="worldTeaser"><div class="wrap">
+ <h2>🌍 દુનિયામાં ગંભીર હવામાન</h2><p class="sub">USA, યુરોપ અને આફ્રિકાની સત્તાવાર હવામાન ચેતવણીઓ નકશા સાથે અલગ પાના પર.</p>
+ <a href="/world/" style="display:inline-block;font-weight:700;font-size:17px">દુનિયાની ચેતવણીઓ જુઓ →</a>
+</div></section>
 <section class="band alt" id="world"><div class="wrap">
  <h2 id="wwTitle">દુનિયામાં ગંભીર હવામાન ચેતવણીઓ</h2><p class="sub" id="wwSub">USA, યુરોપ અને આફ્રિકાની સત્તાવાર હવામાન સેવાઓની ચાલુ ચેતવણીઓ (CAP). દર કલાકે અપડેટ.</p>
  <div class="chips" id="wwReg"></div>
@@ -287,6 +292,7 @@ section.band{scroll-margin-top:56px}
 <style>
 .foot{font-size:15px;color:var(--mut)}.foot h3{color:var(--ink);margin:16px 0 6px}.foot ul{padding-left:20px;margin:6px 0}.foot a{color:inherit}.foot details{border-top:1px solid var(--line);padding-top:4px}.foot summary{color:var(--ink)}.foot summary::before{content:'▸';margin-right:8px}.foot details[open] summary::before{content:'▾'}
 </style>
+<nav class="band foot" id="allD" aria-label="Districts"><div class="wrap"><h3 style="margin:0">જિલ્લાવાર હવામાન</h3><ul class="dlinks"><li><a href="/ahmedabad/">અમદાવાદ</a></li><li><a href="/amreli/">અમરેલી</a></li><li><a href="/aravalli/">અરવલ્લી</a></li><li><a href="/anand/">આણંદ</a></li><li><a href="/kutch/">કચ્છ</a></li><li><a href="/kheda/">ખેડા</a></li><li><a href="/gandhinagar/">ગાંધીનગર</a></li><li><a href="/gir-somnath/">ગીર સોમનાથ</a></li><li><a href="/chhota-udaipur/">છોટા ઉદેપુર</a></li><li><a href="/jamnagar/">જામનગર</a></li><li><a href="/junagadh/">જૂનાગઢ</a></li><li><a href="/dang/">ડાંગ</a></li><li><a href="/tapi/">તાપી</a></li><li><a href="/dahod/">દાહોદ</a></li><li><a href="/devbhoomi-dwarka/">દેવભૂમિ દ્વારકા</a></li><li><a href="/narmada/">નર્મદા</a></li><li><a href="/navsari/">નવસારી</a></li><li><a href="/panchmahal/">પંચમહાલ</a></li><li><a href="/patan/">પાટણ</a></li><li><a href="/porbandar/">પોરબંદર</a></li><li><a href="/banaskantha/">બનાસકાંઠા</a></li><li><a href="/botad/">બોટાદ</a></li><li><a href="/bharuch/">ભરૂચ</a></li><li><a href="/bhavnagar/">ભાવનગર</a></li><li><a href="/mahisagar/">મહીસાગર</a></li><li><a href="/mehsana/">મહેસાણા</a></li><li><a href="/morbi/">મોરબી</a></li><li><a href="/rajkot/">રાજકોટ</a></li><li><a href="/vadodara/">વડોદરા</a></li><li><a href="/valsad/">વલસાડ</a></li><li><a href="/vav-tharad/">વાવ-થરાદ</a></li><li><a href="/sabarkantha/">સાબરકાંઠા</a></li><li><a href="/surat/">સુરત</a></li><li><a href="/surendranagar/">સુરેન્દ્રનગર</a></li></ul><p style="margin:0 0 6px"><a href="/news/">📰 હવામાન લેખ</a> · <a href="/government-schemes/">🏛️ સરકારી યોજનાઓ</a> · <a href="/world/">🌍 દુનિયાની ચેતવણીઓ</a> · <a href="/about/">ℹ️ આ વેબસાઇટ વિશે</a> · <a href="/about/#privacy">ગોપનીયતા</a></p></div></nav>
 <footer class="band foot" id="about"><div class="wrap" id="footIn"></div></footer>
 
 <script>
@@ -433,7 +439,7 @@ const IC={frost:'🧊',cold:'❄️',disease:'🌫️',damp:'💧',wind:'💨',s
 
 // ---- State ------------------------------------------------------------------------------
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-const PD=(document.querySelector('meta[name=gh-district]')||{}).content,TITLE0=document.title;
+const PG=(document.querySelector('meta[name=gh-page]')||{}).content||'',PD=(document.querySelector('meta[name=gh-district]')||{}).content,TITLE0=document.title;
 let L=store.get('gw-lang')||'gu',MODE=store.get('gw-mode')||'all',sel=Math.max(0,D.findIndex(d=>d.slug===store.get('gw-d')));if(sel<0||!store.get('gw-d'))sel=10;{const q=PD||new URLSearchParams(location.search).get('d'),i=D.findIndex(d=>d.slug===q);if(i>=0){sel=i;store.set('gw-d',q)}}
 let S=null,H={},AL=null,CY=null,day=0,met='alert',alF='all',cyB='all',map=null,mapLayer=null,leafletReq=null;
 const $=id=>document.getElementById(id);
@@ -495,7 +501,7 @@ function renderHeader(){
  const st=$('status');
  if(!S){st.textContent=t('load');st.className='tag';return}
  const at=new Date(S.fetched_at),age=(Date.now()-at)/36e5;
- st.textContent=(age>8?t('old'):t('live'))+' · '+t('upd')+' '+at.toLocaleString(loc(),{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});st.className='tag'+(age>8?'':' live');
+ st.textContent=(age>8?t('old'):t('live'))+' · '+t('upd')+' '+at.toLocaleString(loc(),{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});st.className='tag'+(age>8?'':' live');
  const d=S.data[sel],c=d.current||{},a=d.aqi||{};
  $('place').textContent=nm(sel);$('nowT').textContent=r0(c.temperature_2m)+'°';
  $('nowIcon').innerHTML=`<use href="#${icon(c.weather_code,c.is_day)}"/>`;
@@ -595,7 +601,7 @@ const stN=s=>L==='gu'?(STG[(s.station||'').toUpperCase()]||s.station):s.station;
 function renderIMD(){const gu=L==='gu';$('imdTitle').textContent=t('imdT');$('imdSub').textContent=t('imdS');const box=$('imdSum');
  if(!IMD){box.innerHTML=`<li>${esc(t('load'))}</li>`;return}
  const o=IMD.observed||{},src=`<a href="${esc(o.url||IMDL.now[0])}" target="_blank" rel="noopener">mausam.imd.gov.in</a>`;
- $('imdDate').textContent=(o.date?(gu?'અહેવાલ: ':'Report: ')+o.date+' · 08:30 IST · ':'')+t('alChecked')+': '+new Date(IMD.checked_at).toLocaleString(loc(),{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+ $('imdDate').textContent=(o.date?(gu?'અહેવાલ: ':'Report: ')+o.date+' · 08:30 IST · ':'')+t('alChecked')+': '+new Date(IMD.checked_at).toLocaleString(loc(),{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
  if(!o.ok||!(o.stations||[]).length){box.innerHTML=`<li>${esc(t('imdErr'))}</li>`;$('imdNote').innerHTML=(gu?'સ્ત્રોત: ':'Source: ')+src;return}
  const st=o.stations,hot=st.filter(s=>s.max!=null).sort((a,b)=>b.max-a.max)[0],cold=st.filter(s=>s.min!=null).sort((a,b)=>a.min-b.min)[0],
   wet=st.filter(s=>s.rain&&/\d/.test(s.rain)&&parseFloat(s.rain)>0),
@@ -739,11 +745,11 @@ function renderBulletin(){$('buTitle').textContent=t('buT');$('buSub').textConte
 function bulletinText(){const b=bulletin();return [t('buT')+' — '+t('brand'),'',t('bu1'),...b.o,'',t('bu2'),...b.c.map(x=>'• '+x),'',t('bu3'),...b.fm.map(x=>'• '+x),'','Data: Open-Meteo, CAMS'].join('\n')}
 
 function capSev(s){return{Extreme:3,Severe:2,Moderate:1,Minor:0}[s]??1}
-function until(iso){if(!iso)return'';const d=new Date(iso);if(isNaN(d))return'';const ms=d-Date.now(),hh=Math.round(Math.abs(ms)/36e5);return hh<48?`${hh} ${t('hrs')}`:d.toLocaleString(loc(),{day:'numeric',month:'short',hour:'numeric'})}
+function until(iso){if(!iso)return'';const d=new Date(iso);if(isNaN(d))return'';const ms=d-Date.now(),hh=Math.round(Math.abs(ms)/36e5);return hh<48?`${hh} ${t('hrs')}`:d.toLocaleString(loc(),{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric'})}
 function renderAlerts(){$('alTitle').textContent=t('alT');$('alSub').textContent=t('alS');const box=$('alerts');
  const links=`<a href="https://sachet.ndma.gov.in/" target="_blank" rel="noopener">sachet.ndma.gov.in</a> · <a href="https://mausam.imd.gov.in/" target="_blank" rel="noopener">mausam.imd.gov.in</a>`;
  if(!AL){$('alCtl').innerHTML='';box.innerHTML=`<div class="empty">${esc(t('load'))}</div>`;return}
- const checked=`<span class="mut" style="font-size:14px">${esc(t('alChecked'))}: ${esc(new Date(AL.checked_at).toLocaleString(loc(),{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}))}</span>`;
+ const checked=`<span class="mut" style="font-size:14px">${esc(t('alChecked'))}: ${esc(new Date(AL.checked_at).toLocaleString(loc(),{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}))}</span>`;
  if(!AL.ok){$('alCtl').innerHTML='';box.innerHTML=`<div class="empty">${esc(t('alErr'))} ${links}<br>${checked}</div>`;return}
  const sevs=['all','Extreme','Severe','Moderate','Minor'];
  $('alCtl').innerHTML=sevs.map(s=>{const c=s==='all'?AL.alerts.length:AL.alerts.filter(a=>a.severity===s).length;return `<button class="chip" type="button" data-alf="${s}" aria-pressed="${alF===s}">${esc(s==='all'?t('alAll'):T[L].sev[s])} (${c})</button>`}).join('');
@@ -768,7 +774,7 @@ const windCol=w=>w==null?'#ccc':w>=178?'#7b1fa2':w>=119?'#d63a2a':w>=89?'#f08a24
 function hav(a,b){const R=6371,r=x=>x*Math.PI/180,dl=r(b.lat-a.lat),dn=r(b.lon-a.lon);const h=Math.sin(dl/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
 function bearing(a,b){const r=x=>x*Math.PI/180,y=Math.sin(r(b.lon-a.lon))*Math.cos(r(b.lat)),x=Math.cos(r(a.lat))*Math.sin(r(b.lat))-Math.sin(r(a.lat))*Math.cos(r(b.lat))*Math.cos(r(b.lon-a.lon));return(Math.atan2(y,x)*180/Math.PI+360)%360}
 const ll=(la,lo)=>la==null?'—':`${Math.abs(la).toFixed(1)}°${la>=0?'N':'S'} ${Math.abs(lo).toFixed(1)}°${lo>=0?'E':'W'}`;
-const utcT=s=>{if(!s)return'—';const d=new Date(s.replace('Z',':00Z'));return isNaN(d)?s:d.toLocaleString(loc(),{weekday:'short',day:'numeric',month:'short',hour:'numeric',timeZone:'Asia/Kolkata'})+' IST'};
+const utcT=s=>{if(!s)return'—';const d=new Date(s.replace('Z',':00Z'));return isNaN(d)?s:d.toLocaleString(loc(),{timeZone:'Asia/Kolkata',weekday:'short',day:'numeric',month:'short',hour:'numeric',timeZone:'Asia/Kolkata'})+' IST'};
 const fmtPop=n=>n>=1e6?(n/1e6).toFixed(1)+(L==='gu'?' મિલિયન':' million'):n>=1e3?Math.round(n/1e3)+(L==='gu'?' હજાર':' thousand'):String(n);
 let cySel=null;
 function storms(){if(!CY||!CY.ok)return[];const pri=s=>s.basin==='North Indian Ocean'?0:1;return CY.storms.filter(s=>cyB==='all'||s.basin==='North Indian Ocean').sort((a,b)=>pri(a)-pri(b)||(b.max_wind_kmh||0)-(a.max_wind_kmh||0))}
@@ -840,7 +846,7 @@ const REG={USA:['અમેરિકા (USA)','USA'],Europe:['યુરોપ','
 function wwAlerts(){if(!WW)return[];return WW.alerts.filter(a=>(wwR==='all'||a.region===wwR)&&(wwS==='all'||(wwS==='severe'?['Severe','Extreme'].includes(a.severity):a.severity===wwS)))}
 function wwGroups(){const g={};wwAlerts().forEach(a=>{const key=a.region==='USA'?'USA|'+a.event:a.region+'|'+a.country;(g[key]=g[key]||[]).push(a)});
  return Object.entries(g).map(([k,v])=>({k,region:v[0].region,title:v[0].region==='USA'?v[0].event:v[0].country,items:v,top:Math.max(...v.map(a=>capSev(a.severity)))})).sort((a,b)=>b.top-a.top||b.items.length-a.items.length)}
-function renderWorld(){const gu=L==='gu';$('wwTitle').textContent=t('wwT');$('wwSub').textContent=t('wwS');
+function renderWorld(){if(PG!=='world')return;const gu=L==='gu';$('wwTitle').textContent=t('wwT');$('wwSub').textContent=t('wwS');
  if(!WW){$('wwList').innerHTML=`<div class="empty">${esc(t('load'))}</div>`;return}
  const cnt=r=>WW.alerts.filter(a=>(r==='all'||a.region===r)&&(wwS==='all'||(wwS==='severe'?['Severe','Extreme'].includes(a.severity):a.severity===wwS))).length;
  $('wwReg').innerHTML=['all','USA','Europe','Africa'].map(r=>`<button class="chip" type="button" data-wwr="${r}" aria-pressed="${wwR===r}">${esc(r==='all'?t('alAll'):REG[r][gu?0:1])} (${cnt(r)})</button>`).join('');
@@ -851,9 +857,9 @@ function renderWorld(){const gu=L==='gu';$('wwTitle').textContent=t('wwT');$('ww
    return `<div class="wi"><p><span class="badge sev${capSev(a.severity)}">${esc(T[L].sev[a.severity]||a.severity)}</span> <b>${esc(a.region==='USA'?a.area:a.event)}</b></p>${a.region!=='USA'&&a.area?`<p class="mut">${esc(a.area)}</p>`:''}<p class="mut">${esc(a.expires?t('endsIn')+' '+until(a.expires):'')}${a.sender?' · '+esc(a.sender):''}</p>${a.instruction?`<p>${esc(a.instruction)}</p>`:a.description?`<p>${esc(a.description)}</p>`:''}${link?`<p><a href="${esc(link)}" target="_blank" rel="noopener">${esc(t('src'))}</a></p>`:''}</div>`}).join('')}</details>`}).join('')
   :`<div class="empty">${esc(t('wwNone'))}</div>`;
  const R=WW.regions||{},line=r=>{const x=R[r]||{};return `${REG[r][gu?0:1]}: ${x.ok?`${x.count??0} (${x.source}${x.feeds?`, ${x.feeds_ok}/${x.feeds} ${gu?'ફીડ':'feeds'}`:x.feeds_ok?`, ${x.feeds_ok} ${gu?'દેશ':'countries'}`:''})`:(gu?'ડેટા મળ્યો નથી':'not available')}`};
- $('wwSrc').textContent=`${['USA','Europe','Africa'].map(line).join(' · ')} · ${t('alChecked')}: ${new Date(WW.checked_at).toLocaleString(loc(),{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}`;
+ $('wwSrc').textContent=`${['USA','Europe','Africa'].map(line).join(' · ')} · ${t('alChecked')}: ${new Date(WW.checked_at).toLocaleString(loc(),{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}`;
  drawWorld()}
-function drawWorld(){const el=$('wwMap');if(!el.dataset.go||!WW)return;if(!(window.L&&window.L.map)){el.textContent=t('mapLoad');needLeaflet().then(drawWorld).catch(()=>{el.textContent=''});return}
+function drawWorld(){const el=$('wwMap');if(!el||!el.dataset.go||!WW)return;if(!(window.L&&window.L.map)){el.textContent=t('mapLoad');needLeaflet().then(drawWorld).catch(()=>{el.textContent=''});return}
  const Lf=window.L;if(!wmap){el.textContent='';wmap=baseMap(el,[25,0],2)}if(wlayer)wlayer.remove();wlayer=Lf.featureGroup().addTo(wmap);
  const pts={};wwAlerts().forEach(a=>{if(a.lat==null)return;const key=a.region==='USA'?'US-'+(a.states||[''])[0]:a.country+'|'+(a.region==='Africa'?a.lat+','+a.lon:'');const p=pts[key]=pts[key]||{lat:a.lat,lon:a.lon,label:a.region==='USA'?(a.states||[''])[0]+', USA':a.country,items:[],top:0};p.items.push(a);p.top=Math.max(p.top,capSev(a.severity))});
  Object.values(pts).forEach(p=>{const ev=[...new Set(p.items.map(a=>a.event))];Lf.circleMarker([p.lat,p.lon],{radius:Math.min(18,5+Math.sqrt(p.items.length)*3),color:'#fff',weight:1.5,fillColor:sevCol[p.top],fillOpacity:.9}).bindPopup(`<b>${esc(p.label)}</b><br>${p.items.length} · ${esc(ev.slice(0,6).join(', '))}`).addTo(wlayer)});
@@ -868,10 +874,10 @@ function renderFoot(){const gu=L==='gu';$('footIn').innerHTML=`<p style="margin:
 // Government announcements for farmers: headlines from Akashvani Gujarati, linked, not rewritten.
 let GOV=null;
 function renderGov(){const box=$('govBox');if(!GOV||!(GOV.items||[]).length){box.hidden=true;return}box.hidden=false;const gu=L==='gu',it=GOV.items;
- const li=x=>`<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a><small>${esc(new Date(x.date).toLocaleDateString(loc(),{day:'numeric',month:'short',year:'numeric'}))} · ${gu?'આકાશવાણી':'Akashvani'}<a class="gsh" href="https://wa.me/?text=${encodeURIComponent(x.title+'\n'+x.link+'\n\nવધુ યોજનાઓ: '+SITE+'government-schemes/')}" aria-label="WhatsApp">${WA.replace('width="22" height="22"','width="16" height="16"')} ${gu?'મોકલો':'Share'}</a></small></li>`;
+ const li=x=>`<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a><small>${esc(new Date(x.date).toLocaleDateString(loc(),{timeZone:'Asia/Kolkata',day:'numeric',month:'short',year:'numeric'}))} · ${gu?'આકાશવાણી':'Akashvani'}<a class="gsh" href="https://wa.me/?text=${encodeURIComponent(x.title+'\n'+x.link+'\n\nવધુ યોજનાઓ: '+SITE+'government-schemes/')}" aria-label="WhatsApp">${WA.replace('width="22" height="22"','width="16" height="16"')} ${gu?'મોકલો':'Share'}</a></small></li>`;
  box.innerHTML=`<h3 style="margin:0">🏛️ ${gu?'ખેડૂતો માટે સરકારી યોજનાઓ અને જાહેરાતો':'Government schemes and announcements for farmers'}</h3><p class="mut" style="font-size:14px;margin:4px 0 0">${gu?'સ્ત્રોત: આકાશવાણી (ઓલ ઇન્ડિયા રેડિયો) ગુજરાતી સમાચાર. અરજી, તારીખ કે સહાય માટે હંમેશાં સત્તાવાર પોર્ટલ કે ખેતીવાડી કચેરીમાં ખાતરી કરો.':'Source: Akashvani (All India Radio) Gujarati news. For applications, dates or aid, always confirm on the official portal or with the agriculture office.'}</p><ul class="govl">${it.slice(0,3).map(li).join('')}</ul><a href="/government-schemes/" style="display:inline-block;margin-top:8px;font-weight:700">${gu?'બધી યોજનાઓ અને જાહેરાતો →':'All schemes and announcements →'}</a>`}
 // Section strip: jump to any section; the current one lights up.
-const SECS=[['today','આજે','Today'],['state','નકશો','Map'],['next','આગાહી','Forecast'],['farmer','ખેડૂત','Farmers'],['dtable','જિલ્લા કોષ્ટક','Table'],['bulletin','બુલેટિન','Bulletin'],['imd','IMD','IMD'],['alertsSec','ચેતવણી','Alerts'],['cyclones','ચક્રવાત','Cyclones'],['world','દુનિયા','World']];
+const SECS=[['today','આજે','Today'],['state','નકશો','Map'],['next','આગાહી','Forecast'],['farmer','ખેડૂત','Farmers'],['dtable','જિલ્લા કોષ્ટક','Table'],['bulletin','બુલેટિન','Bulletin'],['imd','IMD','IMD'],['alertsSec','ચેતવણી','Alerts'],['cyclones','ચક્રવાત','Cyclones'],['worldTeaser','દુનિયા','World']];
 const LINKS=[['/news/','📰 લેખ','📰 Articles'],['/government-schemes/','🏛️ યોજનાઓ','🏛️ Schemes']];
 function renderNav(){const gu=L==='gu',nav=$('secnav');$('totopT').textContent=gu?'ઉપર જાઓ':'Back to top';
  nav.innerHTML=SECS.filter(([id])=>{const e=$(id);return e&&!e.hidden&&e.offsetParent!==null}).map(([id,g,e])=>`<a href="#${id}" data-sec="${id}">${gu?g:e}</a>`).join('')+LINKS.map(([h,g,e])=>`<a href="${h}">${gu?g:e}</a>`).join('');
@@ -882,6 +888,8 @@ function navSpy(){if(!('IntersectionObserver' in window))return;if(navObs)navObs
   document.querySelectorAll('.secnav a.on').forEach(x=>x.classList.remove('on'));a.classList.add('on');const n=a.parentNode;n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.clientWidth/2,behavior:'smooth'})})},{rootMargin:'-45% 0px -50% 0px'});
  SECS.forEach(([id])=>{const e=$(id);if(e)navObs.observe(e)})}
 addEventListener('scroll',()=>{$('totop').hidden=scrollY<700},{passive:true});
+// One template, two kinds of page: Gujarat pages (home, districts) and the /world/ page.
+(function(){if(PG==='world'){document.querySelectorAll('section.band').forEach(e=>{if(e.id!=='world')e.hidden=true})}else{const w=$('world');if(w)w.remove()}})();
 function renderAll(){renderHeader();renderGov();renderActions();renderIMD();renderHours();renderWeek();renderFarm();renderState();renderTable();renderBulletin();renderAlerts();renderCyclones();renderWorld();renderFoot();renderNav()}
 
 
@@ -974,10 +982,10 @@ J('data/gov.json').then(j=>{GOV=j;renderGov()}).catch(()=>{});
 J('data/imd.json').then(j=>{IMD=j;renderIMD()}).catch(()=>{IMD={checked_at:new Date().toISOString(),observed:{ok:false},documents:{}};renderIMD()});
 J('geo/gujarat-districts.json').then(j=>{GEO=j;drawGuj()}).catch(()=>{});
 new ResizeObserver(()=>drawGuj()).observe($('map'));
-J('data/world_alerts.json').then(j=>{WW=j;renderWorld()}).catch(()=>{});
+(PG==='world'?J('data/world_alerts.json'):Promise.reject()).then(j=>{WW=j;renderWorld()}).catch(()=>{});
 J('data/cyclones.json').then(j=>{CY=j;renderCyclones()}).catch(()=>{CY={ok:false,storms:[]};renderCyclones()});
 new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){$('cyMap').dataset.go='1';drawMap();o.disconnect()}},{rootMargin:'300px'}).observe($('cyMap'));
-new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){$('wwMap').dataset.go='1';drawWorld();o.disconnect()}},{rootMargin:'300px'}).observe($('wwMap'));
+if($('wwMap'))new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){$('wwMap').dataset.go='1';drawWorld();o.disconnect()}},{rootMargin:'300px'}).observe($('wwMap'));
 const ro=new ResizeObserver(drawHours);ro.observe($('hrFig'));
 
 function pick(k){sel=k;store.set('gw-d',D[k].slug);loadDistrict();renderAll()}
