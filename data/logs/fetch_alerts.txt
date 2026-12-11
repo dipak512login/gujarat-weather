@@ -1,7 +1,1 @@
-CAP read failed: https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1796986216243011 syntax error: line 1, column 0
-CAP read failed: https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1796986216953011 syntax error: line 1, column 0
-CAP read failed: https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1796986359243011 syntax error: line 1, column 0
-CAP read failed: https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1796986627779009 syntax error: line 1, column 0
-CAP read failed: https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1796986219238040 syntax error: line 1, column 0
-CAP read failed: https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1796986218795040 syntax error: line 1, column 0
 saved data/alerts.json (0 KB)
