@@ -15,7 +15,7 @@ from common import save, now_iso
 
 H = {"User-Agent": "gujarathavaman.in news reader (contact: gujarathavaman.in@gmail.com)"}
 SEARCH = ["ખેડૂત", "કૃષિ", "કિસાન", "ટેકાના ભાવ", "ખાતર", "પાક નુકસાન"]
-KEEP = re.compile(r"ખેડૂત|કૃષિ|કિસાન|ખાતર|પાક|ટેકાના ભાવ|MSP|ખરીદી|સિંચાઈ|પિયત|બિયારણ|ખેડૂ|આઈ-ખેડૂત|i-?khedut|પશુપાલ|સહાય|ખેતી|બાગાયત|મગફળી|કપાસ|ઘઉં|જીરુ|ડાંગર|શેરડી|સુગર|દૂધ|સહકારી")
+KEEP = re.compile(r"ખેડૂત|કૃષિ|કિસાન|ખાતર(?!ી)|પાક|ટેકાના ભાવ|MSP|ખરીદી|સિંચાઈ|પિયત|બિયારણ|ખેડૂ|આઈ-ખેડૂત|i-?khedut|પશુપાલ|સહાય|ખેતી|બાગાયત|મગફળી|કપાસ|ઘઉં|જીરુ|ડાંગર|શેરડી|સુગર|દૂધ|સહકારી")
 DROP = re.compile(r"દિવાળી|ક્રિકેટ|ચૂંટણી|સ્વદેશી અપનાવવા")
 
 
@@ -36,9 +36,10 @@ def main():
     for q in SEARCH:
         try:
             for title, link, when in read(q):
-                if link in seen or when < cutoff or not KEEP.search(title) or DROP.search(title):
+                key = re.sub(r"\s+|આજે|સાંજે|આવતીકાલે", "", title)[:28]   # near-duplicate headlines
+                if link in seen or key in seen or when < cutoff or not KEEP.search(title) or DROP.search(title):
                     continue
-                seen.add(link)
+                seen.update((link, key))
                 items.append({"title": title, "link": link, "date": when.astimezone(timezone(timedelta(hours=5, minutes=30))).isoformat(timespec="minutes")})
         except Exception as e:  # noqa: BLE001
             errors.append(f"{q}: {str(e)[:80]}")
