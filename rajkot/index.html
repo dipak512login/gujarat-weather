@@ -106,7 +106,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{
 .act .k{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--mut);display:block;margin-bottom:4px}
 </style>
 <section class="band" id="today"><div class="wrap">
- <h2 id="actTitle">આજે શું ધ્યાન રાખવું · રાજકોટ</h2><p class="sub" id="actSub">આગામી 24 કલાકની આગાહી પરથી સરળ સલાહ.</p>
+ <h2 id="actTitle">રાજકોટમાં આજે શું ધ્યાન રાખવું</h2><p class="sub" id="actSub">આગામી 24 કલાકની આગાહી પરથી સરળ સલાહ.</p>
  <div class="acts" id="acts"><div class="act"><b>ધુમ્મસ/ભેજ: રોગનું જોખમ</b><p>જીરું અને ઘઉં તપાસો; દવા પહેલાં સલાહ લો.</p></div></div>
 </div></section>
 
@@ -139,11 +139,11 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 </div></section>
 
 <section class="band" id="next"><div class="wrap">
- <h2 id="hrTitle">આગામી 24 કલાક · રાજકોટ</h2><p class="sub" id="hrSub">તાપમાન (રેખા) અને વરસાદની શક્યતા (સ્તંભ).</p>
+ <h2 id="hrTitle">આગામી 24 કલાકમાં રાજકોટનું હવામાન</h2><p class="sub" id="hrSub">તાપમાન (રેખા) અને વરસાદની શક્યતા (સ્તંભ).</p>
  <div class="fig" id="hrFig"><svg id="hrSvg" role="img" aria-label="24 hour temperature and rain chance"></svg></div>
  <div class="legend" id="hrLeg"></div>
  <div class="hours" id="hours" style="margin-top:14px"></div>
- <h2 id="wkTitle" style="margin-top:32px">7 દિવસની આગાહી · રાજકોટ</h2><p class="sub" id="wkSub">દિવસનું મહત્તમ અને લઘુતમ તાપમાન, વરસાદ અને UV.</p>
+ <h2 id="wkTitle" style="margin-top:32px">રાજકોટનું આગામી 7 દિવસનું હવામાન</h2><p class="sub" id="wkSub">દિવસનું મહત્તમ અને લઘુતમ તાપમાન, વરસાદ અને UV.</p>
  <div class="week" id="week"></div>
 </div></section>
 
@@ -163,7 +163,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .teaser{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--card);border-radius:16px;padding:16px 18px}
 </style>
 <section class="band alt" id="farmer"><div class="wrap">
- <h2 id="fmTitle">ખેડૂત માટે · રાજકોટ</h2><p class="sub" id="fmSub">દવાના છંટકાવનો સમય, જમીનનો ભેજ અને પિયતની જરૂર.</p>
+ <h2 id="fmTitle">રાજકોટના ખેડૂતો માટે</h2><p class="sub" id="fmSub">દવાના છંટકાવનો સમય, જમીનનો ભેજ અને પિયતની જરૂર.</p>
  <div id="farmBody"></div>
  <div class="pnl" id="govBox" style="margin-top:16px" hidden></div>
 </div></section>
@@ -323,10 +323,10 @@ const T={gu:{
  brand:'ગુજરાત હવામાન',live:'લાઇવ',old:'જૂનો ડેટા',load:'લોડ થાય છે…',upd:'અપડેટ',all:'સામાન્ય',farm:'ખેડૂત',other:'English',
  feels:'અનુભવાતું',hl:(h,l)=>`આજે મહત્તમ ${h}° · લઘુતમ ${l}°`,
  st:{hum:'ભેજ',wind:'પવન',rain:'વરસાદ શક્યતા',uv:'UV',aqi:'હવાની ગુણવત્તા',vis:'દૃશ્યતા'},
- actT:'આજે શું ધ્યાન રાખવું',actS:'આગામી 24 કલાકની આગાહી પરથી સરળ સલાહ.',
- hrT:'આગામી 24 કલાક',hrS:'તાપમાન (રેખા) અને વરસાદની શક્યતા (સ્તંભ).',temp:'તાપમાન',rainp:'વરસાદ શક્યતા',
- wkT:'7 દિવસની આગાહી',wkS:'દિવસનું મહત્તમ અને લઘુતમ તાપમાન, વરસાદ અને UV.',today:'આજે',
- fmT:'ખેડૂત માટે',fmS:'દવાના છંટકાવનો સમય, જમીનનો ભેજ અને પિયતની જરૂર.',fmOpen:'ખેડૂત વિભાગ ખોલો',fmTeaser:'દવાના છંટકાવનો સમય, જમીનનો ભેજ અને પિયતની સલાહ જોવા ખેડૂત મોડ ચાલુ કરો.',
+ actT:d=>`${d}માં આજે શું ધ્યાન રાખવું`,actS:'આગામી 24 કલાકની આગાહી પરથી સરળ સલાહ.',
+ hrT:d=>`આગામી 24 કલાકમાં ${d}નું હવામાન`,hrS:'તાપમાન (રેખા) અને વરસાદની શક્યતા (સ્તંભ).',temp:'તાપમાન',rainp:'વરસાદ શક્યતા',
+ wkT:d=>`${d}નું આગામી 7 દિવસનું હવામાન`,wkS:'દિવસનું મહત્તમ અને લઘુતમ તાપમાન, વરસાદ અને UV.',today:'આજે',
+ fmT:d=>`${d}ના ખેડૂતો માટે`,fmS:'દવાના છંટકાવનો સમય, જમીનનો ભેજ અને પિયતની જરૂર.',fmOpen:'ખેડૂત વિભાગ ખોલો',fmTeaser:'દવાના છંટકાવનો સમય, જમીનનો ભેજ અને પિયતની સલાહ જોવા ખેડૂત મોડ ચાલુ કરો.',
  spT:'દવાના છંટકાવનો સમય (આગામી 24 કલાક)',sp:['યોગ્ય','સાવધાની','ન છાંટો'],spBest:(a,b)=>`શ્રેષ્ઠ સમય: ${a} થી ${b}`,spNone:'આગામી 24 કલાકમાં દવા છાંટવા માટે સારો સમય નથી.',
  soilT:'જમીન',sm:'જમીનનો ભેજ',stp:'જમીનનું તાપમાન',dep:['0–1 સેમી','3–9 સેમી','9–27 સેમી'],tdep:['સપાટી','6 સેમી','18 સેમી'],
  smB:['સૂકી — પિયતની જરૂર','પૂરતો ભેજ','ભીની — પિયત ન કરો'],gB:['ઠંડી — અંકુરણ ધીમું','વાવણી માટે યોગ્ય','ગરમ'],avg24:'24 કલાકની સરેરાશ',
@@ -364,10 +364,10 @@ const T={gu:{
  brand:'Gujarat Weather',live:'Live',old:'Old data',load:'Loading…',upd:'Updated',all:'Everyday',farm:'Farmer',other:'ગુજરાતી',
  feels:'Feels like',hl:(h,l)=>`Today high ${h}° · low ${l}°`,
  st:{hum:'Humidity',wind:'Wind',rain:'Rain chance',uv:'UV',aqi:'Air quality',vis:'Visibility'},
- actT:'What to watch today',actS:'Plain advice from the next 24 hours of forecast.',
- hrT:'Next 24 hours',hrS:'Temperature (line) and chance of rain (bars).',temp:'Temperature',rainp:'Rain chance',
- wkT:'7-day forecast',wkS:'Daily high and low, rain and UV.',today:'Today',
- fmT:'For farmers',fmS:'Spraying window, soil moisture, crop water need and advice.',fmOpen:'Open farmer view',fmTeaser:'Switch to Farmer mode for the spraying window, soil moisture and temperature, evaporation and crop advice.',
+ actT:d=>`What to watch today in ${d}`,actS:'Plain advice from the next 24 hours of forecast.',
+ hrT:d=>`${d} weather: next 24 hours`,hrS:'Temperature (line) and chance of rain (bars).',temp:'Temperature',rainp:'Rain chance',
+ wkT:d=>`${d} weather: 7-day forecast`,wkS:'Daily high and low, rain and UV.',today:'Today',
+ fmT:d=>`For farmers in ${d}`,fmS:'Spraying window, soil moisture, crop water need and advice.',fmOpen:'Open farmer view',fmTeaser:'Switch to Farmer mode for the spraying window, soil moisture and temperature, evaporation and crop advice.',
  spT:'Spraying window (next 24 hours)',sp:['Safe to spray','Caution','Do not spray'],spBest:(a,b)=>`Best window: ${a} to ${b}`,spNone:'No good spraying window in the next 24 hours.',
  soilT:'Soil',sm:'Soil moisture',stp:'Soil temperature',dep:['0–1 cm','3–9 cm','9–27 cm'],tdep:['Surface','6 cm','18 cm'],
  smB:['Dry — irrigation needed','Adequate moisture','Wet — do not irrigate'],gB:['Cool — slow germination','Good for sowing','Warm'],avg24:'24-hour average',
@@ -507,7 +507,7 @@ function renderHeader(){
   [s.aqi,a.us_aqi!=null?a.us_aqi:'—',a.us_aqi!=null?T[L].aqiC[aqiLv(a.us_aqi)]:'',a.us_aqi!=null?aqiSev(a.us_aqi):null],[s.vis,vis==null?'—':vis>=1000?r1(vis/1000)+' km':r0(vis)+' m','',vis!=null&&vis<1000?2:null]];
  $('stats').innerHTML=items.map(x=>`<div class="st${x[3]!=null?' sev'+x[3]:''}"><span>${esc(x[0])}</span><b class="num">${esc(x[1])}</b>${x[2]?`<small>${esc(x[2])}</small>`:''}</div>`).join('');
 }
-function renderActions(){$('actTitle').textContent=t('actT')+' · '+nm(sel);$('actSub').textContent=t('actS');
+function renderActions(){$('actTitle').textContent=t('actT')(nm(sel));$('actSub').textContent=t('actS');
  const a=actions();$('acts').innerHTML=a.length?a.map(x=>`<div class="act sev${x.sev}"><span class="k">${esc(T[L].lv[x.sev])}</span><b>${esc(x.title)}</b><p>${esc(x.text)}</p></div>`).join(''):`<div class="empty">${esc(t('load'))}</div>`}
 
 function drawHours(){const s=$('hrSvg'),h=H[D[sel].slug];if(!h){s.innerHTML='';return}
@@ -521,14 +521,14 @@ function drawHours(){const s=$('hrSvg'),h=H[D[sel].slug];if(!h){s.innerHTML='';r
  for(let i=0;i<n;i+=step){o+=`<circle cx="${x(i)}" cy="${y(temps[i])}" r="3.5" fill="#e07a1f"/><text x="${x(i)}" y="${y(temps[i])-9}" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">${Math.round(temps[i])}°</text><text x="${x(i)}" y="${Ht-6}" text-anchor="middle" font-size="12" fill="currentColor" opacity=".7">${esc(i===0?t('now'):hm(h.time[i]))}</text>`}
  for(let i=0;i<n;i++)o+=`<rect x="${x(i)-iw/n/2}" y="${pt}" width="${iw/n}" height="${ih}" fill="transparent"><title>${esc(hm(h.time[i]))} · ${r0(temps[i])}° · ${h.precipitation_probability[i]||0}%</title></rect>`;
  s.innerHTML=o}
-function renderHours(){$('hrTitle').textContent=t('hrT')+' · '+nm(sel);$('hrSub').textContent=t('hrS');
+function renderHours(){$('hrTitle').textContent=t('hrT')(nm(sel));$('hrSub').textContent=t('hrS');
  $('hrLeg').innerHTML=`<span><i style="background:#e07a1f"></i>${esc(t('temp'))}</span><span><i style="background:#2f7fd1;opacity:.5"></i>${esc(t('rainp'))}</span>`;
  const h=H[D[sel].slug];drawHours();if(!h){$('hours').innerHTML=`<div class="empty">${esc(t('load'))}</div>`;return}
  $('hours').innerHTML=h.time.slice(0,24).map((tm,i)=>`<div class="hr"><span class="mut">${esc(i===0?t('now'):hm(tm))}</span><svg><use href="#${icon(h.weather_code[i],h.is_day[i])}"/></svg><b class="num">${r0(h.temperature_2m[i])}°</b><span class="r num">${r0(h.precipitation_probability[i]||0)}%</span><br><span class="mut num" style="font-size:12px">${r0(h.wind_speed_10m[i])} km/h</span></div>`).join('')}
-function renderWeek(){$('wkTitle').textContent=t('wkT')+' · '+nm(sel);$('wkSub').textContent=t('wkS');if(!S)return;
+function renderWeek(){$('wkTitle').textContent=t('wkT')(nm(sel));$('wkSub').textContent=t('wkS');if(!S)return;
  const d=S.data[sel].daily;$('week').innerHTML=d.time.map((tm,i)=>{const lv=lvl(sel,i);return `<div class="dy sev${lv}"><h3>${esc(i===0?t('today'):dlab(tm,{weekday:'short'}))} <span class="mut" style="font-weight:400;font-size:13px">${esc(dlab(tm,{day:'numeric',month:'short'}))}</span></h3><svg><use href="#${icon(d.weather_code[i],1)}"/></svg><div><span class="tt num">${r0(d.temperature_2m_max[i])}°</span><span class="mut num">${r0(d.temperature_2m_min[i])}°</span></div><div class="mut" style="font-size:13px">${esc(wtxt(d.weather_code[i]))}</div><div><span style="color:#2f7fd1" class="num">${r0(d.precipitation_probability_max[i])}%</span><span class="num">${r1(d.precipitation_sum[i])} mm</span></div><div><span class="mut">UV</span><span class="num">${r0(d.uv_index_max[i])}</span></div>${MODE==='farm'?`<div><span class="mut">ET₀</span><span class="num">${r1(d.et0_fao_evapotranspiration[i])}</span></div>`:''}${(()=>{const c=conf(sel,i);return c==null?'':`<div title="${esc(t('confH'))}"><span class="badge" style="background:${confCol[c]};color:${ink(confCol[c])};font-size:12px">${esc(T[L].conf[c])}</span></div>`})()}</div>`}).join('')}
 
-function renderFarm(){$('fmTitle').textContent=t('fmT')+' · '+nm(sel);$('fmSub').textContent=t('fmS');const b=$('farmBody');
+function renderFarm(){$('fmTitle').textContent=t('fmT')(nm(sel));$('fmSub').textContent=t('fmS');const b=$('farmBody');
  if(MODE!=='farm'){b.innerHTML=`<div class="teaser"><p style="margin:0;max-width:62ch">${esc(t('fmTeaser'))}</p><button type="button" class="chip" data-mode="farm" style="background:var(--band);color:#fff;border-color:var(--band)">${esc(t('fmOpen'))}</button></div>`;return}
  const h=H[D[sel].slug];if(!h||!S){b.innerHTML=`<div class="empty">${esc(t('load'))}</div>`;return}
  const n=Math.min(24,h.time.length),sp=[...Array(n).keys()].map(i=>sprayAt(h,i)),w=bestWindow(h);
