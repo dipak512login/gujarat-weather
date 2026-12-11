@@ -1,0 +1,142 @@
+"""Turn published articles (content/articles/*.md, edited in Pages CMS) into pages:
+  news/<id>/index.html   the article, with NewsArticle structured data
+  news/index.html        list of articles, newest first
+  news-sitemap.xml       Google News sitemap (articles from the last 2 days)
+Returns the newest published article for the home-page link. Called by make_pages.py.
+"""
+import glob
+import html
+import json
+import os
+import re
+from datetime import datetime, timedelta, timezone
+
+import markdown
+import yaml
+
+ROOT = os.path.join(os.path.dirname(__file__), "..")
+SITE = "https://gujarathavaman.in/"
+IST = timezone(timedelta(hours=5, minutes=30))
+MON = ["જાન્યુઆરી", "ફેબ્રુઆરી", "માર્ચ", "એપ્રિલ", "મે", "જૂન", "જુલાઈ", "ઓગસ્ટ", "સપ્ટેમ્બર", "ઓક્ટોબર", "નવેમ્બર", "ડિસેમ્બર"]
+GC = '<script data-goatcounter="https://gujarathavaman.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
+ORG = {"@type": "Organization", "name": "ગુજરાત હવામાન", "url": SITE,
+       "logo": {"@type": "ImageObject", "url": SITE + "icons/icon-512.png", "width": 512, "height": 512}}
+
+CSS = """:root{--band:#1b5632;--ink:#16231b;--mut:#5b6b61;--bg:#f3f6f3;--card:#fff;--line:#dfe6e0}
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Vadodara','Noto Sans Gujarati',system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:19px;line-height:1.7}
+header{background:var(--band);color:#fff}.wrap{max-width:760px;margin:0 auto;padding:18px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px;display:inline-flex;align-items:center;gap:10px}header img{width:36px;height:36px;border-radius:9px}
+.crumb{font-size:15px;color:var(--mut);margin:6px 0 0}.crumb a{color:var(--mut)}
+h1{font-size:30px;line-height:1.3;margin:8px 0 6px}h2{font-size:23px;margin:30px 0 6px}
+.meta{color:var(--mut);font-size:15px;margin:0 0 14px}figure{margin:0 0 18px}figure img{width:100%;height:auto;border-radius:14px;display:block}
+a{color:var(--band)}ul{padding-left:22px}li{margin:4px 0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0}.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:12px;font-weight:700;text-decoration:none;font-size:17px}
+.wa{background:#25d366;color:#08311a}.home{background:var(--band);color:#fff}
+.dl{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.dl a{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;text-decoration:none;font-size:15px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;text-decoration:none;color:inherit}
+.card img{width:100%;height:auto;border-radius:10px}.card b{font-size:19px;display:block;margin:8px 0 2px}.card small{color:var(--mut)}"""
+WA = '<svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm5.9 15.7c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.2-.3 0-.5.1-.7l.5-.6.3-.5a.6.6 0 0 0 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.4z"/></svg>'
+
+
+def read(path):
+    raw = open(path, encoding="utf-8").read()
+    m = re.match(r"^---\s*\n(.*?)\n---\s*\n?(.*)$", raw, re.S)
+    if not m:
+        return None, raw
+    return (yaml.safe_load(m.group(1)) or {}), m.group(2)
+
+
+def stamp_published(path, meta):
+    """First build after an editor switches Publish on: record the publish time in the file."""
+    now = datetime.now(IST).isoformat(timespec="seconds")
+    raw = open(path, encoding="utf-8").read()
+    raw2, n = re.subn(r'^published_at:.*$', f'published_at: "{now}"', raw, count=1, flags=re.M)
+    if not n:
+        raw2 = raw.replace("\n---", f'\npublished_at: "{now}"\n---', 1)
+    open(path, "w", encoding="utf-8").write(raw2)
+    meta["published_at"] = now
+
+
+def when(iso):
+    t = datetime.fromisoformat(str(iso)).astimezone(IST)
+    h = t.hour % 12 or 12
+    pod = "સવારે" if 4 <= t.hour < 12 else "બપોરે" if t.hour < 16 else "સાંજે" if t.hour < 20 else "રાત્રે"
+    return f"{t.day} {MON[t.month-1]} {t.year}, {pod} {h}:{t.minute:02d}"
+
+
+def page(title, desc, url, head_extra, body):
+    return f"""<!DOCTYPE html>
+<html lang="gu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}">
+<link rel="canonical" href="{url}"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#1b5632">
+<link rel="icon" href="/icons/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta property="og:site_name" content="ગુજરાત હવામાન"><meta property="og:url" content="{url}"><meta name="twitter:card" content="summary_large_image">
+{head_extra}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;600;700&display=swap" rel="stylesheet">
+<style>{CSS}</style>{GC}</head><body>
+<header><div class="wrap"><a href="/"><img src="/icons/icon-192.png" alt="">ગુજરાત હવામાન</a></div></header>
+<main class="wrap">{body}</main></body></html>
+"""
+
+
+def build(dists):
+    arts = []
+    for f in sorted(glob.glob(os.path.join(ROOT, "content", "articles", "*.md"))):
+        meta, body = read(f)
+        if not meta or meta.get("published") is not True:
+            continue
+        if not meta.get("published_at"):
+            stamp_published(f, meta)
+        meta["id"] = os.path.basename(f)[:-3]
+        meta["body"] = body
+        arts.append(meta)
+    arts.sort(key=lambda a: str(a["published_at"]), reverse=True)
+    os.makedirs(os.path.join(ROOT, "news"), exist_ok=True)
+    keep = {a["id"] for a in arts} | {"img"}
+    for d in glob.glob(os.path.join(ROOT, "news", "*", "")):
+        name = os.path.basename(os.path.dirname(d))
+        if name not in keep:                      # unpublished or deleted article
+            __import__("shutil").rmtree(d)
+    links = "".join(f'<li><a href="/{s}/">{html.escape(gu)}</a></li>' for s, _, gu, *_ in dists)
+
+    for a in arts:
+        url = f"{SITE}news/{a['id']}/"
+        img = SITE + str(a.get("image", "/icons/share-1200x630.png")).lstrip("/")
+        pub = datetime.fromisoformat(str(a["published_at"])).astimezone(IST).isoformat(timespec="seconds")
+        mod = str(a.get("updated_at") or pub)
+        editor = a.get("editor") or "ગુજરાત હવામાન"
+        ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": a["title"][:110], "description": a.get("description", ""),
+              "image": [img], "datePublished": pub, "dateModified": mod, "inLanguage": "gu",
+              "author": [{"@type": "Person", "name": editor, "url": SITE + "about/"}], "publisher": ORG,
+              "mainEntityOfPage": {"@type": "WebPage", "@id": url}}
+        share = "https://wa.me/?text=" + __import__("urllib.parse").parse.quote(f"{a['title']}\n{url}")
+        head = (f'<meta property="og:type" content="article"><meta property="og:title" content="{html.escape(a["title"])}">'
+                f'<meta property="og:description" content="{html.escape(a.get("description", ""))}"><meta property="og:image" content="{img}">'
+                f'<meta property="article:published_time" content="{pub}">'
+                f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>')
+        body = (f'<p class="crumb"><a href="/">ગુજરાત હવામાન</a> › <a href="/news/">લેખ</a></p>'
+                f'<h1>{html.escape(a["title"])}</h1>'
+                f'<p class="meta">પ્રકાશિત: {when(pub)} · સંપાદક: {html.escape(editor)}</p>'
+                f'<figure><img src="{html.escape(str(a.get("image", "")))}" width="1200" height="675" alt="{html.escape(a.get("image_alt", a["title"]))}"></figure>'
+                + markdown.markdown(a["body"], extensions=["sane_lists"]) +
+                f'<div class="btns"><a class="btn wa" href="{html.escape(share)}">{WA}WhatsApp પર મોકલો</a><a class="btn home" href="/">જિલ્લાવાર આગાહી જુઓ</a></div>'
+                f'<h2>તમારા જિલ્લાનું હવામાન</h2><ul class="dl">{links}</ul>')
+        os.makedirs(os.path.join(ROOT, "news", a["id"]), exist_ok=True)
+        open(os.path.join(ROOT, "news", a["id"], "index.html"), "w", encoding="utf-8").write(page(a["title"] + " | ગુજરાત હવામાન", a.get("description", ""), url, head, body))
+
+    cards = "".join(f'<a class="card" href="/news/{a["id"]}/"><img src="{html.escape(str(a.get("image", "")))}" width="1200" height="675" alt="" loading="lazy">'
+                    f'<b>{html.escape(a["title"])}</b><small>{when(a["published_at"])}</small></a>' for a in arts) or "<p>હજી કોઈ લેખ પ્રકાશિત થયો નથી.</p>"
+    open(os.path.join(ROOT, "news", "index.html"), "w", encoding="utf-8").write(page(
+        "હવામાન લેખ અને બુલેટિન | ગુજરાત હવામાન", "ગુજરાતનું રોજનું હવામાન બુલેટિન અને ખેડૂતો માટે અઠવાડિયાની આગાહી.", SITE + "news/",
+        '<meta property="og:type" content="website"><meta property="og:image" content="https://gujarathavaman.in/icons/share-1200x630.png">',
+        '<p class="crumb"><a href="/">ગુજરાત હવામાન</a> › લેખ</p><h1>હવામાન લેખ અને બુલેટિન</h1>' + cards))
+
+    cutoff = datetime.now(IST) - timedelta(days=2)
+    recent = [a for a in arts if datetime.fromisoformat(str(a["published_at"])) >= cutoff]
+    open(os.path.join(ROOT, "news-sitemap.xml"), "w", encoding="utf-8").write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n'
+        + "".join(f'  <url><loc>{SITE}news/{a["id"]}/</loc><news:news><news:publication><news:name>ગુજરાત હવામાન</news:name><news:language>gu</news:language></news:publication>'
+                  f'<news:publication_date>{a["published_at"]}</news:publication_date><news:title>{html.escape(a["title"])}</news:title></news:news></url>\n' for a in recent)
+        + "</urlset>\n")
+    return arts

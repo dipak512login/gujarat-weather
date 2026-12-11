@@ -53,9 +53,22 @@ jobs:
         timeout-minutes: 6
         run: mkdir -p data/logs && python3 scripts/fetch_cyclones.py > data/logs/fetch_cyclones.txt 2>&1; rc=$?; tail -c 4000 data/logs/fetch_cyclones.txt > data/logs/t && mv data/logs/t data/logs/fetch_cyclones.txt; exit $rc
 
-      - name: District pages and sitemap (from template.html + latest data)
+      - name: Morning article drafts (daily from 6 am IST, weekly on Mondays)
         continue-on-error: true
-        run: python3 scripts/make_pages.py
+        timeout-minutes: 5
+        run: |
+          node scripts/article_draft.js
+          if ls news/img/*.spec.json >/dev/null 2>&1; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin >/dev/null
+            mkdir -p ~/.fonts
+            for w in Medium SemiBold Bold; do curl -sfL -o ~/.fonts/HindVadodara-$w.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/hindvadodara/HindVadodara-$w.ttf"; done
+            fc-cache -f >/dev/null
+            python3 scripts/article_image.py
+          fi
+
+      - name: Site pages, articles and sitemaps (from template.html + latest data)
+        continue-on-error: true
+        run: pip install --quiet markdown pyyaml && python3 scripts/make_pages.py
 
       - name: Commit if changed
         run: |

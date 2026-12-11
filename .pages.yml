@@ -1,0 +1,49 @@
+# Pages CMS (app.pagescms.org): the editor for articles.
+# Each morning a draft appears under "લેખ (Articles)". Read it, fix anything,
+# switch "પ્રકાશિત કરો (Publish)" on and Save. The site publishes it within a minute or two.
+media:
+  input: news/img
+  output: /news/img
+
+content:
+  - name: articles
+    label: લેખ (Articles)
+    type: collection
+    path: content/articles
+    fields:
+      - name: published
+        label: પ્રકાશિત કરો (Publish)
+        type: boolean
+        default: false
+      - name: title
+        label: શીર્ષક (Headline)
+        type: string
+        required: true
+      - name: description
+        label: ટૂંકો સાર (Summary, shown on Google and WhatsApp)
+        type: text
+      - name: body
+        label: લેખ (Article)
+        type: rich-text
+      - name: editor
+        label: સંપાદક (Editor)
+        type: string
+        default: "Bhini ‘Farmer’"
+      - name: image
+        label: ચિત્ર (Picture)
+        type: image
+      - name: image_alt
+        label: ચિત્રનું વર્ણન (Picture description)
+        type: string
+      - name: kind
+        label: પ્રકાર (Type)
+        type: select
+        options:
+          values: [daily, weekly, special]
+        default: special
+      - name: drafted_at
+        label: Draft time (automatic, do not change)
+        type: string
+      - name: published_at
+        label: Publish time (automatic, do not change)
+        type: string

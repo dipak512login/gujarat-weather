@@ -18,6 +18,8 @@ import os
 import re
 from datetime import datetime, timedelta, timezone
 
+import news
+
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 SITE = "https://gujarathavaman.in/"
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -69,6 +71,14 @@ def main():
                "description": "ગુજરાતના દરેક જિલ્લા માટે હવામાન, ખેડૂત સલાહ અને ગુજરાતીમાં બોલતી ચેતવણી.",
                "publisher": PUBLISHER}
 
+    arts = news.build(dists)
+    latest = ""
+    if arts:
+        a = arts[0]
+        latest = (f'<a class="latest" href="/news/{a["id"]}/"><img src="{html.escape(str(a.get("image", "")))}" alt="" loading="lazy">'
+                  f'<span><small>📰 તાજો લેખ</small><b>{html.escape(a["title"])}</b><small>બધા લેખ: gujarathavaman.in/news</small></span></a>')
+    src = src.replace("<!--LATEST-->", latest, 1)
+
     # Home page
     home = hero(src, DEFAULT).replace("<!--JSONLD-->", ld(website), 1)
     open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(home)
@@ -108,8 +118,10 @@ def main():
     open(os.path.join(ROOT, "sitemap.xml"), "w").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{u}</loc><lastmod>{mod}</lastmod><changefreq>hourly</changefreq></url>\n" for u in urls)
+        + "".join(f"  <url><loc>{SITE}news/{a['id']}/</loc><lastmod>{a['published_at']}</lastmod></url>\n" for a in arts)
+        + f"  <url><loc>{SITE}news/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n"
         + f"  <url><loc>{SITE}about/</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq></url>\n</urlset>\n")
-    open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")
+    open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\nSitemap: {SITE}news-sitemap.xml\n")
     print(f"home + {len(dists)} district pages, data {'yes' if data else 'no'}, updated {mod} ({day})")
 
 
