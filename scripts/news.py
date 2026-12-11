@@ -117,7 +117,7 @@ def page(title, desc, url, head_extra, body):
     return f"""<!DOCTYPE html>
 <html lang="gu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}">
-<link rel="canonical" href="{url}"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#1b5632">
+<link rel="canonical" href="{url}"><meta name="robots" content="max-image-preview:large"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#1b5632">
 <link rel="icon" href="/icons/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta property="og:site_name" content="ગુજરાત હવામાન"><meta property="og:url" content="{url}"><meta name="twitter:card" content="summary_large_image">
 {head_extra}

@@ -9,6 +9,7 @@
 <meta name="description" content="પાટણ જિલ્લાનું આજનું અને 7 દિવસનું હવામાન: વરસાદ, તાપમાન, પવન, ધુમ્મસ, દવાના છંટકાવનો સમય અને ગુજરાતીમાં બોલતી ચેતવણી. દર 3 કલાકે અપડેટ. Patan weather forecast.">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#1b5632">
+<meta name="robots" content="max-image-preview:large">
 <link rel="icon" href="/icons/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="ગુજરાત હવામાન">
@@ -105,8 +106,8 @@ button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{
 .act .k{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--mut);display:block;margin-bottom:4px}
 </style>
 <section class="band" id="today"><div class="wrap">
- <h2 id="actTitle"></h2><p class="sub" id="actSub"></p>
- <div class="acts" id="acts"></div>
+ <h2 id="actTitle">આજે શું ધ્યાન રાખવું · પાટણ</h2><p class="sub" id="actSub">આગામી 24 કલાકની આગાહી પરથી સરળ સલાહ.</p>
+ <div class="acts" id="acts"><div class="act"><b>ધુમ્મસ/ભેજ: રોગનું જોખમ</b><p>જીરું અને ઘઉં તપાસો; દવા પહેલાં સલાહ લો.</p></div></div>
 </div></section>
 
 <style>
@@ -128,21 +129,21 @@ th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:
 details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 </style>
 <section class="band alt" id="state"><div class="wrap">
- <h2 id="stTitle"></h2><p class="sub" id="stSub"></p>
+ <h2 id="stTitle">આખું ગુજરાત</h2><p class="sub" id="stSub">નકશા પર જિલ્લો ટૅપ કરો: ચેતવણી અને તેનું કારણ જમણી બાજુ દેખાશે.</p>
  <div class="chips" id="dayCtl"></div>
  <div class="chips" id="metCtl" style="margin-top:8px"></div>
  <div class="main">
   <div><div class="gmap" id="map" role="img" aria-label="Gujarat district map"></div><div class="legend" id="mapLeg"></div><p class="mut" style="font-size:13px;margin:6px 0 0" id="mapNote"></p></div>
-  <div><div id="why"></div><h3 id="grpTitle" style="margin-bottom:10px"></h3><div class="groups" id="groups"></div></div>
+  <div><div id="why"></div><h3 id="grpTitle" style="margin-bottom:10px">સલાહ પ્રમાણે જિલ્લા</h3><div class="groups" id="groups"></div></div>
  </div>
 </div></section>
 
 <section class="band" id="next"><div class="wrap">
- <h2 id="hrTitle"></h2><p class="sub" id="hrSub"></p>
+ <h2 id="hrTitle">આગામી 24 કલાક · પાટણ</h2><p class="sub" id="hrSub">તાપમાન (રેખા) અને વરસાદની શક્યતા (સ્તંભ).</p>
  <div class="fig" id="hrFig"><svg id="hrSvg" role="img" aria-label="24 hour temperature and rain chance"></svg></div>
  <div class="legend" id="hrLeg"></div>
  <div class="hours" id="hours" style="margin-top:14px"></div>
- <h2 id="wkTitle" style="margin-top:32px"></h2><p class="sub" id="wkSub"></p>
+ <h2 id="wkTitle" style="margin-top:32px">7 દિવસની આગાહી · પાટણ</h2><p class="sub" id="wkSub">દિવસનું મહત્તમ અને લઘુતમ તાપમાન, વરસાદ અને UV.</p>
  <div class="week" id="week"></div>
 </div></section>
 
@@ -162,7 +163,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .teaser{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--card);border-radius:16px;padding:16px 18px}
 </style>
 <section class="band alt" id="farmer"><div class="wrap">
- <h2 id="fmTitle"></h2><p class="sub" id="fmSub"></p>
+ <h2 id="fmTitle">ખેડૂત માટે · પાટણ</h2><p class="sub" id="fmSub">દવાના છંટકાવનો સમય, જમીનનો ભેજ અને પિયતની જરૂર.</p>
  <div id="farmBody"></div>
  <div class="pnl" id="govBox" style="margin-top:16px" hidden></div>
 </div></section>
@@ -178,7 +179,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .dt tr.on td:first-child{box-shadow:inset 4px 0 0 var(--mus)}
 </style>
 <section class="band" id="dtable"><div class="wrap">
- <h2 id="dtTitle"></h2><p class="sub" id="dtSub"></p>
+ <h2 id="dtTitle">જિલ્લાવાર રંગીન કોષ્ટક</h2><p class="sub" id="dtSub">પવન, ધુમ્મસ, વરસાદ, તાપમાન અને વધુ: દરેક ખાનાનો રંગ તેનું સ્તર બતાવે છે. મથાળા પર ટૅપ કરી ક્રમ બદલો.</p>
  <div class="chips" id="dtDay"></div>
  <div class="scroll" style="margin-top:12px"><table class="dt" id="dt"><thead></thead><tbody></tbody></table></div>
  <div class="legend" id="dtLeg"></div>
@@ -191,7 +192,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .bbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 </style>
 <section class="band alt" id="bulletin"><div class="wrap">
- <div class="bbar"><div><h2 id="buTitle"></h2><p class="sub" id="buSub" style="margin-bottom:0"></p></div><span style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="buCopy"></button><button type="button" id="buWa" class="wabtn">WhatsApp</button></span></div>
+ <div class="bbar"><div><h2 id="buTitle">હવામાન બુલેટિન</h2><p class="sub" id="buSub" style="margin-bottom:0">આગાહીના આંકડા પરથી આપોઆપ લખાયેલું છે.</p></div><span style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="buCopy"></button><button type="button" id="buWa" class="wabtn">WhatsApp</button></span></div>
  <div class="bul" id="bul" style="margin-top:14px"></div>
  <a class="latest" href="/news/2026-12-11-daily/"><img src="/news/img/2026-12-11-daily.png" alt="" loading="lazy"><span><small>📰 પાટણના તાજા લેખ</small><b>આગામી ત્રણ દિવસમાં ઠંડી વધશે, આજે 21 જિલ્લાઓમાં ઝાકળ</b></span></a><p style="margin:8px 0 0"><a href="/news/">બધા લેખ →</a></p>
 </div></section>
@@ -228,8 +229,8 @@ section.band{scroll-margin-top:56px}
 .doc b{display:block}.doc span{font-size:13px;color:var(--mut)}.doc:hover{border-color:var(--band)}
 </style>
 <section class="band" id="imd"><div class="wrap"><div class="imdb">
- <div class="imdh"><div><span class="offi">IMD</span> <h2 id="imdTitle" style="display:inline"></h2></div><span class="mut" id="imdDate" style="font-size:14px"></span></div>
- <p class="sub" id="imdSub"></p>
+ <div class="imdh"><div><span class="offi">IMD</span> <h2 id="imdTitle" style="display:inline">IMD સત્તાવાર: આજનું અવલોકન</h2></div><span class="mut" id="imdDate" style="font-size:14px"></span></div>
+ <p class="sub" id="imdSub">હવામાન વિભાગ (IMD), અમદાવાદ કેન્દ્રે સ્ટેશનો પર ખરેખર માપેલું તાપમાન અને વરસાદ: ટૂંકો સાર.</p>
  <ul class="isum" id="imdSum"></ul>
  <p class="mut" id="imdNote" style="font-size:13px;margin:8px 0 0"></p>
 </div></div></section>
@@ -242,7 +243,7 @@ section.band{scroll-margin-top:56px}
 .al p{margin:6px 0 0;font-size:15px}.al a{color:inherit}
 </style>
 <section class="band alt" id="alertsSec"><div class="wrap">
- <h2 id="alTitle"></h2><p class="sub" id="alSub"></p>
+ <h2 id="alTitle">સત્તાવાર ચેતવણીઓ</h2><p class="sub" id="alSub">IMD ની પોતાની CAP ફીડ અને NDMA ની SACHET સિસ્ટમમાંથી ગુજરાત માટેની ચાલુ ચેતવણીઓ.</p>
  <div class="chips" id="alCtl"></div>
  <div class="alerts" id="alerts"></div>
 </div></section>
@@ -260,7 +261,7 @@ section.band{scroll-margin-top:56px}
 .prio{display:inline-block;background:var(--mus);color:#1b1a0e;border-radius:999px;padding:0 9px;font-size:12px;font-weight:600;margin-left:6px;vertical-align:2px}
 </style>
 <section class="band" id="cyclones"><div class="wrap">
- <h2 id="cyTitle"></h2><p class="sub" id="cySub"></p>
+ <h2 id="cyTitle">ચક્રવાત, હરિકેન અને ટાયફૂન ટ્રેકર</h2><p class="sub" id="cySub">દુનિયાભરના ચાલુ ચક્રવાત, હરિકેન અને ટાયફૂન, GDACS પ્રમાણે. ભારત નજીકના વાવાઝોડા પહેલાં. ભારત માટે સત્તાવાર ચેતવણી IMD આપે છે.</p>
  <div class="chips" id="cyCtl"></div>
  <div class="cy"><div class="lmap" id="cyMap"></div><div id="cyBul"></div></div>
  <div class="legend" id="cyLeg"></div>
@@ -277,7 +278,7 @@ section.band{scroll-margin-top:56px}
 .srcl{font-size:14px;color:var(--mut);margin-top:10px}
 </style>
 <section class="band alt" id="world"><div class="wrap">
- <h2 id="wwTitle"></h2><p class="sub" id="wwSub"></p>
+ <h2 id="wwTitle">દુનિયામાં ગંભીર હવામાન ચેતવણીઓ</h2><p class="sub" id="wwSub">USA, યુરોપ અને આફ્રિકાની સત્તાવાર હવામાન સેવાઓની ચાલુ ચેતવણીઓ (CAP). દર કલાકે અપડેટ.</p>
  <div class="chips" id="wwReg"></div>
  <div class="chips" id="wwSev" style="margin-top:8px"></div>
  <div class="ww"><div class="lmap" id="wwMap"></div><div><div class="wlist" id="wwList"></div><div class="srcl" id="wwSrc"></div></div></div>

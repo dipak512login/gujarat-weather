@@ -48,6 +48,14 @@ def main():
 
     def hero(p, k):
         slug, en, gu = dists[k][:3]
+        p = p.replace("{{D}}", gu)
+        try:  # today's alerts as plain text (the page's script replaces them with the full cards)
+            al = json.load(open(os.path.join(ROOT, "api", "v1", slug + ".json"), encoding="utf-8"))["district"]["alert"]["items"]
+        except Exception:  # noqa: BLE001
+            al = []
+        acts = "".join(f'<div class="act"><b>{html.escape(x["title_gu"])}</b><p>{html.escape(x["advice_gu"])}</p></div>' for x in al[:4]) \
+            or f'<div class="act"><b>{html.escape(gu)}માં આજે હવામાનની કોઈ ખાસ ચિંતા નથી.</b></div>'
+        p = p.replace("<!--ACTS-->", acts, 1)
         d = data.get(slug)
         p = p.replace('<h1 id="place"></h1>', f'<h1 id="place">{html.escape(gu)}</h1>', 1)
         if not d:
