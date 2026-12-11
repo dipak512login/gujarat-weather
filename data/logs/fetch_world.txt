@@ -1,36 +1,47 @@
   attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-austria: HTTP Error 500: Internal Server Error
-  attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-austria: HTTP Error 500: Internal Server Error
-  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-belgium: HTTP Error 500: Internal Server Error
+  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-belgium: [Errno 104] Connection reset by peer
   attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-belgium: HTTP Error 500: Internal Server Error
+  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-bosnia-herzegovina: HTTP Error 500: Internal Server Error
   attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-bulgaria: HTTP Error 500: Internal Server Error
   attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-bulgaria: HTTP Error 500: Internal Server Error
   attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-croatia: HTTP Error 500: Internal Server Error
   attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-croatia: HTTP Error 500: Internal Server Error
+  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-czechia: HTTP Error 500: Internal Server Error
+  attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-czechia: HTTP Error 500: Internal Server Error
+  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-czech-republic: HTTP Error 500: Internal Server Error
+  attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-czech-republic: HTTP Error 500: Internal Server Error
   attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-denmark: HTTP Error 500: Internal Server Error
+  attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-denmark: HTTP Error 500: Internal Server Error
   attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-estonia: HTTP Error 500: Internal Server Error
-  attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-estonia: HTTP Error 500: Internal Server Error
   attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-finland: HTTP Error 500: Internal Server Error
+  attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-finland: HTTP Error 500: Internal Server Error
   attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-france: HTTP Error 500: Internal Server Error
+  attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-france: HTTP Error 500: Internal Server Error
+  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-greece: HTTP Error 500: Internal Server Error
+  attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-greece: HTTP Error 500: Internal Server Error
+  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-hungary: HTTP Error 500: Internal Server Error
+  attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-hungary: HTTP Error 500: Internal Server Error
   attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-iceland: HTTP Error 500: Internal Server Error
   attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-iceland: HTTP Error 500: Internal Server Error
-  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-italy: HTTP Error 500: Internal Server Error
-  attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-italy: HTTP Error 500: Internal Server Error
+  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-ireland: HTTP Error 500: Internal Server Error
+  attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-ireland: HTTP Error 500: Internal Server Error
+  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-israel: HTTP Error 500: Internal Server Error
+  attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-israel: HTTP Error 500: Internal Server Error
   attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-latvia: HTTP Error 500: Internal Server Error
   attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-latvia: HTTP Error 500: Internal Server Error
+  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-lithuania: HTTP Error 500: Internal Server Error
+  attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-lithuania: HTTP Error 500: Internal Server Error
   attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-luxembourg: HTTP Error 500: Internal Server Error
+  attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-luxembourg: HTTP Error 500: Internal Server Error
+  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-malta: HTTP Error 500: Internal Server Error
+  attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-malta: HTTP Error 500: Internal Server Error
+  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-moldova: HTTP Error 500: Internal Server Error
   attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-montenegro: HTTP Error 500: Internal Server Error
   attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-montenegro: HTTP Error 500: Internal Server Error
   attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-netherlands: HTTP Error 500: Internal Server Error
   attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-netherlands: HTTP Error 500: Internal Server Error
   attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-norway: HTTP Error 500: Internal Server Error
+  attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-norway: HTTP Error 500: Internal Server Error
   attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-poland: HTTP Error 500: Internal Server Error
+  attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-poland: HTTP Error 500: Internal Server Error
   attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-portugal: HTTP Error 500: Internal Server Error
-  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-republic-of-north-macedonia: HTTP Error 500: Internal Server Error
-  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-slovakia: HTTP Error 500: Internal Server Error
-  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-slovenia: HTTP Error 500: Internal Server Error
-  attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-slovenia: HTTP Error 500: Internal Server Error
-  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-spain: HTTP Error 500: Internal Server Error
-  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-switzerland: HTTP Error 500: Internal Server Error
-  attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-switzerland: HTTP Error 500: Internal Server Error
-  attempt 1 failed for https://cap-sources.s3.amazonaws.com/ao-inamet-en/rss.xml,https://cap-sources.s3.amazonaws: HTTP Error 404: Not Found
-  attempt 2 failed for https://cap-sources.s3.amazonaws.com/ao-inamet-en/rss.xml,https://cap-sources.s3.amazonaws: HTTP Error 404: Not Found
