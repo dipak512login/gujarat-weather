@@ -1,7 +1,7 @@
-  attempt 1 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=828587: HTTP Error 404: Not Found
-  attempt 2 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=828587: HTTP Error 404: Not Found
   attempt 1 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=828528: HTTP Error 404: Not Found
   attempt 2 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=828528: HTTP Error 404: Not Found
+  attempt 1 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=828587: HTTP Error 404: Not Found
+  attempt 2 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=828587: HTTP Error 404: Not Found
 locations failed: HTTP Error 404: Not Found
 locations failed: HTTP Error 404: Not Found
-saved data/cyclones.json (47 KB)
+saved data/cyclones.json (51 KB)
