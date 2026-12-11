@@ -1,0 +1,54 @@
+
+== https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3
+ status ERR HTTP Error 403: Forbidden len 0
+ 
+
+== https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=2&Regid=3
+ status ERR HTTP Error 403: Forbidden len 0
+ 
+
+== https://www.pib.gov.in/ViewRss.aspx?reg=3&lang=1
+ status ERR HTTP Error 403: Forbidden len 0
+ 
+ rss links: 
+
+== https://newsonair.gov.in/gu/feed/
+ status ERR The read operation timed out len 0
+ 
+
+== https://newsonair.gov.in/gu/tag/agriculture/feed/
+ status 200 len 5382
+ agriculture | આકાશવાણી ન્યૂઝ
+ agriculture | આકાશવાણી ન્યૂઝ
+ “આઈ-ખેડૂત 2.0 પોર્ટલ”નો  ગાંધીનગરથી શુભારંભ થયો
+ RBIએ જામીન વગરની કૃષિ ધિરાણની મર્યાદા વધારી
+
+== https://newsonair.gov.in/gu/category/regional/feed/
+ status 200 len 1059
+ આકાશવાણી ન્યૂઝ
+ આકાશવાણી ન્યૂઝ
+
+== https://gujaratinformation.gujarat.gov.in/
+ status ERR <urlopen error _ssl.c:1063: The handshake operation timed out> len 0
+ 
+ links: 
+
+== https://gujaratinformation.gujarat.gov.in/feed
+ status ERR <urlopen error _ssl.c:1063: The handshake operation timed out> len 0
+ 
+ links: 
+
+== https://agri.gujarat.gov.in/
+ status ERR <urlopen error _ssl.c:1063: The handshake operation timed out> len 0
+ 
+ links: 
+
+== https://ikhedut.gujarat.gov.in/
+ status ERR <urlopen error [Errno 101] Network is unreachable> len 0
+ 
+ links: 
+
+== https://ikhedut.gujarat.gov.in/iKhedut_Ver2/
+ status ERR <urlopen error [Errno 101] Network is unreachable> len 0
+ 
+ links: 
