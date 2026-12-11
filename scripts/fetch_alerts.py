@@ -220,6 +220,12 @@ def main():
     for tag, url in FEEDS:
         out["feeds"].append(read_feed(tag, url, out, seen, now))
     out["ok"] = any(f["ok"] for f in out["feeds"])
+    # Weather warnings only: drop forest-fire alerts from the Forest Survey of India (FSI).
+    # They cover all of Gujarat, are in English and come almost weekly in the dry season.
+    is_fire = lambda x: (x.get("sender") or "").strip().upper() == "FSI" or "forest fire" in f"{x.get('event', '')} {x.get('headline', '')}".lower()
+    dropped = [x for x in out["alerts"] if is_fire(x)]
+    out["alerts"] = [x for x in out["alerts"] if not is_fire(x)]
+    out["dropped_forest_fire"] = len(dropped)
     if not out["ok"]:
         out["error"] = "; ".join(f"{f['source']}: {f.get('error')}" for f in out["feeds"])
     save("data/alerts.json", out)
