@@ -1,13 +1,7 @@
-  attempt 1 failed for https://api.open-meteo.com/v1/forecast?latitude=-11.35,-12.69,-14.01,-15.04,-16.27,-17.7,-: HTTP Error 429: Too Many Requests
-  attempt 2 failed for https://api.open-meteo.com/v1/forecast?latitude=-11.35,-12.69,-14.01,-15.04,-16.27,-17.7,-: HTTP Error 429: Too Many Requests
-  attempt 1 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=829068: HTTP Error 404: Not Found
-  attempt 2 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=829068: HTTP Error 404: Not Found
-  attempt 1 failed for https://api.open-meteo.com/v1/forecast?latitude=2.4,2.8&longitude=71.3,69.7&daily=precipit: HTTP Error 429: Too Many Requests
-  attempt 2 failed for https://api.open-meteo.com/v1/forecast?latitude=2.4,2.8&longitude=71.3,69.7&daily=precipit: HTTP Error 429: Too Many Requests
-  attempt 1 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=829088: HTTP Error 404: Not Found
-  attempt 2 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=829088: HTTP Error 404: Not Found
-rain along track failed: HTTP Error 429: Too Many Requests
+  attempt 1 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=829093: HTTP Error 404: Not Found
+  attempt 2 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=829093: HTTP Error 404: Not Found
+  attempt 1 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=829091: HTTP Error 404: Not Found
+  attempt 2 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=829091: HTTP Error 404: Not Found
 locations failed: HTTP Error 404: Not Found
-rain along track failed: HTTP Error 429: Too Many Requests
 locations failed: HTTP Error 404: Not Found
 saved data/cyclones.json (52 KB)
