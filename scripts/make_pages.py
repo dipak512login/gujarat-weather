@@ -1,26 +1,92 @@
-"""Make one page per district (/<slug>/index.html) plus sitemap.xml and robots.txt.
+"""Build the site's HTML pages from template.html and the latest forecast.
 
-Each page is the main dashboard with its own title, description and address, opened
-on that district, so Google can list "Jamnagar weather" and similar searches.
-The pages only change when index.html changes. Run after editing index.html.
+Writes:
+  index.html             home page (opens on the visitor's last district)
+  <slug>/index.html      one page per district, e.g. /jamnagar/, with its own title,
+                         description and address
+  sitemap.xml, robots.txt
+
+Each page gets the current temperature, sky and today's high/low written straight
+into the HTML (the page's script then keeps them live), plus structured data
+(JSON-LD), so Google can read the essentials without running JavaScript.
+Runs in the workflow after every forecast update; run it locally after editing
+template.html.
 """
 import html
+import json
 import os
 import re
+from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 SITE = "https://gujarathavaman.in/"
+IST = timezone(timedelta(hours=5, minutes=30))
+PUBLISHER = {"@type": "Person", "name": "Bhini ‘Farmer’", "url": SITE + "about/"}
+DEFAULT = 10  # same default district as the page script
+
+
+def ld(obj):
+    return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False) + "</script>"
 
 
 def main():
-    src = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
-    dists = re.findall(r"\['([a-z-]+)','([^']+)','([^']+)',[\d.]+,[\d.]+,\d+,\d+\]", src)
+    src = open(os.path.join(ROOT, "template.html"), encoding="utf-8").read()
+    dists = re.findall(r"\['([a-z-]+)','([^']+)','([^']+)',([\d.]+),([\d.]+),\d+,\d+\]", src)
     assert len(dists) >= 33, len(dists)
-    for slug, en, gu in dists:
+    wc = dict((int(k), v) for k, v in re.findall(r"(\d+):'([^']*)'", re.search(r"wc:\{([^}]*)\}", src).group(1)))
+
+    try:
+        S = json.load(open(os.path.join(ROOT, "data", "summary.json"), encoding="utf-8"))
+        data = {d["slug"]: d for d in S.get("data", []) if "slug" in d} or dict(zip([d[0] for d in dists], S["data"]))
+        updated = datetime.fromisoformat(S["fetched_at"]).astimezone(IST)
+    except Exception as e:  # noqa: BLE001  (pages still build without numbers)
+        print("no forecast data:", e)
+        data, updated = {}, datetime.now(IST)
+    mod = updated.isoformat(timespec="seconds")
+
+    def hero(p, k):
+        slug, en, gu = dists[k][:3]
+        d = data.get(slug)
+        p = p.replace('<h1 id="place"></h1>', f'<h1 id="place">{html.escape(gu)}</h1>', 1)
+        if not d:
+            return p
+        c, dl = d.get("current", {}), d.get("daily", {})
+        r = lambda v: "—" if v is None else str(round(v))
+        try:
+            hi, lo = dl["temperature_2m_max"][0], dl["temperature_2m_min"][0]
+        except (KeyError, IndexError):
+            hi = lo = None
+        p = p.replace('id="nowT">—<', f'id="nowT">{r(c.get("temperature_2m"))}°<', 1)
+        sky = wc.get(c.get("weather_code"), "")
+        p = p.replace('<p id="nowTxt"></p>',
+                      f'<p id="nowTxt">{html.escape(sky)} · અનુભવાતું {r(c.get("apparent_temperature"))}°</p>', 1)
+        p = p.replace('<p id="nowHL" class="num"></p>',
+                      f'<p id="nowHL" class="num">આજે મહત્તમ {r(hi)}° · લઘુતમ {r(lo)}°</p>', 1)
+        return p
+
+    website = {"@context": "https://schema.org", "@type": "WebSite", "name": "ગુજરાત હવામાન",
+               "alternateName": "Gujarat Havaman", "url": SITE, "inLanguage": "gu",
+               "description": "ગુજરાતના દરેક જિલ્લા માટે હવામાન, ખેડૂત સલાહ અને ગુજરાતીમાં બોલતી ચેતવણી.",
+               "publisher": PUBLISHER}
+
+    # Home page
+    home = hero(src, DEFAULT).replace("<!--JSONLD-->", ld(website), 1)
+    open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(home)
+
+    for k, (slug, en, gu, lat, lon) in enumerate(dists):
         title = f"{gu} હવામાન આજે: વરસાદ, તાપમાન, ખેડૂત સલાહ | ગુજરાત હવામાન"
         desc = (f"{gu} જિલ્લાનું આજનું અને 7 દિવસનું હવામાન: વરસાદ, તાપમાન, પવન, ધુમ્મસ, "
                 f"દવાના છંટકાવનો સમય અને ગુજરાતીમાં બોલતી ચેતવણી. દર 3 કલાકે અપડેટ. {en} weather forecast.")
         url = f"{SITE}{slug}/"
+        page = {"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": url,
+                "inLanguage": "gu", "description": desc, "dateModified": mod, "publisher": PUBLISHER,
+                "isPartOf": {"@type": "WebSite", "name": "ગુજરાત હવામાન", "url": SITE},
+                "about": {"@type": "AdministrativeArea", "name": f"{gu} જિલ્લો", "alternateName": f"{en} district",
+                          "containedInPlace": {"@type": "State", "name": "ગુજરાત"},
+                          "geo": {"@type": "GeoCoordinates", "latitude": float(lat), "longitude": float(lon)}}}
+        crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "ગુજરાત હવામાન", "item": SITE},
+            {"@type": "ListItem", "position": 2, "name": f"{gu} હવામાન", "item": url}]}
         p = src.replace('<meta charset="utf-8">',
                         f'<meta charset="utf-8">\n<base href="/">\n<meta name="gh-district" content="{slug}">', 1)
         p = re.sub(r"<title>.*?</title>", f"<title>{html.escape(title)}</title>", p, count=1)
@@ -32,14 +98,19 @@ def main():
                    f'<meta property="og:title" content="{html.escape(gu)} હવામાન આજે | ગુજરાત હવામાન">', p, count=1)
         p = re.sub(r'<meta property="og:description" content="[^"]*">',
                    f'<meta property="og:description" content="{html.escape(desc)}">', p, count=1)
+        p = p.replace("<!--JSONLD-->", ld(page) + "\n" + ld(crumbs), 1)
+        p = hero(p, k)
         os.makedirs(os.path.join(ROOT, slug), exist_ok=True)
         open(os.path.join(ROOT, slug, "index.html"), "w", encoding="utf-8").write(p)
-    urls = [SITE] + [f"{SITE}{s}/" for s, _, _ in dists]
+
+    day = updated.date().isoformat()
+    urls = [SITE] + [f"{SITE}{s}/" for s, *_ in dists]
     open(os.path.join(ROOT, "sitemap.xml"), "w").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"  <url><loc>{u}</loc><changefreq>hourly</changefreq></url>\n" for u in urls) + "</urlset>\n")
+        + "".join(f"  <url><loc>{u}</loc><lastmod>{mod}</lastmod><changefreq>hourly</changefreq></url>\n" for u in urls)
+        + f"  <url><loc>{SITE}about/</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq></url>\n</urlset>\n")
     open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")
-    print(f"{len(dists)} district pages, sitemap with {len(urls)} addresses")
+    print(f"home + {len(dists)} district pages, data {'yes' if data else 'no'}, updated {mod} ({day})")
 
 
 if __name__ == "__main__":

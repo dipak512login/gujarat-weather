@@ -38,7 +38,7 @@ Run all now: **Actions → Update forecast → Run workflow**.
 
 ## Website
 
-**Settings → Pages → Deploy from a branch → `main` / `(root)`.** The page is `index.html` (plain HTML/JS, no build step; the map library loads only when the cyclone section is opened).
+**Settings → Pages → Deploy from a branch → `main` / `(root)`.** The page is built from `template.html` (plain HTML/JS, no build step; the map library loads only when the cyclone section is opened).
 
 ## Open-Meteo API key (for commercial use)
 
@@ -59,4 +59,6 @@ For people who can't read, each district has a Listen button that speaks a short
 ## App and district pages
 
 - **Installable app:** `manifest.webmanifest`, `sw.js` and `icons/` let Android Chrome install the site as an app. The service worker always fetches fresh data first and shows the last saved copy when offline.
-- **District pages:** `scripts/make_pages.py` makes `/<district>/index.html` (for example `/jamnagar/`) with its own title and description, plus `sitemap.xml` and `robots.txt`. It runs in the workflow, so the pages follow any change to `index.html`.
+- **Pages:** edit `template.html`, never `index.html`. `scripts/make_pages.py` builds `index.html` and one page per district (`/jamnagar/` and so on) from it after every forecast update. Each page carries its own title and description, today's numbers written into the HTML, and structured data (JSON-LD); it also writes `sitemap.xml` (with update times) and `robots.txt`.
+- **About and privacy:** `about/index.html` (static).
+- **Share image:** `icons/share-1200x630.png`, used for Google and WhatsApp link previews.

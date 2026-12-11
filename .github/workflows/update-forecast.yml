@@ -10,7 +10,7 @@ on:
     paths:
       - ".github/workflows/update-forecast.yml"
       - "scripts/**"
-      - "index.html"
+      - "template.html"
 
 permissions:
   contents: write
@@ -53,7 +53,7 @@ jobs:
         timeout-minutes: 6
         run: mkdir -p data/logs && python3 scripts/fetch_cyclones.py > data/logs/fetch_cyclones.txt 2>&1; rc=$?; tail -c 4000 data/logs/fetch_cyclones.txt > data/logs/t && mv data/logs/t data/logs/fetch_cyclones.txt; exit $rc
 
-      - name: District pages and sitemap (change only when index.html changes)
+      - name: District pages and sitemap (from template.html + latest data)
         continue-on-error: true
         run: python3 scripts/make_pages.py
 

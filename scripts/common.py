@@ -6,7 +6,7 @@ import time
 import urllib.request
 from datetime import datetime, timezone
 
-# Same order as the D list in index.html: do not reorder one without the other.
+# Same order as the D list in template.html: do not reorder one without the other.
 # (slug, English name, latitude, longitude) of each district headquarters.
 DISTRICTS = [
     ("vav-tharad", "Vav-Tharad", 24.39, 71.63), ("banaskantha", "Banaskantha", 24.17, 72.43),

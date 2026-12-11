@@ -18,7 +18,12 @@
 <meta property="og:title" content="સુરત હવામાન આજે | ગુજરાત હવામાન">
 <meta property="og:description" content="સુરત જિલ્લાનું આજનું અને 7 દિવસનું હવામાન: વરસાદ, તાપમાન, પવન, ધુમ્મસ, દવાના છંટકાવનો સમય અને ગુજરાતીમાં બોલતી ચેતવણી. દર 3 કલાકે અપડેટ. Surat weather forecast.">
 <meta property="og:url" content="https://gujarathavaman.in/surat/">
-<meta property="og:image" content="https://gujarathavaman.in/icons/icon-512.png">
+<meta property="og:image" content="https://gujarathavaman.in/icons/share-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "સુરત હવામાન આજે: વરસાદ, તાપમાન, ખેડૂત સલાહ | ગુજરાત હવામાન", "url": "https://gujarathavaman.in/surat/", "inLanguage": "gu", "description": "સુરત જિલ્લાનું આજનું અને 7 દિવસનું હવામાન: વરસાદ, તાપમાન, પવન, ધુમ્મસ, દવાના છંટકાવનો સમય અને ગુજરાતીમાં બોલતી ચેતવણી. દર 3 કલાકે અપડેટ. Surat weather forecast.", "dateModified": "2026-12-11T03:57:35+05:30", "publisher": {"@type": "Person", "name": "Bhini ‘Farmer’", "url": "https://gujarathavaman.in/about/"}, "isPartOf": {"@type": "WebSite", "name": "ગુજરાત હવામાન", "url": "https://gujarathavaman.in/"}, "about": {"@type": "AdministrativeArea", "name": "સુરત જિલ્લો", "alternateName": "Surat district", "containedInPlace": {"@type": "State", "name": "ગુજરાત"}, "geo": {"@type": "GeoCoordinates", "latitude": 21.17, "longitude": 72.83}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ગુજરાત હવામાન", "item": "https://gujarathavaman.in/"}, {"@type": "ListItem", "position": 2, "name": "સુરત હવામાન", "item": "https://gujarathavaman.in/surat/"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -85,7 +90,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{
   </div>
  </div>
  <div class="hero">
-  <div class="now"><svg id="nowIcon"><use href="#i-sun"/></svg><div><h1 id="place"></h1><div class="t num" id="nowT">—</div><p id="nowTxt"></p><p id="nowHL" class="num"></p></div></div>
+  <div class="now"><svg id="nowIcon"><use href="#i-sun"/></svg><div><h1 id="place">સુરત</h1><div class="t num" id="nowT">20°</div><p id="nowTxt">સાફ આકાશ · અનુભવાતું 19°</p><p id="nowHL" class="num">આજે મહત્તમ 31° · લઘુતમ 18°</p></div></div>
   <div class="stats" id="stats"></div>
  </div>
 </div></header>
@@ -839,7 +844,7 @@ function drawWorld(){const el=$('wwMap');if(!el.dataset.go||!WW)return;if(!(wind
  Object.values(pts).forEach(p=>{const ev=[...new Set(p.items.map(a=>a.event))];Lf.circleMarker([p.lat,p.lon],{radius:Math.min(18,5+Math.sqrt(p.items.length)*3),color:'#fff',weight:1.5,fillColor:sevCol[p.top],fillOpacity:.9}).bindPopup(`<b>${esc(p.label)}</b><br>${p.items.length} · ${esc(ev.slice(0,6).join(', '))}`).addTo(wlayer)});
  const b=wlayer.getBounds();if(wwR!=='all'&&b.isValid())wmap.fitBounds(b,{padding:[30,30],maxZoom:5});else wmap.setView([25,0],2)}
 
-function renderFoot(){const gu=L==='gu';$('footIn').innerHTML=(gu
+function renderFoot(){const gu=L==='gu';$('footIn').innerHTML=`<p style="margin:0 0 10px"><a href="/about/">${gu?'આ વેબસાઇટ વિશે · ગોપનીયતા':'About this website · Privacy'}</a></p>`+(gu
  ?`<p class="mut" style="margin:0 0 10px;font-size:14px">ડેટા: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0), IMD, NDMA SACHET, GDACS, US NWS, MeteoAlarm. નકશા: Natural Earth; સરહદો ભારતના દૃષ્ટિકોણ પ્રમાણે (સત્તાવાર Survey of India નકશો નથી). આ સત્તાવાર IMD સેવા નથી; પાક સલાહ સામાન્ય માર્ગદર્શન છે, દવા કે ડોઝની ભલામણ નથી.</p>
 <details><summary>નિયમો: ચેતવણી કેવી રીતે નક્કી થાય છે</summary><ul><li>દવાનો છંટકાવ: વરસાદ શક્યતા 40%+, પવન 15 km/h+ કે પવનના આંચકા 25 km/h+ = ન છાંટો. પવન 2 થી ઓછો કે 12 થી વધુ, 32°C+, ભેજ 35% થી ઓછો કે રાત = સાવધાની.</li><li>જમીનનો ભેજ (3–9 સેમી): 12% થી ઓછો સૂકી, 35% થી વધુ ભીની (જમીનના પ્રકાર પ્રમાણે ફેર પડે). જમીનનું તાપમાન (6 સેમી) 15–25°C = રવી વાવણી માટે યોગ્ય.</li><li>પિયત: આગામી 7 દિવસનો વરસાદ અને પાકનું બાષ્પીભવન (ET₀) સરખાવીને.</li><li>ધુમ્મસ: દૃશ્યતા 1 કિમીથી ઓછી કે હવામાન કોડ 45/48.</li><li>જિલ્લાનું સ્થાન = જિલ્લા મથક.</li></ul></details>`
  :`<p class="mut" style="margin:0 0 10px;font-size:14px">Data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0), IMD, NDMA SACHET, GDACS, US NWS, MeteoAlarm. Maps: Natural Earth; borders shown from India's point of view (not an official Survey of India map). This is not an official IMD service; crop advice is general guidance, not a pesticide or dose recommendation.</p>
