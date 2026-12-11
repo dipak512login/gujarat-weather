@@ -1,64 +1,35 @@
-  attempt 1 failed for https://api.open-meteo.com/v1/forecast?models=ecmwf_ifs,best_match&daily=weather_code,temp: HTTP Error 429: Too Many Requests
-  attempt 2 failed for https://api.open-meteo.com/v1/forecast?models=ecmwf_ifs,best_match&daily=weather_code,temp: HTTP Error 429: Too Many Requests
-  attempt 3 failed for https://api.open-meteo.com/v1/forecast?models=ecmwf_ifs,best_match&daily=weather_code,temp: HTTP Error 429: Too Many Requests
-  attempt 1 failed for https://api.open-meteo.com/v1/forecast?daily=weather_code,temperature_2m_max,temperature_2: HTTP Error 429: Too Many Requests
-  attempt 2 failed for https://api.open-meteo.com/v1/forecast?daily=weather_code,temperature_2m_max,temperature_2: HTTP Error 429: Too Many Requests
-  attempt 3 failed for https://api.open-meteo.com/v1/forecast?daily=weather_code,temperature_2m_max,temperature_2: HTTP Error 429: Too Many Requests
-daily: ECMWF request failed (HTTP Error 429: Too Many Requests); using best_match
-Traceback (most recent call last):
-  File "/home/runner/work/gujarat-weather/gujarat-weather/scripts/fetch_weather.py", line 87, in merged
-    resp = check(get(url(FC, models=f"{MAIN},{FALLBACK}", **params)), what)
-                 ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/gujarat-weather/gujarat-weather/scripts/common.py", line 43, in get
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/urllib/request.py", line 187, in urlopen
-    return opener.open(url, data, timeout)
-           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/urllib/request.py", line 493, in open
-    response = meth(req, response)
-  File "/usr/lib/python3.14/urllib/request.py", line 602, in http_response
-    response = self.parent.error(
-        'http', request, response, code, msg, hdrs)
-  File "/usr/lib/python3.14/urllib/request.py", line 531, in error
-    return self._call_chain(*args)
-           ~~~~~~~~~~~~~~~~^^^^^^^
-  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
-    result = func(*args)
-  File "/usr/lib/python3.14/urllib/request.py", line 611, in http_error_default
-    raise HTTPError(req.full_url, code, msg, hdrs, fp)
-urllib.error.HTTPError: HTTP Error 429: Too Many Requests
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/home/runner/work/gujarat-weather/gujarat-weather/scripts/fetch_weather.py", line 168, in <module>
-    main()
-    ~~~~^^
-  File "/home/runner/work/gujarat-weather/gujarat-weather/scripts/fetch_weather.py", line 120, in main
-    daily, model = merged("daily", {"daily": DAILY, "current": CURRENT}, daily=",".join(DAILY),
-                   ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                          current=",".join(CURRENT), forecast_days=7)
-                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/gujarat-weather/gujarat-weather/scripts/fetch_weather.py", line 98, in merged
-    return check(get(url(FC, **params)), what), FALLBACK
-                 ~~~^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/gujarat-weather/gujarat-weather/scripts/common.py", line 43, in get
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/urllib/request.py", line 187, in urlopen
-    return opener.open(url, data, timeout)
-           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/urllib/request.py", line 493, in open
-    response = meth(req, response)
-  File "/usr/lib/python3.14/urllib/request.py", line 602, in http_response
-    response = self.parent.error(
-        'http', request, response, code, msg, hdrs)
-  File "/usr/lib/python3.14/urllib/request.py", line 531, in error
-    return self._call_chain(*args)
-           ~~~~~~~~~~~~~~~~^^^^^^^
-  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
-    result = func(*args)
-  File "/usr/lib/python3.14/urllib/request.py", line 611, in http_error_default
-    raise HTTPError(req.full_url, code, msg, hdrs, fp)
-urllib.error.HTTPError: HTTP Error 429: Too Many Requests
+saved data/d/vav-tharad.json (6 KB)
+saved data/d/banaskantha.json (6 KB)
+saved data/d/kutch.json (6 KB)
+saved data/d/patan.json (6 KB)
+saved data/d/mehsana.json (6 KB)
+saved data/d/gandhinagar.json (6 KB)
+saved data/d/sabarkantha.json (6 KB)
+saved data/d/aravalli.json (6 KB)
+saved data/d/morbi.json (6 KB)
+saved data/d/surendranagar.json (6 KB)
+saved data/d/ahmedabad.json (6 KB)
+saved data/d/kheda.json (6 KB)
+saved data/d/mahisagar.json (6 KB)
+saved data/d/panchmahal.json (6 KB)
+saved data/d/dahod.json (6 KB)
+saved data/d/devbhoomi-dwarka.json (6 KB)
+saved data/d/jamnagar.json (6 KB)
+saved data/d/rajkot.json (6 KB)
+saved data/d/botad.json (6 KB)
+saved data/d/anand.json (6 KB)
+saved data/d/vadodara.json (6 KB)
+saved data/d/chhota-udaipur.json (6 KB)
+saved data/d/porbandar.json (6 KB)
+saved data/d/junagadh.json (6 KB)
+saved data/d/amreli.json (6 KB)
+saved data/d/bhavnagar.json (6 KB)
+saved data/d/bharuch.json (6 KB)
+saved data/d/narmada.json (6 KB)
+saved data/d/gir-somnath.json (6 KB)
+saved data/d/surat.json (6 KB)
+saved data/d/tapi.json (6 KB)
+saved data/d/navsari.json (6 KB)
+saved data/d/dang.json (6 KB)
+saved data/d/valsad.json (6 KB)
+saved data/summary.json (68 KB)
