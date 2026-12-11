@@ -1,0 +1,18 @@
+name: Probe mandi prices (one-off)
+on:
+  push:
+    branches: [main]
+    paths: ["scripts/probe_mandi.py"]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/probe_mandi.py || true
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898599+github-actions[bot]@users.noreply.github.com"
+          git add data/logs/probe_mandi.txt; git commit -m "Probe mandi prices" || exit 0
+          for i in 1 2 3 4; do git pull --rebase -X theirs origin main && git push && exit 0; sleep 5; done
