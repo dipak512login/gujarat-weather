@@ -22,7 +22,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "ગાંધીનગર હવામાન આજે: વરસાદ, તાપમાન, ખેડૂત સલાહ | ગુજરાત હવામાન", "url": "https://gujarathavaman.in/gandhinagar/", "inLanguage": "gu", "description": "ગાંધીનગર જિલ્લાનું આજનું અને 7 દિવસનું હવામાન: વરસાદ, તાપમાન, પવન, ધુમ્મસ, દવાના છંટકાવનો સમય અને ગુજરાતીમાં બોલતી ચેતવણી. દર 3 કલાકે અપડેટ. Gandhinagar weather forecast.", "dateModified": "2026-12-11T17:01:22+05:30", "publisher": {"@type": "Person", "name": "Bhini ‘Farmer’", "url": "https://gujarathavaman.in/about/"}, "isPartOf": {"@type": "WebSite", "name": "ગુજરાત હવામાન", "url": "https://gujarathavaman.in/"}, "about": {"@type": "AdministrativeArea", "name": "ગાંધીનગર જિલ્લો", "alternateName": "Gandhinagar district", "containedInPlace": {"@type": "State", "name": "ગુજરાત"}, "geo": {"@type": "GeoCoordinates", "latitude": 23.22, "longitude": 72.65}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "ગાંધીનગર હવામાન આજે: વરસાદ, તાપમાન, ખેડૂત સલાહ | ગુજરાત હવામાન", "url": "https://gujarathavaman.in/gandhinagar/", "inLanguage": "gu", "description": "ગાંધીનગર જિલ્લાનું આજનું અને 7 દિવસનું હવામાન: વરસાદ, તાપમાન, પવન, ધુમ્મસ, દવાના છંટકાવનો સમય અને ગુજરાતીમાં બોલતી ચેતવણી. દર 3 કલાકે અપડેટ. Gandhinagar weather forecast.", "dateModified": "2026-12-11T17:01:22+05:30", "publisher": {"@type": "Person", "name": "Bhini ‘Farmer’", "url": "https://gujarathavaman.in/about/"}, "isPartOf": {"@type": "WebSite", "name": "ગુજરાત હવામાન", "url": "https://gujarathavaman.in/"}, "about": {"@type": "AdministrativeArea", "name": "ગાંધીનગર જિલ્લો", "alternateName": ["Gandhinagar district"], "containedInPlace": {"@type": "State", "name": "ગુજરાત"}, "geo": {"@type": "GeoCoordinates", "latitude": 23.22, "longitude": 72.65}}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ગુજરાત હવામાન", "item": "https://gujarathavaman.in/"}, {"@type": "ListItem", "position": 2, "name": "ગાંધીનગર હવામાન", "item": "https://gujarathavaman.in/gandhinagar/"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -82,7 +82,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{
 </style>
 <header class="band top" id="top"><div class="wrap">
  <div class="bar">
-  <div class="brand"><span id="brand">ગુજરાત હવામાન</span><span class="tag" id="status"></span></div>
+  <div class="brand"><span id="brand">ગુજરાત હવામાન</span><span class="tag" id="status"></span><a href="/about/" style="color:#fff;font-size:14px;opacity:.85;margin-left:8px">વિશે</a></div>
   <div class="ctrls">
    <select id="dSel" aria-label="District"></select>
    <div class="seg" role="group" aria-label="Mode"><button type="button" data-mode="all" id="mAll"></button><button type="button" data-mode="farm" id="mFarm"></button></div>
@@ -421,7 +421,7 @@ const IC={frost:'🧊',cold:'❄️',disease:'🌫️',damp:'💧',wind:'💨',s
 
 // ---- State ------------------------------------------------------------------------------
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-const PD=(document.querySelector('meta[name=gh-district]')||{}).content;
+const PD=(document.querySelector('meta[name=gh-district]')||{}).content,TITLE0=document.title;
 let L=store.get('gw-lang')||'gu',MODE=store.get('gw-mode')||'all',sel=Math.max(0,D.findIndex(d=>d.slug===store.get('gw-d')));if(sel<0||!store.get('gw-d'))sel=10;{const q=PD||new URLSearchParams(location.search).get('d'),i=D.findIndex(d=>d.slug===q);if(i>=0){sel=i;store.set('gw-d',q)}}
 let S=null,H={},AL=null,CY=null,day=0,met='alert',alF='all',cyB='all',map=null,mapLayer=null,leafletReq=null;
 const $=id=>document.getElementById(id);
@@ -477,7 +477,7 @@ function avg(a,n){const v=a.slice(0,n).filter(x=>x!=null);return v.length?v.redu
 
 // ---- Render -----------------------------------------------------------------------------
 function renderHeader(){
- document.documentElement.lang=L;document.title=PD?(L==='gu'?`${D[sel].gu} હવામાન આજે | ગુજરાત હવામાન`:`${D[sel].en} weather today | Gujarat Havaman`):t('brand');$('installBtn').textContent=L==='gu'?'📲 એપ ઇન્સ્ટોલ કરો':'📲 Install app';$('brand').textContent=t('brand');$('langBtn').textContent=t('other');
+ document.documentElement.lang=L;document.title=PD&&L==='gu'&&D[sel].slug===PD?TITLE0:PD?(L==='gu'?`${D[sel].gu} હવામાન આજે | ગુજરાત હવામાન`:`${D[sel].en} weather today | Gujarat Havaman`):t('brand');$('installBtn').textContent=L==='gu'?'📲 એપ ઇન્સ્ટોલ કરો':'📲 Install app';$('brand').textContent=t('brand');$('langBtn').textContent=t('other');
  $('mAll').textContent=t('all');$('mFarm').textContent=t('farm');$('mAll').setAttribute('aria-pressed',MODE==='all');$('mFarm').setAttribute('aria-pressed',MODE==='farm');
  $('dSel').innerHTML=D.map((d,k)=>[k,nm(k)]).sort((a,b)=>a[1].localeCompare(b[1],L)).map(a=>`<option value="${a[0]}"${a[0]===sel?' selected':''}>${esc(a[1])}</option>`).join('');
  const st=$('status');

@@ -68,3 +68,7 @@ For people who can't read, each district has a Listen button that speaks a short
 - **Drafts:** from 6 am IST, `scripts/article_draft.js` writes `content/articles/<date>-daily.md` (and `<date>-weekly.md` on Mondays) from the forecast and IMD readings, with `published: false`. `scripts/article_image.py` draws the map picture in `news/img/`.
 - **Approval:** an editor opens **app.pagescms.org** (signed in with GitHub), reads the draft under "લેખ (Articles)", fixes anything, switches **Publish** on and saves. The editor's fields are set in `.pages.yml`.
 - **Publishing:** saving triggers `.github/workflows/build-pages.yml`, which runs `scripts/make_pages.py` → `scripts/news.py`. That builds `/news/<id>/` with NewsArticle structured data, the `/news/` list, `news-sitemap.xml` (last 2 days) and the "latest article" link on the home page. The publish time is written into the article file the first time it is built.
+
+## Public data feed
+
+`scripts/make_api.js` writes `api/v1/districts.json` (all districts: now, today, air quality, alert level and alerts) and `api/v1/<slug>.json` (one district with 7 days) after every forecast update. Free for non-commercial use with the credit "Data: gujarathavaman.in · Open-Meteo.com" (the About page explains). District headquarters names (Bhuj, Palanpur, Godhra…) are in `scripts/hq.json` and appear in district page titles.

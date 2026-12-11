@@ -68,7 +68,7 @@ jobs:
 
       - name: Site pages, articles and sitemaps (from template.html + latest data)
         continue-on-error: true
-        run: pip install --quiet markdown pyyaml && python3 scripts/make_pages.py
+        run: pip install --quiet markdown pyyaml && python3 scripts/make_pages.py && node scripts/make_api.js
 
       - name: Commit if changed
         run: |

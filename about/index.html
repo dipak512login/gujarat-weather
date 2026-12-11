@@ -41,7 +41,7 @@ a{color:var(--band)}
 <header><div class="wrap"><a href="/"><img src="/icons/icon-192.png" alt="">ગુજરાત હવામાન</a></div></header>
 <main class="wrap">
 <h1>આ વેબસાઇટ વિશે</h1>
-<p class="mut">છેલ્લે સુધાર્યું: 11 ડિસેમ્બર 2026 (મુલાકાત ગણતરી ઉમેરી)</p>
+<p class="mut">છેલ્લે સુધાર્યું: 11 ડિસેમ્બર 2026 (મુલાકાત ગણતરી અને ડેટાનો ઉપયોગ ઉમેર્યો)</p>
 
 <div class="card">
 <h2>આ શું છે?</h2>
@@ -83,6 +83,16 @@ a{color:var(--band)}
 </ul>
 </div>
 
+<div class="card" id="data">
+<h2>ડેટાનો ઉપયોગ (વેબસાઇટ અને એપ માટે)</h2>
+<p>બીજી વેબસાઇટ, એપ કે સંસ્થા અમારો જિલ્લાવાર ડેટા <b>મફત, બિન-વ્યાવસાયિક</b> ઉપયોગ માટે વાપરી શકે છે, શરત એટલી કે સાથે આ શ્રેય લખવો: <b>“Data: gujarathavaman.in · Open-Meteo.com”</b>. ડેટા દર 3 કલાકે અપડેટ થાય છે.</p>
+<ul>
+<li><a href="/api/v1/districts.json">/api/v1/districts.json</a>: બધા 34 જિલ્લા: હાલનું તાપમાન, આજનું મહત્તમ-લઘુતમ, વરસાદ, હવાની ગુણવત્તા (AQI), ચેતવણીનું સ્તર અને ચેતવણી.</li>
+<li><code>/api/v1/&lt;જિલ્લો&gt;.json</code>, જેમ કે <a href="/api/v1/jamnagar.json">/api/v1/jamnagar.json</a>: એક જિલ્લો, 7 દિવસની આગાહી સાથે.</li>
+</ul>
+<p>આગાહી Open-Meteo ની મફત બિન-વ્યાવસાયિક સેવામાંથી આવે છે, એટલે વ્યાવસાયિક ઉપયોગ (જાહેરાત કે પૈસા લેતી સેવા) માટે આ ડેટા વાપરી શકાય નહીં. આ સત્તાવાર IMD ચેતવણી નથી. મોટા પાયે ઉપયોગ કરવો હોય તો પહેલાં ઇમેઇલ કરો.</p>
+</div>
+
 <div class="card">
 <h2>સંપર્ક</h2>
 <p>સૂચન, ભૂલ કે પ્રશ્ન માટે ઇમેઇલ કરો: <a href="mailto:gujarathavaman.in@gmail.com">gujarathavaman.in@gmail.com</a></p>
@@ -93,6 +103,7 @@ a{color:var(--band)}
 <p><b>Gujarat Havaman</b> (gujarathavaman.in) is a free website giving weather forecasts, farmer advice and spoken Gujarati alerts for all 34 districts of Gujarat. It is run by <b>Bhini ‘Farmer’</b> as a personal, non-commercial project, with no advertising.</p>
 <p><b>Not official:</b> this is not an India Meteorological Department (IMD) service. Forecasts are computer-model estimates and can be wrong; always follow official IMD, NDMA and local-administration warnings. Crop advice is general guidance, not a pesticide or dose recommendation.</p>
 <p><b>Data:</b> forecasts from Open-Meteo.com (CC BY 4.0, mainly the ECMWF IFS model); observations from IMD Met Centre Ahmedabad; official alerts from NDMA SACHET and IMD; cyclones and world warnings from GDACS, the US National Weather Service and MeteoAlarm; maps from Natural Earth, with borders from India's point of view (not an official Survey of India map).</p>
+<p id="data-en"><b>Data use:</b> other websites and apps may use our district data free for <b>non-commercial</b> use, with the credit “Data: gujarathavaman.in · Open-Meteo.com”. Feeds update every 3 hours: <a href="/api/v1/districts.json">/api/v1/districts.json</a> (all 34 districts: current temperature, today's high and low, rain, air quality, alert level and alerts) and <code>/api/v1/&lt;district&gt;.json</code>, e.g. <a href="/api/v1/jamnagar.json">/api/v1/jamnagar.json</a> (one district with the 7-day forecast). The forecasts come from Open-Meteo's free non-commercial service, so the data cannot be used commercially (ads or paid services). Not an official IMD warning. For heavy use, please email first.</p>
 <p><b>Contact:</b> <a href="mailto:gujarathavaman.in@gmail.com">gujarathavaman.in@gmail.com</a></p>
 <p><b>Privacy:</b> no personal information is collected, and there are no accounts, ads or tracking cookies. Visits and button taps (such as Listen and WhatsApp) are counted with GoatCounter, which uses no cookies and does not identify you; we see only totals such as page, device type and country. Your chosen district, language and mode are stored only on your own device. The Listen button uses your phone's own voice. The site is hosted on GitHub Pages and loads fonts and the map library from Google Fonts and cdnjs, which may keep technical logs such as IP addresses under their own policies.</p>
 <p><a href="/">← ગુજરાત હવામાન પર પાછા જાઓ</a></p>

@@ -83,20 +83,25 @@ def main():
     home = hero(src, DEFAULT).replace("<!--JSONLD-->", ld(website), 1)
     open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(home)
 
+    hq = json.load(open(os.path.join(ROOT, "scripts", "hq.json"), encoding="utf-8"))
     for k, (slug, en, gu, lat, lon) in enumerate(dists):
-        title = f"{gu} હવામાન આજે: વરસાદ, તાપમાન, ખેડૂત સલાહ | ગુજરાત હવામાન"
-        desc = (f"{gu} જિલ્લાનું આજનું અને 7 દિવસનું હવામાન: વરસાદ, તાપમાન, પવન, ધુમ્મસ, "
-                f"દવાના છંટકાવનો સમય અને ગુજરાતીમાં બોલતી ચેતવણી. દર 3 કલાકે અપડેટ. {en} weather forecast.")
+        h = hq.get(slug)
+        name = f"{gu} ({h['gu']})" if h else gu
+        title = f"{name} હવામાન આજે: વરસાદ, તાપમાન, ખેડૂત સલાહ | ગુજરાત હવામાન"
+        hq_gu = f" ({h['gu']})" if h else ""
+        hq_en = f" ({h['en']})" if h else ""
+        desc = (f"{gu} જિલ્લા{hq_gu}નું આજનું અને 7 દિવસનું હવામાન: વરસાદ, તાપમાન, પવન, ધુમ્મસ, "
+                f"દવાના છંટકાવનો સમય અને ગુજરાતીમાં બોલતી ચેતવણી. દર 3 કલાકે અપડેટ. {en}{hq_en} weather forecast.")
         url = f"{SITE}{slug}/"
         page = {"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": url,
                 "inLanguage": "gu", "description": desc, "dateModified": mod, "publisher": PUBLISHER,
                 "isPartOf": {"@type": "WebSite", "name": "ગુજરાત હવામાન", "url": SITE},
-                "about": {"@type": "AdministrativeArea", "name": f"{gu} જિલ્લો", "alternateName": f"{en} district",
+                "about": {"@type": "AdministrativeArea", "name": f"{gu} જિલ્લો", "alternateName": [f"{en} district"] + ([h["en"], h["gu"]] if h else []),
                           "containedInPlace": {"@type": "State", "name": "ગુજરાત"},
                           "geo": {"@type": "GeoCoordinates", "latitude": float(lat), "longitude": float(lon)}}}
         crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "ગુજરાત હવામાન", "item": SITE},
-            {"@type": "ListItem", "position": 2, "name": f"{gu} હવામાન", "item": url}]}
+            {"@type": "ListItem", "position": 2, "name": f"{name} હવામાન", "item": url}]}
         p = src.replace('<meta charset="utf-8">',
                         f'<meta charset="utf-8">\n<base href="/">\n<meta name="gh-district" content="{slug}">', 1)
         p = re.sub(r"<title>.*?</title>", f"<title>{html.escape(title)}</title>", p, count=1)
@@ -105,7 +110,7 @@ def main():
         p = p.replace('<link rel="canonical" href="https://gujarathavaman.in/">', f'<link rel="canonical" href="{url}">', 1)
         p = p.replace('<meta property="og:url" content="https://gujarathavaman.in/">', f'<meta property="og:url" content="{url}">', 1)
         p = re.sub(r'<meta property="og:title" content="[^"]*">',
-                   f'<meta property="og:title" content="{html.escape(gu)} હવામાન આજે | ગુજરાત હવામાન">', p, count=1)
+                   f'<meta property="og:title" content="{html.escape(name)} હવામાન આજે | ગુજરાત હવામાન">', p, count=1)
         p = re.sub(r'<meta property="og:description" content="[^"]*">',
                    f'<meta property="og:description" content="{html.escape(desc)}">', p, count=1)
         p = p.replace("<!--JSONLD-->", ld(page) + "\n" + ld(crumbs), 1)
