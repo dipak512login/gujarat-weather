@@ -11,6 +11,11 @@ rss.xml,https://cap-sources.s3.amazonaws.: HTTP Error 404: Not Found
   attempt 2 failed for https://www.malimeteo.ml/api/cap/rss.xml: <urlopen error [Errno -3] Temporary failure in name resolution>
   attempt 1 failed for https://cap-sources.s3.amazonaws.com/ng-nimet-en/rss.xml,https://cap-sources.s3.amazonaws.: HTTP Error 404: Not Found
   attempt 2 failed for https://cap-sources.s3.amazonaws.com/ng-nimet-en/rss.xml,https://cap-sources.s3.amazonaws.: HTTP Error 404: Not Found
+  attempt 1 failed for http://www.weathersa.co.za/Documents/Warnings/KZN_CAP_SevereThunderstorms_20261211_095454.: <urlopen error [Errno 111] Connection refused>
+  attempt 1 failed for http://www.weathersa.co.za/Documents/Warnings/KZN_CAP_SevereThunderstorms_20261211_095454.: <urlopen error [Errno 111] Connection refused>
+  attempt 1 failed for http://www.weathersa.co.za/Documents/Warnings/EC_CAP_SevereThunderstorms_20261211_094714.x: <urlopen error [Errno 111] Connection refused>
+  attempt 1 failed for http://www.weathersa.co.za/Documents/Warnings/EC_CAP_SevereThunderstorms_20261211_094714.x: <urlopen error [Errno 111] Connection refused>
+  attempt 1 failed for http://www.weathersa.co.za/Documents/Warnings/EC_CAP_SevereThunderstorms_20261211_094714.x: <urlopen error [Errno 111] Connection refused>
   attempt 1 failed for http://www.weathersa.co.za/Documents/Warnings/KZN_CAP_SevereThunderstorms_20261210_172041.: <urlopen error [Errno 111] Connection refused>
   attempt 1 failed for http://www.weathersa.co.za/Documents/Warnings/FS_CAP_SevereThunderstorms_20261210_112132.x: <urlopen error [Errno 111] Connection refused>
   attempt 1 failed for http://www.weathersa.co.za/Documents/Warnings/FS_CAP_SevereThunderstorms_20261210_112132.x: <urlopen error [Errno 111] Connection refused>
@@ -18,11 +23,6 @@ rss.xml,https://cap-sources.s3.amazonaws.: HTTP Error 404: Not Found
   attempt 1 failed for http://www.weathersa.co.za/Documents/Warnings/GP_CAP_SevereThunderstorms_20261210_074733.x: <urlopen error [Errno 111] Connection refused>
   attempt 1 failed for http://www.weathersa.co.za/Documents/Warnings/GP_CAP_SevereThunderstorms_20261210_074733.x: <urlopen error [Errno 111] Connection refused>
   attempt 1 failed for http://www.weathersa.co.za/Documents/Warnings/FS_CAP_SevereThunderstorms_20261209_104830.x: <urlopen error [Errno 111] Connection refused>
-  attempt 1 failed for http://www.weathersa.co.za/Documents/Warnings/FS_CAP_SevereThunderstorms_20261209_104830.x: <urlopen error [Errno 111] Connection refused>
-  attempt 1 failed for http://www.weathersa.co.za/Documents/Warnings/FS_CAP_SevereThunderstorms_20261209_104830.x: <urlopen error [Errno 111] Connection refused>
-  attempt 1 failed for http://www.weathersa.co.za/Documents/Warnings/EC_CAP_SevereThunderstorms_20261209_085922.x: <urlopen error [Errno 111] Connection refused>
-  attempt 1 failed for http://www.weathersa.co.za/Documents/Warnings/KZN_CAP_SevereThunderstorms_20261209_085543.: <urlopen error [Errno 111] Connection refused>
-  attempt 1 failed for http://www.weathersa.co.za/Documents/Warnings/KZN_CAP_SevereThunderstorms_20261209_085543.: <urlopen error [Errno 111] Connection refused>
   attempt 1 failed for https://cap-sources.s3.amazonaws.com/tn-meteo-en/rss.xml,https://cap-sources.s3.amazonaws.: HTTP Error 404: Not Found
   attempt 2 failed for https://cap-sources.s3.amazonaws.com/tn-meteo-en/rss.xml,https://cap-sources.s3.amazonaws.: HTTP Error 404: Not Found
-saved data/world_alerts.json (88 KB)
+saved data/world_alerts.json (87 KB)
