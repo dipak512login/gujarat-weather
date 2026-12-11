@@ -155,7 +155,7 @@ def build(dists):
         img = SITE + str(a.get("image", "/icons/share-1200x630.png")).lstrip("/")
         pub = datetime.fromisoformat(str(a["published_at"])).astimezone(IST).isoformat(timespec="seconds")
         mod = str(a.get("updated_at") or pub)
-        editor = a.get("editor") or "ગુજરાત હવામાન"
+        editor = str(a.get("editor") or "").strip() or "ગુજરાત હવામાન"
         ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": a["title"][:110], "description": a.get("description", ""),
               "image": [img], "datePublished": pub, "dateModified": mod, "inLanguage": "gu",
               "author": [{"@type": "Person", "name": editor, "url": SITE + "about/"}], "publisher": ORG,
