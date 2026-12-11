@@ -72,3 +72,7 @@ For people who can't read, each district has a Listen button that speaks a short
 ## Public data feed
 
 `scripts/make_api.js` writes `api/v1/districts.json` (all districts: now, today, air quality, alert level and alerts) and `api/v1/<slug>.json` (one district with 7 days) after every forecast update. Free for non-commercial use with the credit "Data: gujarathavaman.in · Open-Meteo.com" (the About page explains). District headquarters names (Bhuj, Palanpur, Godhra…) are in `scripts/hq.json` and appear in district page titles.
+
+## Government announcements for farmers
+
+`scripts/fetch_gov.py` reads Akashvani (All India Radio) Gujarati news search feeds every 3 hours and keeps farmer-related headlines (date, link; never rewritten) in `data/gov.json`. They appear in the farmer section and, when recent, at the end of the daily (last 24 h) and weekly (last 7 days) article drafts. PIB refuses automated readers from GitHub and the Gujarat government sites cannot be reached from GitHub's servers, so they are not used.

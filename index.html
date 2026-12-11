@@ -159,6 +159,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 <section class="band alt" id="farmer"><div class="wrap">
  <h2 id="fmTitle"></h2><p class="sub" id="fmSub"></p>
  <div id="farmBody"></div>
+ <div class="pnl" id="govBox" style="margin-top:16px" hidden></div>
 </div></section>
 
 <style>
@@ -208,6 +209,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .ot td{padding:6px 8px;border-radius:7px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums;border:0}
 .ot td:first-child,.ot th:first-child{text-align:left;position:sticky;left:0;background:var(--bg);font-weight:600}
 .latest{display:flex;gap:14px;align-items:center;margin-top:16px;padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:inherit;text-decoration:none}.latest img{width:120px;height:68px;object-fit:cover;border-radius:8px;flex:none}.latest b{display:block;font-size:16px;line-height:1.35}.latest small{color:var(--mut)}
+.govl{list-style:none;margin:8px 0 0;padding:0}.govl li{padding:10px 0;border-top:1px solid var(--line)}.govl li:first-child{border-top:0}.govl a{color:inherit;font-weight:600;font-size:16px;line-height:1.45;text-decoration:none}.govl small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
 .isum{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:8px}.isum li{background:var(--card);border-radius:12px;padding:10px 14px;font-size:16px;line-height:1.5}
 .docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin-top:16px}
 .doc{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:inherit;text-decoration:none;background:var(--card);min-height:44px}
@@ -850,7 +852,12 @@ function renderFoot(){const gu=L==='gu';$('footIn').innerHTML=`<p style="margin:
  :`<p class="mut" style="margin:0 0 10px;font-size:14px">Data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0), IMD, NDMA SACHET, GDACS, US NWS, MeteoAlarm. Maps: Natural Earth; borders shown from India's point of view (not an official Survey of India map). This is not an official IMD service; crop advice is general guidance, not a pesticide or dose recommendation.</p>
 <details><summary>Rules: how the alerts are decided</summary><ul><li>Pesticide spraying: rain chance 40%+, wind 15 km/h+ or gusts 25 km/h+ = do not spray. Wind under 2 or over 12, 32°C+, humidity under 35% or night = caution.</li><li>Soil moisture (3–9 cm): under 12% dry, over 35% wet (varies with soil type). Soil temperature (6 cm) 15–25°C = good for rabi sowing.</li><li>Irrigation: next 7 days' rain compared with crop evaporation (ET₀).</li><li>Fog: visibility under 1 km or weather code 45/48.</li><li>Each district = its headquarters town.</li></ul></details>`)}
 
-function renderAll(){renderHeader();renderActions();renderIMD();renderHours();renderWeek();renderFarm();renderState();renderTable();renderBulletin();renderAlerts();renderCyclones();renderWorld();renderFoot()}
+// Government announcements for farmers: headlines from Akashvani Gujarati, linked, not rewritten.
+let GOV=null;
+function renderGov(){const box=$('govBox');if(!GOV||!(GOV.items||[]).length){box.hidden=true;return}box.hidden=false;const gu=L==='gu',it=GOV.items;
+ const li=x=>`<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a><small>${esc(new Date(x.date).toLocaleDateString(loc(),{day:'numeric',month:'short',year:'numeric'}))} · ${gu?'આકાશવાણી':'Akashvani'}</small></li>`;
+ box.innerHTML=`<h3 style="margin:0">🏛️ ${gu?'ખેડૂતો માટે સરકારી જાહેરાતો':'Government announcements for farmers'}</h3><p class="mut" style="font-size:14px;margin:4px 0 0">${gu?'સ્ત્રોત: આકાશવાણી (ઓલ ઇન્ડિયા રેડિયો) ગુજરાતી સમાચાર. અરજી, તારીખ કે સહાય માટે હંમેશાં સત્તાવાર પોર્ટલ કે ખેતીવાડી કચેરીમાં ખાતરી કરો.':'Source: Akashvani (All India Radio) Gujarati news. For applications, dates or aid, always confirm on the official portal or with the agriculture office.'}</p><ul class="govl">${it.slice(0,5).map(li).join('')}</ul>${it.length>5?`<details><summary>${gu?'વધુ જાહેરાતો':'More announcements'} (${it.length-5})</summary><ul class="govl">${it.slice(5).map(li).join('')}</ul></details>`:''}`}
+function renderAll(){renderHeader();renderGov();renderActions();renderIMD();renderHours();renderWeek();renderFarm();renderState();renderTable();renderBulletin();renderAlerts();renderCyclones();renderWorld();renderFoot()}
 
 
 // ---- Full-sentence alerts for one district and day (map box, voice, WhatsApp) ---------------
@@ -938,6 +945,7 @@ renderAll();
 J('data/summary.json').then(j=>{if(Array.isArray(j.data)&&j.data.length===D.length){S=j;renderAll()}}).catch(()=>{$('status').textContent='—'});
 loadDistrict();
 J('data/alerts.json').then(j=>{AL=j;renderAlerts()}).catch(()=>{AL={ok:false,checked_at:new Date().toISOString()};renderAlerts()});
+J('data/gov.json').then(j=>{GOV=j;renderGov()}).catch(()=>{});
 J('data/imd.json').then(j=>{IMD=j;renderIMD()}).catch(()=>{IMD={checked_at:new Date().toISOString(),observed:{ok:false},documents:{}};renderIMD()});
 J('geo/gujarat-districts.json').then(j=>{GEO=j;drawGuj()}).catch(()=>{});
 new ResizeObserver(()=>drawGuj()).observe($('map'));

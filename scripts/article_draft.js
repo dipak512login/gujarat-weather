@@ -83,6 +83,14 @@ function imdPara() {
     `${isToday ? 'ગઈકાલે ' : ''}સૌથી વધુ તાપમાન ${loc(sn(hot))} ${hot.max} ડિગ્રી અને ${isToday ? 'આજે સવારે ' : ''}સૌથી ઓછું તાપમાન ${loc(sn(cold))} ${cold.min} ડિગ્રી નોંધાયું હતું. ` +
     (wet.length ? `વરસાદ ${join(wet.map(s => `${sn(s)} (${s.rain} મિમી)`))}માં નોંધાયો હતો.` : 'છેલ્લા 24 કલાકમાં કોઈ પણ સ્ટેશન પર વરસાદ નોંધાયો નથી.');
 }
+// Government announcements for farmers (headline + link only, from Akashvani Gujarati)
+let GOV = []; try { GOV = JSON.parse(fs.readFileSync(path.join(root, 'data', 'gov.json'), 'utf8')).items || []; } catch (e) {}
+function govSection(days) {
+  const since = Date.now() - days * 86400e3, it = GOV.filter(x => Date.parse(x.date) >= since).slice(0, 6);
+  if (!it.length) return '';
+  return `\n\n## ખેડૂતો માટે સરકારી જાહેરાતો\n\n` + it.map(x => `- [${x.title}](${x.link}) (આકાશવાણી, ${dm(x.date.slice(0, 10))})`).join('\n') +
+    `\n\nઅરજી, છેલ્લી તારીખ કે સહાયની વિગતો માટે હંમેશાં સત્તાવાર પોર્ટલ કે ખેતીવાડી કચેરીમાં ખાતરી કરવી.`;
+}
 const CLOSE = `\n\nજિલ્લાવાર કલાક પ્રમાણે આગાહી, દવાના છંટકાવનો સમય અને ગુજરાતીમાં બોલતી ચેતવણી માટે [gujarathavaman.in](${SITE}) જુઓ.\n\n*આ લેખ હવામાન મોડેલની આગાહી પરથી તૈયાર કરાયો છે અને સંપાદકે તપાસ્યો છે. ચક્રવાત, ભારે વરસાદ કે અન્ય જોખમમાં હંમેશાં IMD અને સ્થાનિક તંત્રની સત્તાવાર ચેતવણી અનુસરો.*\n`;
 
 // ---- Daily article, written like a news report -------------------------------------------
@@ -257,6 +265,7 @@ function daily(i) {
     (dewK.length || fogK.length ? ' ઝાકળ કે ધુમ્મસવાળા જિલ્લાઓમાં દવા છાંટતા પહેલાં ગ્રામસેવક કે કૃષિ વિજ્ઞાન કેન્દ્રની સલાહ લેવી.' : '');
 
   const im = imdPara(); if (im) b += '\n\n## હવામાન વિભાગે શું નોંધ્યું?\n\n' + im;
+  b += govSection(1);
   b += CLOSE;
 
   const lines = [];
@@ -325,6 +334,7 @@ function weekly(i) {
     : reg.map(([rn, r, e]) => `${rn}માં વરસાદ આશરે ${R(r)} મિમી અને પાકની જરૂર આશરે ${R(e)} મિમી છે, એટલે ${r - e >= 0 ? 'પિયતની જરૂર નથી' : r - e > -10 ? 'જરૂર પ્રમાણે હળવું પિયત આપવું' : 'પિયતનું આયોજન કરવું'}.`).join(' '));
 
   if (drop >= 2) b += '\n\n## ઠંડીથી પાક અને પશુઓને બચાવો\n\n' + `${fromW(coldFrom ?? lowJ)} રાત્રે તાપમાન ઘટશે. જ્યાં પારો 10 ડિગ્રીથી નીચે જાય ત્યાં પશુઓને રાત્રે બંધ અને હૂંફાળી જગ્યામાં રાખવાં, અને ધરુવાડિયું ઢાંકી રાખવું. તાપમાન 4 ડિગ્રીની આસપાસ જાય તો સાંજે હળવું પિયત આપવાથી હિમથી રક્ષણ મળે છે.`;
+  b += govSection(7);
   b += CLOSE;
 
   const lv = ALLK.map(k => Math.max(...idx.map(j => lvl(k, j))));

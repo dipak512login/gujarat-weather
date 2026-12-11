@@ -33,6 +33,12 @@ jobs:
           OPENMETEO_API_KEY: ${{ secrets.OPENMETEO_API_KEY }}
         run: mkdir -p data/logs && python3 scripts/fetch_weather.py > data/logs/fetch_weather.txt 2>&1; rc=$?; tail -c 4000 data/logs/fetch_weather.txt > data/logs/t && mv data/logs/t data/logs/fetch_weather.txt; exit $rc
 
+      - name: Government announcements for farmers (Akashvani Gujarati)
+        if: github.event.schedule != '47 * * * *'
+        continue-on-error: true
+        timeout-minutes: 5
+        run: mkdir -p data/logs && python3 scripts/fetch_gov.py > data/logs/fetch_gov.txt 2>&1; rc=$?; tail -c 3000 data/logs/fetch_gov.txt > data/logs/t && mv data/logs/t data/logs/fetch_gov.txt; exit $rc
+
       - name: IMD observations and bulletins (Met Centre Ahmedabad)
         continue-on-error: true
         timeout-minutes: 5
