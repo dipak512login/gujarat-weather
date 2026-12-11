@@ -1,3 +1,4 @@
+  attempt 1 failed for https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=TC&eventid=1001353&episo: The read operation timed out
   attempt 1 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=828528: HTTP Error 404: Not Found
   attempt 2 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=828528: HTTP Error 404: Not Found
   attempt 1 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=828587: HTTP Error 404: Not Found
