@@ -49,11 +49,6 @@ jobs:
         timeout-minutes: 5
         run: mkdir -p data/logs && python3 scripts/fetch_alerts.py > data/logs/fetch_alerts.txt 2>&1; rc=$?; tail -c 4000 data/logs/fetch_alerts.txt > data/logs/t && mv data/logs/t data/logs/fetch_alerts.txt; exit $rc
 
-      - name: World severe weather warnings (NWS, MeteoAlarm, African met services)
-        continue-on-error: true
-        timeout-minutes: 8
-        run: mkdir -p data/logs && python3 scripts/fetch_world.py > data/logs/fetch_world.txt 2>&1; rc=$?; tail -c 4000 data/logs/fetch_world.txt > data/logs/t && mv data/logs/t data/logs/fetch_world.txt; exit $rc
-
       - name: Tropical cyclones (GDACS)
         continue-on-error: true
         timeout-minutes: 6

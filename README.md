@@ -32,7 +32,6 @@ Main model: **ECMWF IFS 9 km** via Open-Meteo (gaps such as UV filled by Open-Me
 | `data/d/<district>.json` | Open-Meteo hourly, next 48 h | `scripts/fetch_weather.py` | every 3 hours |
 | `data/alerts.json` | NDMA SACHET CAP feed | `scripts/fetch_alerts.py` | hourly |
 | `data/cyclones.json` | GDACS tropical cyclone API (+ Open-Meteo rain along track) | `scripts/fetch_cyclones.py` | hourly |
-| `data/world_alerts.json` | NWS, MeteoAlarm, African CAP feeds | `scripts/fetch_world.py` | hourly |
 
 Run all now: **Actions → Update forecast → Run workflow**.
 
@@ -79,4 +78,4 @@ For people who can't read, each district has a Listen button that speaks a short
 
 ## Page focus (search)
 
-Gujarat pages (home and districts) show only Gujarat and nearby seas. World warnings (USA, Europe, Africa) live on `/world/` (same template, `gh-page=world`, `noindex`), with a small link card on the Gujarat pages. Headings, today's alerts, the 7-day list, latest news and links to all 34 districts, About and Privacy are written into the HTML by `make_pages.py`. Times are shown in India time for every visitor.
+The site covers Gujarat and nearby seas only (world warnings were removed). Headings, today's alerts, the 7-day list, latest news and links to all 34 districts, About and Privacy are written into the HTML by `make_pages.py`. Times are shown in India time for every visitor.

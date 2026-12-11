@@ -97,7 +97,7 @@ def main():
     dist_links = ('<h3 style="margin:0">જિલ્લાવાર હવામાન</h3><ul class="dlinks">'
                   + "".join(f'<li><a href="/{s_}/">{html.escape(g_)}</a></li>' for s_, _, g_, *_ in sorted(dists, key=lambda d: d[2]))
                   + '</ul><p style="margin:0 0 6px"><a href="/news/">📰 હવામાન લેખ</a> · <a href="/government-schemes/">🏛️ સરકારી યોજનાઓ</a> · '
-                    '<a href="/world/">🌍 દુનિયાની ચેતવણીઓ</a> · <a href="/about/">ℹ️ આ વેબસાઇટ વિશે</a> · <a href="/about/#privacy">ગોપનીયતા</a></p>')
+                    '<a href="/about/">ℹ️ આ વેબસાઇટ વિશે</a> · <a href="/about/#privacy">ગોપનીયતા</a></p>')
     src = src.replace("<!--DISTLINKS-->", dist_links, 1)
 
     def week(slug):
@@ -154,15 +154,6 @@ def main():
         p = p.replace("<!--LATEST-->", latest_box(mine, f"{gu}ના તાજા લેખ") if mine else latest_box(arts[:1], "તાજો લેખ"), 1)
         os.makedirs(os.path.join(ROOT, slug), exist_ok=True)
         open(os.path.join(ROOT, slug, "index.html"), "w", encoding="utf-8").write(p)
-
-    w = src.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="/">\n<meta name="gh-page" content="world">', 1)
-    w = re.sub(r"<title>.*?</title>", "<title>દુનિયામાં ગંભીર હવામાન ચેતવણીઓ | ગુજરાત હવામાન</title>", w, count=1)
-    w = w.replace('<meta name="robots" content="max-image-preview:large">', '<meta name="robots" content="noindex, follow">', 1)
-    w = w.replace('<link rel="canonical" href="https://gujarathavaman.in/">', f'<link rel="canonical" href="{SITE}world/">', 1)
-    for ph in ("<!--LATEST-->", "<!--WEEK-->", "<!--ACTS-->", "<!--JSONLD-->"):
-        w = w.replace(ph, "")
-    os.makedirs(os.path.join(ROOT, "world"), exist_ok=True)
-    open(os.path.join(ROOT, "world", "index.html"), "w", encoding="utf-8").write(w.replace("{{D}}", "ગુજરાત"))
 
     day = updated.date().isoformat()
     urls = [SITE] + [f"{SITE}{s}/" for s, *_ in dists]
