@@ -1,4 +1,7 @@
-  attempt 1 failed for https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=TC&fromdate=2026-1: <urlopen error timed out>
-  attempt 2 failed for https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=TC&fromdate=2026-1: <urlopen error timed out>
-  attempt 3 failed for https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=TC&fromdate=2026-1: <urlopen error timed out>
-saved data/cyclones.json (0 KB)
+  attempt 1 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=829068: HTTP Error 404: Not Found
+  attempt 2 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=829068: HTTP Error 404: Not Found
+  attempt 1 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=829050: HTTP Error 404: Not Found
+  attempt 2 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=829050: HTTP Error 404: Not Found
+locations failed: HTTP Error 404: Not Found
+locations failed: HTTP Error 404: Not Found
+saved data/cyclones.json (52 KB)
