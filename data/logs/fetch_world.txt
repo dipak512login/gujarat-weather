@@ -1,47 +1,28 @@
-  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-austria: HTTP Error 500: Internal Server Error
-  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-belgium: [Errno 104] Connection reset by peer
-  attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-belgium: HTTP Error 500: Internal Server Error
-  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-bosnia-herzegovina: HTTP Error 500: Internal Server Error
-  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-bulgaria: HTTP Error 500: Internal Server Error
-  attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-bulgaria: HTTP Error 500: Internal Server Error
-  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-croatia: HTTP Error 500: Internal Server Error
-  attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-croatia: HTTP Error 500: Internal Server Error
-  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-czechia: HTTP Error 500: Internal Server Error
-  attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-czechia: HTTP Error 500: Internal Server Error
-  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-czech-republic: HTTP Error 500: Internal Server Error
-  attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-czech-republic: HTTP Error 500: Internal Server Error
-  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-denmark: HTTP Error 500: Internal Server Error
-  attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-denmark: HTTP Error 500: Internal Server Error
-  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-estonia: HTTP Error 500: Internal Server Error
-  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-finland: HTTP Error 500: Internal Server Error
-  attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-finland: HTTP Error 500: Internal Server Error
-  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-france: HTTP Error 500: Internal Server Error
-  attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-france: HTTP Error 500: Internal Server Error
-  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-greece: HTTP Error 500: Internal Server Error
-  attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-greece: HTTP Error 500: Internal Server Error
-  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-hungary: HTTP Error 500: Internal Server Error
-  attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-hungary: HTTP Error 500: Internal Server Error
-  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-iceland: HTTP Error 500: Internal Server Error
-  attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-iceland: HTTP Error 500: Internal Server Error
-  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-ireland: HTTP Error 500: Internal Server Error
-  attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-ireland: HTTP Error 500: Internal Server Error
-  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-israel: HTTP Error 500: Internal Server Error
-  attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-israel: HTTP Error 500: Internal Server Error
-  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-latvia: HTTP Error 500: Internal Server Error
-  attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-latvia: HTTP Error 500: Internal Server Error
-  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-lithuania: HTTP Error 500: Internal Server Error
-  attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-lithuania: HTTP Error 500: Internal Server Error
-  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-luxembourg: HTTP Error 500: Internal Server Error
-  attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-luxembourg: HTTP Error 500: Internal Server Error
-  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-malta: HTTP Error 500: Internal Server Error
-  attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-malta: HTTP Error 500: Internal Server Error
-  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-moldova: HTTP Error 500: Internal Server Error
-  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-montenegro: HTTP Error 500: Internal Server Error
-  attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-montenegro: HTTP Error 500: Internal Server Error
-  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-netherlands: HTTP Error 500: Internal Server Error
-  attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-netherlands: HTTP Error 500: Internal Server Error
-  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-norway: HTTP Error 500: Internal Server Error
-  attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-norway: HTTP Error 500: Internal Server Error
-  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-poland: HTTP Error 500: Internal Server Error
-  attempt 2 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-poland: HTTP Error 500: Internal Server Error
-  attempt 1 failed for https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-portugal: HTTP Error 500: Internal Server Error
+rss.xml,https://cap-sources.s3.amazonaws.: HTTP Error 404: Not Found
+  attempt 1 failed for https://cap-sources.s3.amazonaws.com/eg-ema-en/rss.xml,https://cap-sources.s3.amazonaws.co: HTTP Error 404: Not Found
+  attempt 2 failed for https://cap-sources.s3.amazonaws.com/eg-ema-en/rss.xml,https://cap-sources.s3.amazonaws.co: HTTP Error 404: Not Found
+  attempt 1 failed for https://cap-sources.s3.amazonaws.com/ls-lms-en/rss.xml,https://cap-sources.s3.amazonaws.co: HTTP Error 404: Not Found
+  attempt 2 failed for https://cap-sources.s3.amazonaws.com/ls-lms-en/rss.xml,https://cap-sources.s3.amazonaws.co: HTTP Error 404: Not Found
+  attempt 1 failed for https://cap-sources.s3.amazonaws.com/ly-nmc-en/rss.xml,https://cap-sources.s3.amazonaws.co: HTTP Error 404: Not Found
+  attempt 2 failed for https://cap-sources.s3.amazonaws.com/ly-nmc-en/rss.xml,https://cap-sources.s3.amazonaws.co: HTTP Error 404: Not Found
+  attempt 1 failed for https://cap-sources.s3.amazonaws.com/mg-meteo-en/rss.xml,https://cap-sources.s3.amazonaws.: HTTP Error 404: Not Found
+  attempt 2 failed for https://cap-sources.s3.amazonaws.com/mg-meteo-en/rss.xml,https://cap-sources.s3.amazonaws.: HTTP Error 404: Not Found
+  attempt 1 failed for https://www.malimeteo.ml/api/cap/rss.xml: <urlopen error [Errno -3] Temporary failure in name resolution>
+  attempt 2 failed for https://www.malimeteo.ml/api/cap/rss.xml: <urlopen error [Errno -3] Temporary failure in name resolution>
+  attempt 1 failed for https://cap-sources.s3.amazonaws.com/ng-nimet-en/rss.xml,https://cap-sources.s3.amazonaws.: HTTP Error 404: Not Found
+  attempt 2 failed for https://cap-sources.s3.amazonaws.com/ng-nimet-en/rss.xml,https://cap-sources.s3.amazonaws.: HTTP Error 404: Not Found
+  attempt 1 failed for http://www.weathersa.co.za/Documents/Warnings/FS_CAP_SevereThunderstorms_20261211_105014.x: <urlopen error [Errno 111] Connection refused>
+  attempt 1 failed for http://www.weathersa.co.za/Documents/Warnings/GP_CAP_SevereThunderstorms_20261211_103325.x: <urlopen error [Errno 111] Connection refused>
+  attempt 1 failed for http://www.weathersa.co.za/Documents/Warnings/KZN_CAP_SevereThunderstorms_20261211_095454.: <urlopen error [Errno 111] Connection refused>
+  attempt 1 failed for http://www.weathersa.co.za/Documents/Warnings/KZN_CAP_SevereThunderstorms_20261211_095454.: <urlopen error [Errno 111] Connection refused>
+  attempt 1 failed for http://www.weathersa.co.za/Documents/Warnings/EC_CAP_SevereThunderstorms_20261211_094714.x: <urlopen error [Errno 111] Connection refused>
+  attempt 1 failed for http://www.weathersa.co.za/Documents/Warnings/EC_CAP_SevereThunderstorms_20261211_094714.x: <urlopen error [Errno 111] Connection refused>
+  attempt 1 failed for http://www.weathersa.co.za/Documents/Warnings/EC_CAP_SevereThunderstorms_20261211_094714.x: <urlopen error [Errno 111] Connection refused>
+  attempt 1 failed for http://www.weathersa.co.za/Documents/Warnings/KZN_CAP_SevereThunderstorms_20261210_172041.: <urlopen error [Errno 111] Connection refused>
+  attempt 1 failed for http://www.weathersa.co.za/Documents/Warnings/FS_CAP_SevereThunderstorms_20261210_112132.x: <urlopen error [Errno 111] Connection refused>
+  attempt 1 failed for http://www.weathersa.co.za/Documents/Warnings/FS_CAP_SevereThunderstorms_20261210_112132.x: <urlopen error [Errno 111] Connection refused>
+  attempt 1 failed for http://www.weathersa.co.za/Documents/Warnings/EC_CAP_SevereThunderstorms_20261210_103537.x: <urlopen error [Errno 111] Connection refused>
+  attempt 1 failed for http://www.weathersa.co.za/Documents/Warnings/GP_CAP_SevereThunderstorms_20261210_074733.x: <urlopen error [Errno 111] Connection refused>
+  attempt 1 failed for https://cap-sources.s3.amazonaws.com/tn-meteo-en/rss.xml,https://cap-sources.s3.amazonaws.: HTTP Error 404: Not Found
+  attempt 2 failed for https://cap-sources.s3.amazonaws.com/tn-meteo-en/rss.xml,https://cap-sources.s3.amazonaws.: HTTP Error 404: Not Found
+saved data/world_alerts.json (84 KB)
