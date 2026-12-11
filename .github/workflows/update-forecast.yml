@@ -89,6 +89,18 @@ jobs:
           for i in 1 2 3 4; do
             if git pull --rebase -X theirs origin main && git push; then exit 0; fi
             git rebase --abort 2>/dev/null || true
+            # Fallback when another run changed the same generated files: start from the
+            # latest main, put back this run's fresh data and rebuild the pages from it.
+            rm -rf /tmp/fresh && cp -r data /tmp/fresh
+            git fetch -q origin main && git reset -q --hard origin/main
+            cp -r /tmp/fresh/. data/
+            node scripts/article_draft.js || true
+            if ls news/img/*.spec.json >/dev/null 2>&1; then python3 scripts/article_image.py || true; fi
+            python3 scripts/make_pages.py && node scripts/make_api.js || true
+            git add -A
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -q -m "Update data $(date -u +'%Y-%m-%d %H:%M UTC') (rebuilt)"
+            git push && exit 0
             sleep $((i * 7))
           done
           exit 1
