@@ -163,7 +163,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .teaser{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--card);border-radius:16px;padding:16px 18px}
 </style>
 <section class="band alt" id="farmer"><div class="wrap">
- <h2 id="fmTitle">જૂનાગઢના ખેડૂતો માટે</h2><p class="sub" id="fmSub">દવાના છંટકાવનો સમય, જમીનનો ભેજ અને પિયતની જરૂર.</p>
+ <h2 id="fmTitle">જૂનાગઢના ખેડૂતો માટે હવામાન સલાહ</h2><p class="sub" id="fmSub">દવાના છંટકાવનો સમય, જમીનનો ભેજ અને પિયતની જરૂર.</p>
  <div id="farmBody"></div>
  <div class="pnl" id="govBox" style="margin-top:16px" hidden></div>
 </div></section>
@@ -326,7 +326,7 @@ const T={gu:{
  actT:d=>`${d}માં આજે શું ધ્યાન રાખવું`,actS:'આગામી 24 કલાકની આગાહી પરથી સરળ સલાહ.',
  hrT:d=>`આગામી 24 કલાકમાં ${d}નું હવામાન`,hrS:'તાપમાન (રેખા) અને વરસાદની શક્યતા (સ્તંભ).',temp:'તાપમાન',rainp:'વરસાદ શક્યતા',
  wkT:d=>`${d}નું આગામી 7 દિવસનું હવામાન`,wkS:'દિવસનું મહત્તમ અને લઘુતમ તાપમાન, વરસાદ અને UV.',today:'આજે',
- fmT:d=>`${d}ના ખેડૂતો માટે`,fmS:'દવાના છંટકાવનો સમય, જમીનનો ભેજ અને પિયતની જરૂર.',fmOpen:'ખેડૂત વિભાગ ખોલો',fmTeaser:'દવાના છંટકાવનો સમય, જમીનનો ભેજ અને પિયતની સલાહ જોવા ખેડૂત મોડ ચાલુ કરો.',
+ fmT:d=>`${d}ના ખેડૂતો માટે હવામાન સલાહ`,fmS:'દવાના છંટકાવનો સમય, જમીનનો ભેજ અને પિયતની જરૂર.',fmOpen:'ખેડૂત વિભાગ ખોલો',fmTeaser:'દવાના છંટકાવનો સમય, જમીનનો ભેજ અને પિયતની સલાહ જોવા ખેડૂત મોડ ચાલુ કરો.',
  spT:'દવાના છંટકાવનો સમય (આગામી 24 કલાક)',sp:['યોગ્ય','સાવધાની','ન છાંટો'],spBest:(a,b)=>`શ્રેષ્ઠ સમય: ${a} થી ${b}`,spNone:'આગામી 24 કલાકમાં દવા છાંટવા માટે સારો સમય નથી.',
  soilT:'જમીન',sm:'જમીનનો ભેજ',stp:'જમીનનું તાપમાન',dep:['0–1 સેમી','3–9 સેમી','9–27 સેમી'],tdep:['સપાટી','6 સેમી','18 સેમી'],
  smB:['સૂકી — પિયતની જરૂર','પૂરતો ભેજ','ભીની — પિયત ન કરો'],gB:['ઠંડી — અંકુરણ ધીમું','વાવણી માટે યોગ્ય','ગરમ'],avg24:'24 કલાકની સરેરાશ',
@@ -367,7 +367,7 @@ const T={gu:{
  actT:d=>`What to watch today in ${d}`,actS:'Plain advice from the next 24 hours of forecast.',
  hrT:d=>`${d} weather: next 24 hours`,hrS:'Temperature (line) and chance of rain (bars).',temp:'Temperature',rainp:'Rain chance',
  wkT:d=>`${d} weather: 7-day forecast`,wkS:'Daily high and low, rain and UV.',today:'Today',
- fmT:d=>`For farmers in ${d}`,fmS:'Spraying window, soil moisture, crop water need and advice.',fmOpen:'Open farmer view',fmTeaser:'Switch to Farmer mode for the spraying window, soil moisture and temperature, evaporation and crop advice.',
+ fmT:d=>`Weather advice for farmers in ${d}`,fmS:'Spraying window, soil moisture, crop water need and advice.',fmOpen:'Open farmer view',fmTeaser:'Switch to Farmer mode for the spraying window, soil moisture and temperature, evaporation and crop advice.',
  spT:'Spraying window (next 24 hours)',sp:['Safe to spray','Caution','Do not spray'],spBest:(a,b)=>`Best window: ${a} to ${b}`,spNone:'No good spraying window in the next 24 hours.',
  soilT:'Soil',sm:'Soil moisture',stp:'Soil temperature',dep:['0–1 cm','3–9 cm','9–27 cm'],tdep:['Surface','6 cm','18 cm'],
  smB:['Dry — irrigation needed','Adequate moisture','Wet — do not irrigate'],gB:['Cool — slow germination','Good for sowing','Warm'],avg24:'24-hour average',
