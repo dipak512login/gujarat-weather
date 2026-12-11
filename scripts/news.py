@@ -26,6 +26,7 @@ CSS = """:root{--band:#1b5632;--ink:#16231b;--mut:#5b6b61;--bg:#f3f6f3;--card:#f
 *{box-sizing:border-box}body{margin:0;font-family:'Hind Vadodara','Noto Sans Gujarati',system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:19px;line-height:1.7}
 header{background:var(--band);color:#fff}.wrap{max-width:760px;margin:0 auto;padding:18px 20px}
 header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px;display:inline-flex;align-items:center;gap:10px}header img{width:36px;height:36px;border-radius:9px}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:10px}header a.back{font-size:16px;background:#e9b61b;color:#16231b;padding:8px 14px;border-radius:999px}
 .crumb{font-size:15px;color:var(--mut);margin:6px 0 0}.crumb a{color:var(--mut)}
 h1{font-size:30px;line-height:1.3;margin:8px 0 6px}h2{font-size:23px;margin:30px 0 6px}
 .meta{color:var(--mut);font-size:15px;margin:0 0 14px}figure{margin:0 0 18px}figure img{width:100%;height:auto;border-radius:14px;display:block}
@@ -75,7 +76,7 @@ def page(title, desc, url, head_extra, body):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;600;700&display=swap" rel="stylesheet">
 <style>{CSS}</style>{GC}</head><body>
-<header><div class="wrap"><a href="/"><img src="/icons/icon-192.png" alt="">ગુજરાત હવામાન</a></div></header>
+<header><div class="wrap hdr"><a href="/"><img src="/icons/icon-192.png" alt="">ગુજરાત હવામાન</a><a class="back" href="/" onclick="if(document.referrer.indexOf(location.host)>-1){{history.back();return false}}">← પાછા જાઓ</a></div></header>
 <main class="wrap">{body}</main></body></html>
 """
 

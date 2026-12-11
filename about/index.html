@@ -27,6 +27,7 @@ header{background:var(--band);color:#fff}
 .wrap{max-width:760px;margin:0 auto;padding:20px}
 header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px;display:inline-flex;align-items:center;gap:10px}
 header img{width:36px;height:36px;border-radius:9px}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:10px}header a.back{font-size:16px;background:#e9b61b;color:#16231b;padding:8px 14px;border-radius:999px}
 h1{font-size:30px;line-height:1.25;margin:8px 0 4px}
 h2{font-size:22px;margin:28px 0 6px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 22px 18px;margin:18px 0}
@@ -38,7 +39,7 @@ a{color:var(--band)}
 <script data-goatcounter="https://gujarathavaman.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
-<header><div class="wrap"><a href="/"><img src="/icons/icon-192.png" alt="">ગુજરાત હવામાન</a></div></header>
+<header><div class="wrap hdr"><a href="/"><img src="/icons/icon-192.png" alt="">ગુજરાત હવામાન</a><a class="back" href="/" onclick="if(document.referrer.indexOf(location.host)>-1){history.back();return false}">← પાછા જાઓ</a></div></header>
 <main class="wrap">
 <h1>આ વેબસાઇટ વિશે</h1>
 <p class="mut">છેલ્લે સુધાર્યું: 11 ડિસેમ્બર 2026 (મુલાકાત ગણતરી અને ડેટાનો ઉપયોગ ઉમેર્યો)</p>
