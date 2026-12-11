@@ -1,7 +1,7 @@
-  attempt 1 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=829093: HTTP Error 404: Not Found
-  attempt 2 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=829093: HTTP Error 404: Not Found
-  attempt 1 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=829105: HTTP Error 404: Not Found
-  attempt 2 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=829105: HTTP Error 404: Not Found
+  attempt 1 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=829108: HTTP Error 404: Not Found
+  attempt 2 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=829108: HTTP Error 404: Not Found
+  attempt 1 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=829107: HTTP Error 404: Not Found
+  attempt 2 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=829107: HTTP Error 404: Not Found
 locations failed: HTTP Error 404: Not Found
 locations failed: HTTP Error 404: Not Found
 saved data/cyclones.json (52 KB)
