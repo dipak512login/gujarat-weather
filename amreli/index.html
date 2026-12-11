@@ -95,6 +95,8 @@ button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{
   <div class="stats" id="stats"></div>
  </div>
 </div></header>
+<nav class="secnav" id="secnav" aria-label="Sections"></nav>
+<a href="#top" class="totop" id="totop" aria-label="Top" hidden>⬆</a>
 
 <style>
 .acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
@@ -213,6 +215,12 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .ot td:first-child,.ot th:first-child{text-align:left;position:sticky;left:0;background:var(--bg);font-weight:600}
 .latest{display:flex;gap:14px;align-items:center;margin-top:16px;padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:inherit;text-decoration:none}.latest img{width:120px;height:68px;object-fit:cover;border-radius:8px;flex:none}.latest b{display:block;font-size:16px;line-height:1.35}.latest small{color:var(--mut)}
 .govl{list-style:none;margin:8px 0 0;padding:0}.govl li{padding:10px 0;border-top:1px solid var(--line)}.govl li:first-child{border-top:0}.govl a{color:inherit;font-weight:600;font-size:16px;line-height:1.45;text-decoration:none}.govl small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.secnav{position:sticky;top:0;z-index:40;background:var(--band);display:flex;gap:6px;overflow-x:auto;padding:8px 12px;scrollbar-width:none;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.secnav::-webkit-scrollbar{display:none}
+.secnav a{flex:none;color:#e6f1e9;text-decoration:none;font-size:15px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);white-space:nowrap}
+.secnav a.on{background:#e9b61b;color:#16231b;border-color:#e9b61b}
+.totop{position:fixed;right:14px;bottom:18px;z-index:45;width:48px;height:48px;border-radius:50%;background:var(--band);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+section.band{scroll-margin-top:56px}
 .isum{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:8px}.isum li{background:var(--card);border-radius:12px;padding:10px 14px;font-size:16px;line-height:1.5}
 .docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin-top:16px}
 .doc{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:inherit;text-decoration:none;background:var(--card);min-height:44px}
@@ -859,8 +867,20 @@ function renderFoot(){const gu=L==='gu';$('footIn').innerHTML=`<p style="margin:
 let GOV=null;
 function renderGov(){const box=$('govBox');if(!GOV||!(GOV.items||[]).length){box.hidden=true;return}box.hidden=false;const gu=L==='gu',it=GOV.items;
  const li=x=>`<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a><small>${esc(new Date(x.date).toLocaleDateString(loc(),{day:'numeric',month:'short',year:'numeric'}))} · ${gu?'આકાશવાણી':'Akashvani'}</small></li>`;
- box.innerHTML=`<h3 style="margin:0">🏛️ ${gu?'ખેડૂતો માટે સરકારી જાહેરાતો':'Government announcements for farmers'}</h3><p class="mut" style="font-size:14px;margin:4px 0 0">${gu?'સ્ત્રોત: આકાશવાણી (ઓલ ઇન્ડિયા રેડિયો) ગુજરાતી સમાચાર. અરજી, તારીખ કે સહાય માટે હંમેશાં સત્તાવાર પોર્ટલ કે ખેતીવાડી કચેરીમાં ખાતરી કરો.':'Source: Akashvani (All India Radio) Gujarati news. For applications, dates or aid, always confirm on the official portal or with the agriculture office.'}</p><ul class="govl">${it.slice(0,5).map(li).join('')}</ul>${it.length>5?`<details><summary>${gu?'વધુ જાહેરાતો':'More announcements'} (${it.length-5})</summary><ul class="govl">${it.slice(5).map(li).join('')}</ul></details>`:''}`}
-function renderAll(){renderHeader();renderGov();renderActions();renderIMD();renderHours();renderWeek();renderFarm();renderState();renderTable();renderBulletin();renderAlerts();renderCyclones();renderWorld();renderFoot()}
+ box.innerHTML=`<h3 style="margin:0">🏛️ ${gu?'ખેડૂતો માટે સરકારી જાહેરાતો':'Government announcements for farmers'}</h3><p class="mut" style="font-size:14px;margin:4px 0 0">${gu?'સ્ત્રોત: આકાશવાણી (ઓલ ઇન્ડિયા રેડિયો) ગુજરાતી સમાચાર. અરજી, તારીખ કે સહાય માટે હંમેશાં સત્તાવાર પોર્ટલ કે ખેતીવાડી કચેરીમાં ખાતરી કરો.':'Source: Akashvani (All India Radio) Gujarati news. For applications, dates or aid, always confirm on the official portal or with the agriculture office.'}</p><ul class="govl">${it.slice(0,3).map(li).join('')}</ul><a href="/yojana/" style="display:inline-block;margin-top:8px;font-weight:700">${gu?'બધી જાહેરાતો →':'All announcements →'}</a>`}
+// Section strip: jump to any section; the current one lights up.
+const SECS=[['today','આજે','Today'],['state','નકશો','Map'],['next','આગાહી','Forecast'],['farmer','ખેડૂત','Farmers'],['dtable','જિલ્લા કોષ્ટક','Table'],['bulletin','બુલેટિન','Bulletin'],['imd','IMD','IMD'],['alertsSec','ચેતવણી','Alerts'],['cyclones','ચક્રવાત','Cyclones'],['world','દુનિયા','World']];
+const LINKS=[['/news/','📰 લેખ','📰 Articles'],['/yojana/','🏛️ જાહેરાતો','🏛️ Schemes']];
+function renderNav(){const gu=L==='gu',nav=$('secnav');
+ nav.innerHTML=SECS.filter(([id])=>{const e=$(id);return e&&!e.hidden&&e.offsetParent!==null}).map(([id,g,e])=>`<a href="#${id}" data-sec="${id}">${gu?g:e}</a>`).join('')+LINKS.map(([h,g,e])=>`<a href="${h}">${gu?g:e}</a>`).join('');
+ navSpy()}
+let navObs=null;
+function navSpy(){if(!('IntersectionObserver' in window))return;if(navObs)navObs.disconnect();
+ navObs=new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting)return;const a=document.querySelector(`.secnav a[data-sec="${en.target.id}"]`);if(!a)return;
+  document.querySelectorAll('.secnav a.on').forEach(x=>x.classList.remove('on'));a.classList.add('on');const n=a.parentNode;n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.clientWidth/2,behavior:'smooth'})})},{rootMargin:'-45% 0px -50% 0px'});
+ SECS.forEach(([id])=>{const e=$(id);if(e)navObs.observe(e)})}
+addEventListener('scroll',()=>{$('totop').hidden=scrollY<700},{passive:true});
+function renderAll(){renderHeader();renderGov();renderActions();renderIMD();renderHours();renderWeek();renderFarm();renderState();renderTable();renderBulletin();renderAlerts();renderCyclones();renderWorld();renderFoot();renderNav()}
 
 
 // ---- Full-sentence alerts for one district and day (map box, voice, WhatsApp) ---------------

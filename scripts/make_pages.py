@@ -72,6 +72,7 @@ def main():
                "publisher": PUBLISHER}
 
     arts = news.build(dists)
+    news.build_yojana(arts)
     latest = ""
     if arts:
         a = arts[0]
@@ -124,6 +125,7 @@ def main():
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{u}</loc><lastmod>{mod}</lastmod><changefreq>hourly</changefreq></url>\n" for u in urls)
         + "".join(f"  <url><loc>{SITE}news/{a['id']}/</loc><lastmod>{a['published_at']}</lastmod></url>\n" for a in arts)
+        + f"  <url><loc>{SITE}yojana/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n"
         + f"  <url><loc>{SITE}news/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n"
         + f"  <url><loc>{SITE}about/</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq></url>\n</urlset>\n")
     open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\nSitemap: {SITE}news-sitemap.xml\n")

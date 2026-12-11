@@ -53,6 +53,16 @@ def main():
         except Exception:  # noqa: BLE001
             pass
     save("data/gov.json", out)
+    # Longer archive for the /yojana/ page: last 180 days, at most 200 headlines
+    try:
+        arch = json.load(open("data/gov-archive.json", encoding="utf-8")).get("items", [])
+    except Exception:  # noqa: BLE001
+        arch = []
+    known = {x["link"] for x in arch}
+    arch = [x for x in out["items"] if x["link"] not in known] + arch
+    old = (datetime.now(timezone.utc) - timedelta(days=180)).isoformat()
+    arch = sorted([x for x in arch if x["date"] >= old[:10]], key=lambda x: x["date"], reverse=True)[:200]
+    save("data/gov-archive.json", {"updated_at": out["checked_at"], "items": arch})
     print(f"gov: {len(out['items'])} items, errors {len(errors)}")
 
 

@@ -140,3 +140,39 @@ def build(dists):
                   f'<news:publication_date>{a["published_at"]}</news:publication_date><news:title>{html.escape(a["title"])}</news:title></news:news></url>\n' for a in recent)
         + "</urlset>\n")
     return arts
+
+
+def build_yojana(arts):
+    """/yojana/: government announcements for farmers. Your own 'special' articles first,
+    then Akashvani headlines (date + link, never rewritten)."""
+    try:
+        items = json.load(open(os.path.join(ROOT, "data", "gov-archive.json"), encoding="utf-8")).get("items", [])
+    except Exception:  # noqa: BLE001
+        try:
+            items = json.load(open(os.path.join(ROOT, "data", "gov.json"), encoding="utf-8")).get("items", [])
+        except Exception:  # noqa: BLE001
+            items = []
+    special = [a for a in arts if a.get("kind") == "special"][:5]
+    body = ('<p class="crumb"><a href="/">ગુજરાત હવામાન</a> › સરકારી જાહેરાતો</p>'
+            '<h1>ખેડૂતો માટે સરકારી જાહેરાતો</h1>'
+            '<p class="meta">સરકારની યોજનાઓ, સહાય, ટેકાના ભાવ અને ખેડૂતોને લગતી જાહેરાતો. '
+            'અરજી, છેલ્લી તારીખ કે સહાયની વિગતો માટે હંમેશાં સત્તાવાર પોર્ટલ કે ખેતીવાડી કચેરીમાં ખાતરી કરો.</p>')
+    if special:
+        body += "<h2>અમારા ખાસ લેખ</h2>" + "".join(
+            f'<a class="card" href="/news/{a["id"]}/"><b>{html.escape(a["title"])}</b><small>{when(a["published_at"])}</small></a>' for a in special)
+    body += "<h2>તાજી જાહેરાતો</h2>"
+    if items:
+        body += '<ul style="list-style:none;padding:0">' + "".join(
+            f'<li style="padding:12px 0;border-top:1px solid var(--line)"><a href="{html.escape(x["link"])}" target="_blank" rel="noopener" '
+            f'style="font-weight:600;text-decoration:none;color:inherit">{html.escape(x["title"])}</a><br>'
+            f'<small style="color:var(--mut)">{when(x["date"])} · આકાશવાણી</small></li>' for x in items) + "</ul>"
+    else:
+        body += "<p>હાલમાં કોઈ જાહેરાત ઉપલબ્ધ નથી.</p>"
+    body += ('<p class="meta" style="margin-top:24px">સ્ત્રોત: આકાશવાણી (ઓલ ઇન્ડિયા રેડિયો) ગુજરાતી સમાચાર, newsonair.gov.in. '
+             'અમે ફક્ત સમાચારનું શીર્ષક, તારીખ અને લિંક બતાવીએ છીએ; આખી વિગત મૂળ સમાચારમાં વાંચો.</p>'
+             '<div class="btns"><a class="btn home" href="/">હવામાન જુઓ</a></div>')
+    os.makedirs(os.path.join(ROOT, "yojana"), exist_ok=True)
+    open(os.path.join(ROOT, "yojana", "index.html"), "w", encoding="utf-8").write(page(
+        "ખેડૂતો માટે સરકારી જાહેરાતો, યોજના અને સહાય | ગુજરાત હવામાન",
+        "ખેડૂતો માટે સરકારની તાજી જાહેરાતો: યોજનાઓ, સહાય પેકેજ, PM કિસાન હપ્તો, ખાતર સબસિડી અને ટેકાના ભાવ.",
+        SITE + "yojana/", '<meta property="og:type" content="website"><meta property="og:image" content="https://gujarathavaman.in/icons/share-1200x630.png">', body))
