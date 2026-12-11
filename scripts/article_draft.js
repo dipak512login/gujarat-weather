@@ -125,41 +125,70 @@ function daily(i) {
   const rain3 = [0, 1, 2].some(j => dt[i + j] && ALLK.some(k => (g(k, 'precipitation_probability_max', i + j) || 0) >= 40));
   const rainK = ALLK.filter(k => (g(k, 'precipitation_probability_max', i) || 0) >= 40);
 
-  // Headline: the main story first, then the temperature question.
-  const n = (ks, word) => ks.length > 2 ? `ગુજરાતમાં આજે ${ks.length} જિલ્લાઓમાં ${word}` : `${loc(join(ks.map(nm)))} આજે ${word}`;
-  let main;
-  if (by.storm) main = n(by.storm, 'જોરદાર પવન ફૂંકાશે');
-  else if (by.rain) main = n(by.rain, 'વરસાદની આગાહી');
-  else if (by.heat) main = n(by.heat, 'ભારે ગરમી, પારો 40 ડિગ્રીને પાર');
-  else if (by.frost) main = n(by.frost, 'હિમ પડવાનું જોખમ');
-  else if (fogK.length) main = n(fogK, 'ધુમ્મસ છવાશે');
-  else if (by.cold) main = n(by.cold, 'ઠંડીનો ચમકારો');
-  else if (dewK.length) main = n(dewK, 'ઝાકળ જોવા મળશે');
-  else if (by.shower) main = n(by.shower, 'હળવા વરસાદની શક્યતા');
-  else if (by.wind) main = n(by.wind, 'તેજ પવન ફૂંકાશે');
-  else main = 'ગુજરાતમાં આજે હવામાન સામાન્ય રહેશે';
-  const title = `${main}, જાણો કયા જિલ્લામાં સૌથી ${winter ? 'ઓછું' : 'વધુ'} તાપમાન`;
+  // ---- What's the news? Score the candidate stories over today + the next days ----
+  const NUM = ['', 'એક', 'બે', 'ત્રણ', 'ચાર', 'પાંચ', 'છ', 'સાત', 'આઠ', 'નવ', 'દસ'];
+  const cnt = n => n <= 10 ? NUM[n] : String(n), jil = n => n <= 2 ? 'જિલ્લામાં' : 'જિલ્લાઓમાં';
+  const dayW = j => j === i ? 'આજે' : j === i + 1 ? 'આવતીકાલે' : wd(dt[j]) + 'ે';
+  const fromW = j => j === i + 1 ? 'આવતીકાલથી' : wd(dt[j]) + 'થી';
+  const ahead = [1, 2, 3, 4, 5].map(x => i + x).filter(j => dt[j]);
+  const avgMin = j => ALLK.reduce((a, k) => a + g(k, 'temperature_2m_min', j), 0) / ALLK.length;
+  const stories = [];
+  // Cold coming (or easing) over the next days
+  const coldJ = ahead.find(j => avgMin(i) - avgMin(j) >= 2), warmJ = ahead.find(j => avgMin(j) - avgMin(i) >= 2);
+  if (coldJ != null) {
+    const low = ahead.reduce((a, j) => g(minK(j), 'temperature_2m_min', j) < g(minK(a), 'temperature_2m_min', a) ? j : a, ahead[0]), lk = minK(low);
+    const drop = R(avgMin(i) - Math.min(...ahead.map(avgMin)));
+    stories.push({ score: drop * 2, head: coldJ <= i + 3 ? 'આગામી ત્રણ દિવસમાં ઠંડી વધશે' : `${fromW(coldJ)} ઠંડી વધશે`,
+      lead: `હવામાનની આગાહી પ્રમાણે ${fromW(coldJ)} રાજ્યમાં ઠંડી વધશે, અને લઘુતમ તાપમાનમાં સરેરાશ ${drop} ડિગ્રી જેટલો ઘટાડો થઈ શકે છે. ${dayW(low)} ${loc(nm(lk))} પારો ${deg(g(lk, 'temperature_2m_min', low))} સુધી ગગડી શકે છે.` });
+  } else if (warmJ != null) {
+    stories.push({ score: 3, head: `${fromW(warmJ)} ઠંડીમાં રાહત મળશે`, lead: `${fromW(warmJ)} લઘુતમ તાપમાનમાં 2 ડિગ્રી કે વધુનો વધારો થશે, એટલે ઠંડીમાં થોડી રાહત મળશે.` });
+  }
+  // Rain in the next days
+  const rainDays = [i, ...ahead].slice(0, 4).map(j => [j, ALLK.filter(k => (g(k, 'precipitation_probability_max', j) || 0) >= 40)]).filter(([, a]) => a.length);
+  if (rainDays.length) {
+    const [rj, rk] = rainDays[0], all = [...new Set(rainDays.flatMap(([, a]) => a))], heavy = rk.some(k => (g(k, 'precipitation_probability_max', rj) || 0) >= 60);
+    stories.push({ score: all.length * (heavy ? 1.5 : 0.8) + (heavy ? 2 : 0),
+      head: all.length === 1 ? `${loc(nm(all[0]))} ${dayW(rj)} ${heavy ? '' : 'હળવા '}વરસાદની શક્યતા` : `ગુજરાતના ${cnt(all.length)} ${jil(all.length)} વરસાદની શક્યતા`,
+      lead: rainDays.map(([j, a]) => `${dayW(j)} ${place(a)} ${a.some(k => (g(k, 'precipitation_probability_max', j) || 0) >= 60) ? '' : 'હળવા '}વરસાદની શક્યતા છે.`).join(' ') });
+  }
+  // Wind picking up
+  const windK = ALLK.filter(k => [i, ...ahead].slice(0, 4).some(j => g(k, 'wind_speed_10m_max', j) >= 20));
+  if (windK.length) {
+    const wj = [i, ...ahead].find(j => windK.some(k => g(k, 'wind_speed_10m_max', j) >= 20)), top = windK.reduce((a, k) => g(k, 'wind_speed_10m_max', wj) > g(a, 'wind_speed_10m_max', wj) ? k : a, windK[0]);
+    stories.push({ score: windK.length + (by.storm ? 6 : 0),
+      head: windK.length === 1 ? `${loc(nm(windK[0]))} ${dayW(wj)} પવનની ગતિ વધશે` : `રાજ્યના ${cnt(windK.length)} ${jil(windK.length)} પવનની ગતિ વધવાની શક્યતા`,
+      lead: `${dayW(wj)} ${place(windK)} પવનની ગતિ વધશે, અને ${loc(nm(top))} પવન ${R(g(top, 'wind_speed_10m_max', wj))} કિમી પ્રતિ કલાક સુધી પહોંચી શકે છે.` });
+  }
+  if (by.frost) stories.push({ score: 8, head: `${cnt(by.frost.length)} ${jil(by.frost.length)} હિમ પડવાનું જોખમ`, lead: `${place(by.frost)} તાપમાન 4 ડિગ્રી કે તેથી નીચે જવાથી પાક પર હિમ જામવાનું જોખમ છે.` });
+  if (by.cold) stories.push({ score: by.cold.length * 0.5 + 1, head: `${cnt(by.cold.length)} ${jil(by.cold.length)} ઠંડીનો ચમકારો`, lead: '' });
+  if (by.heat) stories.push({ score: by.heat.length * 0.5 + 2, head: `${cnt(by.heat.length)} ${jil(by.heat.length)} પારો 40 ડિગ્રીને પાર`, lead: '' });
+  if (fogK.length) stories.push({ score: fogK.length * 0.4 + 1, head: fogK.length > 2 ? `ગુજરાતમાં આજે ${fogK.length} જિલ્લાઓમાં ધુમ્મસ` : `${loc(join(fogK.map(nm)))} આજે ધુમ્મસ`, lead: '' });
+  if (dewK.length) stories.push({ score: dewK.length * 0.15, head: dewK.length > 2 ? `આજે ${dewK.length} જિલ્લાઓમાં ઝાકળ` : `${loc(join(dewK.map(nm)))} આજે ઝાકળ`, lead: '' });
+  stories.sort((x, y) => y.score - x.score);
+  const title = stories.length > 1 ? `${stories[0].head}, ${stories[1].head}`
+    : stories.length ? `${stories[0].head}, જાણો કયા જિલ્લામાં સૌથી ${winter ? 'ઓછું' : 'વધુ'} તાપમાન`
+    : `ગુજરાતમાં આજે હવામાન સામાન્ય રહેશે, જાણો કયા જિલ્લામાં સૌથી ${winter ? 'ઓછું' : 'વધુ'} તાપમાન`;
 
-  // Lead paragraph
+  // ---- Opening paragraph: the two main stories, today's dew/fog, temperatures, rain ----
   const wetSentence = (ks, word, verb) => {
     const groups = ['night', 'am', 'early'].map(p => [p, ks.filter(k => whenWet(k, word === 'ધુમ્મસ' ? 'fog' : 'dew') === p)]).filter(([, a]) => a.length);
     if (!groups.length) return '';
-    // Short form for the opening: the biggest regions "સહિત", and "બાકીના" for the second group
     const short = (a, idx) => {
       if (a.length <= 3) return loc(join(a.map(nm)));
       if (idx > 0 && groups.length === 2) return `બાકીના ${a.length} જિલ્લાઓમાં`;
-      const regs = [...new Set(a.map(regionOf))], top = regs.sort((x, y) => a.filter(k => regionOf(k) === y).length - a.filter(k => regionOf(k) === x).length);
+      const regs = [...new Set(a.map(regionOf))], top = regs.slice().sort((x, y) => a.filter(k => regionOf(k) === y).length - a.filter(k => regionOf(k) === x).length);
       return regs.length <= 2 ? `${join(regs)}ના ${a.length} જિલ્લાઓમાં` : `${join(top.slice(0, 2))} સહિત ${a.length} જિલ્લાઓમાં`;
     };
     const parts = groups.map(([p, a], idx) => `${short(a, idx)} ${PER[p]}`);
     return `${parts.length > 1 ? parts.slice(0, -1).join(', ') + ', જ્યારે ' + parts[parts.length - 1] : parts[0]} ${word} ${verb}.`;
   };
-  let lead = [];
-  if (fogK.length) lead.push(`ગુજરાતમાં આજે ${fogK.length > 2 ? fogK.length + ' જિલ્લાઓમાં' : loc(join(fogK.map(nm)))} ધુમ્મસ છવાશે.`, wetSentence(fogK, 'ધુમ્મસ', 'છવાશે'));
-  if (dewK.length) lead.push(fogK.length ? `આ ઉપરાંત ${dewK.length} જિલ્લાઓમાં ઝાકળ જોવા મળશે.` : `ગુજરાતમાં આજે ${dewK.length > 2 ? dewK.length + ' જિલ્લાઓમાં' : loc(join(dewK.map(nm)))} ઝાકળ જોવા મળશે.`, wetSentence(dewK, 'ઝાકળ', 'જોવા મળશે'));
-  if (!fogK.length && !dewK.length) lead.push(main + '.');
-  lead.push(`${lead.length > 1 ? 'આ ઉપરાંત, ' : ''}સૌથી ઓછું તાપમાન ${loc(nm(c))} ${deg(cv)} અને સૌથી વધુ તાપમાન ${loc(nm(h))} ${deg(hv)} રહેશે.`);
-  lead.push(rainK.length ? `આજે ${place(rainK)} વરસાદની શક્યતા છે.` : rain3 ? 'આજે રાજ્યમાં ક્યાંય વરસાદની શક્યતા નથી.' : 'આગામી ત્રણ દિવસ સુધી રાજ્યમાં ક્યાંય વરસાદની શક્યતા નથી.');
+  let lead = stories.slice(0, 2).map(x => x.lead).filter(Boolean);
+  if (fogK.length) lead.push(`આજે ${fogK.length > 2 ? fogK.length + ' જિલ્લાઓમાં' : loc(join(fogK.map(nm)))} ધુમ્મસ છવાશે.`, wetSentence(fogK, 'ધુમ્મસ', 'છવાશે'));
+  if (dewK.length) lead.push(`${lead.length ? 'આ ઉપરાંત, ' : ''}ગુજરાતમાં આજે ${dewK.length > 2 ? dewK.length + ' જિલ્લાઓમાં' : loc(join(dewK.map(nm)))} ઝાકળ જોવા મળશે.`, wetSentence(dewK, 'ઝાકળ', 'જોવા મળશે'));
+  lead.push(`આજે સૌથી ઓછું તાપમાન ${loc(nm(c))} ${deg(cv)} અને સૌથી વધુ તાપમાન ${loc(nm(h))} ${deg(hv)} રહેશે.`);
+  const rain5 = [i, ...ahead].some(j => ALLK.some(k => (g(k, 'precipitation_probability_max', j) || 0) >= 40));
+  if (!rain5) lead.push('આગામી પાંચ દિવસ સુધી રાજ્યમાં ક્યાંય વરસાદની શક્યતા નથી.');
+  else if (!rainK.length && !stories.slice(0, 2).some(x => /વરસાદ/.test(x.head))) lead.push('આજે રાજ્યમાં ક્યાંય વરસાદની શક્યતા નથી.');
   lead = lead.filter(Boolean).join(' ');
 
   let b = lead;
@@ -194,6 +223,29 @@ function daily(i) {
   const rr = (ks, f) => { const a = ks.map(k => R(g(k, f, i))); const lo = Math.min(...a), hi = Math.max(...a); return lo === hi ? `${lo}` : `${lo} થી ${hi}`; };
   b += '\n\n## તાપમાન\n\n' + `રાજ્યમાં લઘુતમ તાપમાન ` + join(REG.map(([rn, ks]) => `${rn}માં ${rr(ks, 'temperature_2m_min')} ડિગ્રી`)) +
     ` રહેશે. દિવસનું મહત્તમ તાપમાન ` + join(REG.map(([rn, ks]) => `${rn}માં ${rr(ks, 'temperature_2m_max')}`)) + ` ડિગ્રી રહેશે.`;
+
+  // ---- Next five days ----
+  const outl = [];
+  const mins = ahead.map(avgMin), dropAll = avgMin(i) - Math.min(...mins), riseAll = Math.max(...mins) - avgMin(i);
+  if (dropAll >= 1.5) { const lowJ = ahead[mins.indexOf(Math.min(...mins))], lk = minK(lowJ);
+    outl.push(`આગામી પાંચ દિવસમાં લઘુતમ તાપમાનમાં ધીમે ધીમે ${R(dropAll)} ડિગ્રી જેટલો ઘટાડો થશે, એટલે રાત અને વહેલી સવારની ઠંડી વધશે. ${dayW(lowJ)} ${loc(nm(lk))} તાપમાન ${deg(g(lk, 'temperature_2m_min', lowJ))} સુધી જઈ શકે છે.`); }
+  else if (riseAll >= 1.5) outl.push(`આગામી પાંચ દિવસમાં લઘુતમ તાપમાનમાં ${R(riseAll)} ડિગ્રી જેટલો વધારો થશે, એટલે ઠંડીમાં રાહત મળશે.`);
+  else outl.push('આગામી પાંચ દિવસમાં તાપમાનમાં ખાસ ફેરફાર થવાની શક્યતા નથી.');
+  const rd = ahead.map(j => [j, ALLK.filter(k => (g(k, 'precipitation_probability_max', j) || 0) >= 40)]).filter(([, a]) => a.length);
+  outl.push(rd.length ? rd.map(([j, a]) => `${dayW(j)} ${place(a)} ${a.some(k => (g(k, 'precipitation_probability_max', j) || 0) >= 60) ? '' : 'હળવા '}વરસાદની શક્યતા છે.`).join(' ') : 'આ દરમિયાન રાજ્યમાં ક્યાંય વરસાદની શક્યતા નથી.');
+  const wd5 = ahead.map(j => [j, ALLK.filter(k => g(k, 'wind_speed_10m_max', j) >= 20)]).filter(([, a]) => a.length);
+  if (wd5.length) outl.push(wd5.map(([j, a]) => `${dayW(j)} ${place(a)} પવનની ગતિ 20 કિમી પ્રતિ કલાકથી વધુ રહેશે.`).join(' '));
+  const wet5 = ahead.map(j => [j, [...new Set(hazards(j).filter(([x]) => x === 'dew' || x === 'fog').flatMap(([, , ks]) => ks))]]).filter(([, a]) => a.length);
+  if (wet5.length) outl.push('ઝાકળ કે ધુમ્મસ ' + join(wet5.map(([j, a]) => `${dayW(j)} ${a.length > 3 ? a.length + ' જિલ્લાઓમાં' : loc(join(a.map(nm)))}`)) + ' જોવા મળી શકે છે.');
+  const dayLine = j => {
+    const tn = ALLK.map(k => R(g(k, 'temperature_2m_min', j))), bits = [];
+    const hz = hazards(j).filter(([x]) => x !== 'dry');
+    if (j > i && avgMin(j) - avgMin(j - 1) <= -1.5) bits.push('ઠંડીમાં વધારો');
+    else if (j > i && avgMin(j) - avgMin(j - 1) >= 1.5) bits.push('ઠંડીમાં રાહત');
+    hz.slice(0, 3).forEach(([x, name, ks]) => bits.push(`${ks.length > 3 ? ks.length + ' જિલ્લાઓમાં' : loc(join(ks.map(nm)))} ${{ dew: 'ઝાકળ', fog: 'ધુમ્મસ', cold: 'ઠંડી', frost: 'હિમનું જોખમ', rain: 'વરસાદ', shower: 'હળવો વરસાદ', wind: 'તેજ પવન', storm: 'જોરદાર પવન', heat: 'ભારે ગરમી' }[x] || name}`));
+    return `- **${wd(dt[j])}, ${dm(dt[j])}:** લઘુતમ તાપમાન ${Math.min(...tn)} થી ${Math.max(...tn)} ડિગ્રી.${bits.length ? ' ' + bits.join(', ') + '.' : ' હવામાન સામાન્ય.'}`;
+  };
+  b += '\n\n## આગામી પાંચ દિવસ કેવું રહેશે હવામાન?\n\n' + outl.join(' ') + '\n\n' + ahead.map(dayLine).join('\n');
 
   // Farmers
   const ok = ALLK.filter(k => sprayOK(k, i)), bad = ALLK.filter(k => !sprayOK(k, i));
