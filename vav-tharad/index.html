@@ -49,6 +49,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{
 .empty{padding:18px;border:1px dashed var(--line);border-radius:12px;color:var(--mut)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script data-goatcounter="https://gujarathavaman.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -901,6 +902,9 @@ function fullAlerts(k,i,lg=L){const gu=lg==='gu',P=PL(k,lg),f=Math.round,dt=S.da
  return al.map(a=>({key:a,l:A[a].l,icon:M[a][0],title:M[a][1],text:M[a][2]}))}
 function ensureH(k){const s=D[k].slug;if(H[s])return Promise.resolve();return J('data/d/'+s+'.json').then(j=>{H[s]=j.hourly}).catch(()=>{})}
 
+// Visitor counting (GoatCounter: no cookies, no personal data). Counts button taps as events.
+const gcEv=n=>{try{window.goatcounter&&goatcounter.count&&goatcounter.count({path:n,title:n,event:true})}catch(e){}};
+if(matchMedia('(display-mode: standalone)').matches)addEventListener('load',()=>setTimeout(()=>gcEv('app-open'),1500));
 // ---- Gujarati voice alert: the phone's own text-to-speech (most listeners use Android) ----------
 let playing=-1,sayTok=0,noVoice=false,SND=store.get('gw-snd')!=='0';
 const hasTTS='speechSynthesis' in window;
@@ -916,14 +920,14 @@ function sayBar(k){if(!S)return'';const gu=L==='gu',on=playing===k,i=sayDay(),wh
  return `<div class="say">${hasTTS?`<button type="button" class="play" data-say="${k}">${esc(lab)}</button>`:''}<button type="button" class="wa" data-share="${k}" aria-label="WhatsApp">${WA}WhatsApp</button>${hasTTS?`<button type="button" class="auto" data-auto aria-pressed="${SND}" title="${esc(gu?'નકશા પર જિલ્લો દબાવતાં ચેતવણી બોલે':'Speak the alert when a district is tapped on the map')}">${SND?'🔊 '+(gu?'ચાલુ':'On'):'🔇 '+(gu?'બંધ':'Off')}</button>`:''}</div>`+
   (noVoice?`<p class="novoice">${esc(gu?'આ ફોનમાં ગુજરાતી અવાજ નથી. ફોનના Settings માં "Text-to-speech" શોધો → Speech Services by Google → Install voice data → ગુજરાતી ડાઉનલોડ કરો.':'This phone has no Gujarati voice. In Settings search "Text-to-speech" → Speech Services by Google → Install voice data → download Gujarati.')}</p>`:'')}
 function stopSay(){sayTok++;if(hasTTS)speechSynthesis.cancel();playing=-1}
-async function playD(k){if(playing===k){stopSay();renderWhy();return}stopSay();if(!hasTTS)return;const tok=++sayTok;await Promise.race([ensureH(k),new Promise(r=>setTimeout(r,1500))]);if(tok!==sayTok)return;const v=guVoice();
- const fail=()=>{if(tok!==sayTok)return;sayTok++;speechSynthesis.cancel();playing=-1;noVoice=true;renderWhy()};
+async function playD(k){if(playing===k){stopSay();renderWhy();return}stopSay();if(!hasTTS)return;gcEv('listen-'+D[k].slug);const tok=++sayTok;await Promise.race([ensureH(k),new Promise(r=>setTimeout(r,1500))]);if(tok!==sayTok)return;const v=guVoice();
+ const fail=()=>{if(tok!==sayTok)return;sayTok++;gcEv('no-gujarati-voice');speechSynthesis.cancel();playing=-1;noVoice=true;renderWhy()};
  if(!v){fail();return}
  noVoice=false;playing=k;renderWhy();let started=false;const u=new SpeechSynthesisUtterance(sayText(k));u.voice=v;u.lang=v.lang;u.rate=.9;
  u.onstart=()=>{started=true};u.onend=()=>{if(tok===sayTok){playing=-1;renderWhy()}};u.onerror=()=>{if(!started)fail()};
  speechSynthesis.speak(u);setTimeout(()=>{if(!started)fail()},3000)}
 // WhatsApp opens directly with a short written alert and the district's own page link.
-async function shareD(k){await Promise.race([ensureH(k),new Promise(r=>setTimeout(r,1500))]);const i=sayDay(),url=SITE+D[k].slug+'/',al=fullAlerts(k,i,'gu').slice(0,3);
+async function shareD(k){gcEv('whatsapp-'+D[k].slug);await Promise.race([ensureH(k),new Promise(r=>setTimeout(r,1500))]);const i=sayDay(),url=SITE+D[k].slug+'/',al=fullAlerts(k,i,'gu').slice(0,3);
  const tx=`🌦️ *${D[k].gu} હવામાન (${i?'આવતીકાલે':'આજે'}): ${T.gu.lv[lvl(k,i)]}*\n\n`+(al.length?al.map(x=>`${x.icon} *${x.title}*\n${x.text}`).join('\n\n'):`${PL(k,'gu')} કોઈ ખાસ ચેતવણી નથી.`)+`\n\n🔊 ગુજરાતીમાં સાંભળો અને વધુ જુઓ: ${url}`;
  location.href='https://wa.me/?text='+encodeURIComponent(tx)}
 if(hasTTS){speechSynthesis.getVoices();speechSynthesis.addEventListener?.('voiceschanged',()=>renderWhy())}
@@ -965,7 +969,7 @@ $('buCopy').addEventListener('click',async()=>{const tx=bulletinText();try{await
 // Installable app: Android shows the install prompt; we offer it from a header button.
 let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('installBtn').hidden=false});
 addEventListener('appinstalled',()=>{instEv=null;$('installBtn').hidden=true});
-$('installBtn').addEventListener('click',async()=>{if(!instEv)return;instEv.prompt();await instEv.userChoice.catch(()=>{});instEv=null;$('installBtn').hidden=true});
+$('installBtn').addEventListener('click',async()=>{if(!instEv)return;gcEv('install-click');instEv.prompt();const ch=await instEv.userChoice.catch(()=>({}));if(ch&&ch.outcome==='accepted')gcEv('install-accepted');instEv=null;$('installBtn').hidden=true});
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js').catch(()=>{});
 $('langBtn').addEventListener('click',()=>{L=L==='gu'?'en':'gu';store.set('gw-lang',L);renderAll()});
 }
