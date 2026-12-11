@@ -144,7 +144,7 @@ def build(dists):
 
 
 def build_yojana(arts):
-    """/yojana/: government announcements for farmers. Your own 'special' articles first,
+    """/government-schemes/ (the old /yojana/ address redirects here): government announcements for farmers. Your own 'special' articles first,
     then Akashvani headlines (date + link, never rewritten)."""
     try:
         items = json.load(open(os.path.join(ROOT, "data", "gov-archive.json"), encoding="utf-8")).get("items", [])
@@ -154,8 +154,8 @@ def build_yojana(arts):
         except Exception:  # noqa: BLE001
             items = []
     special = [a for a in arts if a.get("kind") == "special"][:5]
-    body = ('<p class="crumb"><a href="/">ગુજરાત હવામાન</a> › સરકારી જાહેરાતો</p>'
-            '<h1>ખેડૂતો માટે સરકારી જાહેરાતો</h1>'
+    body = ('<p class="crumb"><a href="/">ગુજરાત હવામાન</a> › સરકારી યોજનાઓ</p>'
+            '<h1>ખેડૂતો માટે સરકારી યોજનાઓ અને જાહેરાતો</h1>'
             '<p class="meta">સરકારની યોજનાઓ, સહાય, ટેકાના ભાવ અને ખેડૂતોને લગતી જાહેરાતો. '
             'અરજી, છેલ્લી તારીખ કે સહાયની વિગતો માટે હંમેશાં સત્તાવાર પોર્ટલ કે ખેતીવાડી કચેરીમાં ખાતરી કરો.</p>')
     if special:
@@ -172,8 +172,18 @@ def build_yojana(arts):
     body += ('<p class="meta" style="margin-top:24px">સ્ત્રોત: આકાશવાણી (ઓલ ઇન્ડિયા રેડિયો) ગુજરાતી સમાચાર, newsonair.gov.in. '
              'અમે ફક્ત સમાચારનું શીર્ષક, તારીખ અને લિંક બતાવીએ છીએ; આખી વિગત મૂળ સમાચારમાં વાંચો.</p>'
              '<div class="btns"><a class="btn home" href="/">હવામાન જુઓ</a></div>')
-    os.makedirs(os.path.join(ROOT, "yojana"), exist_ok=True)
-    open(os.path.join(ROOT, "yojana", "index.html"), "w", encoding="utf-8").write(page(
-        "ખેડૂતો માટે સરકારી જાહેરાતો, યોજના અને સહાય | ગુજરાત હવામાન",
-        "ખેડૂતો માટે સરકારની તાજી જાહેરાતો: યોજનાઓ, સહાય પેકેજ, PM કિસાન હપ્તો, ખાતર સબસિડી અને ટેકાના ભાવ.",
-        SITE + "yojana/", '<meta property="og:type" content="website"><meta property="og:image" content="https://gujarathavaman.in/icons/share-1200x630.png">', body))
+    os.makedirs(os.path.join(ROOT, "government-schemes"), exist_ok=True)
+    open(os.path.join(ROOT, "government-schemes", "index.html"), "w", encoding="utf-8").write(page(
+        "ખેડૂતો માટે સરકારી યોજનાઓ, સહાય અને જાહેરાતો | ગુજરાત હવામાન",
+        "ખેડૂતો માટે સરકારી યોજનાઓ અને તાજી જાહેરાતો: સહાય પેકેજ, PM કિસાન હપ્તો, ખાતર સબસિડી, ટેકાના ભાવ અને આઈ-ખેડૂત. Government schemes for Gujarat farmers.",
+        SITE + "government-schemes/", '<meta property="og:type" content="website"><meta property="og:image" content="https://gujarathavaman.in/icons/share-1200x630.png">', body))
+
+
+def redirect(old, new):
+    """Old address -> new one (GitHub Pages has no server redirects, so a tiny forwarding page)."""
+    os.makedirs(os.path.join(ROOT, old), exist_ok=True)
+    open(os.path.join(ROOT, old, "index.html"), "w", encoding="utf-8").write(
+        f'<!DOCTYPE html><html lang="gu"><head><meta charset="utf-8"><title>ગુજરાત હવામાન</title>'
+        f'<link rel="canonical" href="{SITE}{new}/"><meta name="robots" content="noindex">'
+        f'<meta http-equiv="refresh" content="0; url=/{new}/"></head>'
+        f'<body><p><a href="/{new}/">સરકારી યોજનાઓ અને જાહેરાતો →</a></p></body></html>\n')

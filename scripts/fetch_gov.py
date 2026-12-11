@@ -53,7 +53,7 @@ def main():
         except Exception:  # noqa: BLE001
             pass
     save("data/gov.json", out)
-    # Longer archive for the /yojana/ page: last 180 days, at most 200 headlines
+    # Longer archive for the /government-schemes/ page: last 180 days, at most 200 headlines
     try:
         arch = json.load(open("data/gov-archive.json", encoding="utf-8")).get("items", [])
     except Exception:  # noqa: BLE001
