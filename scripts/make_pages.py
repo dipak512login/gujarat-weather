@@ -74,15 +74,17 @@ def main():
     arts = news.build(dists)
     news.build_yojana(arts)
     news.redirect("yojana", "government-schemes")
-    latest = ""
-    if arts:
-        a = arts[0]
-        latest = (f'<a class="latest" href="/news/{a["id"]}/"><img src="{html.escape(str(a.get("image", "")))}" alt="" loading="lazy">'
-                  f'<span><small>📰 તાજો લેખ</small><b>{html.escape(a["title"])}</b><small>બધા લેખ: gujarathavaman.in/news</small></span></a>')
-    src = src.replace("<!--LATEST-->", latest, 1)
+    def latest_box(items, head):
+        """Small article cards under the bulletin: newest overall on the home page,
+        this district's newest on a district page."""
+        if not items:
+            return ""
+        cards = "".join(f'<a class="latest" href="/news/{x["id"]}/"><img src="{html.escape(str(x.get("image", "")))}" alt="" loading="lazy">'
+                        f'<span><small>📰 {head}</small><b>{html.escape(x["title"])}</b></span></a>' for x in items)
+        return cards + '<p style="margin:8px 0 0"><a href="/news/">બધા લેખ →</a></p>'
 
     # Home page
-    home = hero(src, DEFAULT).replace("<!--JSONLD-->", ld(website), 1)
+    home = hero(src, DEFAULT).replace("<!--JSONLD-->", ld(website), 1).replace("<!--LATEST-->", latest_box(arts[:1], "તાજો લેખ"), 1)
     open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(home)
 
     hq = json.load(open(os.path.join(ROOT, "scripts", "hq.json"), encoding="utf-8"))
@@ -117,6 +119,8 @@ def main():
                    f'<meta property="og:description" content="{html.escape(desc)}">', p, count=1)
         p = p.replace("<!--JSONLD-->", ld(page) + "\n" + ld(crumbs), 1)
         p = hero(p, k)
+        mine = [x for x in arts if any(d[0] == slug for d in x.get("districts", []))][:3]
+        p = p.replace("<!--LATEST-->", latest_box(mine, f"{gu}ના તાજા લેખ") if mine else latest_box(arts[:1], "તાજો લેખ"), 1)
         os.makedirs(os.path.join(ROOT, slug), exist_ok=True)
         open(os.path.join(ROOT, slug, "index.html"), "w", encoding="utf-8").write(p)
 
@@ -127,6 +131,7 @@ def main():
         + "".join(f"  <url><loc>{u}</loc><lastmod>{mod}</lastmod><changefreq>hourly</changefreq></url>\n" for u in urls)
         + "".join(f"  <url><loc>{SITE}news/{a['id']}/</loc><lastmod>{a['published_at']}</lastmod></url>\n" for a in arts)
         + f"  <url><loc>{SITE}government-schemes/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n"
+        + "".join(f"  <url><loc>{SITE}news/tag/{t}/</loc><lastmod>{mod}</lastmod></url>\n" for t in sorted({t[0] for x in arts for t in x.get('topics', [])}))
         + f"  <url><loc>{SITE}news/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n"
         + f"  <url><loc>{SITE}about/</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq></url>\n</urlset>\n")
     open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\nSitemap: {SITE}news-sitemap.xml\n")

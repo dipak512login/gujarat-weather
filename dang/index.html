@@ -191,9 +191,9 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .bbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 </style>
 <section class="band alt" id="bulletin"><div class="wrap">
- <div class="bbar"><div><h2 id="buTitle"></h2><p class="sub" id="buSub" style="margin-bottom:0"></p></div><button type="button" id="buCopy"></button></div>
+ <div class="bbar"><div><h2 id="buTitle"></h2><p class="sub" id="buSub" style="margin-bottom:0"></p></div><span style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="buCopy"></button><button type="button" id="buWa" class="wabtn">WhatsApp</button></span></div>
  <div class="bul" id="bul" style="margin-top:14px"></div>
- <a class="latest" href="/news/2026-12-11-daily/"><img src="/news/img/2026-12-11-daily.png" alt="" loading="lazy"><span><small>📰 તાજો લેખ</small><b>આગામી ત્રણ દિવસમાં ઠંડી વધશે, આજે 21 જિલ્લાઓમાં ઝાકળ</b><small>બધા લેખ: gujarathavaman.in/news</small></span></a>
+ <a class="latest" href="/news/2026-12-11-daily/"><img src="/news/img/2026-12-11-daily.png" alt="" loading="lazy"><span><small>📰 ડાંગના તાજા લેખ</small><b>આગામી ત્રણ દિવસમાં ઠંડી વધશે, આજે 21 જિલ્લાઓમાં ઝાકળ</b></span></a><p style="margin:8px 0 0"><a href="/news/">બધા લેખ →</a></p>
 </div></section>
 
 <style>
@@ -221,6 +221,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .secnav a.on{background:#e9b61b;color:#16231b;border-color:#e9b61b}
 .totop{position:fixed;right:14px;bottom:18px;z-index:45;height:46px;padding:0 16px;border-radius:999px;font-weight:700;gap:6px;background:var(--band);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.3)}
 section.band{scroll-margin-top:56px}
+.wabtn{background:#25d366!important;color:#08311a!important;border-color:#1fb457!important;font-weight:700}.gsh{display:inline-flex;align-items:center;gap:4px;margin-left:10px;color:#128c4a;font-size:13px;font-weight:700;text-decoration:none}
 .isum{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:8px}.isum li{background:var(--card);border-radius:12px;padding:10px 14px;font-size:16px;line-height:1.5}
 .docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin-top:16px}
 .doc{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:inherit;text-decoration:none;background:var(--card);min-height:44px}
@@ -710,7 +711,7 @@ function bulletin(){const capL=(ks,n=6)=>ks.length<=n?listN(ks):(L==='gu'?`${ks.
  const o=[];
  o.push(gu?`${date}. ${rainK.length?`${capL(rainK)}માં વરસાદની શક્યતા છે; બાકીના ગુજરાતમાં હવામાન સૂકું રહેશે.`:'આખા ગુજરાતમાં હવામાન સૂકું રહેવાની ધારણા છે.'} દિવસનું તાપમાન ${mx(hotL)}° થી ${mx(hot)}° વચ્ચે રહેશે, સૌથી વધુ ${nm(hot)}માં. રાત્રિનું તાપમાન ${mn(cold)}° થી ${mn(coldH)}°; સૌથી ઠંડું ${nm(cold)} (${mn(cold)}°).`
   :`${date}. ${rainK.length?`Rain is possible in ${capL(rainK)}; the rest of Gujarat stays dry.`:'Dry weather is expected across Gujarat.'} Daytime temperatures will range from ${mx(hotL)}° to ${mx(hot)}°, highest in ${nm(hot)}. Nights: ${mn(cold)}° to ${mn(coldH)}°, coldest in ${nm(cold)} (${mn(cold)}°).`);
- o.push(fogK.length?(gu?`ધુમ્મસ: ${capL(fogK)}માં વહેલી સવારે ધુમ્મસ કે ઝાકળની શક્યતા. વાહનચાલકો સાવચેતી રાખે.`:`Fog: mist or fog is possible in the early morning in ${capL(fogK)}. Drivers should take care.`):(gu?'ખાસ ધુમ્મસની શક્યતા નથી.':'No significant fog is expected.'));
+ o.push(fogK.length?(gu?`ધુમ્મસ/ઝાકળ: ${capL(fogK)}માં વહેલી સવારે ધુમ્મસ કે ઝાકળની શક્યતા. વાહનચાલકો સાવચેતી રાખે.`:`Fog: mist or fog is possible in the early morning in ${capL(fogK)}. Drivers should take care.`):(gu?'ખાસ ધુમ્મસની શક્યતા નથી.':'No significant fog is expected.'));
  o.push(gu?`પવન: મોટે ભાગે હળવો; સૌથી વધુ ${nm(windK)}માં (${f(g(windK,'wind_speed_10m_max',0))} km/h સુધી, પવનના આંચકા ${f(g(windK,'wind_gusts_10m_max',0))} km/h).`:`Wind: mostly light; strongest in ${nm(windK)} (up to ${f(g(windK,'wind_speed_10m_max',0))} km/h, gusts ${f(g(windK,'wind_gusts_10m_max',0))} km/h).`);
  o.push(aqK.length?(gu?`હવાની ગુણવત્તા: ${capL(aqK)}માં AQI 100 થી વધુ છે; દમ અને હૃદયના દર્દીઓ, બાળકો અને વૃદ્ધો બહાર લાંબી કસરત ટાળે.`:`Air quality: AQI is above 100 in ${capL(aqK)}; people with asthma or heart disease, children and the elderly should limit long outdoor exercise.`):(gu?'હવાની ગુણવત્તા મોટે ભાગે સંતોષકારક છે.':'Air quality is mostly satisfactory.'));
  const trend=Math.abs(dm)<1.5?(gu?'લગભગ સ્થિર':'about steady'):dm>0?(gu?'થોડું વધશે':'rising'):(gu?'ઘટશે':'falling');
@@ -866,7 +867,7 @@ function renderFoot(){const gu=L==='gu';$('footIn').innerHTML=`<p style="margin:
 // Government announcements for farmers: headlines from Akashvani Gujarati, linked, not rewritten.
 let GOV=null;
 function renderGov(){const box=$('govBox');if(!GOV||!(GOV.items||[]).length){box.hidden=true;return}box.hidden=false;const gu=L==='gu',it=GOV.items;
- const li=x=>`<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a><small>${esc(new Date(x.date).toLocaleDateString(loc(),{day:'numeric',month:'short',year:'numeric'}))} · ${gu?'આકાશવાણી':'Akashvani'}</small></li>`;
+ const li=x=>`<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a><small>${esc(new Date(x.date).toLocaleDateString(loc(),{day:'numeric',month:'short',year:'numeric'}))} · ${gu?'આકાશવાણી':'Akashvani'}<a class="gsh" href="https://wa.me/?text=${encodeURIComponent(x.title+'\n'+x.link+'\n\nવધુ યોજનાઓ: '+SITE+'government-schemes/')}" aria-label="WhatsApp">${WA.replace('width="22" height="22"','width="16" height="16"')} ${gu?'મોકલો':'Share'}</a></small></li>`;
  box.innerHTML=`<h3 style="margin:0">🏛️ ${gu?'ખેડૂતો માટે સરકારી યોજનાઓ અને જાહેરાતો':'Government schemes and announcements for farmers'}</h3><p class="mut" style="font-size:14px;margin:4px 0 0">${gu?'સ્ત્રોત: આકાશવાણી (ઓલ ઇન્ડિયા રેડિયો) ગુજરાતી સમાચાર. અરજી, તારીખ કે સહાય માટે હંમેશાં સત્તાવાર પોર્ટલ કે ખેતીવાડી કચેરીમાં ખાતરી કરો.':'Source: Akashvani (All India Radio) Gujarati news. For applications, dates or aid, always confirm on the official portal or with the agriculture office.'}</p><ul class="govl">${it.slice(0,3).map(li).join('')}</ul><a href="/government-schemes/" style="display:inline-block;margin-top:8px;font-weight:700">${gu?'બધી યોજનાઓ અને જાહેરાતો →':'All schemes and announcements →'}</a>`}
 // Section strip: jump to any section; the current one lights up.
 const SECS=[['today','આજે','Today'],['state','નકશો','Map'],['next','આગાહી','Forecast'],['farmer','ખેડૂત','Farmers'],['dtable','જિલ્લા કોષ્ટક','Table'],['bulletin','બુલેટિન','Bulletin'],['imd','IMD','IMD'],['alertsSec','ચેતવણી','Alerts'],['cyclones','ચક્રવાત','Cyclones'],['world','દુનિયા','World']];
@@ -995,6 +996,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-say],[data
  if(b.dataset.k!=null){const inMap=!!b.closest('#map');pick(+b.dataset.k);if(inMap&&SND&&hasTTS)playD(+b.dataset.k);if(!inMap)$('top').scrollIntoView({behavior:'smooth'})}});
 $('dSel').addEventListener('change',e=>pick(+e.target.value));
 document.addEventListener('change',e=>{if(e.target.id==='cySel'){cySel=e.target.value;renderCyclones()}});
+// Share today's bulletin on WhatsApp: the opening of the bulletin plus the link (WhatsApp links have a length limit).
+$('buWa').addEventListener('click',()=>{gcEv('whatsapp-bulletin');let tx=bulletinText();if(tx.length>700)tx=tx.slice(0,tx.lastIndexOf('\n',700)>200?tx.lastIndexOf('\n',700):700)+'…';
+ location.href='https://wa.me/?text='+encodeURIComponent(tx+'\n\n🔊 આખું બુલેટિન અને જિલ્લાવાર આગાહી: '+SITE)});
 $('buCopy').addEventListener('click',async()=>{const tx=bulletinText();try{await navigator.clipboard.writeText(tx);$('buCopy').textContent=t('copied')}catch(e){const r=document.createRange();r.selectNodeContents($('bul'));const sl=getSelection();sl.removeAllRanges();sl.addRange(r)}setTimeout(()=>{$('buCopy').textContent=t('copy')},2500)});
 // Installable app: Android shows the install prompt; we offer it from a header button.
 let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('installBtn').hidden=false});

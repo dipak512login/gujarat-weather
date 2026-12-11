@@ -9,6 +9,7 @@ import html
 import json
 import os
 import re
+import urllib.parse
 from datetime import datetime, timedelta, timezone
 
 import markdown
@@ -34,9 +35,56 @@ a{color:var(--band)}ul{padding-left:22px}li{margin:4px 0}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0}.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:12px;font-weight:700;text-decoration:none;font-size:17px}
 .wa{background:#25d366;color:#08311a}.home{background:var(--band);color:#fff}
 .dl{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.dl a{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;text-decoration:none;font-size:15px}
+.btns.top{margin:4px 0 16px}button.btn{border:0;cursor:pointer;font-family:inherit}.btn[hidden]{display:none}.stop{background:#e2e8e3;color:#16231b}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.tag{display:inline-block;padding:4px 12px;border-radius:999px;background:#e6f1e9;color:var(--band);font-weight:600;font-size:15px;text-decoration:none}.tag.d{background:#fff;border:1px solid var(--line);font-weight:500}
 .card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;text-decoration:none;color:inherit}
 .card img{width:100%;height:auto;border-radius:10px}.card b{font-size:19px;display:block;margin:8px 0 2px}.card small{color:var(--mut)}"""
 WA = '<svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm5.9 15.7c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.2-.3 0-.5.1-.7l.5-.6.3-.5a.6.6 0 0 0 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.4z"/></svg>'
+
+
+TOPICS = [  # (address slug, label, pattern in headline + summary)
+    ("thandi", "ઠંડી", r"ઠંડી|પારો ગગડ"),
+    ("jhakal", "ઝાકળ", r"ઝાકળ"),
+    ("dhummas", "ધુમ્મસ", r"ધુમ્મસ"),
+    ("varsad", "વરસાદ", r"વરસાદની શક્યતા(?! નથી)|વરસાદની આગાહી|ઝાપટાં|વરસાદ પડ"),
+    ("pavan", "પવન", r"પવન"),
+    ("garmi", "ગરમી", r"ગરમી|40 ડિગ્રી"),
+    ("him", "હિમ", r"હિમ"),
+    ("yojana", "સરકારી યોજના", r"યોજના|સહાય|સબસિડી|જાહેરાત|હપ્તો"),
+    ("khedut", "ખેડૂતો માટે", r"ખેડૂત"),
+]
+SUFFIX = r"(?=માં|માંથી|ના|ની|નો|નું|નાં|થી|ને|[\s,.;:)\-–]|$)"
+
+
+def tag_article(a, dists):
+    head = f"{a['title']} {a.get('description', '')}"
+    a["topics"] = [(slug, label) for slug, label, pat in TOPICS if re.search(pat, head)]
+    if a.get("kind") == "weekly" and not any(t[0] == "khedut" for t in a["topics"]):
+        a["topics"].append(("khedut", "ખેડૂતો માટે"))
+    text = f"{a['title']} {a['body']}"
+    a["districts"] = [(s, gu) for s, _, gu, *_ in dists if re.search(re.escape(gu) + SUFFIX, text)]
+
+
+# The phone's own Gujarati voice reads the article (same as the district alerts on the home page).
+AUDIO_JS = r"""<script>
+(function(){var b=document.getElementById('listen');if(!b)return;
+if(!('speechSynthesis' in window)){b.hidden=true;return}
+var q=[],on=false,paused=false,lab=b.textContent;
+function voice(){return speechSynthesis.getVoices().find(function(v){return /^gu/i.test(v.lang)})}
+function textParts(){var out=[document.querySelector('h1').innerText];
+ document.querySelectorAll('.art > p, .art > h2, .art > ul > li').forEach(function(e){if(e.closest('.skip'))return;var t=e.innerText.trim();if(t)out.push(t)});
+ var parts=[];out.join('. ').replace(/\s+/g,' ').split(/(?<=[.?!।])\s+/).forEach(function(s){
+  while(s.length>220){var i=s.lastIndexOf(',',220);if(i<60)i=220;parts.push(s.slice(0,i+1));s=s.slice(i+1)}if(s.trim())parts.push(s)});return parts}
+function stop(){speechSynthesis.cancel();q=[];on=false;paused=false;b.textContent=lab;st.hidden=true}
+function next(){if(!on)return;var s=q.shift();if(!s){stop();return}var u=new SpeechSynthesisUtterance(s),v=voice();if(v){u.voice=v;u.lang=v.lang}else u.lang='gu-IN';u.rate=.92;u.onend=next;u.onerror=function(e){if(e.error!=='interrupted'&&e.error!=='canceled')stop()};speechSynthesis.speak(u)}
+var st=document.getElementById('listenStop');
+b.addEventListener('click',function(){
+ if(!on){if(!voice()){var n=document.getElementById('novoice');n.hidden=false}
+  try{goatcounter.count({path:'listen-article',title:'listen-article',event:true})}catch(e){}
+  q=textParts();on=true;b.textContent='⏸ થોભો';st.hidden=false;next();return}
+ if(!paused){speechSynthesis.pause();paused=true;b.textContent='▶ ચાલુ રાખો'}else{speechSynthesis.resume();paused=false;b.textContent='⏸ થોભો'}});
+st.addEventListener('click',stop);addEventListener('pagehide',stop);speechSynthesis.getVoices();})();
+</script>"""
 
 
 def read(path):
@@ -91,10 +139,11 @@ def build(dists):
             stamp_published(f, meta)
         meta["id"] = os.path.basename(f)[:-3]
         meta["body"] = body
+        tag_article(meta, dists)
         arts.append(meta)
     arts.sort(key=lambda a: str(a["published_at"]), reverse=True)
     os.makedirs(os.path.join(ROOT, "news"), exist_ok=True)
-    keep = {a["id"] for a in arts} | {"img"}
+    keep = {a["id"] for a in arts} | {"img", "tag"}
     for d in glob.glob(os.path.join(ROOT, "news", "*", "")):
         name = os.path.basename(os.path.dirname(d))
         if name not in keep:                      # unpublished or deleted article
@@ -110,29 +159,55 @@ def build(dists):
         ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": a["title"][:110], "description": a.get("description", ""),
               "image": [img], "datePublished": pub, "dateModified": mod, "inLanguage": "gu",
               "author": [{"@type": "Person", "name": editor, "url": SITE + "about/"}], "publisher": ORG,
-              "mainEntityOfPage": {"@type": "WebPage", "@id": url}}
+              "mainEntityOfPage": {"@type": "WebPage", "@id": url},
+              "keywords": [t[1] for t in a["topics"]] + [d[1] for d in a["districts"]][:20]}
         share = "https://wa.me/?text=" + __import__("urllib.parse").parse.quote(f"{a['title']}\n{url}")
         head = (f'<meta property="og:type" content="article"><meta property="og:title" content="{html.escape(a["title"])}">'
                 f'<meta property="og:description" content="{html.escape(a.get("description", ""))}"><meta property="og:image" content="{img}">'
                 f'<meta property="article:published_time" content="{pub}">'
                 f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>')
+        share_top = "https://wa.me/?text=" + __import__("urllib.parse").parse.quote(f"*{a['title']}*\n\n{a.get('description', '')}\n\n🔊 સાંભળો અને વાંચો: {url}")
+        tags = "".join(f'<a class="tag" href="/news/tag/{t}/">#{html.escape(l)}</a>' for t, l in a["topics"])
+        dtags = "".join(f'<a class="tag d" href="/{d}/">{html.escape(g)}</a>' for d, g in a["districts"])
         body = (f'<p class="crumb"><a href="/">ગુજરાત હવામાન</a> › <a href="/news/">લેખ</a></p>'
                 f'<h1>{html.escape(a["title"])}</h1>'
                 f'<p class="meta">પ્રકાશિત: {when(pub)} · સંપાદક: {html.escape(editor)}</p>'
+                f'<div class="btns top"><button type="button" class="btn home" id="listen">▶ લેખ સાંભળો</button>'
+                f'<button type="button" class="btn stop" id="listenStop" hidden>■ બંધ કરો</button>'
+                f'<a class="btn wa" href="{html.escape(share_top)}" onclick="try{{goatcounter.count({{path:\'whatsapp-article\',title:\'whatsapp-article\',event:true}})}}catch(e){{}}">{WA}WhatsApp પર મોકલો</a></div>'
+                f'<p class="meta" id="novoice" hidden>આ ફોનમાં ગુજરાતી અવાજ નથી. ફોનના Settings માં “Text-to-speech” શોધો → Speech Services by Google → Install voice data → ગુજરાતી ડાઉનલોડ કરો.</p>'
+                + (f'<p class="tags">{tags}</p>' if tags else '') +
                 f'<figure><img src="{html.escape(str(a.get("image", "")))}" width="1200" height="675" alt="{html.escape(a.get("image_alt", a["title"]))}"></figure>'
-                + markdown.markdown(a["body"], extensions=["sane_lists"]) +
+                f'<div class="art">' + markdown.markdown(a["body"], extensions=["sane_lists"]) + '</div>'
+                + (f'<h2>આ લેખમાંના જિલ્લા</h2><p class="tags">{dtags}</p>' if dtags else '') +
                 f'<div class="btns"><a class="btn wa" href="{html.escape(share)}">{WA}WhatsApp પર મોકલો</a><a class="btn home" href="/">જિલ્લાવાર આગાહી જુઓ</a></div>'
-                f'<h2>તમારા જિલ્લાનું હવામાન</h2><ul class="dl">{links}</ul>')
+                f'<h2>તમારા જિલ્લાનું હવામાન</h2><ul class="dl">{links}</ul>' + AUDIO_JS)
         os.makedirs(os.path.join(ROOT, "news", a["id"]), exist_ok=True)
         open(os.path.join(ROOT, "news", a["id"], "index.html"), "w", encoding="utf-8").write(page(a["title"] + " | ગુજરાત હવામાન", a.get("description", ""), url, head, body))
 
     cards = "".join(f'<a class="card" href="/news/{a["id"]}/"><img src="{html.escape(str(a.get("image", "")))}" width="1200" height="675" alt="" loading="lazy">'
                     f'<b>{html.escape(a["title"])}</b><small>{when(a["published_at"])}</small></a>' for a in arts) or "<p>હજી કોઈ લેખ પ્રકાશિત થયો નથી.</p>"
+    used = [(sl, lb) for sl, lb, _ in TOPICS if any(any(t[0] == sl for t in a["topics"]) for a in arts)]
+    chips = ('<p class="tags">' + "".join(f'<a class="tag" href="/news/tag/{sl}/">#{html.escape(lb)}</a>' for sl, lb in used) + '</p>') if used else ""
     open(os.path.join(ROOT, "news", "index.html"), "w", encoding="utf-8").write(page(
         "હવામાન લેખ અને બુલેટિન | ગુજરાત હવામાન", "ગુજરાતનું રોજનું હવામાન બુલેટિન અને ખેડૂતો માટે અઠવાડિયાની આગાહી.", SITE + "news/",
         '<meta property="og:type" content="website"><meta property="og:image" content="https://gujarathavaman.in/icons/share-1200x630.png">',
-        '<p class="crumb"><a href="/">ગુજરાત હવામાન</a> › લેખ</p><h1>હવામાન લેખ અને બુલેટિન</h1>' + cards))
+        '<p class="crumb"><a href="/">ગુજરાત હવામાન</a> › લેખ</p><h1>હવામાન લેખ અને બુલેટિન</h1>' + chips + cards))
 
+    # Topic pages: /news/tag/<topic>/
+    import shutil
+    shutil.rmtree(os.path.join(ROOT, "news", "tag"), ignore_errors=True)
+    for slug, label, _ in TOPICS:
+        mine = [a for a in arts if any(t[0] == slug for t in a["topics"])]
+        if not mine:
+            continue
+        cards_t = "".join(f'<a class="card" href="/news/{a["id"]}/"><img src="{html.escape(str(a.get("image", "")))}" width="1200" height="675" alt="" loading="lazy">'
+                          f'<b>{html.escape(a["title"])}</b><small>{when(a["published_at"])}</small></a>' for a in mine)
+        os.makedirs(os.path.join(ROOT, "news", "tag", slug), exist_ok=True)
+        open(os.path.join(ROOT, "news", "tag", slug, "index.html"), "w", encoding="utf-8").write(page(
+            f"{label}: ગુજરાત હવામાનના લેખ | ગુજરાત હવામાન", f"ગુજરાતમાં {label} વિશેના હવામાન લેખ અને આગાહી.", f"{SITE}news/tag/{slug}/",
+            '<meta property="og:type" content="website"><meta property="og:image" content="https://gujarathavaman.in/icons/share-1200x630.png">',
+            f'<p class="crumb"><a href="/">ગુજરાત હવામાન</a> › <a href="/news/">લેખ</a> › #{html.escape(label)}</p><h1>#{html.escape(label)}</h1>' + cards_t))
     cutoff = datetime.now(IST) - timedelta(days=2)
     recent = [a for a in arts if datetime.fromisoformat(str(a["published_at"])) >= cutoff]
     open(os.path.join(ROOT, "news-sitemap.xml"), "w", encoding="utf-8").write(
@@ -166,7 +241,9 @@ def build_yojana(arts):
         body += '<ul style="list-style:none;padding:0">' + "".join(
             f'<li style="padding:12px 0;border-top:1px solid var(--line)"><a href="{html.escape(x["link"])}" target="_blank" rel="noopener" '
             f'style="font-weight:600;text-decoration:none;color:inherit">{html.escape(x["title"])}</a><br>'
-            f'<small style="color:var(--mut)">{when(x["date"])} · આકાશવાણી</small></li>' for x in items) + "</ul>"
+            f'<small style="color:var(--mut)">{when(x["date"])} · આકાશવાણી'
+            f' <a href="https://wa.me/?text={urllib.parse.quote(x["title"] + chr(10) + x["link"] + chr(10) + chr(10) + "વધુ યોજનાઓ: " + SITE + "government-schemes/")}" '
+            f'style="color:#128c4a;font-weight:700;margin-left:8px;text-decoration:none">WhatsApp પર મોકલો</a></small></li>' for x in items) + "</ul>"
     else:
         body += "<p>હાલમાં કોઈ જાહેરાત ઉપલબ્ધ નથી.</p>"
     body += ('<p class="meta" style="margin-top:24px">સ્ત્રોત: આકાશવાણી (ઓલ ઇન્ડિયા રેડિયો) ગુજરાતી સમાચાર, newsonair.gov.in. '
