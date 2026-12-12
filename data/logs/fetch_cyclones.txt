@@ -1,4 +1,4 @@
-  attempt 1 failed for https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=TC&fromdate=2026-1: <urlopen error timed out>
-  attempt 2 failed for https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=TC&fromdate=2026-1: <urlopen error timed out>
-  attempt 3 failed for https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=TC&fromdate=2026-1: <urlopen error timed out>
+  attempt 1 failed for https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=TC&fromdate=2026-1: HTTP Error 400: Bad Request
+  attempt 2 failed for https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=TC&fromdate=2026-1: The read operation timed out
+  attempt 3 failed for https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=TC&fromdate=2026-1: The read operation timed out
 saved data/cyclones.json (0 KB)
