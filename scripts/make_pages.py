@@ -146,6 +146,8 @@ def main():
                    f'<meta name="description" content="{html.escape(desc)}">', p, count=1)
         p = p.replace('<link rel="canonical" href="https://gujarathavaman.in/">', f'<link rel="canonical" href="{url}">', 1)
         p = p.replace('<meta property="og:url" content="https://gujarathavaman.in/">', f'<meta property="og:url" content="{url}">', 1)
+        if os.path.exists(os.path.join(ROOT, "icons", "share", slug + ".png")):
+            p = p.replace('content="https://gujarathavaman.in/icons/share-1200x630.png"', f'content="{SITE}icons/share/{slug}.png"', 1)
         p = re.sub(r'<meta property="og:title" content="[^"]*">',
                    f'<meta property="og:title" content="{html.escape(name)} હવામાન આજે | ગુજરાત હવામાન">', p, count=1)
         p = re.sub(r'<meta property="og:description" content="[^"]*">',
@@ -164,6 +166,7 @@ def main():
         + "".join(f"  <url><loc>{u}</loc><lastmod>{mod}</lastmod><changefreq>hourly</changefreq></url>\n" for u in urls)
         + "".join(f"  <url><loc>{SITE}news/{a['id']}/</loc><lastmod>{a['published_at']}</lastmod></url>\n" for a in arts)
         + f"  <url><loc>{SITE}crop-advice/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n"
+        + "".join(f"  <url><loc>{SITE}crop-advice/{d[0]}/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n" for d in dists)
         + f"  <url><loc>{SITE}government-schemes/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n"
         + "".join(f"  <url><loc>{SITE}news/tag/{t}/</loc><lastmod>{mod}</lastmod></url>\n" for t in sorted({t[0] for x in arts for t in x.get('topics', [])}))
         + f"  <url><loc>{SITE}news/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n"

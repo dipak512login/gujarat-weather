@@ -19,7 +19,7 @@
 <meta property="og:title" content="દાહોદ હવામાન આજે | ગુજરાત હવામાન">
 <meta property="og:description" content="દાહોદ જિલ્લાનું આજનું અને 7 દિવસનું હવામાન: વરસાદ, તાપમાન, પવન, ધુમ્મસ, દવાના છંટકાવનો સમય અને ગુજરાતીમાં બોલતી ચેતવણી. દર 3 કલાકે અપડેટ. Dahod weather forecast.">
 <meta property="og:url" content="https://gujarathavaman.in/dahod/">
-<meta property="og:image" content="https://gujarathavaman.in/icons/share-1200x630.png">
+<meta property="og:image" content="https://gujarathavaman.in/icons/share/dahod.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -600,10 +600,10 @@ function cropPanel(){const gu=L==='gu',m=new Date().getMonth()+1,season=CROPS.fi
  <p style="margin:0 0 8px"><b style="font-size:18px">${esc(gu?c[1]:c[2])}</b> <span style="display:inline-block;margin-left:6px;padding:2px 10px;border-radius:999px;background:${col[r.lv]};color:#16231b;font-weight:700;font-size:14px">${LVN[r.lv]}</span></p>
  <ul style="margin:0 0 10px;padding-left:20px;font-size:16px">${r.lines.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
  ${ag&&ag.ok?`<p style="margin:0 0 8px;font-size:15px">📄 ${gu?'સત્તાવાર પાક સલાહ':'Official crop advice'}: <a href="${esc(ag.url)}" target="_blank" rel="noopener">${gu?'IMD કૃષિ-હવામાન સલાહ બુલેટિન (ગુજરાત)':'IMD Agromet Advisory Bulletin (Gujarat)'}${ag.bulletin_no?` · ${gu?'નં.':'No.'} ${esc(ag.bulletin_no)}`:''}${ag.issued?` · ${esc(ag.issued)}`:''} (PDF)</a></p>`:''}
- <p style="margin:0 0 8px;font-size:16px"><a href="/crop-advice/?d=${D[sel].slug}">${gu?'બધા પાકની સલાહ એક સાથે જુઓ →':'See advice for all crops →'}</a></p>
+ <p style="margin:0 0 8px;font-size:16px"><a href="/crop-advice/${D[sel].slug}/">${gu?'બધા પાકની સલાહ એક સાથે જુઓ →':'See advice for all crops →'}</a></p>
  <p class="mut" style="margin:0;font-size:14px">⚠️ ${gu?'આ ફક્ત હવામાન આધારિત જાણકારી છે. કોઈ પણ દવા, ખાતર કે પગલું લેતાં પહેલાં કૃષિ વૈજ્ઞાનિક, નજીકના કૃષિ વિજ્ઞાન કેન્દ્ર (KVK) કે IMD ની કૃષિ-હવામાન સલાહ જરૂર લો.':'This is weather-based information only. Before using any pesticide, fertiliser or other measure, consult an agricultural scientist, your nearest Krishi Vigyan Kendra (KVK) or IMD agromet advice.'}</p></div>`}
 
-function renderFarm(){{const cb=$('cropBtn');if(cb){cb.href='/crop-advice/?d='+D[sel].slug;cb.textContent=L==='gu'?'🌾 પાક સલાહ':'🌾 Crop advice'}}$('fmTitle').textContent=t('fmT')(nm(sel));$('fmSub').textContent=t('fmS');const b=$('farmBody');
+function renderFarm(){{const cb=$('cropBtn');if(cb){cb.href='/crop-advice/'+D[sel].slug+'/';cb.textContent=L==='gu'?'🌾 પાક સલાહ':'🌾 Crop advice'}}$('fmTitle').textContent=t('fmT')(nm(sel));$('fmSub').textContent=t('fmS');const b=$('farmBody');
  if(MODE!=='farm'){b.innerHTML=`<div class="teaser"><p style="margin:0;max-width:62ch">${esc(t('fmTeaser'))}</p><button type="button" class="chip" data-mode="farm" style="background:var(--band);color:#fff;border-color:var(--band)">${esc(t('fmOpen'))}</button></div>`;return}
  const h=H[D[sel].slug];if(!h||!S){b.innerHTML=`<div class="empty">${esc(t('load'))}</div>`;return}
  const n=Math.min(24,h.time.length),sp=[...Array(n).keys()].map(i=>sprayAt(h,i)),w=bestWindow(h);

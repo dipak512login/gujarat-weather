@@ -45,6 +45,12 @@ details{margin:16px 0}summary{cursor:pointer;font-weight:700;font-size:18px}
 
 
 def build(arts, dists):
+    _build(arts, dists, None)
+    for d in dists:
+        _build(arts, dists, d)
+
+
+def _build(arts, dists, one):
     src = open(os.path.join(ROOT, "template.html"), encoding="utf-8").read()
     rules, crops, risk = _js(src)
     names = {k: gu for k, gu in re.findall(r"\['([a-z]+)','([^']+)','[^']+',\[", crops)}
@@ -52,17 +58,26 @@ def build(arts, dists):
     url = SITE + "crop-advice/"
     title = "પાક મુજબ હવામાન સલાહ: તમારા જિલ્લાના પાક માટે આગામી 3 દિવસ | ગુજરાત હવામાન"
     desc = "ગુજરાતના દરેક જિલ્લાના મુખ્ય પાક (જીરું, ઘઉં, કપાસ, મગફળી, ચણા, બટાટા, કેરી અને વધુ) માટે આગામી 3 દિવસના હવામાનનું જોખમ અને સરળ સલાહ."
+    img = SITE + "icons/share-1200x630.png"
+    if one:
+        s1, gu1 = one[0], one[2]
+        url = SITE + f"crop-advice/{s1}/"
+        title = f"{gu1}ના પાક માટે હવામાન સલાહ: આગામી 3 દિવસ | ગુજરાત હવામાન"
+        mc = ", ".join(names[c] for c in dcrops.get(s1, "").split() if c in names)
+        desc = f"{gu1} જિલ્લાના મુખ્ય પાક ({mc}) માટે અત્યારની અવસ્થા, હવામાનની અસર, અત્યારે શું કરવું અને આગામી 3 દિવસનો ખેતીકામનો સમય."
+        if os.path.exists(os.path.join(ROOT, "icons", "share", s1 + ".png")):
+            img = SITE + f"icons/share/{s1}.png"
     guides = [a for a in arts if a.get("kind") == "special"][:8]
     glist = "".join(f'<li><a href="/news/{a["id"]}/">{html.escape(str(a["title"]))}</a></li>' for a in guides)
     dl = "".join(
-        f'<li><a href="/crop-advice/?d={s}">{html.escape(gu)}</a>: {html.escape(", ".join(names[c] for c in dcrops.get(s, "").split() if c in names))}</li>'
+        f'<li><a href="/crop-advice/{s}/">{html.escape(gu)}</a>: {html.escape(", ".join(names[c] for c in dcrops.get(s, "").split() if c in names))}</li>'
         for s, _, gu, *_ in dists)
     opts = "".join(f'<option value="{s}">{html.escape(gu)}</option>' for s, _, gu, *_ in dists)
-    head = (f'<meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">'
-            f'<meta property="og:image" content="{SITE}icons/share-1200x630.png"><style>{CSS}</style>')
+    head = (f'<meta property="og:type" content="website"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">'
+            f'<meta property="og:image" content="{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><style>{CSS}</style>')
     gjs = json.dumps(G, ensure_ascii=False)
     body = f"""
-<h1>🌾 પાક મુજબ હવામાન સલાહ</h1>
+<h1>🌾 {(one[2] + "ના પાક માટે હવામાન સલાહ") if one else "પાક મુજબ હવામાન સલાહ"}</h1>
 <p>તમારો જિલ્લો પસંદ કરો: આગામી 3 દિવસનું હવામાન તમારા જિલ્લાના મુખ્ય પાક પર શું અસર કરી શકે, તે અહીં એક સાથે દેખાશે. દરેક પાક માટે: અત્યારની અવસ્થા, હવામાનની અસર, અત્યારે શું કરવું અને ખેતરમાં શું તપાસવું. હવામાનની સલાહ રોજ આગાહી પ્રમાણે બદલાય છે.</p>
 <div class="ctl"><label for="ds"><b>જિલ્લો:</b></label><select id="ds">{opts}</select></div>
 <p id="st" class="crumb">આગાહી લોડ થાય છે…</p>
@@ -84,7 +99,7 @@ let S=null;
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}})[c]);
 const st={{get:k=>{{try{{return localStorage.getItem(k)}}catch(e){{return null}}}},set:(k,v)=>{{try{{localStorage.setItem(k,v)}}catch(e){{}}}}}};
 const LV=['જોખમ ઓછું','જોખમ મધ્યમ','જોખમ વધુ'];
-let slug=new URLSearchParams(location.search).get('d')||st.get('gw-d')||'ahmedabad';if(!D.some(d=>d.slug===slug))slug='ahmedabad';$('ds').value=slug;
+let slug=(location.pathname.match(/crop-advice[/]([a-z-]+)[/]/)||[])[1]||new URLSearchParams(location.search).get('d')||st.get('gw-d')||'ahmedabad';if(!D.some(d=>d.slug===slug))slug='ahmedabad';$('ds').value=slug;
 const GD={gjs},DAY=i=>i===0?'આજે':i===1?'આવતીકાલે':new Date(S.data[0].daily.time[i]+'T12:00').toLocaleDateString('gu-IN',{{weekday:'long'}});
 function stage(c,m){{return (GD[c[0]]||[]).find(x=>x.m.includes(m))}}
 function dryDays(k){{return [0,1,2].filter(i=>(g(k,'precipitation_probability_max',i)||0)<25&&(g(k,'precipitation_sum',i)||0)<1).length}}
@@ -104,18 +119,19 @@ function timing(k){{const D3=[0,1,2];const sp=D3.find(i=>(g(k,'precipitation_pro
 function render(){{const k=D.findIndex(d=>d.slug===slug),d=D[k],m=new Date().getMonth()+1,season=CROPS.filter(c=>c[3].includes(m));
  const main=(DCROPS[slug]||'').split(' ').map(x=>season.find(c=>c[0]===x)).filter(Boolean),mine=main.length?main:season,rest=season.filter(c=>!mine.includes(c));
  document.title=d.gu+'ના પાક માટે હવામાન સલાહ | ગુજરાત હવામાન';
- const link=location.origin+'/crop-advice/?d='+slug;
+ const link=location.origin+'/crop-advice/'+slug+'/';
  $('btns').innerHTML=`<a href="/${{slug}}/">🌤️ ${{esc(d.gu)}}નું પૂરું હવામાન</a><a class="wa" href="https://wa.me/?text=${{encodeURIComponent(d.gu+'ના પાક માટે આગામી 3 દિવસની હવામાન સલાહ: '+link)}}" target="_blank" rel="noopener">{news.WA}WhatsApp પર મોકલો</a>`;
  if(!S){{$('main').innerHTML='';return}}
  $('tmg').innerHTML=timing(k);
  $('st').textContent=`${{d.gu}} · આ ઋતુના મુખ્ય પાક · અવસ્થા સામાન્ય સમયે વાવેલા પાક પ્રમાણે`;
  $('main').innerHTML=mine.map(c=>card(c,k)).join('');
  $('moreBox').hidden=!rest.length;$('more').innerHTML=rest.map(c=>card(c,k)).join('')}}
-$('ds').addEventListener('change',e=>{{slug=e.target.value;st.set('gw-d',slug);history.replaceState(null,'','?d='+slug);render()}});
+$('ds').addEventListener('change',e=>{{slug=e.target.value;st.set('gw-d',slug);history.replaceState(null,'','/crop-advice/'+slug+'/');document.querySelector('h1').textContent='🌾 '+D.find(x=>x.slug===slug).gu+'ના પાક માટે હવામાન સલાહ';render()}});
 const J=p=>fetch(p+'?'+Math.floor(Date.now()/6e5),{{cache:'no-store'}}).then(r=>r.ok?r.json():Promise.reject(r.status));
 render();
 J('/data/summary.json').then(j=>{{S=j;render()}}).catch(()=>{{$('st').textContent='આગાહી હમણાં લોડ થઈ શકી નથી. થોડી વાર પછી ફરી પ્રયાસ કરો.'}});
 J('/data/imd.json').then(j=>{{const a=j.documents&&j.documents.agromet;if(a&&a.ok)$('imd').innerHTML=`📄 સત્તાવાર પાક સલાહ: <a href="${{esc(a.url)}}" target="_blank" rel="noopener">IMD કૃષિ-હવામાન સલાહ બુલેટિન (ગુજરાત)${{a.bulletin_no?' · નં. '+esc(a.bulletin_no):''}}${{a.issued?' · '+esc(a.issued):''}} (PDF)</a>`}}).catch(()=>{{}});
 </script>"""
-    os.makedirs(os.path.join(ROOT, "crop-advice"), exist_ok=True)
-    open(os.path.join(ROOT, "crop-advice", "index.html"), "w", encoding="utf-8").write(news.page(title, desc, url, head, body))
+    out = os.path.join(ROOT, "crop-advice", *([one[0]] if one else []))
+    os.makedirs(out, exist_ok=True)
+    open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(news.page(title, desc, url, head, body))
