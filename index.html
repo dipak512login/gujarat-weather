@@ -123,7 +123,7 @@ th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:
 .emo{font-size:1.3em;margin-right:5px;vertical-align:-2px;font-style:normal}
 .say{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.say button{font-weight:600;font-size:16px;min-height:48px;display:inline-flex;align-items:center;gap:6px}
 .say .play{flex:1 1 220px;justify-content:center;background:var(--band);color:#fff;border-color:var(--band)}.say .wa{background:#25d366;color:#08311a;border-color:#1fb457}
-.say .wa svg{flex:none}.novoice{font-size:14px;color:var(--mut);margin:-4px 0 12px}.say .auto{font-size:14px;font-weight:500;min-height:40px}.say .auto[aria-pressed=false]{opacity:.7}
+.say .wa svg{flex:none}.say .pic{background:#fff;border-color:var(--band);color:var(--band);font-weight:700}.novoice{font-size:14px;color:var(--mut);margin:-4px 0 12px}.say .auto{font-size:14px;font-weight:500;min-height:40px}.say .auto[aria-pressed=false]{opacity:.7}
 details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 </style>
 <section class="band alt" id="state"><div class="wrap">
@@ -519,6 +519,53 @@ function renderHours(){$('hrTitle').textContent=t('hrT')(nm(sel));$('hrSub').tex
 function renderWeek(){$('wkTitle').textContent=t('wkT')(nm(sel));$('wkSub').textContent=t('wkS');if(!S)return;
  const d=S.data[sel].daily;$('week').innerHTML=d.time.map((tm,i)=>{const lv=lvl(sel,i);return `<div class="dy sev${lv}"><h3>${esc(i===0?t('today'):dlab(tm,{weekday:'short'}))} <span class="mut" style="font-weight:400;font-size:13px">${esc(dlab(tm,{day:'numeric',month:'short'}))}</span></h3><svg><use href="#${icon(d.weather_code[i],1)}"/></svg><div><span class="tt num">${r0(d.temperature_2m_max[i])}°</span><span class="mut num">${r0(d.temperature_2m_min[i])}°</span></div><div class="mut" style="font-size:13px">${esc(wtxt(d.weather_code[i]))}</div><div><span style="color:#2f7fd1" class="num">${r0(d.precipitation_probability_max[i])}%</span><span class="num">${r1(d.precipitation_sum[i])} mm</span></div><div><span class="mut">UV</span><span class="num">${r0(d.uv_index_max[i])}</span></div>${MODE==='farm'?`<div><span class="mut">ET₀</span><span class="num">${r1(d.et0_fao_evapotranspiration[i])}</span></div>`:''}${(()=>{const c=conf(sel,i);return c==null?'':`<div title="${esc(t('confH'))}"><span class="badge" style="background:${confCol[c]};color:${ink(confCol[c])};font-size:12px">${esc(T[L].conf[c])}</span></div>`})()}</div>`}).join('')}
 
+// ---- Crop-wise advice (પાક મુજબ સલાહ): weather-based risk for the next 3 days -------------------
+// Plain rules from well-known crop-weather links (humidity/dew → fungal disease, cold → frost, etc.).
+// No pesticide names or doses; the official IMD agromet bulletin is linked for the real advice.
+const CROPS=[ // [key, Gujarati, English, months in season]
+ ['jiru','જીરું','Cumin',[11,12,1,2,3]],['ghau','ઘઉં','Wheat',[11,12,1,2,3]],['rayado','રાયડો','Mustard',[11,12,1,2]],
+ ['chana','ચણા','Gram',[11,12,1,2,3]],['batata','બટાટા','Potato',[11,12,1,2]],['keri','આંબો (કેરી)','Mango',[12,1,2,3,4,5]],
+ ['kapas','કપાસ','Cotton',[6,7,8,9,10,11]],['magfali','મગફળી','Groundnut',[3,4,5,6,7,8,9,10]],['erando','એરંડા','Castor',[8,9,10,11,12,1]],
+ ['dangar','ડાંગર','Paddy',[6,7,8,9,10]],['bajri','બાજરી','Pearl millet',[3,4,5,6,7,8,9]],['tal','તલ','Sesame',[2,3,4,5,8,9]]];
+let CROP=store.get('gw-crop')||'';
+function cropRisk(key,k){const D3=[0,1,2].filter(i=>S.data[k].daily.time[i]!=null);
+ const rh=Math.max(...D3.map(i=>g(k,'relative_humidity_2m_max',i)||0)),wetDays=D3.filter(i=>fogL(k,i)>=1||(g(k,'relative_humidity_2m_max',i)||0)>=90).length,
+  rp=Math.max(...D3.map(i=>g(k,'precipitation_probability_max',i)||0)),mm=D3.reduce((a,i)=>a+(g(k,'precipitation_sum',i)||0),0),
+  tn=Math.min(...D3.map(i=>g(k,'temperature_2m_min',i))),tx=Math.max(...D3.map(i=>g(k,'temperature_2m_max',i))),wn=Math.max(...D3.map(i=>g(k,'wind_speed_10m_max',i)||0)),
+  m=new Date().getMonth()+1,lines=[];let lv=0;const add=(l,t)=>{lv=Math.max(lv,l);lines.push(t)};
+ const frost=()=>{if(tn<=4)add(2,`તાપમાન ${Math.round(tn)}° સુધી જઈ શકે: હિમથી પાકને નુકસાનનું જોખમ. સાંજે હળવું પિયત હિમથી રક્ષણ આપે છે.`)};
+ const rainNoIrr=()=>{if(rp>=40)add(1,`વરસાદની શક્યતા ${Math.round(rp)}%: પિયત અને કાપણી મુલતવી રાખો.`)};
+ const humid=(l2,txt)=>{if(wetDays>=2)add(l2,txt);else if(wetDays===1)add(1,txt)};
+ switch(key){
+  case 'jiru':humid(2,'ઝાકળ અને ભેજ વધુ રહેશે: જીરુંમાં ચરમી (કાળિયો) અને ભૂકી છારા રોગ ઝડપથી ફેલાઈ શકે. ભેજવાળા દિવસોમાં પિયત ટાળો.');rainNoIrr();frost();break;
+  case 'ghau':frost();if((m===2||m===3)&&tx>=33)add(2,`મહત્તમ તાપમાન ${Math.round(tx)}°: દાણા ભરાવાના સમયે ગરમીથી ઉત્પાદન ઘટી શકે. જરૂર પ્રમાણે હળવું પિયત આપો.`);
+   if(wetDays>=2&&tn>=8&&tn<=20)add(1,'ઠંડું અને ભેજવાળું હવામાન: ગેરુ (રસ્ટ) રોગ પર નજર રાખો.');rainNoIrr();break;
+  case 'rayado':if(wetDays>=1&&tn>=8&&tn<=20)add(wetDays>=2?2:1,'વાદળછાયું અને ભેજવાળું હવામાન: મોલો (એફિડ) અને સફેદ ગેરુ વધી શકે. છોડની ટોચ તપાસો.');frost();rainNoIrr();break;
+  case 'chana':if(wetDays>=2)add(1,'ભેજવાળું, વાદળછાયું હવામાન: પોપટા કોરી ખાનાર ઇયળ (લીલી ઇયળ) સક્રિય થઈ શકે. છોડ તપાસો.');frost();rainNoIrr();break;
+  case 'batata':if(wetDays>=2&&tn>=8&&tn<=20)add(2,'ઠંડું, ભેજ અને ઝાકળ: બટાટામાં પાછોતરો સુકારો (લેટ બ્લાઇટ) ઝડપથી ફેલાઈ શકે. પાન પર ડાઘ તપાસો.');frost();rainNoIrr();break;
+  case 'keri':if([12,1,2,3].includes(m))humid(2,'મોર (ફૂલ)ના સમયે ભેજ અને ઝાકળ: ભૂકી છારો અને મધિયાનો ઉપદ્રવ વધી શકે.');if(wn>=30)add(1,`પવન ${Math.round(wn)} કિમી/કલાક: મોર અને નાની કેરી ખરી શકે.`);
+   if([4,5].includes(m)&&tx>=40)add(1,`તાપમાન ${Math.round(tx)}°: ગરમીથી ફળ ખરી શકે; જરૂર પ્રમાણે પિયત આપો.`);break;
+  case 'kapas':if(wetDays>=2&&rp>=40)add(1,'સતત ભેજ અને વરસાદ: ચૂસિયાં જીવાત અને જીંડવાનો સડો વધી શકે.');if(mm>=50)add(2,`3 દિવસમાં આશરે ${Math.round(mm)} મિમી વરસાદ: ખેતરમાં પાણી ભરાય નહીં તે માટે નિકાલ રાખો.`);
+   if(rp<20&&tx>=36)add(1,'ગરમ અને સૂકું હવામાન: જમીનનો ભેજ જોઈને પિયત આપો.');break;
+  case 'magfali':if(rh>=85&&tn>=20&&tx<=33&&wetDays>=2)add(1,'ભેજ અને ગરમ હવામાન: ટીક્કા (પાનનાં ટપકાં) રોગ પર નજર રાખો.');if(mm>=50)add(2,`આશરે ${Math.round(mm)} મિમી વરસાદ: પાણીનો નિકાલ રાખો.`);
+   if(rp<20&&tx>=35)add(1,'સૂકું હવામાન: સૂયા બેસવા અને ડોડવા બંધાવાના સમયે પિયત જરૂરી.');rainNoIrr();break;
+  case 'erando':if(wetDays>=2&&rp>=40)add(2,'સતત વરસાદ અને ભેજ: માળ (ગુચ્છા)માં ભૂખરો સડો (ગ્રે રોટ) થઈ શકે.');frost();break;
+  case 'dangar':if(rh>=90&&tn>=20&&tn<=25)add(1,'ભેજવાળી રાત અને મધ્યમ તાપમાન: કરમોડી (બ્લાસ્ટ) રોગ પર નજર રાખો.');if(mm>=50)add(1,`આશરે ${Math.round(mm)} મિમી વરસાદ: ક્યારીમાં પાણીનું સ્તર જાળવો.`);break;
+  case 'bajri':if(wetDays>=2&&rp>=40)add(1,'ભેજ અને વરસાદ: કુતુલ (ડાઉની મિલ્ડ્યુ) રોગ પર નજર રાખો.');if(rp<20&&tx>=38)add(1,'ગરમ અને સૂકું હવામાન: પિયતનું આયોજન કરો.');break;
+  case 'tal':if(rp>=40)add(2,`વરસાદની શક્યતા ${Math.round(rp)}%: પાકતા તલમાં નુકસાન થઈ શકે; કાપણી કરેલો પાક ઢાંકી રાખો.`);if(wetDays>=2)add(1,'ભેજવાળું હવામાન: પાનનાં ટપકાં અને સડા પર નજર રાખો.');break}
+ if(!lines.length)lines.push('આગામી 3 દિવસ હવામાન આ પાક માટે સામાન્ય રીતે અનુકૂળ છે.');
+ return{lv,lines}}
+function cropPanel(){const gu=L==='gu',m=new Date().getMonth()+1,list=CROPS.filter(c=>c[3].includes(m));
+ if(!list.some(c=>c[0]===CROP))CROP=list[0][0];const c=CROPS.find(x=>x[0]===CROP),r=cropRisk(CROP,sel);
+ const LVN=gu?['જોખમ ઓછું','જોખમ મધ્યમ','જોખમ વધુ']:['Low risk','Medium risk','High risk'],col=['var(--s0)','var(--s1)','var(--s2)'];
+ const ag=IMD&&IMD.documents&&IMD.documents.agromet;
+ return `<div class="pnl" style="grid-column:1/-1"><h3>🌾 ${gu?'પાક મુજબ સલાહ':'Advice by crop'} <span class="mut" style="font-weight:500;font-size:14px">· ${gu?'આગામી 3 દિવસ':'next 3 days'} · ${esc(nm(sel))}</span></h3>
+ <div class="chips" style="margin:8px 0 12px">${list.map(x=>`<button type="button" class="chip${x[0]===CROP?' on':''}" data-crop="${x[0]}" aria-pressed="${x[0]===CROP}">${esc(gu?x[1]:x[2])}</button>`).join('')}</div>
+ <p style="margin:0 0 8px"><b style="font-size:18px">${esc(gu?c[1]:c[2])}</b> <span style="display:inline-block;margin-left:6px;padding:2px 10px;border-radius:999px;background:${col[r.lv]};color:#16231b;font-weight:700;font-size:14px">${LVN[r.lv]}</span></p>
+ <ul style="margin:0 0 10px;padding-left:20px;font-size:16px">${r.lines.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+ ${ag&&ag.ok?`<p style="margin:0 0 8px;font-size:15px">📄 ${gu?'સત્તાવાર પાક સલાહ':'Official crop advice'}: <a href="${esc(ag.url)}" target="_blank" rel="noopener">${gu?'IMD કૃષિ-હવામાન સલાહ બુલેટિન (ગુજરાત)':'IMD Agromet Advisory Bulletin (Gujarat)'}${ag.bulletin_no?` · ${gu?'નં.':'No.'} ${esc(ag.bulletin_no)}`:''}${ag.issued?` · ${esc(ag.issued)}`:''} (PDF)</a></p>`:''}
+ <p class="mut" style="margin:0;font-size:14px">⚠️ ${gu?'આ ફક્ત હવામાન આધારિત જાણકારી છે. કોઈ પણ દવા, ખાતર કે પગલું લેતાં પહેલાં કૃષિ વૈજ્ઞાનિક, નજીકના કૃષિ વિજ્ઞાન કેન્દ્ર (KVK) કે IMD ની કૃષિ-હવામાન સલાહ જરૂર લો.':'This is weather-based information only. Before using any pesticide, fertiliser or other measure, consult an agricultural scientist, your nearest Krishi Vigyan Kendra (KVK) or IMD agromet advice.'}</p></div>`}
+
 function renderFarm(){$('fmTitle').textContent=t('fmT')(nm(sel));$('fmSub').textContent=t('fmS');const b=$('farmBody');
  if(MODE!=='farm'){b.innerHTML=`<div class="teaser"><p style="margin:0;max-width:62ch">${esc(t('fmTeaser'))}</p><button type="button" class="chip" data-mode="farm" style="background:var(--band);color:#fff;border-color:var(--band)">${esc(t('fmOpen'))}</button></div>`;return}
  const h=H[D[sel].slug];if(!h||!S){b.innerHTML=`<div class="empty">${esc(t('load'))}</div>`;return}
@@ -540,7 +587,7 @@ function renderFarm(){$('fmTitle').textContent=t('fmT')(nm(sel));$('fmSub').text
  const d=S.data[sel].daily,p=S.data[sel].past30||{};const et7=sum(d.et0_fao_evapotranspiration),rain7=sum(d.precipitation_sum),gdd7=sum(d.temperature_2m_max.map((x,i)=>Math.max(0,(x+d.temperature_2m_min[i])/2-10)));
  const bal=rain7-et7,wv=bal>=0?0:bal>-10?1:2;
  const water=`<div class="pnl sev${[0,1,2][wv]}" style="border-left:6px solid var(--s)"><h3>${esc(t('cwT'))}</h3><p style="margin:0 0 6px;font-size:16px">${esc(t('cwTxt')(r1(d.et0_fao_evapotranspiration[0]),r0(rain7),r0(et7)))}</p><p class="big" style="font-size:17px">${esc(T[L].cwV[wv])}</p></div>`;
- b.innerHTML=`<div class="farm">${spray}${soil}${water}</div>`}
+ b.innerHTML=`<div class="farm">${cropPanel()}${spray}${soil}${water}</div>`}
 
 function mix(a,b,p){p=Math.max(0,Math.min(1,p));const hx=x=>[1,3,5].map(j=>parseInt(x.slice(j,j+2),16));const A1=hx(a),B1=hx(b);return'#'+A1.map((v,j)=>Math.round(v+(B1[j]-v)*p).toString(16).padStart(2,'0')).join('')}
 function ink(hex){const [r,gg,b]=[1,3,5].map(j=>parseInt(hex.slice(j,j+2),16));return(0.299*r+0.587*gg+0.114*b)>150?'#14201a':'#ffffff'}
@@ -915,7 +962,7 @@ function sayText(k){const i=sayDay(),al=fullAlerts(k,i,'gu').slice(0,3);
 const WA='<svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-2.6-1.6 9.7 9.7 0 0 1-1.8-2.2c-.2-.3 0-.5.1-.7l.5-.6.3-.5a.6.6 0 0 0 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.4z"/></svg>';
 function sayBar(k){if(!S)return'';const gu=L==='gu',on=playing===k,i=sayDay(),when=i?(gu?'આવતીકાલની':"tomorrow's"):(gu?'આજની':"today's");
  const lab=on?(gu?'⏸ રોકો':'⏸ Stop'):(gu?`▶ ${when} ચેતવણી સાંભળો`:`▶ Listen to ${when} alert (Gujarati)`);
- return `<div class="say">${hasTTS?`<button type="button" class="play" data-say="${k}">${esc(lab)}</button>`:''}<button type="button" class="wa" data-share="${k}" aria-label="WhatsApp">${WA}WhatsApp</button>${hasTTS?`<button type="button" class="auto" data-auto aria-pressed="${SND}" title="${esc(gu?'નકશા પર જિલ્લો દબાવતાં ચેતવણી બોલે':'Speak the alert when a district is tapped on the map')}">${SND?'🔊 '+(gu?'ચાલુ':'On'):'🔇 '+(gu?'બંધ':'Off')}</button>`:''}</div>`+
+ return `<div class="say">${hasTTS?`<button type="button" class="play" data-say="${k}">${esc(lab)}</button>`:''}<button type="button" class="wa" data-share="${k}" aria-label="WhatsApp">${WA}WhatsApp</button><button type="button" class="pic" data-card="${k}">📷 ${gu?'ચિત્ર મોકલો':'Share picture'}</button>${hasTTS?`<button type="button" class="auto" data-auto aria-pressed="${SND}" title="${esc(gu?'નકશા પર જિલ્લો દબાવતાં ચેતવણી બોલે':'Speak the alert when a district is tapped on the map')}">${SND?'🔊 '+(gu?'ચાલુ':'On'):'🔇 '+(gu?'બંધ':'Off')}</button>`:''}</div>`+
   (noVoice?`<p class="novoice">${esc(gu?'આ ફોનમાં ગુજરાતી અવાજ નથી. ફોનના Settings માં "Text-to-speech" શોધો → Speech Services by Google → Install voice data → ગુજરાતી ડાઉનલોડ કરો.':'This phone has no Gujarati voice. In Settings search "Text-to-speech" → Speech Services by Google → Install voice data → download Gujarati.')}</p>`:'')}
 function stopSay(){sayTok++;if(hasTTS)speechSynthesis.cancel();playing=-1}
 async function playD(k){if(playing===k){stopSay();renderWhy();return}stopSay();if(!hasTTS)return;gcEv('listen-'+D[k].slug);const tok=++sayTok;await Promise.race([ensureH(k),new Promise(r=>setTimeout(r,1500))]);if(tok!==sayTok)return;const v=guVoice();
@@ -924,6 +971,40 @@ async function playD(k){if(playing===k){stopSay();renderWhy();return}stopSay();i
  noVoice=false;playing=k;renderWhy();let started=false;const u=new SpeechSynthesisUtterance(sayText(k));u.voice=v;u.lang=v.lang;u.rate=.9;
  u.onstart=()=>{started=true};u.onend=()=>{if(tok===sayTok){playing=-1;renderWhy()}};u.onerror=()=>{if(!started)fail()};
  speechSynthesis.speak(u);setTimeout(()=>{if(!started)fail()},3000)}
+// ---- Picture card for WhatsApp: made on the phone with canvas, nothing stored on the server -------
+function wrapLines(ctx,text,maxW){const words=text.split(' '),out=[];let line='';
+ for(const w of words){const t=line?line+' '+w:w;if(ctx.measureText(t).width>maxW&&line){out.push(line);line=w}else line=t}if(line)out.push(line);return out}
+async function makeCard(k){const W=1080,Hh=1350,c=document.createElement('canvas');c.width=W;c.height=Hh;const x=c.getContext('2d');
+ try{await document.fonts.load('700 60px "Hind Vadodara"');await document.fonts.load('500 40px "Hind Vadodara"')}catch(e){}
+ const F=(w,sz)=>`${w} ${sz}px "Hind Vadodara","Noto Sans Gujarati",sans-serif`,i=sayDay(),d=S.data[k],cur=d.current||{};
+ x.fillStyle='#1b5632';x.fillRect(0,0,W,Hh);x.fillStyle='#f3f6f3';x.fillRect(0,330,W,Hh-330-120);
+ x.fillStyle='#fff';x.font=F(700,84);x.fillText(D[k].gu+' હવામાન',60,130);
+ x.font=F(500,40);x.fillStyle='#cfe3d5';const dt=S.data[0].daily.time[i];x.fillText(`${i?'આવતીકાલે':'આજે'}, ${new Date(dt+'T12:00:00').toLocaleDateString('gu-IN',{weekday:'long',day:'numeric',month:'long'})}`,60,195);
+ x.font=F(700,96);x.fillStyle='#e9b61b';x.fillText(`${Math.round(g(k,'temperature_2m_min',i))}° / ${Math.round(g(k,'temperature_2m_max',i))}°`,60,300);
+ x.font=F(500,34);x.fillStyle='#e6f1e9';x.fillText(`લઘુતમ / મહત્તમ · વરસાદ ${Math.round(g(k,'precipitation_probability_max',i)||0)}%`,520,292);
+ let y=410;const al=fullAlerts(k,i,'gu').slice(0,3);
+ if(!al.length){x.font=F(700,52);x.fillStyle='#16231b';x.fillText('✅ ખાસ ચેતવણી નથી',60,y+20)}
+ for(const a of al){x.font=F(700,50);x.fillStyle='#16231b';x.fillText(`${a.icon} ${a.title}`,60,y);y+=64;
+  x.font=F(500,36);x.fillStyle='#33443a';const ls=wrapLines(x,a.text,W-120).slice(0,4);ls.forEach(l=>{x.fillText(l,60,y);y+=50});y+=34;if(y>Hh-200)break}
+ // Next three days, as small boxes
+ const nd=[i+1,i+2,i+3].filter(j=>S.data[k].daily.time[j]);y=Math.max(y,560);
+ x.font=F(700,40);x.fillStyle='#1b5632';x.fillText('આગામી દિવસો',60,y);y+=24;
+ nd.forEach((j,n)=>{const bx=60+n*330,by=y;x.fillStyle='#fff';x.strokeStyle='#dfe6e0';x.lineWidth=3;x.beginPath();x.roundRect?x.roundRect(bx,by,300,190,24):x.rect(bx,by,300,190);x.fill();x.stroke();
+  x.fillStyle='#16231b';x.font=F(700,36);x.fillText(new Date(S.data[0].daily.time[j]+'T12:00:00').toLocaleDateString('gu-IN',{weekday:'short',day:'numeric'}),bx+24,by+56);
+  x.font=F(700,46);x.fillText(`${Math.round(g(k,'temperature_2m_min',j))}° / ${Math.round(g(k,'temperature_2m_max',j))}°`,bx+24,by+118);
+  x.font=F(500,30);x.fillStyle='#33443a';x.fillText(`વરસાદ ${Math.round(g(k,'precipitation_probability_max',j)||0)}%`,bx+24,by+165)});
+ y+=230;
+ // Crop to the content (at least square), then the footer
+ const outH=Math.max(1080,y+120),o=document.createElement('canvas');o.width=W;o.height=outH;const ox=o.getContext('2d');
+ ox.drawImage(c,0,0,W,outH-120,0,0,W,outH-120);
+ ox.fillStyle='#1b5632';ox.fillRect(0,outH-120,W,120);ox.font=F(700,48);ox.fillStyle='#e9b61b';ox.fillText('gujarathavaman.in',60,outH-48);
+ ox.font=F(500,26);ox.fillStyle='#cfe3d5';ox.textAlign='right';ox.fillText('મોડેલની આગાહી · સત્તાવાર ચેતવણી માટે IMD',W-50,outH-50);
+ return new Promise(r=>o.toBlob(r,'image/png'))}
+async function shareCard(k){gcEv('card-'+D[k].slug);await Promise.race([ensureH(k),new Promise(r=>setTimeout(r,1500))]);
+ const blob=await makeCard(k),name=`${D[k].slug}-havaman.png`,f=new File([blob],name,{type:'image/png'}),url=SITE+D[k].slug+'/';
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:`${D[k].gu} હવામાન: ${url}`});return}}catch(e){if(e&&e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+
 // WhatsApp opens directly with a short written alert and the district's own page link.
 async function shareD(k){gcEv('whatsapp-'+D[k].slug);await Promise.race([ensureH(k),new Promise(r=>setTimeout(r,1500))]);const i=sayDay(),url=SITE+D[k].slug+'/',al=fullAlerts(k,i,'gu').slice(0,3);
  const tx=`🌦️ *${D[k].gu} હવામાન (${i?'આવતીકાલે':'આજે'}): ${T.gu.lv[lvl(k,i)]}*\n\n`+(al.length?al.map(x=>`${x.icon} *${x.title}*\n${x.text}`).join('\n\n'):`${PL(k,'gu')} કોઈ ખાસ ચેતવણી નથી.`)+`\n\n🔊 ગુજરાતીમાં સાંભળો અને વધુ જુઓ: ${url}`;
@@ -938,7 +1019,7 @@ J('data/summary.json').then(j=>{if(Array.isArray(j.data)&&j.data.length===D.leng
 loadDistrict();
 J('data/alerts.json').then(j=>{AL=j;renderAlerts()}).catch(()=>{AL={ok:false,checked_at:new Date().toISOString()};renderAlerts()});
 J('data/gov.json').then(j=>{GOV=j;renderGov()}).catch(()=>{});
-J('data/imd.json').then(j=>{IMD=j;renderIMD()}).catch(()=>{IMD={checked_at:new Date().toISOString(),observed:{ok:false},documents:{}};renderIMD()});
+J('data/imd.json').then(j=>{IMD=j;renderIMD();renderFarm()}).catch(()=>{IMD={checked_at:new Date().toISOString(),observed:{ok:false},documents:{}};renderIMD()});
 J('geo/gujarat-districts.json').then(j=>{GEO=j;drawGuj()}).catch(()=>{});
 new ResizeObserver(()=>drawGuj()).observe($('map'));
 J('data/cyclones.json').then(j=>{CY=j;renderCyclones()}).catch(()=>{CY={ok:false,storms:[]};renderCyclones()});
@@ -947,7 +1028,9 @@ new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){$('cyMap').da
 const ro=new ResizeObserver(drawHours);ro.observe($('hrFig'));
 
 function pick(k){sel=k;store.set('gw-d',D[k].slug);loadDistrict();renderAll()}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-say],[data-share],[data-auto],[data-mode],[data-day],[data-met],[data-alf],[data-cyb],[data-storm],[data-sort],.tile,.gmap path,tbody tr');if(!b)return;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-card],[data-crop],[data-say],[data-share],[data-auto],[data-mode],[data-day],[data-met],[data-alf],[data-cyb],[data-storm],[data-sort],.tile,.gmap path,tbody tr');if(!b)return;
+ if(b.dataset.card!=null){shareCard(+b.dataset.card);return}
+ if(b.dataset.crop){CROP=b.dataset.crop;store.set('gw-crop',CROP);gcEv('crop-'+CROP);renderFarm();return}
  if(b.dataset.say!=null){playD(+b.dataset.say);return}
  if(b.dataset.share!=null){shareD(+b.dataset.share);return}
  if(b.dataset.auto!=null){SND=!SND;store.set('gw-snd',SND?'1':'0');if(!SND)stopSay();renderWhy();return}
