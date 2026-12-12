@@ -582,7 +582,7 @@ function cropRisk(key,k){const D3=[0,1,2].filter(i=>S.data[k].daily.time[i]!=nul
   case 'makai':if(mm>=50)add(1,`આશરે ${Math.round(mm)} મિમી વરસાદ: પાણીનો નિકાલ રાખો.`);if(wn>=35)add(1,`પવન ${Math.round(wn)} કિમી/કલાક: છોડ ઢળી શકે.`);
    if(rp<20&&tx>=36)add(1,'ગરમ અને સૂકું હવામાન: ડોડા બેસવાના સમયે પિયત જરૂરી.');frost();break;
   case 'tal':if(rp>=40)add(2,`વરસાદની શક્યતા ${Math.round(rp)}%: પાકતા તલમાં નુકસાન થઈ શકે; કાપણી કરેલો પાક ઢાંકી રાખો.`);if(wetDays>=2)add(1,'ભેજવાળું હવામાન: પાનનાં ટપકાં અને સડા પર નજર રાખો.');break}
- if(!lines.length)lines.push('આગામી 3 દિવસ હવામાન આ પાક માટે સામાન્ય રીતે અનુકૂળ છે.');
+ if(!lines.length)lines.push('આગામી 3 દિવસ હવામાનથી આ પાકને ખાસ જોખમ દેખાતું નથી.');
  return{lv,lines}}
 function cropPanel(){const gu=L==='gu',m=new Date().getMonth()+1,season=CROPS.filter(c=>c[3].includes(m)),dk=(DCROPS[D[sel].slug]||'').split(' ');
  const main=dk.map(k=>season.find(c=>c[0]===k)).filter(Boolean),mine=main.length?main:season,rest=season.filter(c=>!mine.includes(c));

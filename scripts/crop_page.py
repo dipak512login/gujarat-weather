@@ -6,10 +6,12 @@ the district pages always say the same thing. The page itself reads data/summary
 and data/imd.json in the browser, like the main page.
 """
 import html
+import json
 import os
 import re
 
 import news
+from crop_guide import G
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 SITE = "https://gujarathavaman.in/"
@@ -35,6 +37,9 @@ CSS = """
 details{margin:16px 0}summary{cursor:pointer;font-weight:700;font-size:18px}
 .btns a{display:inline-block;margin:4px 8px 4px 0;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:16px}
 .btns a{display:inline-flex;align-items:center;gap:6px}.wa{background:#25d366!important;color:#08311a!important;border-color:#1fb457!important;font-weight:700}
+.stg{display:inline-block;font-size:15px;background:#eef4ef;border-radius:8px;padding:2px 10px;margin:6px 0 2px}
+.cc h4{margin:10px 0 0;font-size:16px;color:#1b5632}.cc .ok{color:var(--mut)}.cc .dry{margin:8px 0 0;font-size:15px}
+.tm{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 14px}.tm h2{margin:0 0 4px;font-size:20px}.tm ul{margin:0;padding-left:20px;font-size:16px}
 .dl{columns:2;font-size:16px}.dl li{break-inside:avoid}
 """
 
@@ -55,11 +60,13 @@ def build(arts, dists):
     opts = "".join(f'<option value="{s}">{html.escape(gu)}</option>' for s, _, gu, *_ in dists)
     head = (f'<meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">'
             f'<meta property="og:image" content="{SITE}icons/share-1200x630.png"><style>{CSS}</style>')
+    gjs = json.dumps(G, ensure_ascii=False)
     body = f"""
 <h1>🌾 પાક મુજબ હવામાન સલાહ</h1>
-<p>તમારો જિલ્લો પસંદ કરો: આગામી 3 દિવસનું હવામાન તમારા જિલ્લાના મુખ્ય પાક પર શું અસર કરી શકે, તે અહીં એક સાથે દેખાશે. સલાહ રોજ આગાહી પ્રમાણે આપોઆપ બદલાય છે.</p>
+<p>તમારો જિલ્લો પસંદ કરો: આગામી 3 દિવસનું હવામાન તમારા જિલ્લાના મુખ્ય પાક પર શું અસર કરી શકે, તે અહીં એક સાથે દેખાશે. દરેક પાક માટે: અત્યારની અવસ્થા, હવામાનની અસર, અત્યારે શું કરવું અને ખેતરમાં શું તપાસવું. હવામાનની સલાહ રોજ આગાહી પ્રમાણે બદલાય છે.</p>
 <div class="ctl"><label for="ds"><b>જિલ્લો:</b></label><select id="ds">{opts}</select></div>
 <p id="st" class="crumb">આગાહી લોડ થાય છે…</p>
+<div id="tmg"></div>
 <div class="cards" id="main"></div>
 <details id="moreBox" hidden><summary>+ બીજા પાક (આ ઋતુના)</summary><div class="cards" id="more" style="margin-top:12px"></div></details>
 <div class="btns" id="btns"></div>
@@ -78,14 +85,30 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({{'
 const st={{get:k=>{{try{{return localStorage.getItem(k)}}catch(e){{return null}}}},set:(k,v)=>{{try{{localStorage.setItem(k,v)}}catch(e){{}}}}}};
 const LV=['જોખમ ઓછું','જોખમ મધ્યમ','જોખમ વધુ'];
 let slug=new URLSearchParams(location.search).get('d')||st.get('gw-d')||'ahmedabad';if(!D.some(d=>d.slug===slug))slug='ahmedabad';$('ds').value=slug;
-function card(c,k){{const r=cropRisk(c[0],k);return `<div class="cc l${{r.lv}}"><h3>${{esc(c[1])}} <span class="lvb">${{LV[r.lv]}}</span></h3><ul>${{r.lines.map(x=>`<li>${{esc(x)}}</li>`).join('')}}</ul></div>`}}
+const GD={gjs},DAY=i=>i===0?'આજે':i===1?'આવતીકાલે':new Date(S.data[0].daily.time[i]+'T12:00').toLocaleDateString('gu-IN',{{weekday:'long'}});
+function stage(c,m){{return (GD[c[0]]||[]).find(x=>x.m.includes(m))}}
+function dryDays(k){{return [0,1,2].filter(i=>(g(k,'precipitation_probability_max',i)||0)<25&&(g(k,'precipitation_sum',i)||0)<1).length}}
+function card(c,k){{const r=cropRisk(c[0],k),m=new Date().getMonth()+1,s=stage(c,m),ok=r.lv===0&&r.lines.length===1;
+ const li=a=>a.map(x=>`<li>${{esc(x)}}</li>`).join('');
+ let dry='';if(s&&s.h){{const n=dryDays(k);dry=`<p class="dry">${{n===3?'☀️ કાપણી અને સૂકવણી માટે આગામી 3 દિવસ કોરા રહેવાની શક્યતા.':n===0?'🌧️ આગામી 3 દિવસ વરસાદની શક્યતા: કાપણી કે સૂકવણી મુલતવી રાખો, પાક ઢાંકી રાખો.':'⛅ આગામી 3 દિવસમાંથી '+n+' દિવસ કોરા: કાપણીનું આયોજન આગાહી જોઈને કરો.'}}</p>`}}
+ return `<div class="cc l${{r.lv}}"><h3>${{esc(c[1])}} <span class="lvb">${{LV[r.lv]}}</span></h3>${{s?`<span class="stg">અવસ્થા: ${{esc(s.s)}}</span>`:''}}
+ <h4>🌦️ હવામાનની અસર (આગામી 3 દિવસ)</h4><ul${{ok?' class="ok"':''}}>${{li(r.lines)}}</ul>${{dry}}
+ ${{s?`<h4>✅ અત્યારે શું કરવું</h4><ul>${{li(s.do)}}</ul><h4>🔍 ખેતરમાં શું તપાસવું</h4><ul>${{li(s.watch)}}</ul>`:''}}</div>`}}
+function timing(k){{const D3=[0,1,2];const sp=D3.find(i=>(g(k,'precipitation_probability_max',i)||0)<30&&(g(k,'precipitation_sum',i)||0)<1&&(g(k,'wind_speed_10m_max',i)||0)<15&&fogL(k,i)<1);
+ const et=D3.reduce((a,i)=>a+(g(k,'et0_fao_evapotranspiration',i)||0),0),rn=D3.reduce((a,i)=>a+(g(k,'precipitation_sum',i)||0),0),w=Math.max(...D3.map(i=>g(k,'wind_speed_10m_max',i)||0)),tn=Math.min(...D3.map(i=>g(k,'temperature_2m_min',i)));
+ const L=[sp!=null?`🧴 દવા કે ખાતરનો છંટકાવ કરવો જ હોય તો ${{DAY(sp)}} અનુકૂળ છે (વરસાદ નહીં, પવન ધીમો). સવારે ઝાકળ ઊડે પછી કે સાંજે છાંટો.`:'🧴 આગામી 3 દિવસ છંટકાવ માટે અનુકૂળ નથી (વરસાદ, પવન કે ભેજ). શક્ય હોય તો મુલતવી રાખો.',
+  `💧 આગામી 3 દિવસમાં પાક જમીનમાંથી આશરે ${{Math.round(et)}} મિમી પાણી વાપરશે, જ્યારે વરસાદ આશરે ${{Math.round(rn)}} મિમી. ${{rn>=et?'પિયતની ઉતાવળ નથી.':'પિયતનું આયોજન પાકની અવસ્થા અને જમીનના ભેજ પ્રમાણે કરો.'}}`];
+ if(w>=25)L.push(`💨 પવન ${{Math.round(w)}} કિમી/કલાક સુધી: પિયત અને છંટકાવ પવન ઓછો હોય ત્યારે કરો.`);
+ if(tn<=6)L.push(`🥶 રાત્રે તાપમાન ${{Math.round(tn)}}° સુધી: હિમ (ઠાર) સામે સાંજે હળવું પિયત રક્ષણ આપે છે.`);
+ return `<div class="tm"><h2>🗓️ આગામી 3 દિવસ: ખેતીકામનો સમય</h2><ul>${{L.map(x=>`<li>${{esc(x)}}</li>`).join('')}}</ul></div>`}}
 function render(){{const k=D.findIndex(d=>d.slug===slug),d=D[k],m=new Date().getMonth()+1,season=CROPS.filter(c=>c[3].includes(m));
  const main=(DCROPS[slug]||'').split(' ').map(x=>season.find(c=>c[0]===x)).filter(Boolean),mine=main.length?main:season,rest=season.filter(c=>!mine.includes(c));
  document.title=d.gu+'ના પાક માટે હવામાન સલાહ | ગુજરાત હવામાન';
  const link=location.origin+'/crop-advice/?d='+slug;
  $('btns').innerHTML=`<a href="/${{slug}}/">🌤️ ${{esc(d.gu)}}નું પૂરું હવામાન</a><a class="wa" href="https://wa.me/?text=${{encodeURIComponent(d.gu+'ના પાક માટે આગામી 3 દિવસની હવામાન સલાહ: '+link)}}" target="_blank" rel="noopener">{news.WA}WhatsApp પર મોકલો</a>`;
  if(!S){{$('main').innerHTML='';return}}
- $('st').textContent=`${{d.gu}} · આગામી 3 દિવસ · આ ઋતુના મુખ્ય પાક`;
+ $('tmg').innerHTML=timing(k);
+ $('st').textContent=`${{d.gu}} · આ ઋતુના મુખ્ય પાક · અવસ્થા સામાન્ય સમયે વાવેલા પાક પ્રમાણે`;
  $('main').innerHTML=mine.map(c=>card(c,k)).join('');
  $('moreBox').hidden=!rest.length;$('more').innerHTML=rest.map(c=>card(c,k)).join('')}}
 $('ds').addEventListener('change',e=>{{slug=e.target.value;st.set('gw-d',slug);history.replaceState(null,'','?d='+slug);render()}});
