@@ -241,7 +241,7 @@ section.band{scroll-margin-top:56px}
 .al dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:6px 16px;margin:10px 0;font-size:14px}.al dt{color:var(--mut)}.al dd{margin:0;font-weight:500}
 .al p{margin:6px 0 0;font-size:15px}.al a{color:inherit}
 </style>
-<section class="band alt" id="alertsSec"><div class="wrap">
+<section class="band alt" id="alertsSec" hidden><div class="wrap">
  <h2 id="alTitle">સત્તાવાર ચેતવણીઓ</h2><p class="sub" id="alSub">IMD ની પોતાની CAP ફીડ અને NDMA ની SACHET સિસ્ટમમાંથી ગુજરાત માટેની ચાલુ ચેતવણીઓ.</p>
  <div class="chips" id="alCtl"></div>
  <div class="alerts" id="alerts"></div>
@@ -836,7 +836,8 @@ function bulletinText(){const b=bulletin();return [t('buT')+' — '+t('brand'),'
 
 function capSev(s){return{Extreme:3,Severe:2,Moderate:1,Minor:0}[s]??1}
 function until(iso){if(!iso)return'';const d=new Date(iso);if(isNaN(d))return'';const ms=d-Date.now(),hh=Math.round(Math.abs(ms)/36e5);return hh<48?`${hh} ${t('hrs')}`:d.toLocaleString(loc(),{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric'})}
-function renderAlerts(){$('alTitle').textContent=t('alT');$('alSub').textContent=t('alS');const box=$('alerts');
+// The official-warnings section appears only while IMD/NDMA have an active warning for Gujarat.
+function renderAlerts(){{const sec=$('alertsSec'),hide=!(AL&&AL.ok&&AL.alerts&&AL.alerts.length);if(sec.hidden!==hide){sec.hidden=hide;renderNav()}if(hide)return}$('alTitle').textContent=t('alT');$('alSub').textContent=t('alS');const box=$('alerts');
  const links=`<a href="https://sachet.ndma.gov.in/" target="_blank" rel="noopener">sachet.ndma.gov.in</a> · <a href="https://mausam.imd.gov.in/" target="_blank" rel="noopener">mausam.imd.gov.in</a>`;
  if(!AL){$('alCtl').innerHTML='';box.innerHTML=`<div class="empty">${esc(t('load'))}</div>`;return}
  const checked=`<span class="mut" style="font-size:14px">${esc(t('alChecked'))}: ${esc(new Date(AL.checked_at).toLocaleString(loc(),{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}))}</span>`;
