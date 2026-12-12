@@ -113,7 +113,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{
 .main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start;margin-top:12px}
 @media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
 .gmap{position:relative;width:100%;aspect-ratio:1/0.8}@media(max-width:560px){.gmap{aspect-ratio:1/0.92;margin-inline:-8px;width:calc(100% + 16px)}}.gmap svg{position:absolute;inset:0;width:100%;height:100%}
-.gmap path{stroke:var(--bg);stroke-width:1.2;cursor:pointer;transition:opacity .15s}.gmap path:hover{opacity:.85}.gmap path.on{stroke:var(--ink);stroke-width:2.6}
+.gmap{background:radial-gradient(120% 90% at 30% 70%,light-dark(#e3f0f8,#0f2230),light-dark(#cfe4f1,#0a1a25));border-radius:16px;overflow:hidden}.gmap .halo path{fill:light-dark(#ffffff,#22332a);stroke:light-dark(#ffffff,#22332a);stroke-width:5;stroke-linejoin:round}.gmap .dist path{stroke:light-dark(#ffffff,#0d1410);stroke-width:1.3;stroke-linejoin:round;cursor:pointer;transition:filter .15s}.gmap .dist path:hover{filter:brightness(1.06)}.gmap .dist path.on{stroke:light-dark(#14201a,#ffffff);stroke-width:3}.gmap .sea{fill:light-dark(#4f7d99,#7fa7bf);opacity:.8;letter-spacing:.5px}.gmap .nar path{fill:light-dark(#2d4a5c,#9fc0d4)}.gmap .nar text{fill:light-dark(#2d4a5c,#9fc0d4)}
 .gmap text{pointer-events:none;paint-order:stroke;stroke-linejoin:round}
 .why{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px;border-top:6px solid var(--s)}
 .why h3{margin-bottom:6px}.why ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}.why li{border-left:5px solid var(--s);padding:2px 0 2px 10px}.why li p{margin:2px 0;font-size:15px}.why li .r{color:var(--mut);font-size:14px}
@@ -202,7 +202,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .week{display:grid;grid-template-columns:repeat(7,minmax(118px,1fr));gap:8px;overflow-x:auto;padding-bottom:6px}
 .dy{background:var(--card);border-radius:14px;padding:12px;font-size:14px;border-top:5px solid var(--s,var(--line))}
 .dy h3{font-size:16px}.dy svg{width:40px;height:40px;margin:6px 0}.dy .tt{font-size:20px;font-weight:600}.dy div{display:flex;justify-content:space-between;gap:6px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mut);margin-top:8px}.legend i{display:inline-block;width:14px;height:10px;border-radius:3px;vertical-align:0;margin-right:5px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mut);margin-top:8px}.legend i{display:inline-block;width:16px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
 </style>
 <style>
 .imdb{border:2px solid var(--band);border-radius:18px;padding:clamp(16px,2.4vw,24px);background:var(--bg)}
@@ -325,8 +325,8 @@ const T={gu:{
  smB:['સૂકી — પિયતની જરૂર','પૂરતો ભેજ','ભીની — પિયત ન કરો'],gB:['ઠંડી — અંકુરણ ધીમું','વાવણી માટે યોગ્ય','ગરમ'],avg24:'24 કલાકની સરેરાશ',
  cwT:'પિયત: પાકને કેટલું પાણી જોઈએ',cwTxt:(e,r,e7)=>`આજે પાક જમીનમાંથી આશરે ${e} મિમી પાણી ગુમાવશે. આગામી 7 દિવસમાં વરસાદ આશરે ${r} મિમી, જ્યારે પાકને આશરે ${e7} મિમી પાણી જોઈએ.`,cwV:['વરસાદ પૂરતો છે: પિયતની જરૂર નથી.','વરસાદ થોડો ઓછો છે: જરૂર પ્રમાણે હળવું પિયત આપો.','વરસાદ પૂરતો નથી: જમીનનો ભેજ જોઈને પિયતનું આયોજન કરો.'],
  stT:'આખું ગુજરાત',stS:'નકશા પર જિલ્લો ટૅપ કરો: ચેતવણી અને તેનું કારણ જમણી બાજુ દેખાશે.',grpT:'સલાહ પ્રમાણે જિલ્લા',tbl:'બધા જિલ્લાની વિગત (કોષ્ટક)',
- m:{alert:'ચેતવણી',tmin:'લઘુતમ',tmax:'મહત્તમ',rain:'વરસાદ',fog:'ધુમ્મસ',aqi:'AQI',uv:'UV',wind:'પવન'},
- lv:['સારું','ધ્યાન રાખો','સાવધાન','ગંભીર'],lvS:['સારું','ધ્યાન','સાવધાન','ગંભીર'],fog:['ઓછું','મધ્યમ','ઊંચું'],
+ m:{alert:'બધી ચેતવણી',tmin:'ઠંડી',tmax:'ગરમી',rain:'વરસાદ',fog:'ધુમ્મસ/ઝાકળ',wind:'પવન',aqi:'હવાની ગુણવત્તા',uv:'UV'},
+ lv:['કોઈ ચેતવણી નહીં','ધ્યાન રાખો','તૈયાર રહો','પગલાં લો'],lvS:['સામાન્ય','ધ્યાન રાખો','તૈયાર રહો','પગલાં લો'],fog:['ઓછું','મધ્યમ','ઊંચું'],
  cols:['જિલ્લો','લઘુ °C','મહ °C','ભેજ %','પવન km/h','વરસાદ %','UV','AQI','ધુમ્મસ'],
  alT:'સત્તાવાર ચેતવણીઓ',alS:'IMD ની પોતાની CAP ફીડ અને NDMA ની SACHET સિસ્ટમમાંથી ગુજરાત માટેની ચાલુ ચેતવણીઓ.',
  alAll:'બધી',sev:{Extreme:'અતિ ગંભીર',Severe:'ગંભીર',Moderate:'મધ્યમ',Minor:'હળવી',Unknown:'અજ્ઞાત'},
@@ -365,8 +365,8 @@ const T={gu:{
  smB:['Dry — irrigation needed','Adequate moisture','Wet — do not irrigate'],gB:['Cool — slow germination','Good for sowing','Warm'],avg24:'24-hour average',
  cwT:'Irrigation: how much water crops need',cwTxt:(e,r,e7)=>`Crops will lose about ${e} mm of water from the soil today. About ${r} mm of rain is expected in the next 7 days, against about ${e7} mm the crop needs.`,cwV:['Rain is enough: no irrigation needed.','Rain is a little short: give light irrigation as needed.','Rain is not enough: check soil moisture and plan irrigation.'],
  stT:'All of Gujarat',stS:'Tap a district on the map to see its alert and the reason for it.',grpT:'Districts by advice',tbl:'All districts (table)',
- m:{alert:'Alert',tmin:'Min',tmax:'Max',rain:'Rain',fog:'Fog',aqi:'AQI',uv:'UV',wind:'Wind'},
- lv:['All clear','Be aware','Caution','Serious'],lvS:['OK','Watch','Caution','Serious'],fog:['Low','Medium','High'],
+ m:{alert:'All warnings',tmin:'Cold',tmax:'Heat',rain:'Rain',fog:'Fog/dew',wind:'Wind',aqi:'Air quality',uv:'UV'},
+ lv:['No warning','Be aware','Be prepared','Take action'],lvS:['Normal','Be aware','Be prepared','Take action'],fog:['Low','Medium','High'],
  cols:['District','Min °C','Max °C','RH %','Wind km/h','Rain %','UV','AQI','Fog'],
  alT:'Official alerts',alS:'Active warnings for Gujarat from IMD\'s own CAP feed and NDMA\'s SACHET system.',
  alAll:'All',sev:{Extreme:'Extreme',Severe:'Severe',Moderate:'Moderate',Minor:'Minor',Unknown:'Unknown'},
@@ -626,22 +626,41 @@ function renderFarm(){{const cb=$('cropBtn');if(cb){cb.href='/crop-advice/'+D[se
 function mix(a,b,p){p=Math.max(0,Math.min(1,p));const hx=x=>[1,3,5].map(j=>parseInt(x.slice(j,j+2),16));const A1=hx(a),B1=hx(b);return'#'+A1.map((v,j)=>Math.round(v+(B1[j]-v)*p).toString(16).padStart(2,'0')).join('')}
 function ink(hex){const [r,gg,b]=[1,3,5].map(j=>parseInt(hex.slice(j,j+2),16));return(0.299*r+0.587*gg+0.114*b)>150?'#14201a':'#ffffff'}
 const aqiCol=['#4fbf6a','#f2d23a','#f39a32','#e04a3a','#8f3f97','#7e0023'];
+// Map colours follow IMD's warning colours for every view: green = no warning, yellow = be aware,
+// orange = be prepared, red = take action. Thresholds follow IMD's own criteria where IMD has them
+// (cold wave, heat wave, heavy rain, fog, strong wind); air quality and UV use their usual bands.
+const HZ={
+ tmin:(k,i)=>{const v=g(k,'temperature_2m_min',i);return v==null?null:v<=2?3:v<=4?2:v<=10?1:0},
+ tmax:(k,i)=>{const v=g(k,'temperature_2m_max',i);if(v==null)return null;const c=COAST.has(D[k].slug);return v>=47?3:v>=45?2:v>=(c?37:40)?1:0},
+ rain:(k,i)=>{const mm=g(k,'precipitation_sum',i)||0,c=g(k,'weather_code',i);return mm>=204.5?3:mm>=115.6?2:mm>=64.5||[95,96,99].includes(c)?1:0},
+ fog:(k,i)=>fogL(k,i),
+ wind:(k,i)=>{const v=g(k,'wind_speed_10m_max',i);return v==null?null:v>=50?3:v>=40?2:v>=30?1:0},
+ aqi:(k,i)=>{const v=i===0?(S.data[k].aqi||{}).us_aqi:null;return v==null?null:v>200?3:v>150?2:v>100?1:0},
+ uv:(k,i)=>{const v=g(k,'uv_index_max',i);return v==null?null:v>=11?3:v>=8?2:v>=6?1:0}};
+// Dew alone (fog view level 1) is farm information, not a weather warning, so it does not colour the all-warnings view.
+const hzAll=(k,i)=>Math.max(0,...['tmin','tmax','rain','wind'].map(m=>HZ[m](k,i)??0),fogL(k,i)>=2?2:0);
+const MAPC=['#4fb06d','#f5cf3a','#f39233','#e0483c'];
+const legIMD=()=>(L==='gu'?['કોઈ ચેતવણી નહીં','પીળો: ધ્યાન રાખો','નારંગી: તૈયાર રહો','લાલ: પગલાં લો']:['No warning','Yellow: be aware','Orange: be prepared','Red: take action']).map((s,j)=>[MAPC[j],s]);
 const MET={
- alert:{v:(k,i)=>lvl(k,i),col:v=>sevCol[v],txt:v=>T[L].lvS[v],leg:()=>T[L].lv.map((s,j)=>[sevCol[j],s])},
- tmin:{v:(k,i)=>g(k,'temperature_2m_min',i),col:v=>mix('#2b5ea7','#f3d27a',(v-6)/16),txt:v=>Math.round(v)+'°',leg:()=>[['#2b5ea7','6°'],['#f3d27a','22°+']]},
- tmax:{v:(k,i)=>g(k,'temperature_2m_max',i),col:v=>mix('#f6e7b0','#c8402f',(v-24)/16),txt:v=>Math.round(v)+'°',leg:()=>[['#f6e7b0','24°'],['#c8402f','40°+']]},
- rain:{v:(k,i)=>g(k,'precipitation_probability_max',i)||0,col:v=>mix('#eef4fb','#1f5fa8',v/100),txt:v=>Math.round(v)+'%',leg:()=>[['#eef4fb','0%'],['#1f5fa8','100%']]},
- fog:{v:(k,i)=>fogL(k,i),col:v=>['#e6ecef','#9fb2bf','#4b6070'][v],txt:v=>T[L].fog[v],leg:()=>T[L].fog.map((s,j)=>[['#e6ecef','#9fb2bf','#4b6070'][j],s])},
- aqi:{v:(k,i)=>i===0?(S.data[k].aqi||{}).us_aqi??null:null,col:v=>aqiCol[aqiLv(v)],txt:v=>v,leg:()=>T[L].aqiC.slice(0,4).map((s,j)=>[aqiCol[j],s]),today:1},
- uv:{v:(k,i)=>g(k,'uv_index_max',i),col:v=>['#7cc47f','#f2d23a','#f39a32','#e04a3a','#8f3f97'][uvLv(Math.round(v))],txt:v=>Math.round(v),leg:()=>T[L].uvC.map((s,j)=>[['#7cc47f','#f2d23a','#f39a32','#e04a3a','#8f3f97'][j],s])},
- wind:{v:(k,i)=>g(k,'wind_speed_10m_max',i),col:v=>mix('#eef0e4','#3d4f63',v/35),txt:v=>Math.round(v),leg:()=>[['#eef0e4','0'],['#3d4f63','35 km/h']]}
+ alert:{v:(k,i)=>hzAll(k,i),lv:(k,i)=>hzAll(k,i),txt:v=>T[L].lvS[v]},
+ tmin:{v:(k,i)=>g(k,'temperature_2m_min',i),lv:HZ.tmin,txt:v=>Math.round(v)+'°'},
+ tmax:{v:(k,i)=>g(k,'temperature_2m_max',i),lv:HZ.tmax,txt:v=>Math.round(v)+'°'},
+ rain:{v:(k,i)=>[g(k,'precipitation_probability_max',i)||0,g(k,'precipitation_sum',i)||0],lv:HZ.rain,txt:v=>v[1]>=1?Math.round(v[1])+(L==='gu'?' મિમી':' mm'):Math.round(v[0])+'%'},
+ fog:{v:(k,i)=>fogL(k,i),lv:HZ.fog,txt:v=>(L==='gu'?['','ઝાકળ','ધુમ્મસ']:['','Dew','Fog'])[v]},
+ wind:{v:(k,i)=>g(k,'wind_speed_10m_max',i),lv:HZ.wind,txt:v=>Math.round(v)},
+ aqi:{v:(k,i)=>i===0?(S.data[k].aqi||{}).us_aqi??null:null,lv:HZ.aqi,txt:v=>v,today:1},
+ uv:{v:(k,i)=>g(k,'uv_index_max',i),lv:HZ.uv,txt:v=>Math.round(v)}
 };
+const MNOTE={gu:{alert:'ઠંડી, ગરમી, વરસાદ, ગાઢ ધુમ્મસ અને પવનમાંથી સૌથી ઊંચી ચેતવણીનો રંગ. ઝાકળ જોવા "ધુમ્મસ/ઝાકળ" પસંદ કરો.',tmin:'આંકડો: લઘુતમ તાપમાન. પીળો 10° કે ઓછું, નારંગી 4° કે ઓછું (શીત લહેર), લાલ 2° કે ઓછું.',tmax:'આંકડો: મહત્તમ તાપમાન. પીળો 40° કે વધુ (દરિયાકાંઠે 37°), નારંગી 45° (હીટવેવ), લાલ 47°.',
+  rain:'આંકડો: વરસાદની શક્યતા (%) કે અંદાજિત મિમી. પીળો 64.5 મિમી કે ગાજવીજ, નારંગી 115.6 મિમી, લાલ 204.5 મિમી (IMD ધોરણ).',fog:'પીળો: ઝાકળ કે હળવું ધુમ્મસ, નારંગી: ગાઢ ધુમ્મસ.',wind:'આંકડો: પવન કિમી/કલાક. પીળો 30, નારંગી 40, લાલ 50 કે વધુ.',aqi:'આંકડો: AQI. પીળો 101 થી, નારંગી 151 થી, લાલ 200 થી વધુ.',uv:'આંકડો: UV. પીળો 6 થી, નારંગી 8 થી, લાલ 11 થી.'},
+ en:{alert:'Colour of the highest warning among cold, heat, rain, dense fog and wind. Choose "Fog/dew" to see dew.',tmin:'Number: minimum temperature. Yellow 10° or less, orange 4° or less (cold wave), red 2° or less.',tmax:'Number: maximum temperature. Yellow 40°+ (37° on the coast), orange 45° (heat wave), red 47°.',
+  rain:'Number: chance of rain (%) or expected mm. Yellow 64.5 mm or thunderstorm, orange 115.6 mm, red 204.5 mm (IMD scale).',fog:'Yellow: dew or light fog; orange: dense fog.',wind:'Number: wind km/h. Yellow 30, orange 40, red 50 or more.',aqi:'Number: AQI. Yellow from 101, orange from 151, red above 200.',uv:'Number: UV. Yellow from 6, orange from 8, red from 11.'}};
 function renderState(){$('stTitle').textContent=t('stT');$('stSub').textContent=t('stS');if(!S)return;
  const times=S.data[0].daily.time;if(MET[met].today)day=0;
  $('dayCtl').innerHTML=times.map((d,i)=>`<button class="chip" type="button" data-day="${i}" aria-pressed="${i===day}"${MET[met].today&&i>0?' disabled':''}>${esc(i===0?t('today'):dlab(d))}</button>`).join('');
  $('metCtl').innerHTML=Object.keys(MET).map(m=>`<button class="chip" type="button" data-met="${m}" aria-pressed="${m===met}">${esc(T[L].m[m])}</button>`).join('');
  drawGuj();renderWhy();
- $('mapLeg').innerHTML=MET[met].leg().map(a=>`<span><i style="background:${a[0]}"></i>${esc(a[1])}</span>`).join('');}
+ $('mapLeg').innerHTML=legIMD().map(a=>`<span><i style="background:${a[0]}"></i>${esc(a[1])}</span>`).join('');}
 
 
 // ---- IMD official: observed stations, bulletins, links --------------------------------------
@@ -699,22 +718,27 @@ const COAST=new Set(['kutch','devbhoomi-dwarka','jamnagar','porbandar','junagadh
 function drawGuj(){const box=$('map');if(!GEO||!S){box.innerHTML=`<div class="empty">${esc(t('load'))}</div>`;return}
  const W=box.clientWidth||600,H=box.clientHeight||480,k0=Math.cos(22.6*Math.PI/180),x0=68.1,x1=74.55,y0=20.05,y1=24.75;
  const sc=Math.min(W/((x1-x0)*k0),H/(y1-y0)),ox=(W-(x1-x0)*k0*sc)/2,oy=(H-(y1-y0)*sc)/2;
- const P=(lo,la)=>[ox+(lo-x0)*k0*sc,oy+(y1-la)*sc];const M=MET[met],small=W<560;
- let paths='',labels='';
- GEO.districts.forEach(g=>{const k=D.findIndex(d=>d.slug===g.slug);if(k<0)return;const v=M.v(k,day),bg=v==null?'#cccccc':M.col(v);
+ const P=(lo,la)=>[ox+(lo-x0)*k0*sc,oy+(y1-la)*sc];const M=MET[met],small=W<560,gu=L==='gu';
+ let halo='',paths='',top='',labels='';
+ GEO.districts.forEach(g=>{const k=D.findIndex(d=>d.slug===g.slug);if(k<0)return;const v=M.v(k,day),lv=v==null?null:M.lv(k,day),bg=lv==null?'#c9cfcb':MAPC[lv];
   const d=g.rings.map(r=>'M'+r.map(([lo,la])=>P(lo,la).map(n=>n.toFixed(1)).join(',')).join('L')+'Z').join('');
-  paths+=`<path d="${d}" fill="${bg}" data-k="${k}" class="${k===sel?'on':''}"><title>${esc(nm(k))}: ${v==null?'—':esc(M.txt(v))}</title></path>`;
-  const nd=NUDGE[g.slug]||[0,0],[lx,ly]=P(g.label[0]+nd[0],g.label[1]+nd[1]),tiny=g.area<0.26,fc=ink(bg),st=fc==='#ffffff'?'rgba(0,0,0,.35)':'rgba(255,255,255,.6)';
+  halo+=`<path d="${d}"/>`;
+  const el=`<path d="${d}" fill="${bg}" data-k="${k}" class="${k===sel?'on':''}"><title>${esc(nm(k))}: ${v==null?'—':esc(M.txt(v))} · ${esc(T[L].lv[lv??0])}</title></path>`;
+  if(k===sel)top=el;else paths+=el;
+  const nd=NUDGE[g.slug]||[0,0],[lx,ly]=P(g.label[0]+nd[0],g.label[1]+nd[1]),tiny=g.area<0.26,fc=ink(bg),st=fc==='#ffffff'?'rgba(0,0,0,.35)':'rgba(255,255,255,.75)';
   const nameSize=small?(tiny?9:10.5):(tiny?11:13),valSize=small?11:14;
-  // Numbers views (temperature, rain, wind, UV, AQI): every district shows its number.
-  // On a phone, small districts show only the number; their name is in the box and table.
-  const numV=!['alert','fog'].includes(met),val=v==null?'—':M.txt(v),T_=(y,fs,fw,tx)=>`<text x="${lx.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="${fs}" font-weight="${fw}" fill="${fc}" stroke="${st}" stroke-width="2.4">${esc(tx)}</text>`;
-  labels+=!small?T_(ly-2,nameSize,600,nm(k))+T_(ly+valSize,valSize,700,val)
+  const val=v==null?'—':M.txt(v),numV=met!=='alert'&&val!=='',T_=(y,fs,fw,tx)=>`<text x="${lx.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="${fs}" font-weight="${fw}" fill="${fc}" stroke="${st}" stroke-width="2.6">${esc(tx)}</text>`;
+  labels+=!small?T_(ly-2,nameSize,600,nm(k))+(numV||lv>0?T_(ly+valSize,valSize,700,numV?val:T[L].lvS[lv]):'')
    :!numV?T_(ly+3,tiny?8.5:10,600,nm(k))
    :tiny?T_(ly+4,11,700,val)
    :T_(ly-1,9.5,600,nm(k))+T_(ly+10,11,700,val)});
- box.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${paths}${labels}</svg>`;
- $('mapNote').textContent=t('mapNote')}
+ const sea=(lo,la,tx,fs)=>{const [x,y]=P(lo,la);return`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="${fs}" font-style="italic" class="sea">${esc(tx)}</text>`};
+ const [nx,ny]=[W-(small?22:30),small?24:30];
+ box.innerHTML=`<svg viewBox="0 0 ${W} ${H}"><defs><filter id="gsh" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0b3a5a" flood-opacity=".25"/></filter></defs>
+ <g class="halo" filter="url(#gsh)">${halo}</g><g class="dist">${paths}${top}</g>
+ ${sea(69.35,20.75,gu?'અરબી સમુદ્ર':'Arabian Sea',small?11:14)}${sea(69.75,22.62,gu?'કચ્છનો અખાત':'Gulf of Kutch',small?8.5:11)}${sea(72.55,21.35,gu?'ખંભાતનો અખાત':'Gulf of Khambhat',small?8.5:11)}
+ <g class="nar" transform="translate(${nx},${ny})"><path d="M0,-13 L6,6 L0,2 L-6,6Z"/><text y="19" text-anchor="middle" font-size="10" font-weight="700">${gu?'ઉ':'N'}</text></g>${labels}</svg>`;
+ $('mapNote').textContent=(MNOTE[L][met]||'')+' '+t('mapNote')}
 
 // ---- Why: the numbers behind each alert --------------------------------------------------
 function why(k,i,key){const gu=L==='gu',f=Math.round,tn=g(k,'temperature_2m_min',i),tx=g(k,'temperature_2m_max',i),rh=g(k,'relative_humidity_2m_max',i),rl=g(k,'relative_humidity_2m_min',i),dp=g(k,'dew_point_2m_mean',i),w=g(k,'wind_speed_10m_max',i),gs=g(k,'wind_gusts_10m_max',i),wd=g(k,'wind_direction_10m_dominant',i),p=g(k,'precipitation_probability_max',i)||0,mm=g(k,'precipitation_sum',i)||0,et=g(k,'et0_fao_evapotranspiration',i),sw=g(k,'shortwave_radiation_sum',i),code=g(k,'weather_code',i);
@@ -1061,7 +1085,7 @@ new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){$('cyMap').da
 const ro=new ResizeObserver(drawHours);ro.observe($('hrFig'));
 
 function pick(k){sel=k;CROPMORE=false;store.set('gw-d',D[k].slug);loadDistrict();renderAll()}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-card],[data-crop],[data-say],[data-share],[data-auto],[data-mode],[data-day],[data-met],[data-alf],[data-cyb],[data-storm],[data-sort],.tile,.gmap path,tbody tr');if(!b)return;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-card],[data-crop],[data-say],[data-share],[data-auto],[data-mode],[data-day],[data-met],[data-alf],[data-cyb],[data-storm],[data-sort],.tile,.gmap path[data-k],tbody tr');if(!b)return;
  if(b.dataset.card!=null){shareCard(+b.dataset.card);return}
  if(b.dataset.crop){const v=b.dataset.crop;if(v==='-more'||v==='-less'){CROPMORE=v==='-more';renderFarm();return}CROP=v;store.set('gw-crop',CROP);gcEv('crop-'+CROP);renderFarm();return}
  if(b.dataset.say!=null){playD(+b.dataset.say);return}
