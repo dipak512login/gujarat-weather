@@ -528,8 +528,24 @@ function renderWeek(){$('wkTitle').textContent=t('wkT')(nm(sel));$('wkSub').text
 const CROPS=[ // [key, Gujarati, English, months in season]
  ['jiru','જીરું','Cumin',[11,12,1,2,3]],['ghau','ઘઉં','Wheat',[11,12,1,2,3]],['rayado','રાયડો','Mustard',[11,12,1,2]],
  ['chana','ચણા','Gram',[11,12,1,2,3]],['batata','બટાટા','Potato',[11,12,1,2]],['keri','આંબો (કેરી)','Mango',[12,1,2,3,4,5]],
- ['kapas','કપાસ','Cotton',[6,7,8,9,10,11]],['magfali','મગફળી','Groundnut',[3,4,5,6,7,8,9,10]],['erando','એરંડા','Castor',[8,9,10,11,12,1]],
- ['dangar','ડાંગર','Paddy',[6,7,8,9,10]],['bajri','બાજરી','Pearl millet',[3,4,5,6,7,8,9]],['tal','તલ','Sesame',[2,3,4,5,8,9]]];
+ ['kapas','કપાસ','Cotton',[6,7,8,9,10,11,12,1]],['magfali','મગફળી','Groundnut',[3,4,5,6,7,8,9,10]],['erando','એરંડા','Castor',[8,9,10,11,12,1]],
+ ['dangar','ડાંગર','Paddy',[6,7,8,9,10]],['bajri','બાજરી','Pearl millet',[3,4,5,6,7,8,9]],['tal','તલ','Sesame',[2,3,4,5,8,9]],
+ ['variyali','વરિયાળી','Fennel',[10,11,12,1,2,3]],['dhana','ધાણા','Coriander',[11,12,1,2,3]],['dungli','ડુંગળી','Onion',[11,12,1,2,3,4]],
+ ['sherdi','શેરડી','Sugarcane',[1,2,3,4,5,6,7,8,9,10,11,12]],['kel','કેળ','Banana',[1,2,3,4,5,6,7,8,9,10,11,12]],
+ ['tamaku','તમાકુ','Tobacco',[9,10,11,12,1,2,3]],['tuver','તુવેર','Pigeon pea',[6,7,8,9,10,11,12,1]],['makai','મકાઈ','Maize',[6,7,8,9,10,11,12,1,2]]];
+// Main crops of each district, most important first (rough guide; other crops stay one tap away).
+const DCROPS={'vav-tharad':'jiru rayado erando bajri variyali ghau magfali kapas','banaskantha':'batata rayado erando jiru variyali ghau bajri magfali kapas',
+ 'kutch':'jiru erando keri magfali kapas bajri tal rayado ghau','patan':'jiru erando rayado variyali kapas bajri ghau chana','mehsana':'variyali jiru rayado erando ghau kapas bajri batata',
+ 'gandhinagar':'ghau batata bajri kapas erando dangar','sabarkantha':'batata ghau magfali kapas makai chana tuver','aravalli':'batata ghau magfali makai kapas chana tuver',
+ 'morbi':'kapas magfali jiru ghau chana tal dhana erando','surendranagar':'kapas jiru ghau chana erando tal bajri','ahmedabad':'ghau chana dangar kapas jiru erando bajri',
+ 'kheda':'dangar tamaku ghau batata bajri kel tuver','mahisagar':'makai ghau dangar chana tuver kapas','panchmahal':'makai dangar ghau chana tuver kapas','dahod':'makai ghau chana dangar tuver',
+ 'devbhoomi-dwarka':'magfali kapas jiru ghau chana dhana tal','jamnagar':'magfali kapas jiru dhana ghau chana tal','rajkot':'kapas magfali jiru dhana ghau chana dungli tal',
+ 'botad':'kapas ghau chana jiru tal','anand':'tamaku dangar kel ghau bajri batata tuver','vadodara':'kapas tuver kel dangar ghau makai','chhota-udaipur':'kapas makai tuver dangar chana ghau',
+ 'porbandar':'magfali chana ghau jiru dhana kapas','junagadh':'magfali chana keri dhana ghau kapas jiru tal dungli','amreli':'kapas magfali keri chana ghau jiru tal dungli',
+ 'bhavnagar':'dungli kapas magfali ghau chana bajri jiru tal','bharuch':'kapas tuver kel sherdi ghau chana dangar','narmada':'kel kapas tuver sherdi makai dangar',
+ 'gir-somnath':'magfali keri sherdi chana ghau kapas tal dhana','surat':'sherdi dangar kel keri tuver chana ghau','tapi':'sherdi dangar kel tuver kapas makai chana',
+ 'navsari':'keri sherdi dangar kel chana','dang':'dangar makai tuver chana','valsad':'keri dangar sherdi kel chana'};
+let CROPMORE=false;
 let CROP=store.get('gw-crop')||'';
 function cropRisk(key,k){const D3=[0,1,2].filter(i=>S.data[k].daily.time[i]!=null);
  const rh=Math.max(...D3.map(i=>g(k,'relative_humidity_2m_max',i)||0)),wetDays=D3.filter(i=>fogL(k,i)>=1||(g(k,'relative_humidity_2m_max',i)||0)>=90).length,
@@ -555,15 +571,31 @@ function cropRisk(key,k){const D3=[0,1,2].filter(i=>S.data[k].daily.time[i]!=nul
   case 'erando':if(wetDays>=2&&rp>=40)add(2,'સતત વરસાદ અને ભેજ: માળ (ગુચ્છા)માં ભૂખરો સડો (ગ્રે રોટ) થઈ શકે.');frost();break;
   case 'dangar':if(rh>=90&&tn>=20&&tn<=25)add(1,'ભેજવાળી રાત અને મધ્યમ તાપમાન: કરમોડી (બ્લાસ્ટ) રોગ પર નજર રાખો.');if(mm>=50)add(1,`આશરે ${Math.round(mm)} મિમી વરસાદ: ક્યારીમાં પાણીનું સ્તર જાળવો.`);break;
   case 'bajri':if(wetDays>=2&&rp>=40)add(1,'ભેજ અને વરસાદ: કુતુલ (ડાઉની મિલ્ડ્યુ) રોગ પર નજર રાખો.');if(rp<20&&tx>=38)add(1,'ગરમ અને સૂકું હવામાન: પિયતનું આયોજન કરો.');break;
+  case 'variyali':humid(2,'ઝાકળ અને ભેજ વધુ રહેશે: વરિયાળીમાં ચરમી અને સુકારો ફેલાઈ શકે. ભેજવાળા દિવસોમાં પિયત ટાળો.');rainNoIrr();frost();break;
+  case 'dhana':humid(2,'ભેજ અને ઝાકળ: ધાણામાં ભૂકી છારો રોગ વધી શકે. છોડ તપાસતા રહો.');rainNoIrr();frost();break;
+  case 'dungli':if(wetDays>=2)add(1,'ભેજવાળું અને વાદળછાયું હવામાન: ડુંગળીમાં જાંબલી ધાબાંનો રોગ વધી શકે.');if(rp<20&&tx>=30)add(1,'ગરમ અને સૂકું હવામાન: થ્રિપ્સ (તડતડિયાં) વધી શકે. પાન તપાસો.');
+   if([3,4].includes(m)&&rp>=40)add(2,`વરસાદની શક્યતા ${Math.round(rp)}%: કાઢેલી ડુંગળી ખુલ્લામાં ન રાખો, ઢાંકી દો.`);else rainNoIrr();frost();break;
+  case 'sherdi':if(mm>=50)add(1,`આશરે ${Math.round(mm)} મિમી વરસાદ: ખેતરમાં પાણી ભરાય નહીં તે જુઓ.`);if(wn>=35)add(1,`પવન ${Math.round(wn)} કિમી/કલાક: ઊંચી શેરડી ઢળી શકે.`);
+   if(rp<20&&tx>=36)add(1,'ગરમ અને સૂકું હવામાન: પિયતનો ગાળો ઘટાડો.');break;
+  case 'kel':if(wn>=30)add(2,`પવન ${Math.round(wn)} કિમી/કલાક: કેળના થડ તૂટી કે ઢળી શકે; લૂમવાળા છોડને ટેકો આપો.`);if(tn<=8)add(1,`તાપમાન ${Math.round(tn)}° સુધી: ઠંડીથી પાન પીળાં પડી શકે અને લૂમનો વિકાસ ધીમો થાય.`);
+   if(mm>=50)add(1,`આશરે ${Math.round(mm)} મિમી વરસાદ: પાણીનો નિકાલ રાખો.`);if(rp<20&&tx>=38)add(1,'ભારે ગરમી: પિયત નિયમિત રાખો.');break;
+  case 'tamaku':frost();if(wetDays>=2&&tn<=20)add(1,'ભેજ અને ઠંડી: ધરુ અને પાનમાં રોગ પર નજર રાખો.');rainNoIrr();break;
+  case 'tuver':if([11,12,1].includes(m)&&wetDays>=2)add(1,'ફૂલ-શીંગના સમયે ભેજવાળું હવામાન: શીંગ કોરી ખાનાર ઇયળ વધી શકે. છોડ તપાસો.');if(mm>=50)add(1,`આશરે ${Math.round(mm)} મિમી વરસાદ: ખેતરમાં પાણી ભરાય તો સુકારાનું જોખમ.`);frost();break;
+  case 'makai':if(mm>=50)add(1,`આશરે ${Math.round(mm)} મિમી વરસાદ: પાણીનો નિકાલ રાખો.`);if(wn>=35)add(1,`પવન ${Math.round(wn)} કિમી/કલાક: છોડ ઢળી શકે.`);
+   if(rp<20&&tx>=36)add(1,'ગરમ અને સૂકું હવામાન: ડોડા બેસવાના સમયે પિયત જરૂરી.');frost();break;
   case 'tal':if(rp>=40)add(2,`વરસાદની શક્યતા ${Math.round(rp)}%: પાકતા તલમાં નુકસાન થઈ શકે; કાપણી કરેલો પાક ઢાંકી રાખો.`);if(wetDays>=2)add(1,'ભેજવાળું હવામાન: પાનનાં ટપકાં અને સડા પર નજર રાખો.');break}
  if(!lines.length)lines.push('આગામી 3 દિવસ હવામાન આ પાક માટે સામાન્ય રીતે અનુકૂળ છે.');
  return{lv,lines}}
-function cropPanel(){const gu=L==='gu',m=new Date().getMonth()+1,list=CROPS.filter(c=>c[3].includes(m));
- if(!list.some(c=>c[0]===CROP))CROP=list[0][0];const c=CROPS.find(x=>x[0]===CROP),r=cropRisk(CROP,sel);
+function cropPanel(){const gu=L==='gu',m=new Date().getMonth()+1,season=CROPS.filter(c=>c[3].includes(m)),dk=(DCROPS[D[sel].slug]||'').split(' ');
+ const main=dk.map(k=>season.find(c=>c[0]===k)).filter(Boolean),mine=main.length?main:season,rest=season.filter(c=>!mine.includes(c));
+ if(!season.some(c=>c[0]===CROP)||(!CROPMORE&&!mine.some(c=>c[0]===CROP)))CROP=mine[0][0];
+ const more=CROPMORE||!mine.some(c=>c[0]===CROP),list=more?mine.concat(rest):mine;
+ const c=CROPS.find(x=>x[0]===CROP),r=cropRisk(CROP,sel);
  const LVN=gu?['જોખમ ઓછું','જોખમ મધ્યમ','જોખમ વધુ']:['Low risk','Medium risk','High risk'],col=['var(--s0)','var(--s1)','var(--s2)'];
  const ag=IMD&&IMD.documents&&IMD.documents.agromet;
  return `<div class="pnl" style="grid-column:1/-1"><h3>🌾 ${gu?'પાક મુજબ સલાહ':'Advice by crop'} <span class="mut" style="font-weight:500;font-size:14px">· ${gu?'આગામી 3 દિવસ':'next 3 days'} · ${esc(nm(sel))}</span></h3>
- <div class="chips" style="margin:8px 0 12px">${list.map(x=>`<button type="button" class="chip${x[0]===CROP?' on':''}" data-crop="${x[0]}" aria-pressed="${x[0]===CROP}">${esc(gu?x[1]:x[2])}</button>`).join('')}</div>
+ <div class="chips" style="margin:8px 0 12px">${list.map(x=>`<button type="button" class="chip${x[0]===CROP?' on':''}" data-crop="${x[0]}" aria-pressed="${x[0]===CROP}">${esc(gu?x[1]:x[2])}</button>`).join('')}${rest.length&&main.length?`<button type="button" class="chip" data-crop="${more?'-less':'-more'}">${more?(gu?'− ઓછા પાક':'− Fewer'):(gu?'+ બીજા પાક':'+ Other crops')}</button>`:''}</div>
+ ${main.length?`<p class="mut" style="margin:-4px 0 10px;font-size:14px">${gu?`${esc(nm(sel))} જિલ્લાના મુખ્ય પાક બતાવ્યા છે. તમારો પાક ન હોય તો "+ બીજા પાક" દબાવો.`:`Main crops of ${esc(nm(sel))} are shown. Tap "+ Other crops" if yours is missing.`}</p>`:''}
  <p style="margin:0 0 8px"><b style="font-size:18px">${esc(gu?c[1]:c[2])}</b> <span style="display:inline-block;margin-left:6px;padding:2px 10px;border-radius:999px;background:${col[r.lv]};color:#16231b;font-weight:700;font-size:14px">${LVN[r.lv]}</span></p>
  <ul style="margin:0 0 10px;padding-left:20px;font-size:16px">${r.lines.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
  ${ag&&ag.ok?`<p style="margin:0 0 8px;font-size:15px">📄 ${gu?'સત્તાવાર પાક સલાહ':'Official crop advice'}: <a href="${esc(ag.url)}" target="_blank" rel="noopener">${gu?'IMD કૃષિ-હવામાન સલાહ બુલેટિન (ગુજરાત)':'IMD Agromet Advisory Bulletin (Gujarat)'}${ag.bulletin_no?` · ${gu?'નં.':'No.'} ${esc(ag.bulletin_no)}`:''}${ag.issued?` · ${esc(ag.issued)}`:''} (PDF)</a></p>`:''}
@@ -1030,10 +1062,10 @@ new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){$('cyMap').da
 
 const ro=new ResizeObserver(drawHours);ro.observe($('hrFig'));
 
-function pick(k){sel=k;store.set('gw-d',D[k].slug);loadDistrict();renderAll()}
+function pick(k){sel=k;CROPMORE=false;store.set('gw-d',D[k].slug);loadDistrict();renderAll()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-card],[data-crop],[data-say],[data-share],[data-auto],[data-mode],[data-day],[data-met],[data-alf],[data-cyb],[data-storm],[data-sort],.tile,.gmap path,tbody tr');if(!b)return;
  if(b.dataset.card!=null){shareCard(+b.dataset.card);return}
- if(b.dataset.crop){CROP=b.dataset.crop;store.set('gw-crop',CROP);gcEv('crop-'+CROP);renderFarm();return}
+ if(b.dataset.crop){const v=b.dataset.crop;if(v==='-more'||v==='-less'){CROPMORE=v==='-more';renderFarm();return}CROP=v;store.set('gw-crop',CROP);gcEv('crop-'+CROP);renderFarm();return}
  if(b.dataset.say!=null){playD(+b.dataset.say);return}
  if(b.dataset.share!=null){shareD(+b.dataset.share);return}
  if(b.dataset.auto!=null){SND=!SND;store.set('gw-snd',SND?'1':'0');if(!SND)stopSay();renderWhy();return}
