@@ -1,0 +1,68 @@
+# Weekly evergreen guides – plan
+
+Three guide drafts every week for gujarathavaman.in, written in Gujarati for Gujarat's farmers.
+Drafts only: the editor (Dipak) checks and publishes them in Pages CMS.
+
+## The weekly mix
+
+1. **Crop and weather for the season**: what farmers need in the coming 2–6 weeks (sowing, protection, harvest, storage).
+2. **Animal husbandry or farm machinery**, alternating each week (cattle, buffalo, goats, fodder, milk; tractor, implements, pumps, drip).
+3. **Government scheme how-to**: how to apply, documents, deadlines, official portal. Not news of new decisions.
+
+Write each guide for the season it will be read in: aim 2–6 weeks ahead of when farmers need it.
+
+## Season calendar (Gujarat)
+
+- **Dec–Jan:** cumin/wheat care in cold, frost, cold care for cattle, winter milk yield, Kisan Credit Card, soil health card.
+- **Feb–Mar:** rabi harvest and storage, mango flowering, summer groundnut/bajri/mag sowing, green fodder for summer, harvester/thresher readiness.
+- **Apr–May:** summer ploughing, soil testing, tractor service before monsoon, heat care for animals, spotting fake seed, cyclone readiness.
+- **Jun–Jul:** cotton and groundnut sowing, seed treatment, lightning safety, pre-monsoon animal vaccination, crop insurance enrolment.
+- **Aug–Sep:** pink bollworm, waterlogging, lumpy skin and monsoon animal diseases, weeding.
+- **Oct–Nov:** groundnut drying and storage, rabi sowing, MSP procurement registration, unseasonal rain.
+- **Any time:** Gir and Kankrej cows, mineral mixture, drip irrigation and subsidy, tractor safety, PM-Kisan eKYC, 7/12 and 8-A online.
+
+## Rules
+
+- Gujarati, natural news style, short paragraphs, `##` subheadings, lists where useful. English digits only.
+- Facts only from official or university sources (IMD, Gujarat agriculture/animal husbandry department, i-Khedut, AAU, JAU, NAU, SDAU, ICAR, KVK). Search before writing; never invent figures.
+- No pesticide, medicine or vaccine product names or doses; say "KVK / ખેતીવાડી અધિકારી / પશુચિકિત્સકની સલાહ લો".
+- No tractor or company brand names (site is non-commercial).
+- Scheme guides: amounts and dates checked on the official site at writing time, with a line "છેલ્લે તપાસ્યું: <date>" and the official portal link.
+- Wording: ઝાકળ for dew, ધુમ્મસ for fog, પવનના આંચકા for wind gusts (ઝાપટાં only for rain showers). No "સાવધાન/ગંભીર" level words.
+- Do not repeat a topic already in content/articles (check titles of guide-*.md) or in the log below.
+
+## Draft format
+
+File: `content/articles/guide-<latin-slug>.md`. Never overwrite an existing file. Front matter:
+
+```
+---
+published: false
+title: "<curiosity-style Gujarati headline>"
+description: "<1–2 sentence summary>"
+kind: special
+editor: "Bhini ‘Farmer’"
+image: "/icons/share-1200x630.png"
+image_alt: "<short Gujarati alt>"
+drafted_at: "<UTC ISO time>"
+published_at: ""
+---
+```
+
+End every guide with:
+
+*આ માર્ગદર્શિકા સામાન્ય જાણકારી માટે છે. તાજી આગાહી અને સત્તાવાર ચેતવણી માટે હવામાન વિભાગ (IMD) અને કૃષિ સલાહ માટે નજીકના કૃષિ વિજ્ઞાન કેન્દ્ર (KVK) કે ખેતીવાડી અધિકારીનો સંપર્ક કરો. જિલ્લાવાર તાજી આગાહી: [gujarathavaman.in](https://gujarathavaman.in/)*
+
+## Log (append one line per draft: date · type · slug)
+
+- 2026-12-12 · crop/weather · guide-gujarat-monsoon-kyare-bese-chhe
+- 2026-12-12 · crop/weather · guide-mavthu-pak-bachav
+- 2026-12-12 · crop/weather · guide-gujarat-thandi-garmi-kya
+- 2026-12-12 · weather · guide-imd-alert-rang-arth
+- 2026-12-12 · weather · guide-varsad-shakyata-mm-arth
+- 2026-12-12 · crop · guide-ravi-vavni-kyare
+- 2026-12-12 · weather · guide-western-disturbance
+- 2026-12-12 · crop · guide-zakal-him-pak-raksha
+- 2026-12-12 · crop/animal · guide-heatwave-pak-pashu
+- 2026-12-12 · weather · guide-vavazodu-khedut-taiyari
+- 2026-12-12 · weather · guide-aagahi-kevi-rite-vanchvi
