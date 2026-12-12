@@ -85,6 +85,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{
  <div class="bar">
   <div class="brand"><span id="brand">ગુજરાત હવામાન</span><span class="tag" id="status"></span><a href="/about/" style="color:#fff;font-size:14px;opacity:.85;margin-left:8px">વિશે</a></div>
   <div class="ctrls">
+   <a id="cropBtn" href="/crop-advice/" style="background:#e9b61b;color:#16231b;font-weight:700;padding:7px 14px;border-radius:999px;text-decoration:none;white-space:nowrap">🌾 પાક સલાહ</a>
    <select id="dSel" aria-label="District"></select>
    <div class="seg" role="group" aria-label="Mode"><button type="button" data-mode="all" id="mAll"></button><button type="button" data-mode="farm" id="mFarm"></button></div>
    <button class="lang" id="installBtn" type="button" hidden>📲 એપ ઇન્સ્ટોલ કરો</button>
@@ -135,7 +136,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
  <div class="chips" id="metCtl" style="margin-top:8px"></div>
  <div class="main">
   <div><div class="gmap" id="map" role="img" aria-label="Gujarat district map"></div><div class="legend" id="mapLeg"></div><p class="mut" style="font-size:13px;margin:6px 0 0" id="mapNote"></p></div>
-  <div><div id="why"></div><h3 id="grpTitle" style="margin-bottom:10px">સલાહ પ્રમાણે જિલ્લા</h3><div class="groups" id="groups"></div></div>
+  <div><div id="why"></div></div>
  </div>
 </div></section>
 
@@ -282,7 +283,7 @@ section.band{scroll-margin-top:56px}
 <style>
 .foot{font-size:15px;color:var(--mut)}.foot h3{color:var(--ink);margin:16px 0 6px}.foot ul{padding-left:20px;margin:6px 0}.foot a{color:inherit}.foot details{border-top:1px solid var(--line);padding-top:4px}.foot summary{color:var(--ink)}.foot summary::before{content:'▸';margin-right:8px}.foot details[open] summary::before{content:'▾'}
 </style>
-<nav class="band foot" id="allD" aria-label="Districts"><div class="wrap"><h3 style="margin:0">જિલ્લાવાર હવામાન</h3><ul class="dlinks"><li><a href="/ahmedabad/">અમદાવાદ</a></li><li><a href="/amreli/">અમરેલી</a></li><li><a href="/aravalli/">અરવલ્લી</a></li><li><a href="/anand/">આણંદ</a></li><li><a href="/kutch/">કચ્છ</a></li><li><a href="/kheda/">ખેડા</a></li><li><a href="/gandhinagar/">ગાંધીનગર</a></li><li><a href="/gir-somnath/">ગીર સોમનાથ</a></li><li><a href="/chhota-udaipur/">છોટા ઉદેપુર</a></li><li><a href="/jamnagar/">જામનગર</a></li><li><a href="/junagadh/">જૂનાગઢ</a></li><li><a href="/dang/">ડાંગ</a></li><li><a href="/tapi/">તાપી</a></li><li><a href="/dahod/">દાહોદ</a></li><li><a href="/devbhoomi-dwarka/">દેવભૂમિ દ્વારકા</a></li><li><a href="/narmada/">નર્મદા</a></li><li><a href="/navsari/">નવસારી</a></li><li><a href="/panchmahal/">પંચમહાલ</a></li><li><a href="/patan/">પાટણ</a></li><li><a href="/porbandar/">પોરબંદર</a></li><li><a href="/banaskantha/">બનાસકાંઠા</a></li><li><a href="/botad/">બોટાદ</a></li><li><a href="/bharuch/">ભરૂચ</a></li><li><a href="/bhavnagar/">ભાવનગર</a></li><li><a href="/mahisagar/">મહીસાગર</a></li><li><a href="/mehsana/">મહેસાણા</a></li><li><a href="/morbi/">મોરબી</a></li><li><a href="/rajkot/">રાજકોટ</a></li><li><a href="/vadodara/">વડોદરા</a></li><li><a href="/valsad/">વલસાડ</a></li><li><a href="/vav-tharad/">વાવ-થરાદ</a></li><li><a href="/sabarkantha/">સાબરકાંઠા</a></li><li><a href="/surat/">સુરત</a></li><li><a href="/surendranagar/">સુરેન્દ્રનગર</a></li></ul><p style="margin:0 0 6px"><a href="/news/">📰 હવામાન લેખ</a> · <a href="/government-schemes/">🏛️ સરકારી યોજનાઓ</a> · <a href="/about/">ℹ️ આ વેબસાઇટ વિશે</a> · <a href="/about/#privacy">ગોપનીયતા</a></p></div></nav>
+<nav class="band foot" id="allD" aria-label="Districts"><div class="wrap"><h3 style="margin:0">જિલ્લાવાર હવામાન</h3><ul class="dlinks"><li><a href="/ahmedabad/">અમદાવાદ</a></li><li><a href="/amreli/">અમરેલી</a></li><li><a href="/aravalli/">અરવલ્લી</a></li><li><a href="/anand/">આણંદ</a></li><li><a href="/kutch/">કચ્છ</a></li><li><a href="/kheda/">ખેડા</a></li><li><a href="/gandhinagar/">ગાંધીનગર</a></li><li><a href="/gir-somnath/">ગીર સોમનાથ</a></li><li><a href="/chhota-udaipur/">છોટા ઉદેપુર</a></li><li><a href="/jamnagar/">જામનગર</a></li><li><a href="/junagadh/">જૂનાગઢ</a></li><li><a href="/dang/">ડાંગ</a></li><li><a href="/tapi/">તાપી</a></li><li><a href="/dahod/">દાહોદ</a></li><li><a href="/devbhoomi-dwarka/">દેવભૂમિ દ્વારકા</a></li><li><a href="/narmada/">નર્મદા</a></li><li><a href="/navsari/">નવસારી</a></li><li><a href="/panchmahal/">પંચમહાલ</a></li><li><a href="/patan/">પાટણ</a></li><li><a href="/porbandar/">પોરબંદર</a></li><li><a href="/banaskantha/">બનાસકાંઠા</a></li><li><a href="/botad/">બોટાદ</a></li><li><a href="/bharuch/">ભરૂચ</a></li><li><a href="/bhavnagar/">ભાવનગર</a></li><li><a href="/mahisagar/">મહીસાગર</a></li><li><a href="/mehsana/">મહેસાણા</a></li><li><a href="/morbi/">મોરબી</a></li><li><a href="/rajkot/">રાજકોટ</a></li><li><a href="/vadodara/">વડોદરા</a></li><li><a href="/valsad/">વલસાડ</a></li><li><a href="/vav-tharad/">વાવ-થરાદ</a></li><li><a href="/sabarkantha/">સાબરકાંઠા</a></li><li><a href="/surat/">સુરત</a></li><li><a href="/surendranagar/">સુરેન્દ્રનગર</a></li></ul><p style="margin:0 0 6px"><a href="/crop-advice/">🌾 પાક સલાહ</a> · <a href="/news/">📰 હવામાન લેખ</a> · <a href="/government-schemes/">🏛️ સરકારી યોજનાઓ</a> · <a href="/about/">ℹ️ આ વેબસાઇટ વિશે</a> · <a href="/about/#privacy">ગોપનીયતા</a></p></div></nav>
 <footer class="band foot" id="about"><div class="wrap" id="footIn"></div></footer>
 
 <script>
@@ -599,9 +600,10 @@ function cropPanel(){const gu=L==='gu',m=new Date().getMonth()+1,season=CROPS.fi
  <p style="margin:0 0 8px"><b style="font-size:18px">${esc(gu?c[1]:c[2])}</b> <span style="display:inline-block;margin-left:6px;padding:2px 10px;border-radius:999px;background:${col[r.lv]};color:#16231b;font-weight:700;font-size:14px">${LVN[r.lv]}</span></p>
  <ul style="margin:0 0 10px;padding-left:20px;font-size:16px">${r.lines.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
  ${ag&&ag.ok?`<p style="margin:0 0 8px;font-size:15px">📄 ${gu?'સત્તાવાર પાક સલાહ':'Official crop advice'}: <a href="${esc(ag.url)}" target="_blank" rel="noopener">${gu?'IMD કૃષિ-હવામાન સલાહ બુલેટિન (ગુજરાત)':'IMD Agromet Advisory Bulletin (Gujarat)'}${ag.bulletin_no?` · ${gu?'નં.':'No.'} ${esc(ag.bulletin_no)}`:''}${ag.issued?` · ${esc(ag.issued)}`:''} (PDF)</a></p>`:''}
+ <p style="margin:0 0 8px;font-size:16px"><a href="/crop-advice/?d=${D[sel].slug}">${gu?'બધા પાકની સલાહ એક સાથે જુઓ →':'See advice for all crops →'}</a></p>
  <p class="mut" style="margin:0;font-size:14px">⚠️ ${gu?'આ ફક્ત હવામાન આધારિત જાણકારી છે. કોઈ પણ દવા, ખાતર કે પગલું લેતાં પહેલાં કૃષિ વૈજ્ઞાનિક, નજીકના કૃષિ વિજ્ઞાન કેન્દ્ર (KVK) કે IMD ની કૃષિ-હવામાન સલાહ જરૂર લો.':'This is weather-based information only. Before using any pesticide, fertiliser or other measure, consult an agricultural scientist, your nearest Krishi Vigyan Kendra (KVK) or IMD agromet advice.'}</p></div>`}
 
-function renderFarm(){$('fmTitle').textContent=t('fmT')(nm(sel));$('fmSub').textContent=t('fmS');const b=$('farmBody');
+function renderFarm(){{const cb=$('cropBtn');if(cb){cb.href='/crop-advice/?d='+D[sel].slug;cb.textContent=L==='gu'?'🌾 પાક સલાહ':'🌾 Crop advice'}}$('fmTitle').textContent=t('fmT')(nm(sel));$('fmSub').textContent=t('fmS');const b=$('farmBody');
  if(MODE!=='farm'){b.innerHTML=`<div class="teaser"><p style="margin:0;max-width:62ch">${esc(t('fmTeaser'))}</p><button type="button" class="chip" data-mode="farm" style="background:var(--band);color:#fff;border-color:var(--band)">${esc(t('fmOpen'))}</button></div>`;return}
  const h=H[D[sel].slug];if(!h||!S){b.innerHTML=`<div class="empty">${esc(t('load'))}</div>`;return}
  const n=Math.min(24,h.time.length),sp=[...Array(n).keys()].map(i=>sprayAt(h,i)),w=bestWindow(h);
@@ -637,14 +639,13 @@ const MET={
  uv:{v:(k,i)=>g(k,'uv_index_max',i),col:v=>['#7cc47f','#f2d23a','#f39a32','#e04a3a','#8f3f97'][uvLv(Math.round(v))],txt:v=>Math.round(v),leg:()=>T[L].uvC.map((s,j)=>[['#7cc47f','#f2d23a','#f39a32','#e04a3a','#8f3f97'][j],s])},
  wind:{v:(k,i)=>g(k,'wind_speed_10m_max',i),col:v=>mix('#eef0e4','#3d4f63',v/35),txt:v=>Math.round(v),leg:()=>[['#eef0e4','0'],['#3d4f63','35 km/h']]}
 };
-function renderState(){$('stTitle').textContent=t('stT');$('stSub').textContent=t('stS');$('grpTitle').textContent=t('grpT');if(!S)return;
+function renderState(){$('stTitle').textContent=t('stT');$('stSub').textContent=t('stS');if(!S)return;
  const times=S.data[0].daily.time;if(MET[met].today)day=0;
  $('dayCtl').innerHTML=times.map((d,i)=>`<button class="chip" type="button" data-day="${i}" aria-pressed="${i===day}"${MET[met].today&&i>0?' disabled':''}>${esc(i===0?t('today'):dlab(d))}</button>`).join('');
  $('metCtl').innerHTML=Object.keys(MET).map(m=>`<button class="chip" type="button" data-met="${m}" aria-pressed="${m===met}">${esc(T[L].m[m])}</button>`).join('');
  drawGuj();renderWhy();
- $('mapLeg').innerHTML=MET[met].leg().map(a=>`<span><i style="background:${a[0]}"></i>${esc(a[1])}</span>`).join('');
- const grp={};D.forEach((_,k)=>advs(k,day).forEach(a=>(grp[a]=grp[a]||[]).push(nm(k))));
- $('groups').innerHTML=Object.keys(A).filter(a=>grp[a]).sort((a,b)=>A[b].l-A[a].l).map(a=>`<div class="grp sev${A[a].l}"><b>${emo(a)}${esc(A[a][L][0])}</b> <span class="mut num">(${grp[a].length})</span><p>${esc(A[a][L][1])}</p><div class="who">${esc(grp[a].join(', '))}</div></div>`).join('');}
+ $('mapLeg').innerHTML=MET[met].leg().map(a=>`<span><i style="background:${a[0]}"></i>${esc(a[1])}</span>`).join('');}
+
 
 // ---- IMD official: observed stations, bulletins, links --------------------------------------
 let IMD=null;
@@ -921,7 +922,7 @@ function renderGov(){const box=$('govBox');if(!GOV||!(GOV.items||[]).length){box
  box.innerHTML=`<h3 style="margin:0">🏛️ ${gu?'ખેડૂતો માટે સરકારી યોજનાઓ અને જાહેરાતો':'Government schemes and announcements for farmers'}</h3><p class="mut" style="font-size:14px;margin:4px 0 0">${gu?'સ્ત્રોત: આકાશવાણી (ઓલ ઇન્ડિયા રેડિયો) ગુજરાતી સમાચાર. અરજી, તારીખ કે સહાય માટે હંમેશાં સત્તાવાર પોર્ટલ કે ખેતીવાડી કચેરીમાં ખાતરી કરો.':'Source: Akashvani (All India Radio) Gujarati news. For applications, dates or aid, always confirm on the official portal or with the agriculture office.'}</p><ul class="govl">${it.slice(0,3).map(li).join('')}</ul><a href="/government-schemes/" style="display:inline-block;margin-top:8px;font-weight:700">${gu?'બધી યોજનાઓ અને જાહેરાતો →':'All schemes and announcements →'}</a>`}
 // Section strip: jump to any section; the current one lights up.
 const SECS=[['today','આજે','Today'],['state','નકશો','Map'],['next','આગાહી','Forecast'],['farmer','ખેડૂત','Farmers'],['dtable','જિલ્લા કોષ્ટક','Table'],['bulletin','બુલેટિન','Bulletin'],['imd','IMD','IMD'],['alertsSec','ચેતવણી','Alerts'],['cyclones','ચક્રવાત','Cyclones']];
-const LINKS=[['/news/','📰 લેખ','📰 Articles'],['/government-schemes/','🏛️ યોજનાઓ','🏛️ Schemes']];
+const LINKS=[['/crop-advice/','🌾 પાક સલાહ','🌾 Crop advice'],['/news/','📰 લેખ','📰 Articles'],['/government-schemes/','🏛️ યોજનાઓ','🏛️ Schemes']];
 function renderNav(){const gu=L==='gu',nav=$('secnav');$('totopT').textContent=gu?'ઉપર જાઓ':'Back to top';
  nav.innerHTML=SECS.filter(([id])=>{const e=$(id);return e&&!e.hidden&&e.offsetParent!==null}).map(([id,g,e])=>`<a href="#${id}" data-sec="${id}">${gu?g:e}</a>`).join('')+LINKS.map(([h,g,e])=>`<a href="${h}">${gu?g:e}</a>`).join('');
  navSpy()}

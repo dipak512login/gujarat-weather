@@ -18,6 +18,7 @@ import os
 import re
 from datetime import datetime, timedelta, timezone
 
+import crop_page
 import news
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
@@ -81,6 +82,7 @@ def main():
 
     arts = news.build(dists)
     news.build_yojana(arts)
+    crop_page.build(arts, dists)
     news.redirect("yojana", "government-schemes")
     def latest_box(items, head):
         """Small article cards under the bulletin: newest overall on the home page,
@@ -96,7 +98,7 @@ def main():
     MONS = ["જાન્યુ", "ફેબ્રુ", "માર્ચ", "એપ્રિ", "મે", "જૂન", "જુલા", "ઑગ", "સપ્ટે", "ઑક્ટો", "નવે", "ડિસે"]
     dist_links = ('<h3 style="margin:0">જિલ્લાવાર હવામાન</h3><ul class="dlinks">'
                   + "".join(f'<li><a href="/{s_}/">{html.escape(g_)}</a></li>' for s_, _, g_, *_ in sorted(dists, key=lambda d: d[2]))
-                  + '</ul><p style="margin:0 0 6px"><a href="/news/">📰 હવામાન લેખ</a> · <a href="/government-schemes/">🏛️ સરકારી યોજનાઓ</a> · '
+                  + '</ul><p style="margin:0 0 6px"><a href="/crop-advice/">🌾 પાક સલાહ</a> · <a href="/news/">📰 હવામાન લેખ</a> · <a href="/government-schemes/">🏛️ સરકારી યોજનાઓ</a> · '
                     '<a href="/about/">ℹ️ આ વેબસાઇટ વિશે</a> · <a href="/about/#privacy">ગોપનીયતા</a></p>')
     src = src.replace("<!--DISTLINKS-->", dist_links, 1)
 
@@ -161,6 +163,7 @@ def main():
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{u}</loc><lastmod>{mod}</lastmod><changefreq>hourly</changefreq></url>\n" for u in urls)
         + "".join(f"  <url><loc>{SITE}news/{a['id']}/</loc><lastmod>{a['published_at']}</lastmod></url>\n" for a in arts)
+        + f"  <url><loc>{SITE}crop-advice/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n"
         + f"  <url><loc>{SITE}government-schemes/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n"
         + "".join(f"  <url><loc>{SITE}news/tag/{t}/</loc><lastmod>{mod}</lastmod></url>\n" for t in sorted({t[0] for x in arts for t in x.get('topics', [])}))
         + f"  <url><loc>{SITE}news/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n"
