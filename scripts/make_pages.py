@@ -34,6 +34,8 @@ def ld(obj):
 
 def main():
     src = open(os.path.join(ROOT, "template.html"), encoding="utf-8").read()
+    from crop_guide import G as CROP_GUIDE  # month-by-month crop stages, shared with /crop-advice/
+    src = src.replace("/*@GUIDE*/{}", json.dumps(CROP_GUIDE, ensure_ascii=False, separators=(",", ":")), 1)
     dists = re.findall(r"\['([a-z-]+)','([^']+)','([^']+)',([\d.]+),([\d.]+),\d+,\d+\]", src)
     assert len(dists) >= 33, len(dists)
     wc = dict((int(k), v) for k, v in re.findall(r"(\d+):'([^']*)'", re.search(r"wc:\{([^}]*)\}", src).group(1)))
