@@ -1,6 +1,6 @@
 // Gujarat Havaman service worker: makes the site installable and shows the last
 // forecast when the network is weak or offline. Fresh data always comes first.
-const V = 'gh-v2';
+const V = 'gh-v3';
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/geo/gujarat-districts.json'];
 
 self.addEventListener('install', e => {
@@ -26,8 +26,10 @@ self.addEventListener('fetch', e => {
   }
   // Our own pages and data: network first, saved copy when offline.
   // Pages are always checked with the server (cheap ETag check), so a new version shows at once.
-  const req = r.mode === 'navigate' ? new Request(r, { cache: 'no-cache' }) : r;
-  e.respondWith(fetch(req).then(res => {
+  const nav = r.mode === 'navigate';
+  const get = nav ? fetch(u.href, { cache: 'no-cache', credentials: 'same-origin' })
+    .then(res => res.redirected ? Response.redirect(res.url, 302) : res) : fetch(r);
+  e.respondWith(get.then(res => {
     if (res.ok) { const copy = res.clone(); caches.open(V).then(c => c.put(u.origin + u.pathname, copy)); }
     return res;
   }).catch(() => caches.match(u.origin + u.pathname).then(hit => hit ||
