@@ -34,7 +34,7 @@ CSS = """
 .lvb{font-size:14px;padding:2px 10px;border-radius:999px;background:#d7ecd9;white-space:nowrap}.l1 .lvb{background:#f8e3a6}.l2 .lvb{background:#f6c3b0}
 details{margin:16px 0}summary{cursor:pointer;font-weight:700;font-size:18px}
 .btns a{display:inline-block;margin:4px 8px 4px 0;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:16px}
-.wa{background:#25d366!important;color:#fff!important;border-color:#25d366!important}
+.btns a{display:inline-flex;align-items:center;gap:6px}.wa{background:#25d366!important;color:#08311a!important;border-color:#1fb457!important;font-weight:700}
 .dl{columns:2;font-size:16px}.dl li{break-inside:avoid}
 """
 
@@ -83,7 +83,7 @@ function render(){{const k=D.findIndex(d=>d.slug===slug),d=D[k],m=new Date().get
  const main=(DCROPS[slug]||'').split(' ').map(x=>season.find(c=>c[0]===x)).filter(Boolean),mine=main.length?main:season,rest=season.filter(c=>!mine.includes(c));
  document.title=d.gu+'ના પાક માટે હવામાન સલાહ | ગુજરાત હવામાન';
  const link=location.origin+'/crop-advice/?d='+slug;
- $('btns').innerHTML=`<a href="/${{slug}}/">🌤️ ${{esc(d.gu)}}નું પૂરું હવામાન</a><a class="wa" href="https://wa.me/?text=${{encodeURIComponent(d.gu+'ના પાક માટે આગામી 3 દિવસની હવામાન સલાહ: '+link)}}" target="_blank" rel="noopener">WhatsApp પર મોકલો</a>`;
+ $('btns').innerHTML=`<a href="/${{slug}}/">🌤️ ${{esc(d.gu)}}નું પૂરું હવામાન</a><a class="wa" href="https://wa.me/?text=${{encodeURIComponent(d.gu+'ના પાક માટે આગામી 3 દિવસની હવામાન સલાહ: '+link)}}" target="_blank" rel="noopener">{news.WA}WhatsApp પર મોકલો</a>`;
  if(!S){{$('main').innerHTML='';return}}
  $('st').textContent=`${{d.gu}} · આગામી 3 દિવસ · આ ઋતુના મુખ્ય પાક`;
  $('main').innerHTML=mine.map(c=>card(c,k)).join('');

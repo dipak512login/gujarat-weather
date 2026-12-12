@@ -243,7 +243,7 @@ def build_yojana(arts):
             f'style="font-weight:600;text-decoration:none;color:inherit">{html.escape(x["title"])}</a><br>'
             f'<small style="color:var(--mut)">{when(x["date"])} · આકાશવાણી'
             f' <a href="https://wa.me/?text={urllib.parse.quote(x["title"] + chr(10) + x["link"] + chr(10) + chr(10) + "વધુ યોજનાઓ: " + SITE + "government-schemes/")}" '
-            f'style="color:#128c4a;font-weight:700;margin-left:8px;text-decoration:none">WhatsApp પર મોકલો</a></small></li>' for x in items) + "</ul>"
+            f'style="color:#128c4a;font-weight:700;margin-left:8px;text-decoration:none;display:inline-flex;align-items:center;gap:4px">{WA.replace(chr(34)+"22"+chr(34), chr(34)+"16"+chr(34))}WhatsApp પર મોકલો</a></small></li>' for x in items) + "</ul>"
     else:
         body += "<p>હાલમાં કોઈ જાહેરાત ઉપલબ્ધ નથી.</p>"
     body += ('<p class="meta" style="margin-top:24px">સ્ત્રોત: આકાશવાણી (ઓલ ઇન્ડિયા રેડિયો) ગુજરાતી સમાચાર, newsonair.gov.in. '

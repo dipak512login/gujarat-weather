@@ -194,7 +194,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .bbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 </style>
 <section class="band alt" id="bulletin"><div class="wrap">
- <div class="bbar"><div><h2 id="buTitle">હવામાન બુલેટિન</h2><p class="sub" id="buSub" style="margin-bottom:0">આગાહીના આંકડા પરથી આપોઆપ લખાયેલું છે.</p></div><span style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="buCopy"></button><button type="button" id="buWa" class="wabtn">WhatsApp</button></span></div>
+ <div class="bbar"><div><h2 id="buTitle">હવામાન બુલેટિન</h2><p class="sub" id="buSub" style="margin-bottom:0">આગાહીના આંકડા પરથી આપોઆપ લખાયેલું છે.</p></div><span style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="buCopy"></button><button type="button" id="buWa" class="wabtn" style="display:inline-flex;align-items:center;gap:6px"></button></span></div>
  <div class="bul" id="bul" style="margin-top:14px"></div>
 </div></section>
 
@@ -1081,6 +1081,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-card],[dat
 $('dSel').addEventListener('change',e=>pick(+e.target.value));
 document.addEventListener('change',e=>{if(e.target.id==='cySel'){cySel=e.target.value;renderCyclones()}});
 // Share today's bulletin on WhatsApp: the opening of the bulletin plus the link (WhatsApp links have a length limit).
+$('buWa').innerHTML=WA+' WhatsApp';
 $('buWa').addEventListener('click',()=>{gcEv('whatsapp-bulletin');let tx=bulletinText();if(tx.length>700)tx=tx.slice(0,tx.lastIndexOf('\n',700)>200?tx.lastIndexOf('\n',700):700)+'…';
  location.href='https://wa.me/?text='+encodeURIComponent(tx+'\n\n🔊 આખું બુલેટિન અને જિલ્લાવાર આગાહી: '+SITE)});
 $('buCopy').addEventListener('click',async()=>{const tx=bulletinText();try{await navigator.clipboard.writeText(tx);$('buCopy').textContent=t('copied')}catch(e){const r=document.createRange();r.selectNodeContents($('bul'));const sl=getSelection();sl.removeAllRanges();sl.addRange(r)}setTimeout(()=>{$('buCopy').textContent=t('copy')},2500)});
