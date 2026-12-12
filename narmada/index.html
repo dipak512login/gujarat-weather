@@ -116,7 +116,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{
 .main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start;margin-top:12px}
 @media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
 .gmap{position:relative;width:100%;aspect-ratio:1/0.8}@media(max-width:560px){.gmap{aspect-ratio:1/0.92;margin-inline:-8px;width:calc(100% + 16px)}}.gmap svg{position:absolute;inset:0;width:100%;height:100%}
-.gmap{background:light-dark(#ffffff,#0d1410);border:1px solid var(--line);border-radius:16px;overflow:hidden}.gmap .halo{display:none}.gmap .dist path{stroke:light-dark(#1d2520,#cfd8d2);stroke-width:.7;stroke-linejoin:round;cursor:pointer;transition:filter .15s}.gmap .dist path:hover{filter:brightness(1.07)}.gmap .dist path.on{stroke:light-dark(#000000,#ffffff);stroke-width:2.6}.gmap .sea{fill:light-dark(#6f8a99,#7fa7bf);opacity:.75;letter-spacing:.5px}.gmap .nar path{fill:light-dark(#2d4a5c,#9fc0d4)}.gmap .nar text{fill:light-dark(#2d4a5c,#9fc0d4)}
+.gmap{background:light-dark(#ffffff,#0d1410);border:1px solid var(--line);border-radius:16px;overflow:hidden}.gmap .halo{display:none}.gmap .dist path{stroke:light-dark(#10180f,#cfd8d2);stroke-width:.8;stroke-linejoin:round;cursor:pointer;transition:filter .15s}.gmap .dist path:hover{filter:brightness(1.07)}.gmap .dist path.on{stroke:#000000;stroke-width:4.2}.gmap .dist path.selin{fill:none;stroke:#ffffff;stroke-width:1.6;pointer-events:none}.gmap .sea{fill:light-dark(#6f8a99,#7fa7bf);opacity:.75;letter-spacing:.5px}.gmap .nar path{fill:light-dark(#2d4a5c,#9fc0d4)}.gmap .nar text{fill:light-dark(#2d4a5c,#9fc0d4)}
 .gmap text{pointer-events:none;paint-order:stroke;stroke-linejoin:round}
 .why{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px;border-top:6px solid var(--s)}
 .why h3{margin-bottom:6px}.why ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}.why li{border-left:5px solid var(--s);padding:2px 0 2px 10px}.why li p{margin:2px 0;font-size:15px}.why li .r{color:var(--mut);font-size:14px}
@@ -642,7 +642,7 @@ const HZ={
  uv:(k,i)=>{const v=g(k,'uv_index_max',i);return v==null?null:v>=11?3:v>=8?2:v>=6?1:0}};
 // Dew alone (fog view level 1) is farm information, not a weather warning, so it does not colour the all-warnings view.
 const hzAll=(k,i)=>Math.max(0,...['tmin','tmax','rain','wind'].map(m=>HZ[m](k,i)??0),fogL(k,i)>=2?2:0);
-const MAPC=['#4fb06d','#f5cf3a','#f39233','#e0483c'];
+const MAPC=['#2a7440','#f5cf3a','#f39233','#e0483c'];
 const legIMD=()=>(L==='gu'?['કોઈ ચેતવણી નહીં','પીળો: ધ્યાન રાખો','નારંગી: તૈયાર રહો','લાલ: પગલાં લો']:['No warning','Yellow: be aware','Orange: be prepared','Red: take action']).map((s,j)=>[MAPC[j],s]);
 const MET={
  alert:{v:(k,i)=>hzAll(k,i),lv:(k,i)=>hzAll(k,i),txt:v=>T[L].lvS[v]},
@@ -727,7 +727,7 @@ function drawGuj(){const box=$('map');if(!GEO||!S){box.innerHTML=`<div class="em
   const d=g.rings.map(r=>'M'+r.map(([lo,la])=>P(lo,la).map(n=>n.toFixed(1)).join(',')).join('L')+'Z').join('');
   halo+=`<path d="${d}"/>`;
   const el=`<path d="${d}" fill="${bg}" data-k="${k}" class="${k===sel?'on':''}"><title>${esc(nm(k))}: ${v==null?'—':esc(M.txt(v))} · ${esc(T[L].lv[lv??0])}</title></path>`;
-  if(k===sel)top=el;else paths+=el;
+  if(k===sel)top=el+`<path d="${d}" class="selin"/>`;else paths+=el;
   const nd=NUDGE[g.slug]||[0,0],[lx,ly]=P(g.label[0]+nd[0],g.label[1]+nd[1]),tiny=g.area<0.26,fc=ink(bg),st=fc==='#ffffff'?'rgba(0,0,0,.35)':'rgba(255,255,255,.75)';
   const nameSize=small?(tiny?9:10.5):(tiny?11:13),valSize=small?11:14;
   const val=v==null?'—':M.txt(v),numV=met!=='alert'&&val!=='',T_=(y,fs,fw,tx)=>`<text x="${lx.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="${fs}" font-weight="${fw}" fill="${fc}" stroke="${st}" stroke-width="2.6">${esc(tx)}</text>`;
