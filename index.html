@@ -113,7 +113,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{
 .main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start;margin-top:12px}
 @media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
 .gmap{position:relative;width:100%;aspect-ratio:1/0.8}@media(max-width:560px){.gmap{aspect-ratio:1/0.92;margin-inline:-8px;width:calc(100% + 16px)}}.gmap svg{position:absolute;inset:0;width:100%;height:100%}
-.gmap{background:light-dark(#ffffff,#0d1410);border:1px solid var(--line);border-radius:16px;overflow:hidden}.gmap .halo{display:none}.gmap .dist path{stroke:light-dark(#10180f,#cfd8d2);stroke-width:.8;stroke-linejoin:round;cursor:pointer;transition:filter .15s}.gmap .dist path:hover{filter:brightness(1.07)}.gmap .dist path.on{stroke:#000000;stroke-width:4.2}.gmap .dist path.selin{fill:none;stroke:#ffffff;stroke-width:1.6;pointer-events:none}.gmap .sea{fill:light-dark(#6f8a99,#7fa7bf);opacity:.75;letter-spacing:.5px}.gmap .nar path{fill:light-dark(#2d4a5c,#9fc0d4)}.gmap .nar text{fill:light-dark(#2d4a5c,#9fc0d4)}
+.gmap{background:light-dark(#ffffff,#0d1410);border:1px solid var(--line);border-radius:16px;overflow:hidden}.gmap .halo{display:none}.gmap .dist path{stroke:light-dark(#10180f,#cfd8d2);stroke-width:.8;stroke-linejoin:round;cursor:pointer;transition:filter .15s}.gmap .dist path:hover{filter:brightness(1.07)}.gmap .pop{transform:translateY(-7px) scale(1.05);transform-box:fill-box;transform-origin:50% 60%;filter:drop-shadow(0 10px 8px rgba(0,0,0,.35));animation:gpop .45s cubic-bezier(.3,1.5,.5,1)}@keyframes gpop{from{transform:none;filter:none}}@media(prefers-reduced-motion:reduce){.gmap .pop{animation:none}}.gmap .pop path{stroke-linejoin:round;cursor:pointer}.gmap .pop path.side{stroke:none;pointer-events:none}.gmap .pop path.on{stroke:#000000;stroke-width:2.4}.gmap .pop path.selin{fill:none;stroke:#ffffff;stroke-width:1.2;pointer-events:none}.gmap .sea{fill:light-dark(#6f8a99,#7fa7bf);opacity:.75;letter-spacing:.5px}.gmap .nar path{fill:light-dark(#2d4a5c,#9fc0d4)}.gmap .nar text{fill:light-dark(#2d4a5c,#9fc0d4)}
 .gmap text{pointer-events:none;paint-order:stroke;stroke-linejoin:round}
 .why{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px;border-top:6px solid var(--s)}
 .why h3{margin-bottom:6px}.why ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}.why li{border-left:5px solid var(--s);padding:2px 0 2px 10px}.why li p{margin:2px 0;font-size:15px}.why li .r{color:var(--mut);font-size:14px}
@@ -719,25 +719,25 @@ function drawGuj(){const box=$('map');if(!GEO||!S){box.innerHTML=`<div class="em
  const W=box.clientWidth||600,H=box.clientHeight||480,k0=Math.cos(22.6*Math.PI/180),x0=68.1,x1=74.55,y0=20.05,y1=24.75;
  const sc=Math.min(W/((x1-x0)*k0),H/(y1-y0)),ox=(W-(x1-x0)*k0*sc)/2,oy=(H-(y1-y0)*sc)/2;
  const P=(lo,la)=>[ox+(lo-x0)*k0*sc,oy+(y1-la)*sc];const M=MET[met],small=W<560,gu=L==='gu';
- let halo='',paths='',top='',labels='';
+ let halo='',paths='',top='',labels='',topL='';
  GEO.districts.forEach(g=>{const k=D.findIndex(d=>d.slug===g.slug);if(k<0)return;const v=M.v(k,day),lv=v==null?null:M.lv(k,day),bg=lv==null?'#c9cfcb':MAPC[lv];
   const d=g.rings.map(r=>'M'+r.map(([lo,la])=>P(lo,la).map(n=>n.toFixed(1)).join(',')).join('L')+'Z').join('');
   halo+=`<path d="${d}"/>`;
   const el=`<path d="${d}" fill="${bg}" data-k="${k}" class="${k===sel?'on':''}"><title>${esc(nm(k))}: ${v==null?'—':esc(M.txt(v))} · ${esc(T[L].lv[lv??0])}</title></path>`;
-  if(k===sel)top=el+`<path d="${d}" class="selin"/>`;else paths+=el;
+  if(k===sel){const sd=mix(bg,'#000000',.45);top=[6,5,4,3,2,1].map(dy=>`<path d="${d}" class="side" fill="${sd}" transform="translate(0,${dy})"/>`).join('')+el+`<path d="${d}" class="selin"/>`}else paths+=el;
   const nd=NUDGE[g.slug]||[0,0],[lx,ly]=P(g.label[0]+nd[0],g.label[1]+nd[1]),tiny=g.area<0.26,fc=ink(bg),st=fc==='#ffffff'?'rgba(0,0,0,.35)':'rgba(255,255,255,.75)';
   const nameSize=small?(tiny?9:10.5):(tiny?11:13),valSize=small?11:14;
   const val=v==null?'—':M.txt(v),numV=met!=='alert'&&val!=='',T_=(y,fs,fw,tx)=>`<text x="${lx.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="${fs}" font-weight="${fw}" fill="${fc}" stroke="${st}" stroke-width="2.6">${esc(tx)}</text>`;
-  labels+=!small?T_(ly-2,nameSize,600,nm(k))+(numV||lv>0?T_(ly+valSize,valSize,700,numV?val:T[L].lvS[lv]):'')
+  const lb=!small?T_(ly-2,nameSize,600,nm(k))+(numV||lv>0?T_(ly+valSize,valSize,700,numV?val:T[L].lvS[lv]):'')
    :!numV?T_(ly+3,tiny?8.5:10,600,nm(k))
    :tiny?T_(ly+4,11,700,val)
-   :T_(ly-1,9.5,600,nm(k))+T_(ly+10,11,700,val)});
+   :T_(ly-1,9.5,600,nm(k))+T_(ly+10,11,700,val);if(k===sel)topL=lb;else labels+=lb});
  const sea=(lo,la,tx,fs)=>{const [x,y]=P(lo,la);return`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="${fs}" font-style="italic" class="sea">${esc(tx)}</text>`};
  const [nx,ny]=[W-(small?22:30),small?24:30];
  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}"><defs><filter id="gsh" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0b3a5a" flood-opacity=".25"/></filter></defs>
- <g class="halo" filter="url(#gsh)">${halo}</g><g class="dist">${paths}${top}</g>
+ <g class="halo" filter="url(#gsh)">${halo}</g><g class="dist">${paths}</g>
  ${sea(69.35,20.75,gu?'અરબી સમુદ્ર':'Arabian Sea',small?11:14)}${sea(69.75,22.62,gu?'કચ્છનો અખાત':'Gulf of Kutch',small?8.5:11)}${sea(72.55,21.35,gu?'ખંભાતનો અખાત':'Gulf of Khambhat',small?8.5:11)}
- <g class="nar" transform="translate(${nx},${ny})"><path d="M0,-13 L6,6 L0,2 L-6,6Z"/><text y="19" text-anchor="middle" font-size="10" font-weight="700">${gu?'ઉ':'N'}</text></g>${labels}</svg>`;
+ <g class="nar" transform="translate(${nx},${ny})"><path d="M0,-13 L6,6 L0,2 L-6,6Z"/><text y="19" text-anchor="middle" font-size="10" font-weight="700">${gu?'ઉ':'N'}</text></g>${labels}<g class="pop">${top}${topL}</g></svg>`;
  $('mapNote').textContent=(MNOTE[L][met]||'')+' '+t('mapNote')}
 
 // ---- Why: the numbers behind each alert --------------------------------------------------
