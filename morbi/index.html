@@ -167,7 +167,21 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 <section class="band alt" id="farmer"><div class="wrap">
  <h2 id="fmTitle">મોરબીના ખેડૂતો માટે હવામાન સલાહ</h2>
  <div id="farmBody"></div>
- <div class="pnl" id="govBox" style="margin-top:16px" hidden></div>
+</div></section>
+
+<style>
+.bul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:6px}
+.bcard{border-radius:16px;padding:18px 20px;background:var(--bg);border:1px solid var(--line);border-top:6px solid var(--c)}
+.bcard h3{margin-bottom:8px}.bcard p{margin:0 0 10px;font-size:16px;line-height:1.6}.bcard ul{margin:0;padding-left:20px}.bcard li{margin-bottom:6px}
+.bbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+</style>
+<section class="band" id="bulletin"><div class="wrap">
+ <div class="bbar"><div><h2 id="buTitle">હવામાન બુલેટિન</h2><p class="sub" id="buSub" style="margin-bottom:0">આગાહીના આંકડા પરથી આપોઆપ લખાયેલું છે.</p></div><span style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="buCopy"></button><button type="button" id="buWa" class="wabtn" style="display:inline-flex;align-items:center;gap:6px"></button></span></div>
+ <div class="bul" id="bul" style="margin-top:14px"></div>
+</div></section>
+
+<section class="band alt" id="govSec" hidden><div class="wrap">
+ <div class="pnl" id="govBox" hidden></div>
 </div></section>
 
 <style>
@@ -187,16 +201,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
  <div class="legend" id="dtLeg"></div>
 </div></section>
 
-<style>
-.bul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:6px}
-.bcard{border-radius:16px;padding:18px 20px;background:var(--bg);border:1px solid var(--line);border-top:6px solid var(--c)}
-.bcard h3{margin-bottom:8px}.bcard p{margin:0 0 10px;font-size:16px;line-height:1.6}.bcard ul{margin:0;padding-left:20px}.bcard li{margin-bottom:6px}
-.bbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-</style>
-<section class="band alt" id="bulletin"><div class="wrap">
- <div class="bbar"><div><h2 id="buTitle">હવામાન બુલેટિન</h2><p class="sub" id="buSub" style="margin-bottom:0">આગાહીના આંકડા પરથી આપોઆપ લખાયેલું છે.</p></div><span style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="buCopy"></button><button type="button" id="buWa" class="wabtn" style="display:inline-flex;align-items:center;gap:6px"></button></span></div>
- <div class="bul" id="bul" style="margin-top:14px"></div>
-</div></section>
+
 
 <style>
 .hours{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(64px,1fr);gap:6px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
@@ -817,8 +822,18 @@ function bulletin(){const capL=(ks,n=6)=>ks.length<=n?listN(ks):(L==='gu'?`${ks.
  const trend=Math.abs(dm)<1.5?(gu?'લગભગ સ્થિર':'about steady'):dm>0?(gu?'થોડું વધશે':'rising'):(gu?'ઘટશે':'falling');
  o.push(gu?`આગામી દિવસો: રાત્રિનું તાપમાન ${trend} (રાજ્યની સરેરાશ લઘુતમ આજે ${f(avgMin(0))}°, ${dayN} સુધીમાં ${f(avgMin(dN))}°). ${rainLater.length?`${capL(rainLater)}માં વરસાદની શક્યતા.`:'વરસાદની કોઈ ખાસ શક્યતા નથી.'}`
   :`Coming days: night temperatures ${trend} (state average minimum ${f(avgMin(0))}° today, ${f(avgMin(dN))}° by ${dayN}). ${rainLater.length?`Rain possible in ${capL(rainLater)}.`:'No significant rain expected.'}`);
- const c=CITIES.map(k=>{const a=(S.data[k].aqi||{}).us_aqi;return gu?`${nm(k)}: ${wtxt(g(k,'weather_code',0))}, ${mn(k)}°–${mx(k)}°, વરસાદ ${f(g(k,'precipitation_probability_max',0)||0)}%, UV ${f(g(k,'uv_index_max',0))}${a!=null?`, AQI ${a} (${T[L].aqiC[aqiLv(a)]})`:''}.`
-  :`${nm(k)}: ${wtxt(g(k,'weather_code',0))}, ${mn(k)}°–${mx(k)}°, rain ${f(g(k,'precipitation_probability_max',0)||0)}%, UV ${f(g(k,'uv_index_max',0))}${a!=null?`, AQI ${a} (${T[L].aqiC[aqiLv(a)]})`:''}.`});
+ // Cities: a short summary first, then one compact line per city with anything special about it.
+ const CI=CITIES.map(k=>({k,a:(S.data[k].aqi||{}).us_aqi,cd:g(k,'weather_code',0),rp:f(g(k,'precipitation_probability_max',0)||0),uv:f(g(k,'uv_index_max',0)||0),fg:Math.max(fogL(k,0),fogL(k,1))}));
+ const clr=CI.filter(x=>x.cd<=1),wet=CI.filter(x=>x.rp>=40),cl=CI.reduce((a,b)=>mn(b.k)<mn(a.k)?b:a),ht=CI.reduce((a,b)=>mx(b.k)>mx(a.k)?b:a),L2=xs=>listN(xs.map(x=>x.k)),one=(x,fn)=>CI.filter(y=>fn(y.k)===fn(x.k)).length===1;
+ const cs=gu?[(clr.length===CI.length?'આજે બધાં મોટાં શહેરોમાં આકાશ ચોખ્ખું રહેશે':clr.length?`આજે ${L2(clr)}માં આકાશ ચોખ્ખું, અને બાકીનાં શહેરોમાં થોડાં વાદળ રહેશે`:'આજે મોટાં શહેરોમાં વાદળછાયું વાતાવરણ રહેશે')+(wet.length?`; ${L2(wet)}માં વરસાદની શક્યતા છે.`:', અને ક્યાંય વરસાદની શક્યતા નથી.'),
+   `સવારનું તાપમાન ${mn(cl.k)}° થી ${Math.max(...CI.map(x=>mn(x.k)))}°, અને બપોરનું ${Math.min(...CI.map(x=>mx(x.k)))}° થી ${mx(ht.k)}° વચ્ચે રહેશે.${one(cl,mn)?` સૌથી ઠંડી સવાર ${nm(cl.k)}માં.`:''}${one(ht,mx)?` સૌથી ગરમ બપોર ${nm(ht.k)}માં.`:''}`]
+  :[(clr.length===CI.length?'Clear skies in all the big cities today':clr.length?`Clear skies in ${L2(clr)}; some cloud elsewhere`:'Cloudy in the big cities today')+(wet.length?`; rain is possible in ${L2(wet)}.`:', and no rain expected anywhere.'),
+   `Mornings ${mn(cl.k)}° to ${Math.max(...CI.map(x=>mn(x.k)))}°, afternoons ${Math.min(...CI.map(x=>mx(x.k)))}° to ${mx(ht.k)}°.${one(cl,mn)?` Coldest morning in ${nm(cl.k)}.`:''}${one(ht,mx)?` Warmest afternoon in ${nm(ht.k)}.`:''}`];
+ const c=CI.map(x=>{const k=x.k,ex=[];
+  if(gu){if(x.cd>=2&&x.cd<=3&&clr.length)ex.push(x.cd===2?'થોડાં વાદળ':'વાદળછાયું');if(x.rp>=20)ex.push(`વરસાદની ${x.rp}% શક્યતા`);if(x.fg>=2)ex.push('સવારે ધુમ્મસ');else if(x.fg===1)ex.push('સવારે ઝાકળ');if(x.uv>=8)ex.push(`તેજ તડકો (UV ${x.uv})`);if(x.a!=null&&x.a>100)ex.push(`હવા ${T.gu.aqiC[aqiLv(x.a)]} (AQI ${x.a})`);
+   return `${nm(k)}: સવારે ${mn(k)}°, બપોરે ${mx(k)}°${ex.length?'; '+ex.join(', '):''}.`}
+  if(x.cd>=2&&x.cd<=3&&clr.length)ex.push(x.cd===2?'some cloud':'cloudy');if(x.rp>=20)ex.push(`${x.rp}% chance of rain`);if(x.fg>=2)ex.push('morning fog');else if(x.fg===1)ex.push('morning dew');if(x.uv>=8)ex.push(`strong sun (UV ${x.uv})`);if(x.a!=null&&x.a>100)ex.push(`air ${T.en.aqiC[aqiLv(x.a)]} (AQI ${x.a})`);
+  return `${nm(k)}: ${mn(k)}° morning, ${mx(k)}° afternoon${ex.length?'; '+ex.join(', '):''}.`});
  const has=key=>idx.filter(k=>advs(k,0).includes(key));
  const windF=[...has('wind'),...has('storm')],dis=[...has('disease'),...has('damp')],cld=[...has('cold'),...has('frost')],good=has('good');
  const et=idx.reduce((s,k)=>s+(g(k,'et0_fao_evapotranspiration',0)||0),0)/idx.length,r30=idx.reduce((s,k)=>s+((S.data[k].past30||{}).rain_mm||0),0)/idx.length;
@@ -830,12 +845,12 @@ function bulletin(){const capL=(ks,n=6)=>ks.length<=n?listN(ks):(L==='gu'?`${ks.
  fm.push(gu?`પાણી: સરેરાશ બાષ્પીભવન ${r1(et)} મિમી/દિવસ. ${rainLater.length||rainK.length?'કેટલાક જિલ્લામાં વરસાદની શક્યતા હોવાથી પિયત પહેલાં આગાહી જુઓ.':'વરસાદની શક્યતા ન હોવાથી પાકની અવસ્થા પ્રમાણે પિયતનું આયોજન કરો.'} છેલ્લા 30 દિવસનો સરેરાશ વરસાદ: ${r1(r30)} મિમી.`
   :`Water: evaporation averages ${r1(et)} mm/day. ${rainLater.length||rainK.length?'Rain is possible in some districts, so check the forecast before irrigating.':'With no rain expected, plan irrigation by crop stage.'} Average rain in the last 30 days: ${r1(r30)} mm.`);
  fm.push(gu?'આ સામાન્ય માર્ગદર્શન છે; IMD ની કૃષિ-હવામાન સલાહ અને સ્થાનિક કૃષિ અધિકારી સાથે મેળવો.':'This is general guidance; check it against IMD agromet advisories and your local agriculture officer.');
- return {o,c,fm}}
+ return {o,c,cs,fm}}
 function renderBulletin(){$('buTitle').textContent=t('buT');$('buSub').textContent=t('buS');$('buCopy').textContent=t('copy');if(!S)return;
  const b=bulletin();$('bul').innerHTML=`<div class="bcard" style="--c:var(--band)"><h3>${esc(t('bu1'))}</h3>${b.o.map(p=>`<p>${esc(p)}</p>`).join('')}</div>
- <div class="bcard" style="--c:#2f7fd1"><h3>${esc(t('bu2'))}</h3><ul>${b.c.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>
+ <div class="bcard" style="--c:#2f7fd1"><h3>${esc(t('bu2'))}</h3>${b.cs.map(p=>`<p>${esc(p)}</p>`).join('')}<ul>${b.c.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>
  <div class="bcard" style="--c:var(--mus)"><h3>${esc(t('bu3'))}</h3><ul>${b.fm.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`}
-function bulletinText(){const b=bulletin();return [t('buT')+' — '+t('brand'),'',t('bu1'),...b.o,'',t('bu2'),...b.c.map(x=>'• '+x),'',t('bu3'),...b.fm.map(x=>'• '+x),'','Data: Open-Meteo, CAMS'].join('\n')}
+function bulletinText(){const b=bulletin();return [t('buT')+' — '+t('brand'),'',t('bu1'),...b.o,'',t('bu2'),...b.cs,...b.c.map(x=>'• '+x),'',t('bu3'),...b.fm.map(x=>'• '+x),'','Data: Open-Meteo, CAMS'].join('\n')}
 
 function capSev(s){return{Extreme:3,Severe:2,Moderate:1,Minor:0}[s]??1}
 function until(iso){if(!iso)return'';const d=new Date(iso);if(isNaN(d))return'';const ms=d-Date.now(),hh=Math.round(Math.abs(ms)/36e5);return hh<48?`${hh} ${t('hrs')}`:d.toLocaleString(loc(),{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric'})}
@@ -943,11 +958,11 @@ function renderFoot(){const gu=L==='gu';$('footIn').innerHTML=`<p style="margin:
 
 // Government announcements for farmers: headlines from Akashvani Gujarati, linked, not rewritten.
 let GOV=null;
-function renderGov(){const box=$('govBox');if(!GOV||!(GOV.items||[]).length){box.hidden=true;return}box.hidden=false;const gu=L==='gu',it=GOV.items;
+function renderGov(){const box=$('govBox'),sec=$('govSec');if(!GOV||!(GOV.items||[]).length){box.hidden=sec.hidden=true;return}box.hidden=sec.hidden=false;const gu=L==='gu',it=GOV.items;
  const li=x=>`<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a><small>${esc(new Date(x.date).toLocaleDateString(loc(),{timeZone:'Asia/Kolkata',day:'numeric',month:'short',year:'numeric'}))} · ${gu?'આકાશવાણી':'Akashvani'}<a class="gsh" href="https://wa.me/?text=${encodeURIComponent(x.title+'\n'+x.link+'\n\nવધુ યોજનાઓ: '+SITE+'government-schemes/')}" aria-label="WhatsApp">${WA.replace('width="22" height="22"','width="16" height="16"')} ${gu?'મોકલો':'Share'}</a></small></li>`;
  box.innerHTML=`<h3 style="margin:0">🏛️ ${gu?'ખેડૂતો માટે સરકારી યોજનાઓ અને જાહેરાતો':'Government schemes and announcements for farmers'}</h3><p class="mut" style="font-size:14px;margin:4px 0 0">${gu?'સ્ત્રોત: આકાશવાણી (ઓલ ઇન્ડિયા રેડિયો) ગુજરાતી સમાચાર. અરજી, તારીખ કે સહાય માટે હંમેશાં સત્તાવાર પોર્ટલ કે ખેતીવાડી કચેરીમાં ખાતરી કરો.':'Source: Akashvani (All India Radio) Gujarati news. For applications, dates or aid, always confirm on the official portal or with the agriculture office.'}</p><ul class="govl">${it.slice(0,3).map(li).join('')}</ul><a href="/government-schemes/" style="display:inline-block;margin-top:8px;font-weight:700">${gu?'બધી યોજનાઓ અને જાહેરાતો →':'All schemes and announcements →'}</a>`}
 // Section strip: jump to any section; the current one lights up.
-const SECS=[['today','આજે','Today'],['state','નકશો','Map'],['next','આગાહી','Forecast'],['farmer','ખેડૂત','Farmers'],['dtable','જિલ્લા કોષ્ટક','Table'],['bulletin','બુલેટિન','Bulletin'],['imd','IMD','IMD'],['alertsSec','ચેતવણી','Alerts'],['cyclones','ચક્રવાત','Cyclones']];
+const SECS=[['today','આજે','Today'],['state','નકશો','Map'],['next','આગાહી','Forecast'],['farmer','ખેડૂત','Farmers'],['bulletin','બુલેટિન','Bulletin'],['dtable','જિલ્લા કોષ્ટક','Table'],['imd','IMD','IMD'],['alertsSec','ચેતવણી','Alerts'],['cyclones','ચક્રવાત','Cyclones']];
 const LINKS=[['/crop-advice/','🌾 પાક સલાહ','🌾 Crop advice'],['/news/','📰 લેખ','📰 Articles'],['/government-schemes/','🏛️ યોજનાઓ','🏛️ Schemes']];
 function renderNav(){const gu=L==='gu',nav=$('secnav');$('totopT').textContent=gu?'ઉપર જાઓ':'Back to top';
  nav.innerHTML=SECS.filter(([id])=>{const e=$(id);return e&&!e.hidden&&e.offsetParent!==null}).map(([id,g,e])=>`<a href="#${id}" data-sec="${id}">${gu?g:e}</a>`).join('')+LINKS.map(([h,g,e])=>`<a href="${h}">${gu?g:e}</a>`).join('');
