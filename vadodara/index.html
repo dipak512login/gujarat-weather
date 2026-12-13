@@ -318,7 +318,7 @@ const T={gu:{
  
  whyT:'આ ચેતવણી કેમ: આગાહીના આંકડા પરથી',whyW:'કારણ',mapNote:'જિલ્લાની સીમાઓ અંદાજિત છે (જાહેર ડેટા પરથી); સત્તાવાર નકશો નથી. જિલ્લા પર ટૅપ કરો.',
  dtT:'જિલ્લાવાર રંગીન કોષ્ટક',dtS:'પવન, ધુમ્મસ, વરસાદ, તાપમાન અને વધુ: દરેક ખાનાનો રંગ તેનું સ્તર બતાવે છે. મથાળા પર ટૅપ કરી ક્રમ બદલો.',
- dc:{name:'જિલ્લો',ic:'',tmin:'❄️ લઘુ °C',tmax:'☀️ મહ °C',feel:'🌡️ અનુભવાતું °C',rainp:'☔ વરસાદ %',rainmm:'🌧️ વરસાદ mm',wind:'💨 પવન km/h',gust:'🌬️ આંચકા km/h',dir:'🧭 દિશા',rh:'💧 ભેજ %',fog:'🌫️ ધુમ્મસ',vis:'👁️ દૃશ્યતા',uv:'🔆 UV',aqi:'😷 AQI',alert:'👨‍🌾 ખેડૂત ચેતવણી',conf:'✔️ ભરોસો'},
+ dc:{name:'જિલ્લો',ic:'',tmin:'🌡️ લઘુ °C',tmax:'🌡️ મહ °C',feel:'🌡️ અનુભવાતું °C',rainp:'☔ વરસાદ %',rainmm:'🌧️ વરસાદ mm',wind:'💨 પવન km/h',gust:'🌬️ આંચકા km/h',dir:'🧭 દિશા',rh:'💧 ભેજ %',fog:'🌫️ ધુમ્મસ',vis:'👁️ દૃશ્યતા',uv:'🔆 UV',aqi:'😷 AQI',alert:'👨‍🌾 ખેડૂત ચેતવણી',conf:'✔️ ભરોસો'},
  buT:'હવામાન બુલેટિન',buS:'આગાહીના આંકડા પરથી આપોઆપ લખાયેલું છે.',copy:'લખાણ કૉપી કરો',copied:'કૉપી થયું',
  bu1:'ગુજરાત: આજનું હવામાન',bu2:'શહેરો',bu3:'ખેડૂતો માટે',
  brand:'ગુજરાત હવામાન',live:'લાઇવ',old:'જૂનો ડેટા',load:'લોડ થાય છે…',upd:'અપડેટ',all:'સામાન્ય',farm:'ખેડૂત',other:'English',
@@ -358,7 +358,7 @@ const T={gu:{
  
  whyT:'Why this alert: from the forecast numbers',whyW:'Why',mapNote:'District boundaries are approximate (public data), not an official map. Tap a district.',
  dtT:'District colour table',dtS:'Wind, fog, rain, temperature and more: each cell\'s colour shows its level. Tap a heading to sort.',
- dc:{name:'District',ic:'',tmin:'❄️ Min °C',tmax:'☀️ Max °C',feel:'🌡️ Feels °C',rainp:'☔ Rain %',rainmm:'🌧️ Rain mm',wind:'💨 Wind km/h',gust:'🌬️ Gusts km/h',dir:'🧭 Direction',rh:'💧 RH %',fog:'🌫️ Fog',vis:'👁️ Visibility',uv:'🔆 UV',aqi:'😷 AQI',alert:'👨‍🌾 Farm alert',conf:'✔️ Confidence'},
+ dc:{name:'District',ic:'',tmin:'🌡️ Min °C',tmax:'🌡️ Max °C',feel:'🌡️ Feels °C',rainp:'☔ Rain %',rainmm:'🌧️ Rain mm',wind:'💨 Wind km/h',gust:'🌬️ Gusts km/h',dir:'🧭 Direction',rh:'💧 RH %',fog:'🌫️ Fog',vis:'👁️ Visibility',uv:'🔆 UV',aqi:'😷 AQI',alert:'👨‍🌾 Farm alert',conf:'✔️ Confidence'},
  buT:'Weather bulletin',buS:'Written automatically from the forecast numbers.',copy:'Copy text',copied:'Copied',
  bu1:'Gujarat: today\'s weather',bu2:'Cities',bu3:'For farmers',
  brand:'Gujarat Weather',live:'Live',old:'Old data',load:'Loading…',upd:'Updated',all:'Everyday',farm:'Farmer',other:'ગુજરાતી',
@@ -652,10 +652,10 @@ const HZ={
 // Dew alone (fog view level 1) is farm information, not a weather warning, so it does not colour the all-warnings view.
 const hzAll=(k,i)=>Math.max(0,...['tmin','tmax','rain','wind'].map(m=>HZ[m](k,i)??0),fogL(k,i)>=2?2:0);
 // Pictures for people who cannot read: one per map view, one per warning.
-const MICO={alert:'⚠️',tmin:'❄️',tmax:'☀️',rain:'🌧️',fog:'🌫️',wind:'💨',aqi:'😷',uv:'🔆'};
+const MICO={alert:'⚠️',tmin:'🌡️',tmax:'🌡️',rain:'🌧️',fog:'🌫️',wind:'💨',aqi:'😷',uv:'🔆'};
 const AICO={fog:'🌫️',cold:'❄️',heat:'🌡️',uv:'🔆',aqi:'😷',rain:'🌧️',wind:'💨',calm:'✅',irr:'💧',dis:'🍂',frost:'🧊'};
 // Icon for one district on the map (only when it has a warning in that view).
-function mapIco(m,k,i,lv){if(!lv)return'';if(m==='fog')return lv>=2?'🌫️':'💧';if(m==='rain')return[95,96,99].includes(g(k,'weather_code',i))?'⛈️':'🌧️';
+function mapIco(m,k,i,lv){if(!lv)return'';if(m==='fog')return lv>=2?'🌫️':'💧';if(m==='tmin')return'❄️';if(m==='tmax')return'🔥';if(m==='rain')return[95,96,99].includes(g(k,'weather_code',i))?'⛈️':'🌧️';
  if(m!=='alert')return MICO[m];const c=[['tmin',HZ.tmin(k,i)],['tmax',HZ.tmax(k,i)],['rain',HZ.rain(k,i)],['wind',HZ.wind(k,i)],['fog',fogL(k,i)>=2?2:0]].sort((a,b)=>(b[1]??0)-(a[1]??0))[0];return mapIco(c[0],k,i,c[1])}
 const MAPC=['#2a7440','#f5cf3a','#f39233','#e0483c'];
 const legIMD=()=>(L==='gu'?['કોઈ ચેતવણી નહીં','પીળો: ધ્યાન રાખો','નારંગી: તૈયાર રહો','લાલ: પગલાં લો']:['No warning','Yellow: be aware','Orange: be prepared','Red: take action']).map((s,j)=>[MAPC[j],s]);
