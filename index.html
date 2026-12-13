@@ -315,7 +315,7 @@ const T={gu:{
  
  whyT:'આ ચેતવણી કેમ: આગાહીના આંકડા પરથી',whyW:'કારણ',mapNote:'જિલ્લાની સીમાઓ અંદાજિત છે (જાહેર ડેટા પરથી); સત્તાવાર નકશો નથી. જિલ્લા પર ટૅપ કરો.',
  dtT:'જિલ્લાવાર રંગીન કોષ્ટક',dtS:'પવન, ધુમ્મસ, વરસાદ, તાપમાન અને વધુ: દરેક ખાનાનો રંગ તેનું સ્તર બતાવે છે. મથાળા પર ટૅપ કરી ક્રમ બદલો.',
- dc:{name:'જિલ્લો',ic:'',tmin:'🌡️ લઘુ °C',tmax:'🌡️ મહ °C',feel:'🌡️ અનુભવાતું °C',rainp:'☔ વરસાદ %',rainmm:'🌧️ વરસાદ mm',wind:'💨 પવન km/h',gust:'🌬️ આંચકા km/h',dir:'🧭 દિશા',rh:'💧 ભેજ %',fog:'🌫️ ધુમ્મસ',vis:'👁️ દૃશ્યતા',uv:'🔆 UV',aqi:'😷 AQI',alert:'👨‍🌾 ખેડૂત ચેતવણી',conf:'✔️ ભરોસો'},
+ dc:{name:'જિલ્લો',ic:'',tmin:'લઘુ °C',tmax:'મહ °C',feel:'🤒 અનુભવાતું °C',rainp:'☔ વરસાદ %',rainmm:'🌧️ વરસાદ mm',wind:'💨 પવન km/h',gust:'🌬️ આંચકા km/h',dir:'🧭 દિશા',rh:'💧 ભેજ %',fog:'🌫️ ધુમ્મસ',vis:'👁️ દૃશ્યતા',uv:'🔆 UV',aqi:'😷 AQI',alert:'👨‍🌾 ખેડૂત ચેતવણી',conf:'✔️ ભરોસો'},
  buT:'હવામાન બુલેટિન',buS:'આગાહીના આંકડા પરથી આપોઆપ લખાયેલું છે.',copy:'લખાણ કૉપી કરો',copied:'કૉપી થયું',
  bu1:'ગુજરાત: આજનું હવામાન',bu2:'શહેરો',bu3:'ખેડૂતો માટે',
  brand:'ગુજરાત હવામાન',live:'લાઇવ',old:'જૂનો ડેટા',load:'લોડ થાય છે…',upd:'અપડેટ',all:'સામાન્ય',farm:'ખેડૂત',other:'English',
@@ -355,7 +355,7 @@ const T={gu:{
  
  whyT:'Why this alert: from the forecast numbers',whyW:'Why',mapNote:'District boundaries are approximate (public data), not an official map. Tap a district.',
  dtT:'District colour table',dtS:'Wind, fog, rain, temperature and more: each cell\'s colour shows its level. Tap a heading to sort.',
- dc:{name:'District',ic:'',tmin:'🌡️ Min °C',tmax:'🌡️ Max °C',feel:'🌡️ Feels °C',rainp:'☔ Rain %',rainmm:'🌧️ Rain mm',wind:'💨 Wind km/h',gust:'🌬️ Gusts km/h',dir:'🧭 Direction',rh:'💧 RH %',fog:'🌫️ Fog',vis:'👁️ Visibility',uv:'🔆 UV',aqi:'😷 AQI',alert:'👨‍🌾 Farm alert',conf:'✔️ Confidence'},
+ dc:{name:'District',ic:'',tmin:'Min °C',tmax:'Max °C',feel:'🤒 Feels °C',rainp:'☔ Rain %',rainmm:'🌧️ Rain mm',wind:'💨 Wind km/h',gust:'🌬️ Gusts km/h',dir:'🧭 Direction',rh:'💧 RH %',fog:'🌫️ Fog',vis:'👁️ Visibility',uv:'🔆 UV',aqi:'😷 AQI',alert:'👨‍🌾 Farm alert',conf:'✔️ Confidence'},
  buT:'Weather bulletin',buS:'Written automatically from the forecast numbers.',copy:'Copy text',copied:'Copied',
  bu1:'Gujarat: today\'s weather',bu2:'Cities',bu3:'For farmers',
  brand:'Gujarat Weather',live:'Live',old:'Old data',load:'Loading…',upd:'Updated',all:'Everyday',farm:'Farmer',other:'ગુજરાતી',
@@ -508,7 +508,7 @@ function renderHeader(){
  $('stats').innerHTML=items.map(x=>`<div class="st${x[3]!=null?' sev'+x[3]:''}"><span>${esc(x[0])}</span><b class="num">${esc(x[1])}</b>${x[2]?`<small>${esc(x[2])}</small>`:''}</div>`).join('');
 }
 function renderActions(){$('actTitle').textContent=t('actT')(nm(sel));$('actSub').textContent=t('actS');
- const a=actions();$('acts').innerHTML=a.length?a.map(x=>`<div class="act sev${x.sev}"><span class="aico" aria-hidden="true">${AICO[x.key]||'ℹ️'}</span><span class="k">${esc(T[L].lv[x.sev])}</span><b>${esc(x.title)}</b><p>${esc(x.text)}</p></div>`).join(''):`<div class="empty">${esc(t('load'))}</div>`}
+ const a=actions();$('acts').innerHTML=a.length?a.map(x=>`<div class="act sev${x.sev}"><span class="aico" aria-hidden="true">${(a=>a.startsWith('T:')?THERMO(TCOL[a.slice(2)],38):a)(AICO[x.key]||'ℹ️')}</span><span class="k">${esc(T[L].lv[x.sev])}</span><b>${esc(x.title)}</b><p>${esc(x.text)}</p></div>`).join(''):`<div class="empty">${esc(t('load'))}</div>`}
 
 function drawHours(){const s=$('hrSvg'),h=H[D[sel].slug];if(!h){s.innerHTML='';return}
  const W=s.clientWidth,Ht=s.clientHeight,n=Math.min(24,h.time.length),pl=34,pr=34,pt=18,pb=26,iw=W-pl-pr,ih=Ht-pt-pb;
@@ -649,11 +649,16 @@ const HZ={
 // Dew alone (fog view level 1) is farm information, not a weather warning, so it does not colour the all-warnings view.
 const hzAll=(k,i)=>Math.max(0,...['tmin','tmax','rain','wind'].map(m=>HZ[m](k,i)??0),fogL(k,i)>=2?2:0);
 // Pictures for people who cannot read: one per map view, one per warning.
+// Thermometer drawn by us (emoji cannot be coloured): blue for cold, red for heat.
+const TCOL={cold:'#1f6fd1',hot:'#e03a2f'};
+const THERMO=(c,sz,xy)=>`<svg class="thm"${xy?` x="${xy[0]}" y="${xy[1]}"`:''} width="${sz}" height="${sz}" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-3px"><path d="M9.6 3.6a2.4 2.4 0 0 1 4.8 0v9a5 5 0 1 1-4.8 0z" fill="#fff" stroke="#2b2b2b" stroke-width="1.5"/><rect x="11" y="${c===TCOL.hot?5.5:11}" width="2" height="${c===TCOL.hot?11:6}" rx="1" fill="${c}"/><circle cx="12" cy="17" r="3.1" fill="${c}"/></svg>`;
+const micoH=m=>m==='tmin'?THERMO(TCOL.cold,18):m==='tmax'?THERMO(TCOL.hot,18):MICO[m];
 const MICO={alert:'⚠️',tmin:'🌡️',tmax:'🌡️',rain:'🌧️',fog:'🌫️',wind:'💨',aqi:'😷',uv:'🔆'};
-const AICO={fog:'🌫️',cold:'❄️',heat:'🌡️',uv:'🔆',aqi:'😷',rain:'🌧️',wind:'💨',calm:'✅',irr:'💧',dis:'🍂',frost:'🧊'};
+const AICO={fog:'🌫️',cold:'T:cold',heat:'T:hot',uv:'🔆',aqi:'😷',rain:'🌧️',wind:'💨',calm:'✅',irr:'💧',dis:'🍂',frost:'🧊'};
 // Icon for one district on the map (only when it has a warning in that view).
-function mapIco(m,k,i,lv){if(!lv)return'';if(m==='fog')return lv>=2?'🌫️':'💧';if(m==='tmin')return'❄️';if(m==='tmax')return'🔥';if(m==='rain')return[95,96,99].includes(g(k,'weather_code',i))?'⛈️':'🌧️';
+function mapIco(m,k,i,lv){if(!lv)return'';if(m==='fog')return lv>=2?'🌫️':'💧';if(m==='tmin')return'T:cold';if(m==='tmax')return'T:hot';if(m==='rain')return[95,96,99].includes(g(k,'weather_code',i))?'⛈️':'🌧️';
  if(m!=='alert')return MICO[m];const c=[['tmin',HZ.tmin(k,i)],['tmax',HZ.tmax(k,i)],['rain',HZ.rain(k,i)],['wind',HZ.wind(k,i)],['fog',fogL(k,i)>=2?2:0]].sort((a,b)=>(b[1]??0)-(a[1]??0))[0];return mapIco(c[0],k,i,c[1])}
+
 const MAPC=['#2a7440','#f5cf3a','#f39233','#e0483c'];
 const legIMD=()=>(L==='gu'?['કોઈ ચેતવણી નહીં','પીળો: ધ્યાન રાખો','નારંગી: તૈયાર રહો','લાલ: પગલાં લો']:['No warning','Yellow: be aware','Orange: be prepared','Red: take action']).map((s,j)=>[MAPC[j],s]);
 const MET={
@@ -673,7 +678,7 @@ const MNOTE={gu:{alert:'ઠંડી, ગરમી, વરસાદ, ગાઢ �
 function renderState(){$('stTitle').textContent=t('stT');$('stSub').textContent=t('stS');if(!S)return;
  const times=S.data[0].daily.time;if(MET[met].today)day=0;
  $('dayCtl').innerHTML=times.map((d,i)=>`<button class="chip" type="button" data-day="${i}" aria-pressed="${i===day}"${MET[met].today&&i>0?' disabled':''}>${esc(i===0?t('today'):dlab(d))}</button>`).join('');
- $('metCtl').innerHTML=Object.keys(MET).map(m=>`<button class="chip" type="button" data-met="${m}" aria-pressed="${m===met}">${MICO[m]} ${esc(T[L].m[m])}</button>`).join('');
+ $('metCtl').innerHTML=Object.keys(MET).map(m=>`<button class="chip" type="button" data-met="${m}" aria-pressed="${m===met}">${micoH(m)} ${esc(T[L].m[m])}</button>`).join('');
  drawGuj();renderWhy();
  $('mapLeg').innerHTML=legIMD().map(a=>`<span><i style="background:${a[0]}"></i>${esc(a[1])}</span>`).join('');}
 
@@ -748,7 +753,7 @@ function drawGuj(){const box=$('map');if(!GEO||!S){box.innerHTML=`<div class="em
    :!numV?T_(ly+3,tiny?8.5:10,600,nm(k))
    :tiny?T_(ly-2,8,600,nm(k))+T_(ly+8,10,700,val)
    :T_(ly-1,9.5,600,nm(k))+T_(ly+10,11,700,val);const arw=wd==null?'':(()=>{const ay=small?(tiny?ly+4:ly+6):ly+valSize-4,ax=lx+(small?(tiny?15:17):22);return `<g transform="translate(${ax.toFixed(1)},${ay.toFixed(1)}) rotate(${(wd+180)%360})"><path d="M0,-7 L4.5,4 L0,1.5 L-4.5,4Z" fill="${fc}" stroke="${st}" stroke-width="1.2"/></g>`})();
-  const ic=mapIco(met,k,day,lv),ico=ic?`<text x="${lx.toFixed(1)}" y="${(ly-(small?(tiny?13:14):18)).toFixed(1)}" text-anchor="middle" font-size="${small?12:16}" class="mico">${ic}</text>`:'';
+  const ic=mapIco(met,k,day,lv),isz=small?13:17,iy=ly-(small?(tiny?13:14):18),ico=!ic?'':ic.startsWith('T:')?THERMO(TCOL[ic.slice(2)],isz,[(lx-isz/2).toFixed(1),(iy-isz+2).toFixed(1)]):`<text x="${lx.toFixed(1)}" y="${iy.toFixed(1)}" text-anchor="middle" font-size="${small?12:16}" class="mico">${ic}</text>`;
   if(k===sel)topL=lb+arw+ico;else labels+=lb+arw+ico});
  const sea=(lo,la,tx,fs)=>{const [x,y]=P(lo,la);return`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="${fs}" font-style="italic" class="sea">${esc(tx)}</text>`};
  const [nx,ny]=[W-(small?22:30),small?24:30];
@@ -857,7 +862,7 @@ const DT=[
 ];
 function renderTable(){$('dtTitle').textContent=t('dtT');$('dtSub').textContent=t('dtS');if(!S)return;const times=S.data[0].daily.time;
  $('dtDay').innerHTML=times.map((d,i)=>`<button class="chip" type="button" data-day="${i}" aria-pressed="${i===day}">${esc(i===0?t('today'):dlab(d))}</button>`).join('');
- const dc=T[L].dc;$('dt').querySelector('thead').innerHTML='<tr>'+DT.map(c=>`<th data-sort="${c.k}"${sortK===c.k?` aria-sort="${sortDir>0?'ascending':'descending'}"`:''}>${esc(dc[c.k])}</th>`).join('')+'</tr>';
+ const dc=T[L].dc;$('dt').querySelector('thead').innerHTML='<tr>'+DT.map(c=>`<th data-sort="${c.k}"${sortK===c.k?` aria-sort="${sortDir>0?'ascending':'descending'}"`:''}>${(c.k==='tmin'?THERMO(TCOL.cold,16)+' ':c.k==='tmax'?THERMO(TCOL.hot,16)+' ':'')+esc(dc[c.k])}</th>`).join('')+'</tr>';
  const col=DT.find(c=>c.k===sortK)||DT[0];const rows=D.map((_,k)=>k).sort((a,b)=>{const x=col.v(a),y=col.v(b);if(x==null)return 1;if(y==null)return-1;return(typeof x==='string'?x.localeCompare(y,L):x-y)*sortDir});
  $('dt').querySelector('tbody').innerHTML=rows.map(k=>`<tr data-k="${k}"${k===sel?' class="on"':''}>`+DT.map(c=>{if(c.ic){const code=c.v(k);return `<td class="ic" title="${esc(wtxt(code))}"><svg><use href="#${icon(code,1)}"/></svg></td>`}
   const v=c.v(k),bg=c.col&&v!=null?c.col(v):null,tx=c.txt?c.txt(k):(v==null?'—':c.f(v));return `<td${bg?` style="background:${bg};color:${ink(bg)}"`:''}${c.tip?` title="${esc(c.tip(k))}"`:''}>${esc(tx)}</td>`}).join('')+'</tr>').join('');
