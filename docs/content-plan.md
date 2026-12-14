@@ -66,3 +66,6 @@ End every guide with:
 - 2026-12-12 · crop/animal · guide-heatwave-pak-pashu
 - 2026-12-12 · weather · guide-vavazodu-khedut-taiyari
 - 2026-12-12 · weather · guide-aagahi-kevi-rite-vanchvi
+- 2026-12-14 · crop · guide-ghau-piyat-kyare
+- 2026-12-14 · machinery · guide-drip-fuvara-jalvani
+- 2026-12-14 · scheme · guide-kisan-credit-card-kevi-rite
