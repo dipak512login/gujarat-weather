@@ -86,9 +86,9 @@ button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{
  <div class="bar">
   <div class="brand"><span id="brand">ગુજરાત હવામાન</span><span class="tag" id="status"></span><a href="/about/" style="color:#fff;font-size:14px;opacity:.85;margin-left:8px">વિશે</a></div>
   <div class="ctrls">
-   <a id="cropBtn" href="/crop-advice/" style="background:#e9b61b;color:#16231b;font-weight:700;padding:7px 14px;border-radius:999px;text-decoration:none;white-space:nowrap">🌾 પાક સલાહ</a>
-   <a id="pashuBtn" href="/pashupalan/" style="background:#fff;color:#1b5632;font-weight:700;padding:7px 14px;border-radius:999px;text-decoration:none;white-space:nowrap">🐄 પશુપાલન</a>
-   <a id="panchBtn" href="/panchang/" style="background:#fbe0ec;color:#7a1f4a;font-weight:700;padding:7px 14px;border-radius:999px;text-decoration:none;white-space:nowrap">📅 પંચાંગ</a>
+   <a id="cropBtn" href="/crop-advice/" style="background:#e9b61b;color:#16231b;font-weight:700;padding:6px 10px;font-size:14px;border-radius:999px;text-decoration:none;white-space:nowrap">🌾 પાક સલાહ</a>
+   <a id="pashuBtn" href="/pashupalan/" style="background:#fff;color:#1b5632;font-weight:700;padding:6px 10px;font-size:14px;border-radius:999px;text-decoration:none;white-space:nowrap">🐄 પશુપાલન</a>
+   <a id="panchBtn" href="/panchang/" style="background:#fbe0ec;color:#7a1f4a;font-weight:700;padding:6px 10px;font-size:14px;border-radius:999px;text-decoration:none;white-space:nowrap">📅 આજનું પંચાંગ</a>
    <select id="dSel" aria-label="District"></select>
    <div class="seg" role="group" aria-label="Mode"><button type="button" data-mode="all" id="mAll"></button><button type="button" data-mode="farm" id="mFarm"></button></div>
    <button class="lang" id="installBtn" type="button" hidden>📲 એપ ઇન્સ્ટોલ કરો</button>
@@ -742,7 +742,7 @@ function irrPanel(){const gu=L==='gu',k=sel,i0=sayDay(),n=Math.min(3,S.data[k].d
  <p style="margin:0 0 4px;font-weight:700;font-size:18px">💧 ${esc(p.lab)}</p><p style="margin:0 0 6px;font-size:16px">${esc(p.why)}</p>
  ${p.tips.length?`<ul style="margin:0 0 6px;padding-left:20px;font-size:16px">${p.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
  <p class="mut" style="margin:0;font-size:14px">${gu?'આ સામાન્ય માર્ગદર્શન છે: પાકની અવસ્થા અને ખેતરની જમીન જોઈને પિયતનો નિર્ણય કરો.':'General guide: decide by crop stage and your field soil.'}</p></div>`}
-function renderFarm(){try{renderPstrip();markDist()}catch(e){}{const cb=$('cropBtn');if(cb){cb.href='/crop-advice/'+D[sel].slug+'/';cb.textContent=L==='gu'?'🌾 પાક સલાહ':'🌾 Crop advice'}const pb=$('pashuBtn');if(pb){pb.href='/pashupalan/'+D[sel].slug+'/';pb.textContent=L==='gu'?'🐄 પશુપાલન':'🐄 Livestock'}const nb=$('panchBtn');if(nb){nb.href='/panchang/?d='+D[sel].slug;nb.textContent=L==='gu'?'📅 પંચાંગ':'📅 Panchang'}}$('fmTitle').textContent=t('fmT')(nm(sel));const b=$('farmBody');
+function renderFarm(){try{renderPstrip();markDist()}catch(e){}{const cb=$('cropBtn');if(cb){cb.href='/crop-advice/'+D[sel].slug+'/';cb.textContent=L==='gu'?'🌾 પાક સલાહ':'🌾 Crop advice'}const pb=$('pashuBtn');if(pb){pb.href='/pashupalan/'+D[sel].slug+'/';pb.textContent=L==='gu'?'🐄 પશુપાલન':'🐄 Livestock'}const nb=$('panchBtn');if(nb){nb.href='/panchang/?d='+D[sel].slug;nb.textContent=L==='gu'?'📅 આજનું પંચાંગ':'📅 Panchang'}}$('fmTitle').textContent=t('fmT')(nm(sel));const b=$('farmBody');
  if(MODE!=='farm'){b.innerHTML=`<div class="teaser"><p style="margin:0;max-width:62ch">${esc(t('fmTeaser'))}</p><button type="button" class="chip" data-mode="farm" style="background:var(--band);color:#fff;border-color:var(--band)">${esc(t('fmOpen'))}</button></div>`;return}
  const h=H[D[sel].slug];if(!h||!S){b.innerHTML=`<div class="empty">${esc(t('load'))}</div>`;return}
  const n=Math.min(24,h.time.length),sp=[...Array(n).keys()].map(i=>sprayAt(h,i)),w=bestWindow(h);
