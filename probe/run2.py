@@ -54,7 +54,10 @@ for name, home in [("Unjha", "https://apmcunjha.com/"), ("Rajkot", "https://www.
         lab = text(label.encode())[:60]
         if re.search(r"(?i)rate|bhav|price|ભાવ|daily|market|report|આવક", href + " " + lab):
             links.append((urllib.parse.urljoin(home, href), lab))
-    seen, links = set(), [x for x in links if not (x[0] in seen or seen.add(x[0]))][:6]
+    uniq = {}
+    for u, l in links:
+        uniq.setdefault(u, l)
+    links = list(uniq.items())[:6]
     out.append(f"### {name} ({home}) HTTP {s}")
     out.append("- rate-like links: " + "; ".join(f"{l} → {u}" for u, l in links)[:700])
     for u, l in links[:3]:
