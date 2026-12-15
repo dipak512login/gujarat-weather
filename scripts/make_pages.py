@@ -125,7 +125,10 @@ def main():
               (f"{sky(tm)}; " if sky(tm) else "") + f'તાપમાન {round(tm["min_c"])}° થી {round(tm["max_c"])}°, વરસાદની શક્યતા {rp(tm)}%.'),
              (f"આ અઠવાડિયે {gu}માં વરસાદ આવશે? <small>({en} rain this week)</small>",
               ("હા, " + ", ".join(days(x) + f" ({rp(x)}%)" for x in wet) + " વરસાદની શક્યતા છે.") if wet else "ના, આગામી 7 દિવસમાં વરસાદની મોટી શક્યતા નથી.")]
-        return ('<div class="qa"><h2 style="font-size:22px;margin:0">' + html.escape(gu) + ' હવામાન: પ્રશ્ન અને જવાબ</h2>'
+        faq = {"@context": "https://schema.org", "@type": "FAQPage",
+               "mainEntity": [{"@type": "Question", "name": re.sub(r"<[^>]+>", "", q).strip(),
+                               "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in Q]}
+        return (ld(faq) + '<div class="qa"><h2 style="font-size:22px;margin:0">' + html.escape(gu) + ' હવામાન: પ્રશ્ન અને જવાબ</h2>'
                 + "".join(f"<h3>{q}</h3><p>{html.escape(a)}</p>" for q, a in Q)
                 + f'<p class="en" lang="en">{html.escape(en)} weather today (Havaman): {round(t["min_c"])}°C to {round(t["max_c"])}°C, '
                   f'rain chance {rp(t)}%. 7-day forecast and farmer advice in Gujarati, updated every 3 hours.</p></div>')
