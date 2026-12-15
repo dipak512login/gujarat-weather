@@ -629,9 +629,10 @@ const PLV=['અનુકૂળ','ઓછું જોખમ','મધ્યમ જ
 function thiOf(t,rh){return (1.8*t+32)-(0.55-0.0055*rh)*(1.8*t-26)}
 function pashuDay(k,i){const G=f=>g(k,f,i),tx=G('temperature_2m_max'),tn=G('temperature_2m_min'),rl=G('relative_humidity_2m_min')??40,rh=G('relative_humidity_2m_max')??70,
   rp=G('precipitation_probability_max')||0,mm=G('precipitation_sum')||0,w=G('wind_speed_10m_max')||0;
- const thi=Math.round(Math.max(thiOf(tx,rl),thiOf(tn,rh))),heat=thi>=90?3:thi>=80?2:thi>=72?1:0,cold=tn<=2?3:tn<=4?2:tn<=10?1:0,
+ const thi=Math.round(thiOf(tx,rl)),heat=Math.round(tx)<30?0:thi>=90?3:thi>=80?2:thi>=72?1:0,cool=Math.round(tn)<16,cold=tn<=2?3:tn<=4?2:tn<=10?1:0,
   damp=rp>=60||mm>=10?2:rp>=40||mm>=2.5?1:0,muggy=rh>=90&&tn>=20,dew=rh>=90&&tn<18,wind=w>=40?2:w>=30?1:0;
  const lv=Math.max(heat,cold,damp,wind,muggy?1:0),todo=[],avoid=[];
+ if(!heat&&cool&&!cold){todo.push('દિવસે પશુઓને તડકામાં ખુલ્લામાં રાખી શકાય; રાત્રે વાછરડાં અને દૂધાળ પશુઓને ઠંડા પવનથી બચાવવા કોઢમાં પડદા રાખો.','પીવા માટે ચોખ્ખું પાણી પૂરતું રાખો.')}
  if(heat>=1){todo.push('બપોરે 12 થી 4 પશુઓને છાંયડામાં રાખો, અને ચોખ્ખું, ઠંડું પાણી પૂરતું રાખો.');avoid.push('બપોરના તાપમાં ચરાવવા કે કામે લઈ જવાનું ટાળો.')}
  if(heat>=2){todo.push('ગાય-ભેંસને દિવસમાં બે વાર નવડાવો કે શરીર પર પાણી છાંટો; ભેંસને ગરમી ગાય કરતાં વહેલી લાગે છે.','દાણ અને લીલો ચારો સવારે વહેલા અને સાંજે આપો.');avoid.push('બંધ, હવા વગરના વાડામાં ન બાંધો, અને બપોરે ભારે દાણ ન આપો.')}
  if(heat>=3)todo.push('શેડનાં પતરાં પર ઘાસ કે કોથળા પાથરો; પંખો કે ફુવારો હોય તો વાપરો.');
@@ -645,11 +646,20 @@ function pashuDay(k,i){const G=f=>g(k,f,i),tx=G('temperature_2m_max'),tn=G('temp
  if(wind>=1){todo.push('શેડનાં પતરાં અને છાપરું બરાબર બાંધી રાખો.');avoid.push('ઝાડ કે નબળી દીવાલ પાસે પશુઓ બાંધવાનું ટાળો.')}
  if(!todo.length)todo.push('હવામાન પશુઓ માટે અનુકૂળ છે; રોજની જેમ ચોખ્ખું પાણી, સમયસર ચારો અને સાફ વાડો રાખો.');
  const main=[[heat,'ગરમીનો તણાવ','🌡️'],[cold,'ઠંડીનું જોખમ (ખાસ કરીને વાછરડાં માટે)','❄️'],[damp,'ભેજ અને વરસાદથી ચારો બગડવાનું જોખમ','💧'],[wind,'જોરદાર પવન','💨']].sort((a,b)=>b[0]-a[0])[0];
- return{thi,heat,cold,damp,wind,muggy,lv,todo:todo.slice(0,5),avoid:avoid.slice(0,3),what:main[0]?main[1]:'',ico:main[0]?main[2]:'✅',tx,tn}}
-function pashuHead(k,i){const p=pashuDay(k,i),W=i?'આવતીકાલે':'આજે';
- return p.lv?`${W} ${D[k].gu}માં પશુઓ માટે ${p.what}: ${PLV[p.lv]} (દિવસનું મહત્તમ ${Math.round(p.tx)}°, રાત્રે ${Math.round(p.tn)}°, THI ${p.thi}). ${p.todo[0]}`
-  :`${W} ${D[k].gu}માં હવામાન પશુઓ માટે અનુકૂળ છે (તાપમાન ${Math.round(p.tn)}° થી ${Math.round(p.tx)}°, THI ${p.thi}).`}
-function pashuSay(k,i){const p=pashuDay(k,i);return `${D[k].gu} જિલ્લામાં પશુપાલકો માટે ${i?'આવતીકાલની':'આજની'} સલાહ. ${pashuHead(k,i).replace(/\(.*?\)/g,'')} `+
+ return{thi,heat,cold,cool,damp,wind,muggy,lv,todo:todo.slice(0,5),avoid:avoid.slice(0,3),what:main[0]?main[1]:'',ico:main[0]?main[2]:'✅',tx,tn}}
+const PDAY=['દિવસે હવામાન અનુકૂળ','બપોરે થોડી ગરમી','બપોરે ગરમીનો તણાવ','ભારે ગરમી'];
+function pashuTag(p){const a=[PDAY[p.heat]];
+ if(p.cold)a.push(['','રાત્રે ઠંડી','રાત્રે ભારે ઠંડી','કડકડતી ઠંડી'][p.cold]);else if(p.cool)a.push('રાત્રે ઠંડીની સાવચેતી');
+ if(p.damp)a.push('ભેજ: ચારો સાચવો');if(p.wind)a.push('જોરદાર પવન');return a.join(' · ')}
+function pashuShort(p){return p.cold?['','રાત્રે ઠંડી','ભારે ઠંડી','કડકડતી ઠંડી'][p.cold]:p.heat?['','થોડી ગરમી','ગરમી','ભારે ગરમી'][p.heat]:p.damp?'ભેજ':p.wind?'પવન':p.cool?'રાત્રે ઠંડક':'અનુકૂળ'}
+function pashuHead(k,i,spk){const p=pashuDay(k,i),W=i?'આવતીકાલે':'આજે',dg=spk?' ડિગ્રી':'°',tx=Math.round(p.tx),tn=Math.round(p.tn);
+ let t=`${W} ${D[k].gu}માં દિવસનું તાપમાન આશરે ${tx}${dg} અને રાત્રે ${tn}${dg} રહેશે. `;
+ t+=['દિવસે પશુઓને ગરમીની કોઈ તકલીફ નહીં પડે','બપોરે પશુઓને થોડી ગરમી લાગશે','બપોરે ગરમી પશુઓ પર અસર કરશે, દૂધ ઘટી શકે છે','ભારે ગરમીથી પશુઓ માટે જોખમી દિવસ છે'][p.heat];
+ t+=p.cold?(p.heat?', અને ':', પરંતુ ')+['','રાત્રે ઠંડી રહેશે; વાછરડાંને ખાસ સાચવો','રાત્રે ભારે ઠંડી પડશે; વાછરડાં અને નબળાં પશુઓને જોખમ છે','રાત્રે કડકડતી ઠંડી પડશે; નાનાં વાછરડાંને વધુ જોખમ છે'][p.cold]+'. ':p.cool?(p.heat?', અને રાત્રે ઠંડક રહેશે. ':', પરંતુ રાત્રે ઠંડી લાગવાની શક્યતા છે. '):'. ';
+ if(p.damp)t+=p.damp>1?'વરસાદની સારી શક્યતા છે, એટલે ચારો ભીનો ન થાય તે જુઓ. ':'વરસાદની થોડી શક્યતા છે. ';
+ if(p.wind)t+='પવન જોરદાર રહેશે. ';
+ return t+p.todo[0]}
+function pashuSay(k,i){const p=pashuDay(k,i);return `${D[k].gu} જિલ્લામાં પશુપાલકો માટે ${i?'આવતીકાલની':'આજની'} સલાહ. ${pashuHead(k,i,1)} `+
  (p.todo.length>1?'શું કરવું: '+p.todo.slice(1).join(' ')+' ':'')+(p.avoid.length?'શું ટાળવું: '+p.avoid.join(' ')+' ':'')+
  'પશુ બીમાર લાગે તો તરત એક નવ છ બે, એટલે કે 1962 પર મફત ફોન કરો, કે નજીકના પશુ ચિકિત્સકની સલાહ લો.'}
 // Speak any Gujarati text with the phone's own voice.
@@ -661,10 +671,11 @@ function pSpeak(text,btn,lab){if(!('speechSynthesis' in window))return;const me=
  u.onend=u.onerror=()=>{if(me===pTok&&btn){btn.dataset.on='';btn.textContent=lab}};speechSynthesis.speak(u)}
 //@pashu}
 function pashuPanel(){const gu=L==='gu',k=sel,n=Math.min(3,S.data[k].daily.time.length),i0=sayDay(),p=pashuDay(k,i0);
- const days=[...Array(n).keys()].map(i=>{const q=pashuDay(k,i);return `<div style="flex:1;min-width:90px;border-radius:12px;padding:8px 10px;background:${PCOL[q.lv]};color:${ink(PCOL[q.lv])}"><b style="font-size:14px">${i===0?'આજે':i===1?'આવતીકાલે':esc(dlab(S.data[0].daily.time[i]))}</b><div style="font-size:20px">${q.ico}</div><div style="font-size:14px">${esc(PLV[q.lv])}</div></div>`}).join('');
+ const days=[...Array(n).keys()].map(i=>{const q=pashuDay(k,i);return `<div style="flex:1;min-width:90px;border-radius:12px;padding:8px 10px;background:${PCOL[q.lv]};color:${ink(PCOL[q.lv])}"><b style="font-size:14px">${i===0?'આજે':i===1?'આવતીકાલે':esc(dlab(S.data[0].daily.time[i]))}</b><div style="font-size:20px">${q.ico}</div><div style="font-size:14px">${esc(pashuShort(q))}</div></div>`}).join('');
  const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
  return `<div class="pnl" style="margin-top:16px"><h3 style="margin:0 0 8px">🐄 ${gu?'પશુપાલન':'Livestock'} <span class="mut" style="font-weight:500;font-size:15px">· ${gu?'આગામી 3 દિવસ':'next 3 days'} · ${esc(nm(k))}</span></h3>
  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">${days}</div>
+ <p style="margin:0 0 4px;font-weight:700;font-size:17px">${p.lv?'🟡':'🟢'} ${esc(pashuTag(p))}</p>
  <p class="dsum" style="margin:0 0 8px">${esc(pashuHead(k,i0))}</p>
  <button type="button" class="play" data-psay="1" style="margin:4px 0 8px">▶ ${gu?'પશુપાલન સલાહ સાંભળો':'Listen (Gujarati)'}</button>
  ${p.todo.length>1?`<h4 style="margin:8px 0 2px;font-size:16px">✅ ${gu?'શું કરવું':'Do'}</h4><ul style="margin:0 0 6px;padding-left:20px;font-size:16px">${li(p.todo.slice(1))}</ul>`:''}

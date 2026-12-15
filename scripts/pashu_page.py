@@ -73,8 +73,6 @@ FAQ = [
      "ના. ભીના ચારામાં ફૂગ લાગે છે, જે પશુ માટે નુકસાનકારક છે. સૂકો ચારો ઢાંકીને ઊંચી, કોરી જગ્યાએ રાખો, અને ફૂગ લાગેલો ચારો ફેંકી દો."),
     ("પશુ બીમાર લાગે તો ક્યાં ફોન કરવો?",
      "ગુજરાતમાં 1962 પર મફત ફોન કરો. આ સરકારી પશુ હેલ્પલાઇન છે, જે ફરતા પશુ દવાખાના કે કરુણા એનિમલ એમ્બ્યુલન્સને મોકલે છે. નજીકના પશુ દવાખાના કે પશુ ચિકિત્સકનો પણ સંપર્ક કરી શકાય."),
-    ("THI એટલે શું?",
-     "THI (તાપમાન-ભેજ સૂચકાંક) તાપમાન અને ભેજ બંને પરથી ગણાય છે, અને બતાવે છે કે ગરમી પશુઓને કેટલી લાગે છે. 72 થી ઓછો હોય તો તણાવ નથી, 72 થી 79 ઓછો, 80 થી 89 મધ્યમ, અને 90 કે વધુ હોય તો વધુ તણાવ."),
 ]
 
 CSS = """
@@ -158,7 +156,7 @@ def _build(arts, dists, one, rules, pashu, month, animal):
 <div class="box">{faq}</div>
 {f'<h2>પશુપાલન વિશેના લેખ</h2><ul>{guides}</ul>' if guides else ''}
 <div class="box" style="border-left:6px solid #e0483c"><p style="margin:0">🩺 <b>મહત્વની સૂચના:</b> અહીંની માહિતી હવામાન પ્રમાણે પશુઓની સંભાળ અને બચાવ માટે છે; કોઈ રોગનું નિદાન કે દવા/ડોઝની ભલામણ નથી. પશુ બીમાર લાગે તો 1962 પર ફોન કરો કે પશુ ચિકિત્સકની સલાહ લો.</p>
-<p class="crumb" style="margin:8px 0 0">આગાહી: Open-Meteo (ECMWF). ગરમીનો તણાવ THI (તાપમાન-ભેજ સૂચકાંક) પરથી, ડેરી વિજ્ઞાનમાં વપરાતા માપદંડ પ્રમાણે. પાનું અપડેટ: {upd} IST.</p></div>
+<p class="crumb" style="margin:8px 0 0">આગાહી: Open-Meteo (ECMWF). ગરમીની અસર તાપમાન અને ભેજ બંને પરથી, ડેરી વિજ્ઞાનમાં વપરાતા માપદંડ (THI) પ્રમાણે. પાનું અપડેટ: {upd} IST.</p></div>
 <h2>બધા જિલ્લા</h2>
 <p style="line-height:2">{dlinks}</p>
 <script>
@@ -172,10 +170,10 @@ let slug=(location.pathname.match(/pashupalan[/]([a-z-]+)[/]/)||[])[1]||new URLS
 const day=()=>S&&new Date().getHours()>=18&&S.data[0].daily.time.length>1?1:0;
 const DL=i=>i===0?'આજે':i===1?'આવતીકાલે':new Date(S.data[0].daily.time[i]+'T12:00').toLocaleDateString('gu-IN',{{weekday:'long'}});
 function render(){{if(!S)return;const k=D.findIndex(d=>d.slug===slug),i0=day(),p=pashuDay(k,i0),li=a=>a.map(x=>`<li>${{esc(x)}}</li>`).join('');
- const days=[0,1,2].filter(i=>i<S.data[0].daily.time.length).map(i=>{{const q=pashuDay(k,i);return `<div style="background:${{PCOL[q.lv]}};color:${{ink(PCOL[q.lv])}}"><b style="font-size:14px">${{DL(i)}}</b><div style="font-size:22px">${{q.ico}}</div><div style="font-size:14px">${{PLV[q.lv]}} · THI ${{q.thi}}</div></div>`}}).join('');
+ const days=[0,1,2].filter(i=>i<S.data[0].daily.time.length).map(i=>{{const q=pashuDay(k,i);return `<div style="background:${{PCOL[q.lv]}};color:${{ink(PCOL[q.lv])}}"><b style="font-size:14px">${{DL(i)}}</b><div style="font-size:22px">${{q.ico}}</div><div style="font-size:14px">${{pashuShort(q)}}</div></div>`}}).join('');
  const link=location.origin+'/pashupalan/'+slug+'/';
  $('live').innerHTML=`<h2 style="margin:0 0 6px;font-size:22px">${{esc(D[k].gu)}}: પશુઓ માટે ${{i0?'આવતીકાલનું':'આજનું'}} હવામાન</h2>
- <div class="days">${{days}}</div><p class="dsum">${{esc(pashuHead(k,i0))}}</p>
+ <div class="days">${{days}}</div><p style="margin:8px 0 0;font-weight:700;font-size:18px">${{p.lv?'🟡':'🟢'}} ${{esc(pashuTag(p))}}</p><p class="dsum">${{esc(pashuHead(k,i0))}}</p>
  <div class="btns"><button type="button" class="sbtn" id="pl">▶ પશુપાલન સલાહ સાંભળો</button><a class="wa" href="https://wa.me/?text=${{encodeURIComponent('🐄 '+D[k].gu+': પશુઓ માટે હવામાન સલાહ (ગુજરાતીમાં સાંભળો): '+link)}}" target="_blank" rel="noopener">WhatsApp પર મોકલો</a><a href="/${{slug}}/">🌤️ ${{esc(D[k].gu)}}નું પૂરું હવામાન</a></div>
  ${{p.todo.length>1?`<h4>✅ શું કરવું</h4><ul>${{li(p.todo.slice(1))}}</ul>`:''}}${{p.avoid.length?`<h4>⛔ શું ટાળવું</h4><ul>${{li(p.avoid)}}</ul>`:''}}`;
  document.title=(location.pathname.length>13?D[k].gu+'માં પશુપાલન: આજનું હવામાન અને સંભાળ':'{html.escape("પશુપાલન અને ડેરી: હવામાન પ્રમાણે સંભાળ")}')+' | ગુજરાત હવામાન'}}
