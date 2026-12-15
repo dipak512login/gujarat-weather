@@ -1,0 +1,81 @@
+## trade-data page: 19 inline scripts
+- [1] var baseUrl = $('#base_url').val();
+- [1] // $.ajax({
+- [1] // 	type: 'post',
+- [1] // 	url: baseUrl+'Ajax_ctrl/menu_activate/',
+- [2] $('#min_max_apmc_from_date').on('keydown', function(event) {
+- [2] $('#min_max_apmc_to_date').on('keydown', function(event) {
+- [2] $('#min_max_apmc_from_date').val($('#previous_date').val());
+- [2] $('#min_max_apmc_to_date').val($('#previous_date').val());
+- [2] //////////////fetch state////////////////////////////////////
+- [2] $.ajax({
+- [2] type: 'POST',
+- [2] url: baseUrl+'ajax_ctrl/states_name',
+- [2] $(document).on('change','#min_max_commodity,#min_max_apmc_from_date,#min_max_apmc_to_date',function(){
+- [2] //fetch_table_data();
+- [2] fetch_table_data();
+- [2] function fetch_table_data(){
+- [2] var stateName = $("#min_max_state option:selected").text();
+- [2] var apmcName = $("#min_max_apmc option:selected").text();
+- [2] var commodityName =  $("#min_max_commodity option:selected").text();
+- [2] var from_date = $('#min_max_apmc_from_date').val();
+- [2] var to_date =$('#min_max_apmc_to_date').val();
+- [2] $.ajax({
+- [2] type: 'POST',
+- [2] url: baseUrl+'Ajax_ctrl/trade_data_list',
+- [2] 'stateName' : stateName,
+- [2] 'apmcName' :apmcName,
+- [2] 'commodityName' : commodityName,
+- [2] 'fromDate' : from_date,
+- [2] $('#mandi_from_date').html(formatDate($('#min_max_apmc_from_date').val()));
+- [2] $('#mandi_to_date').html(formatDate($('#min_max_apmc_to_date').val()));
+- [2] '<td align="center" style="text-align:center;">'+ data_array[i].apmc +'</td>'+
+- [2] '<td align="center" style="text-align:center;">'+ data_array[i].commodity +'</td>'+
+- [2] '<td align="center" style="text-align:center;">'+ number_formate(data_array[i].commodity_arrivals) +'</td>'+
+- [2] '<td align="center" style="text-align:center;">'+ number_formate(data_array[i].commodity_traded) +'</td>'+
+- [2] '<td align="center" style="text-align:center;">'+ data_array[i].Commodity_Uom +'</td>'+
+- [2] $('#min_max_apmc').val(0);
+- [2] $('#min_max_commodity').val(0);
+- [2] $.ajax({
+- [2] type: 'POST',
+- [2] url: baseUrl + 'Ajax_ctrl/apmc_list',
+- [2] var x = '<option value="0">-- Select APMCs --</option>';
+- [2] if($('#apmc_id_param').val() == value.apmc_id){
+- [2] x = x + '<option value="'+ value.apmc_id +'" selected>'+ value.apmc_name +'</option>';
+- [2] x = x + '<option value="'+ value.apmc_id +'">'+ value.apmc_name +'</option>';
+- [2] $('#min_max_apmc').html(x);
+- [2] commodity_list();
+- [2] $(document).on('change','#min_max_apmc',function(){
+- [2] commodity_list();
+- [2] $(document).on('change','#min_max_apmc_from_date',function(){
+- [2] commodity_list();
+- [2] function commodity_list(){
+- [2] $('#min_max_commodity').val(0);
+- [2] var stateName = $("#min_max_state option:selected").text();
+- [2] var apmcName =$("#min_max_apmc option:selected").text();
+- [2] var from_date = $('#min_max_apmc_from_date').val();
+- [2] var to_date =$('#min_max_apmc_to_date').val();
+- [2] 'stateName' : stateName,
+- [2] 'apmcName' : apmcName,
+- [2] 'fromDate' : from_date,
+- [2] $.ajax({
+- [2] type: 'POST',
+- [2] url: baseUrl+'Ajax_ctrl/commodity_list',
+- [2] var x = '<option value="0">-- Select Commodity --</option>';
+- [2] x = x + '<option value="'+ value.commodity +'">'+ value.commodity +'</option>';
+- [2] $('#min_max_commodity').html(x);
+- [2] if((typeof($('#apmc_id_param').val()) != "undefined" && $('#apmc_id_param').val() !== 'null') && (typeof($('#apmc_id_param').val()) != "0" && $('#apmc_id_param').val() !== '0')){
+- [2] commodity_list();
+- [2] fetch_table_data();
+
+## client.js lines with NamWebSrv
+-  		    url: 'http://enam.gov.in/NamWebSrv/rest/MastersUpdate/getStates',
+- 		    url: 'http://enam.gov.in/NamWebSrv/rest/NfclWS/getUserRegisterFPOFPCCount',
+
+## Try NamWebSrv
+- GET https://enam.gov.in/NamWebSrv/rest/MastersUpdate/getStates [None]: HTTP 200, text/html, 31378 bytes: b'<!DOCTYPE html>\n<html>\n<head>\n<title>\n\teNam\t\n</title>\n<meta name="viewport" content="width=device-width, initial-scale=1" />\n<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />\n<meta name="keywords" content="" />\n<meta name="viewport" content="width=device-width, initial-scale=1" /'
+- POST https://enam.gov.in/NamWebSrv/rest/MastersUpdate/getStates [application/json]: HTTP 200, text/html, 31378 bytes: b'<!DOCTYPE html>\n<html>\n<head>\n<title>\n\teNam\t\n</title>\n<meta name="viewport" content="width=device-width, initial-scale=1" />\n<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />\n<meta name="keywords" content="" />\n<meta name="viewport" content="width=device-width, initial-scale=1" /'
+- POST https://enam.gov.in/NamWebSrv/rest/MastersUpdate/getStates [application/x-www-form-urlencoded]: HTTP 200, text/html, 31378 bytes: b'<!DOCTYPE html>\n<html>\n<head>\n<title>\n\teNam\t\n</title>\n<meta name="viewport" content="width=device-width, initial-scale=1" />\n<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />\n<meta name="keywords" content="" />\n<meta name="viewport" content="width=device-width, initial-scale=1" /'
+- GET http://enam.gov.in/NamWebSrv/rest/MastersUpdate/getStates [None]: HTTP ERR, <urlopen error timed out>, 0 bytes: b''
+- POST http://enam.gov.in/NamWebSrv/rest/MastersUpdate/getStates [application/json]: HTTP ERR, <urlopen error timed out>, 0 bytes: b''
+- POST http://enam.gov.in/NamWebSrv/rest/MastersUpdate/getStates [application/x-www-form-urlencoded]: HTTP ERR, <urlopen error timed out>, 0 bytes: b''
