@@ -13,7 +13,8 @@ import re
 from datetime import datetime, timedelta, timezone
 
 import news
-from pashu_topics import TOPICS
+from pashu_topics import TOPICS, MONTHLY, MONTHS
+import hashlib
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 SITE = "https://gujarathavaman.in/"
@@ -154,8 +155,10 @@ def build(arts, dists):
     month = datetime.now(IST).month
     animal = [a for a in arts if re.search(r"પશુ|ગાય|ભેંસ|દૂધ|ડેરી|ચારો|બકર|ઘેટ|વાછર", str(a.get("title", "")))][:8]
     _build(arts, dists, None, rules, pashu, month, animal)
+    dates = _load_dates()
     for t in TOPICS:
-        _topic(t, rules, pashu)
+        _topic(t, rules, pashu, month, dates)
+    _save_dates(dates)
     for d in dists:
         _build(arts, dists, d, rules, pashu, month, animal)
 
@@ -238,7 +241,26 @@ if('speechSynthesis' in window)speechSynthesis.getVoices();
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(news.page(title, desc, url, head, body))
 
 
-def _topic(t, rules, pashu):
+DATES = os.path.join(ROOT, "scripts", "page_dates.json")
+
+
+def _load_dates():
+    try:
+        return json.load(open(DATES, encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def _save_dates(d):
+    open(DATES, "w", encoding="utf-8").write(json.dumps(d, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+
+
+def changed_on(path):
+    """Date the page's own text last changed: used for the sitemap, so Google gets honest dates."""
+    return _load_dates().get(path, [None, None])[1]
+
+
+def _topic(t, rules, pashu, month, dates):
     e = html.escape
     url = SITE + f"pashupalan/{t['slug']}/"
     li = lambda xs: "".join(f"<li>{e(x)}</li>" for x in xs)
@@ -269,15 +291,22 @@ def _topic(t, rules, pashu):
     parts.append('<div class="cgrid">' + "".join(
         f'<div class="card" style="--c:{t["color"]}"><h3>{ic} {e(h)}</h3><ul>{li(xs)}</ul>{say(h + ". " + " ".join(xs))}</div>' for ic, h, xs in t["cards"]) + '</div>')
     faq = "".join(f'<details class="q"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in t["faq"])
+    note = next((x for ms, x in MONTHLY.get(t["slug"], []) if month in ms), "")
+    mname = MONTHS[month - 1]
+    now = (f'<div class="box" style="background:#fff8e6;border:2px solid #e9b61b"><h3 style="margin:0 0 6px;font-size:19px">📌 {mname}માં ધ્યાન રાખો</h3>'
+           f'<p style="margin:0 0 6px;font-size:17px;line-height:1.6">{e(note)}</p>{say(mname + "માં ધ્યાન રાખો. " + note)}</div>') if note else ""
+    y, m_, d_ = t["reviewed"].split("-")
+    rv = f"{d_}-{m_}-{y}"
     more = "".join(f'<a href="/pashupalan/{o["slug"]}/" style="--c:{o["color"]}">{o["icon"]} {e(o["tile"])}</a>' for o in TOPICS if o is not t)
     body = f"""
 <p class="crumbs"><a href="/pashupalan/">🐄 પશુપાલન</a> › {e(t["tile"])}</p>
 <h1>{t["icon"]} {e(t["h1"])}</h1>
 <div class="ans">{e(t["answer"])}<div style="margin-top:8px">{say(t["h1"] + ". " + t["answer"])}<a class="sbtn" href="/pashupalan/" style="background:#fff;color:#1b5632;text-decoration:none">🌦️ આજે પશુઓ પર હવામાનની અસર</a></div></div>
 <div class="sos"><b>📞 પશુ બીમાર છે? 1962 પર મફત ફોન કરો</b><a class="call" href="tel:1962">ફોન કરો</a></div>
-{"".join(parts)}
+{now}{"".join(parts)}
 <section class="sec" style="--c:#eef1ef"><h2>❓ વારંવાર પૂછાતા પ્રશ્નો</h2><div class="in">{faq}</div></section>
 <h2 style="font-size:19px">બીજા વિષયો</h2><nav class="more">{more}</nav>
+<p class="note">✔️ છેલ્લે ચકાસ્યું: {rv}</p>
 <p class="note">🩺 આ માહિતી સંભાળ અને બચાવ માટે છે; રોગનું નિદાન કે દવાની ભલામણ નથી. સારવાર માટે 1962 પર ફોન કરો કે પશુ ચિકિત્સકની સલાહ લો.</p>
 <a class="fab" href="tel:1962">📞 1962</a>
 <script>
@@ -293,6 +322,10 @@ document.addEventListener('click',ev=>{{const b=ev.target.closest('button');if(!
 if('IntersectionObserver' in window){{const f=document.querySelector('.fab'),bars=[...document.querySelectorAll('.sos')];const vis=new Set();const io=new IntersectionObserver(es=>{{es.forEach(x=>x.isIntersecting?vis.add(x.target):vis.delete(x.target));f&&f.classList.toggle('hide',vis.size>0)}});bars.forEach(b=>io.observe(b))}}
 if('speechSynthesis' in window)speechSynthesis.getVoices();
 </script>"""
+    key = f"pashupalan/{t['slug']}/"
+    h = hashlib.sha1(body.split("<script>")[0].encode("utf-8")).hexdigest()[:16]  # text only, not the shared scripts
+    if dates.get(key, [None])[0] != h:
+        dates[key] = [h, datetime.now(IST).strftime("%Y-%m-%d")]
     out = os.path.join(ROOT, "pashupalan", t["slug"])
     os.makedirs(out, exist_ok=True)
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(news.page(t["title"], t["desc"], url, head, body))
