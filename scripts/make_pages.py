@@ -104,6 +104,32 @@ def main():
                     '<a href="/about/">ℹ️ આ વેબસાઇટ વિશે</a> · <a href="/about/#privacy">ગોપનીયતા</a></p>')
     src = src.replace("<!--DISTLINKS-->", dist_links, 1)
 
+    def qa(slug, gu, en):
+        """Short questions and direct answers (Gujarati, with English words), as people search them."""
+        try:
+            dd = json.load(open(os.path.join(ROOT, "api", "v1", slug + ".json"), encoding="utf-8"))["district"]["daily"]
+        except Exception:  # noqa: BLE001
+            return ""
+        if len(dd) < 2:
+            return ""
+        t, tm = dd[0], dd[1]
+        rp = lambda x: x.get("rain_chance_pct") or 0
+        rain_ans = lambda x: ("હા, વરસાદની શક્યતા " if rp(x) >= 50 else "થોડી શક્યતા છે: " if rp(x) >= 20 else "ના, વરસાદની શક્યતા નથી (") + f'{rp(x)}%' + (")" if rp(x) < 20 else " છે")
+        sky = lambda x: (x.get("sky_gu") or "").strip()
+        wet = [x for x in dd[:7] if rp(x) >= 40]
+        days = lambda x: f'{WD[datetime.fromisoformat(x["date"]).weekday()]} {datetime.fromisoformat(x["date"]).day} {MONS[datetime.fromisoformat(x["date"]).month-1]}'
+        Q = [(f"આજે {gu}માં વરસાદ પડશે? <small>(Will it rain in {en} today?)</small>", rain_ans(t) + "."),
+             (f"આજે {gu}માં તાપમાન કેટલું રહેશે? <small>({en} temperature today)</small>",
+              f'સવારે આશરે {round(t["min_c"])}° અને બપોરે {round(t["max_c"])}° સુધી' + (f"; {sky(t)}." if sky(t) else ".")),
+             (f"આવતીકાલે {gu}નું હવામાન કેવું રહેશે? <small>({en} weather tomorrow)</small>",
+              (f"{sky(tm)}; " if sky(tm) else "") + f'તાપમાન {round(tm["min_c"])}° થી {round(tm["max_c"])}°, વરસાદની શક્યતા {rp(tm)}%.'),
+             (f"આ અઠવાડિયે {gu}માં વરસાદ આવશે? <small>({en} rain this week)</small>",
+              ("હા, " + ", ".join(days(x) + f" ({rp(x)}%)" for x in wet) + " વરસાદની શક્યતા છે.") if wet else "ના, આગામી 7 દિવસમાં વરસાદની મોટી શક્યતા નથી.")]
+        return ('<div class="qa"><h2 style="font-size:22px;margin:0">' + html.escape(gu) + ' હવામાન: પ્રશ્ન અને જવાબ</h2>'
+                + "".join(f"<h3>{q}</h3><p>{html.escape(a)}</p>" for q, a in Q)
+                + f'<p class="en" lang="en">{html.escape(en)} weather today (Havaman): {round(t["min_c"])}°C to {round(t["max_c"])}°C, '
+                  f'rain chance {rp(t)}%. 7-day forecast and farmer advice in Gujarati, updated every 3 hours.</p></div>')
+
     def week(slug):
         """Seven days as plain text for the page HTML (the script redraws them as cards)."""
         try:
@@ -119,18 +145,18 @@ def main():
         return "".join(out)
 
     # Home page
-    home = hero(src, DEFAULT).replace("<!--WEEK-->", week(dists[DEFAULT][0]), 1).replace("<!--JSONLD-->", ld(website), 1).replace("<!--LATEST-->", latest_box(arts[:1], "તાજો લેખ"), 1)
+    home = hero(src, DEFAULT).replace("<!--WEEK-->", week(dists[DEFAULT][0]), 1).replace("<!--JSONLD-->", ld(website), 1).replace("<!--LATEST-->", latest_box(arts[:1], "તાજો લેખ"), 1).replace("<!--QA-->", "", 1)
     open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(home)
 
     hq = json.load(open(os.path.join(ROOT, "scripts", "hq.json"), encoding="utf-8"))
     for k, (slug, en, gu, lat, lon) in enumerate(dists):
         h = hq.get(slug)
         name = f"{gu} ({h['gu']})" if h else gu
-        title = f"{name} હવામાન આજે: વરસાદ, તાપમાન, ખેડૂત સલાહ | ગુજરાત હવામાન"
+        title = f"{name} હવામાન આજે | {en} Weather Today (Havaman) | ગુજરાત હવામાન"
         hq_gu = f" ({h['gu']})" if h else ""
         hq_en = f" ({h['en']})" if h else ""
         desc = (f"{gu} જિલ્લા{hq_gu}નું આજનું અને 7 દિવસનું હવામાન: વરસાદ, તાપમાન, પવન, ધુમ્મસ, "
-                f"દવાના છંટકાવનો સમય અને ગુજરાતીમાં બોલતી ચેતવણી. દર 3 કલાકે અપડેટ. {en}{hq_en} weather forecast.")
+                f"દવાના છંટકાવનો સમય અને ગુજરાતીમાં બોલતી ચેતવણી. દર 3 કલાકે અપડેટ. {en}{hq_en} weather today and 7-day forecast (havaman): rain, temperature, farmer advice.")
         url = f"{SITE}{slug}/"
         page = {"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": url,
                 "inLanguage": "gu", "description": desc, "dateModified": mod, "publisher": PUBLISHER,
@@ -155,7 +181,7 @@ def main():
         p = re.sub(r'<meta property="og:description" content="[^"]*">',
                    f'<meta property="og:description" content="{html.escape(desc)}">', p, count=1)
         p = p.replace("<!--JSONLD-->", ld(page) + "\n" + ld(crumbs), 1)
-        p = hero(p, k).replace("<!--WEEK-->", week(slug), 1)
+        p = hero(p, k).replace("<!--WEEK-->", week(slug), 1).replace("<!--QA-->", qa(slug, gu, en), 1)
         mine = [x for x in arts if any(d[0] == slug for d in x.get("districts", []))][:3]
         p = p.replace("<!--LATEST-->", latest_box(mine, f"{gu}ના તાજા લેખ") if mine else latest_box(arts[:1], "તાજો લેખ"), 1)
         os.makedirs(os.path.join(ROOT, slug), exist_ok=True)
