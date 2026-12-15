@@ -107,10 +107,16 @@ def main():
 
     WD = ["સોમ", "મંગળ", "બુધ", "ગુરુ", "શુક્ર", "શનિ", "રવિ"]
     MONS = ["જાન્યુ", "ફેબ્રુ", "માર્ચ", "એપ્રિ", "મે", "જૂન", "જુલા", "ઑગ", "સપ્ટે", "ઑક્ટો", "નવે", "ડિસે"]
-    dist_links = ('<h3 style="margin:0">જિલ્લાવાર હવામાન</h3><ul class="dlinks">'
+    tiles = [("/crop-advice/", "🌾", "પાક સલાહ", "પાક પ્રમાણે 3 દિવસની સલાહ", "#fff1c9"),
+             ("/pashupalan/", "🐄", "પશુપાલન", "ગાય-ભેંસ અને દૂધ પર અસર", "#e3efc9"),
+             ("/panchang/", "📅", "પંચાંગ", "તિથિ અને ચોઘડિયું", "#fbe0ec"),
+             ("/news/", "📰", "હવામાન લેખ", "ખેતી અને હવામાન માર્ગદર્શન", "#e0eaf8"),
+             ("/government-schemes/", "🏛️", "સરકારી યોજનાઓ", "જાહેરાતો અને યોજનાઓ", "#d9e8f6")]
+    dist_links = ('<h3 style="margin:0">વધુ ઉપયોગી માહિતી</h3><div class="ftiles">'
+                  + "".join(f'<a href="{u}" style="--c:{c}"><i>{ic}</i><b>{t}</b><small>{sub}</small></a>' for u, ic, t, sub, c in tiles)
+                  + '</div><h3 style="margin:0">જિલ્લાવાર હવામાન</h3><ul class="dlinks">'
                   + "".join(f'<li><a href="/{s_}/">{html.escape(g_)}</a></li>' for s_, _, g_, *_ in sorted(dists, key=lambda d: d[2]))
-                  + '</ul><p style="margin:0 0 6px"><a href="/crop-advice/">🌾 પાક સલાહ</a> · <a href="/pashupalan/">🐄 પશુપાલન</a> · <a href="/panchang/">📅 પંચાંગ</a> · <a href="/news/">📰 હવામાન લેખ</a> · <a href="/government-schemes/">🏛️ સરકારી યોજનાઓ</a> · '
-                    '<a href="/about/">ℹ️ આ વેબસાઇટ વિશે</a> · <a href="/about/#privacy">ગોપનીયતા</a></p>')
+                  + '</ul><p style="margin:0 0 6px;font-size:14px"><a href="/about/">ℹ️ આ વેબસાઇટ વિશે</a> · <a href="/about/#privacy">ગોપનીયતા</a></p>')
     src = src.replace("<!--DISTLINKS-->", dist_links, 1)
 
     def qa(slug, gu, en):
