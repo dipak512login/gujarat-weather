@@ -265,6 +265,7 @@ def main():
         + f"  <url><loc>{SITE}crop-advice/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n"
         + "".join(f"  <url><loc>{SITE}crop-advice/{d[0]}/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n" for d in dists)
         + f"  <url><loc>{SITE}pashupalan/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n"
+        + "".join(f"  <url><loc>{SITE}pashupalan/{t}/</loc><lastmod>{mod}</lastmod><changefreq>monthly</changefreq></url>\n" for t in ("doodh-fat-snf", "khorak", "garbh", "rog-lakshan", "jaat", "yojana"))
         + "".join(f"  <url><loc>{SITE}pashupalan/{d[0]}/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n" for d in dists)
         + f"  <url><loc>{SITE}government-schemes/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n"
         + "".join(f"  <url><loc>{SITE}news/tag/{t}/</loc><lastmod>{mod}</lastmod></url>\n" for t in sorted({t[0] for x in arts for t in x.get('topics', [])}))

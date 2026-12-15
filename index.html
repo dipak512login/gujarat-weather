@@ -650,6 +650,15 @@ const PDAY=['દિવસે હવામાન અનુકૂળ','બપો�
 function pashuTag(p){const a=[PDAY[p.heat]];
  if(p.cold)a.push(['','રાત્રે ઠંડી','રાત્રે ભારે ઠંડી','કડકડતી ઠંડી'][p.cold]);else if(p.cool)a.push('રાત્રે ઠંડીની સાવચેતી');
  if(p.thunder)a.push('વીજળીની સાવચેતી');if(p.damp)a.push('ભેજ: ચારો સાચવો');if(p.wind)a.push('જોરદાર પવન');return a.join(' · ')}
+// Effect of today's weather on milk (yield, fat-SNF, keeping quality). Plain words, no numbers.
+function pashuMilk(p){let m=p.heat>=3?'ભારે ગરમીમાં પશુ ઓછું ખાય છે, એટલે દૂધ અને ફેટ-SNF સ્પષ્ટ ઘટી શકે છે. દાણ અને ચારો સવાર-સાંજ આપો, પાણી વધારે રાખો.'
+ :p.heat==2?'ગરમીમાં પશુ ઓછું ખાય છે, એટલે દૂધ અને SNF ઘટી શકે છે. દાણ સવાર-સાંજ આપો અને પાણી પૂરતું રાખો.'
+ :p.heat==1?'બપોરની ગરમીથી દૂધમાં થોડો ઘટાડો થઈ શકે; પાણી અને છાંયડો પૂરતો રાખો.'
+ :p.cold>=2?'ઠંડીમાં પશુની શક્તિ શરીર ગરમ રાખવામાં વપરાય છે, એટલે દૂધ થોડું ઘટી શકે. સૂકો ચારો અને ખોરાક પૂરતો આપો.'
+ :p.cold==1?'રાતની ઠંડીથી દૂધ પર ખાસ અસર નહીં પડે, પણ ખોરાક પૂરતો રાખો.'
+ :'હવામાન દૂધ ઉત્પાદન માટે અનુકૂળ છે; દૂધ પર ખાસ અસર નહીં પડે.';
+ if(p.damp||p.muggy)m+=' ભેજમાં આઉનો સોજો અને દૂધ ખાટું થવાનું જોખમ વધે છે; દોહન સાફ રાખો અને દૂધ તરત મંડળીએ પહોંચાડો.';return m}
+function pashuMilkShort(p){return p.heat>=2?'દૂધ ઘટી શકે':p.heat==1?'દૂધમાં થોડો ઘટાડો શક્ય':p.cold>=2?'દૂધ થોડું ઘટી શકે':p.damp||p.muggy?'દૂધ ખાટું થવાનું જોખમ':'દૂધ પર ખાસ અસર નહીં'}
 function pashuShort(p){return p.cold?['','રાત્રે ઠંડી','ભારે ઠંડી','કડકડતી ઠંડી'][p.cold]:p.heat?['','થોડી ગરમી','ગરમી','ભારે ગરમી'][p.heat]:p.damp?'ભેજ':p.wind?'પવન':p.cool?'રાત્રે ઠંડક':'અનુકૂળ'}
 function pashuHead(k,i,spk){const p=pashuDay(k,i),W=i?'આવતીકાલે':'આજે',dg=spk?' ડિગ્રી':'°',tx=Math.round(p.tx),tn=Math.round(p.tn);
  let t=`${W} ${D[k].gu}માં દિવસનું તાપમાન આશરે ${tx}${dg} અને રાત્રે ${tn}${dg} રહેશે. `;
@@ -659,7 +668,7 @@ function pashuHead(k,i,spk){const p=pashuDay(k,i),W=i?'આવતીકાલે'
  if(p.thunder)t+='વીજળી થઈ શકે છે. ';if(p.wind)t+='પવન જોરદાર રહેશે. ';
  return t+p.todo[0]}
 function pashuSay(k,i){const p=pashuDay(k,i);return `${D[k].gu} જિલ્લામાં પશુપાલકો માટે ${i?'આવતીકાલની':'આજની'} સલાહ. ${pashuHead(k,i,1)} `+
- (p.todo.length>1?'શું કરવું: '+p.todo.slice(1).join(' ')+' ':'')+(p.avoid.length?'શું ટાળવું: '+p.avoid.join(' ')+' ':'')+
+ 'દૂધ પર અસર: '+pashuMilk(p)+' '+(p.todo.length>1?'શું કરવું: '+p.todo.slice(1).join(' ')+' ':'')+(p.avoid.length?'શું ટાળવું: '+p.avoid.join(' ')+' ':'')+
  'પશુ બીમાર લાગે તો તરત એક નવ છ બે, એટલે કે 1962 પર મફત ફોન કરો, કે નજીકના પશુ ચિકિત્સકની સલાહ લો.'}
 // Speak any Gujarati text with the phone's own voice.
 let pTok=0;const pVoice=()=>'speechSynthesis' in window&&speechSynthesis.getVoices().find(v=>/^gu/i.test(v.lang));
@@ -676,6 +685,7 @@ function pashuPanel(){const gu=L==='gu',k=sel,n=Math.min(3,S.data[k].daily.time.
  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">${days}</div>
  <p style="margin:0 0 4px;font-weight:700;font-size:17px">${p.lv?'🟡':'🟢'} ${esc(pashuTag(p))}</p>
  <p class="dsum" style="margin:0 0 8px">${esc(pashuHead(k,i0))}</p>
+ <p style="margin:0 0 8px;font-size:16px;background:#fff8e6;border-radius:10px;padding:8px 12px">🥛 <b>દૂધ પર અસર:</b> ${esc(pashuMilk(p))}</p>
  <button type="button" class="play" data-psay="1" style="margin:4px 0 8px">▶ ${gu?'પશુપાલન સલાહ સાંભળો':'Listen (Gujarati)'}</button>
  ${p.todo.length>1?`<h4 style="margin:8px 0 2px;font-size:16px">✅ ${gu?'શું કરવું':'Do'}</h4><ul style="margin:0 0 6px;padding-left:20px;font-size:16px">${li(p.todo.slice(1))}</ul>`:''}
  ${p.avoid.length?`<h4 style="margin:8px 0 2px;font-size:16px">⛔ ${gu?'શું ટાળવું':'Avoid'}</h4><ul style="margin:0 0 6px;padding-left:20px;font-size:16px">${li(p.avoid)}</ul>`:''}
@@ -1183,6 +1193,7 @@ function sayText(k){const i=sayDay(),f=Math.round,dt=S.data[0].daily.time,n=dt.l
  const nx=[i+1,i+2].filter(j=>j<n);
  if(nx.length){const a=nx.map(j=>G('temperature_2m_min',j)),b=nx.map(j=>G('temperature_2m_max',j)),d=a[a.length-1]-tn,wet=nx.filter(j=>(G('precipitation_probability_max',j)||0)>=40);
   t+=`આગામી બે દિવસ: સવારનું તાપમાન ${f(Math.min(...a))} થી ${f(Math.max(...a))} ડિગ્રી, અને બપોરનું ${f(Math.min(...b))} થી ${f(Math.max(...b))} ડિગ્રી રહેશે.${d<=-2?' ઠંડી થોડી વધશે.':d>=2?' ઠંડી થોડી ઘટશે.':''} ${wet.length?wet.map(j=>j===i+1?(i?'પરમ દિવસે':'આવતીકાલે'):dlab(dt[j])+'ના રોજ').join(' અને ')+' વરસાદની શક્યતા છે.':'વરસાદની શક્યતા નથી.'} `}
+ {const p=pashuDay(k,i);t+=`પશુપાલકો માટે: ${pashuTag(p).split(' · ').join(', ')}. ${pashuMilk(p)} `}
  return t+'આ આગાહી કમ્પ્યુટર મોડેલની છે; સત્તાવાર ચેતવણી માટે હવામાન વિભાગની સૂચના જુઓ. વધુ માહિતી: ગુજરાત હવામાન ડોટ ઇન.'}
 const WA='<svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-2.6-1.6 9.7 9.7 0 0 1-1.8-2.2c-.2-.3 0-.5.1-.7l.5-.6.3-.5a.6.6 0 0 0 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.4z"/></svg>';
 function sayBar(k){if(!S)return'';const gu=L==='gu',on=playing===k,i=sayDay(),when=i?(gu?'આવતીકાલની':"tomorrow's"):(gu?'આજની':"today's");
@@ -1232,7 +1243,7 @@ async function shareCard(k){gcEv('card-'+D[k].slug);await Promise.race([ensureH(
 
 // WhatsApp opens directly with a short written alert and the district's own page link.
 async function shareD(k){gcEv('whatsapp-'+D[k].slug);await Promise.race([ensureH(k),new Promise(r=>setTimeout(r,1500))]);const i=sayDay(),url=SITE+D[k].slug+'/?listen=1',al=fullAlerts(k,i,'gu').slice(0,3);
- const tx=`🌦️ *${D[k].gu} હવામાન (${i?'આવતીકાલે':'આજે'}): ${T.gu.lv[lvl(k,i)]}*\n\n`+(al.length?al.map(x=>`${x.icon} *${x.title}*\n${x.text}`).join('\n\n'):`${PL(k,'gu')} કોઈ ખાસ ચેતવણી નથી.`)+`\n\n🔊 લિંક ખોલો અને સ્ક્રીન પર એક વાર ટચ કરો: હવામાન ગુજરાતીમાં સંભળાશે
+ const tx=`🌦️ *${D[k].gu} હવામાન (${i?'આવતીકાલે':'આજે'}): ${T.gu.lv[lvl(k,i)]}*\n\n`+(al.length?al.map(x=>`${x.icon} *${x.title}*\n${x.text}`).join('\n\n'):`${PL(k,'gu')} કોઈ ખાસ ચેતવણી નથી.`)+`\n\n🐄 *પશુઓ માટે:* ${pashuTag(pashuDay(k,i))} · 🥛 ${pashuMilkShort(pashuDay(k,i))}`+`\n\n🔊 લિંક ખોલો અને સ્ક્રીન પર એક વાર ટચ કરો: હવામાન ગુજરાતીમાં સંભળાશે
 ${url}`;
  location.href='https://wa.me/?text='+encodeURIComponent(tx)}
 if(hasTTS){speechSynthesis.getVoices();speechSynthesis.addEventListener?.('voiceschanged',()=>renderWhy())}
