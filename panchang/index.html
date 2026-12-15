@@ -26,7 +26,7 @@ details.q{border-bottom:1px solid var(--line);padding:8px 0}details.q summary{cu
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;600;700&display=swap" rel="stylesheet">
-<style>:root{--band:#1b5632;--ink:#16231b;--mut:#5b6b61;--bg:#f3f6f3;--card:#fff;--line:#dfe6e0}
+<style>.spk{flex:none;vertical-align:-5px;margin-right:2px}.spk-a .spk .w1,.spk-a .spk .w2{animation:spw 2.4s ease-in-out infinite}.spk-a .spk .w2{animation-delay:.3s}[data-on="1"] .spk .w1,[data-on="1"] .spk .w2,.on .spk .w1,.on .spk .w2{animation:spw .9s ease-in-out infinite}[data-on="1"] .spk .w2,.on .spk .w2{animation-delay:.2s}@keyframes spw{0%,100%{opacity:.25}50%{opacity:1}}@media(prefers-reduced-motion:reduce){.spk .w1,.spk .w2{animation:none!important}}:root{--band:#1b5632;--ink:#16231b;--mut:#5b6b61;--bg:#f3f6f3;--card:#fff;--line:#dfe6e0}
 *{box-sizing:border-box}body{margin:0;font-family:'Hind Vadodara','Noto Sans Gujarati',system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:19px;line-height:1.7}
 header{background:var(--band);color:#fff}.wrap{max-width:760px;margin:0 auto;padding:18px 20px}
 header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px;display:inline-flex;align-items:center;gap:10px}header img{width:36px;height:36px;border-radius:9px}
@@ -81,14 +81,15 @@ const isoMin=s=>pT(s).min;
 
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const st={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const SPK='<svg class="spk" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 9.5h4l5.5-4.5v14L7 14.5H3z" fill="currentColor"/><path class="w1" d="M16 9a4.2 4.2 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="w2" d="M18.8 6.2a8 8 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 const RAIN=["રોહિણી", "મૃગશીર્ષ", "આર્દ્રા", "પુનર્વસુ", "પુષ્ય", "આશ્લેષા", "મઘા", "પૂર્વા ફાલ્ગુની", "ઉત્તરા ફાલ્ગુની", "હસ્ત", "ચિત્રા", "સ્વાતિ"],GMON=["જાન્યુઆરી", "ફેબ્રુઆરી", "માર્ચ", "એપ્રિલ", "મે", "જૂન", "જુલાઈ", "ઑગસ્ટ", "સપ્ટેમ્બર", "ઑક્ટોબર", "નવેમ્બર", "ડિસેમ્બર"];
 const gd=s=>{const [y,m,d]=s.split('-').map(Number);return d+' '+GMON[m-1]};
 let P=null,S=null,tab='day',slug=new URLSearchParams(location.search).get('d')||st.get('gw-d')||'ahmedabad';if(!D.some(d=>d.slug===slug))slug='ahmedabad';$('ds').value=slug;
 function speak(text,btn){if(!('speechSynthesis' in window))return;const v=speechSynthesis.getVoices().find(v=>/^gu/i.test(v.lang));
- if(btn.dataset.on){speechSynthesis.cancel();btn.dataset.on='';btn.textContent='▶ સાંભળો';return}
+ if(btn.dataset.on){speechSynthesis.cancel();btn.dataset.on='';btn.innerHTML=SPK+' સાંભળો';btn.classList.add('spk-a');return}
  if(!v){btn.textContent='આ ફોનમાં ગુજરાતી અવાજ નથી: Settings → Text-to-speech → Google → ગુજરાતી';return}
- speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=.9;btn.dataset.on='1';btn.textContent='⏸ રોકો';
- u.onend=u.onerror=()=>{btn.dataset.on='';btn.textContent='▶ સાંભળો'};speechSynthesis.speak(u)}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=.9;btn.dataset.on='1';btn.innerHTML=SPK+' રોકો';btn.classList.remove('spk-a');
+ u.onend=u.onerror=()=>{btn.dataset.on='';btn.innerHTML=SPK+' સાંભળો';btn.classList.add('spk-a')};speechSynthesis.speak(u)}
 function times(){const k=D.findIndex(d=>d.slug===slug);if(!S||k<0)return null;const d=S.data[k].daily,t=ymd(istNow()),i=Math.max(0,d.time.indexOf(t));
  return{sr:isoMin(d.sunrise[i]),ss:isoMin(d.sunset[i]),nsr:d.sunrise[i+1]?isoMin(d.sunrise[i+1])+1440:isoMin(d.sunrise[i])+1440}}
 function render(){const x=pToday(P);if(!x)return;const T=times(),now=istNow(),nm=now.getHours()*60+now.getMinutes(),wd=now.getDay(),dn=D.find(d=>d.slug===slug).gu;
@@ -102,7 +103,7 @@ function render(){const x=pToday(P);if(!x)return;const T=times(),now=istNow(),nm
  <div><b>ચંદ્ર રાશિ</b><span>${esc(x.moon_rashi)}</span></div>
  <div><b>🌅 સૂર્યોદય / 🌇 સૂર્યાસ્ત</b><span>${sr} / ${ss||'—'}</span><small>${esc(dn)}</small></div>
  <div><b>⛔ રાહુ કાળ</b><span>${rk||'—'}</span></div></div>
- <button type="button" class="sbtn" id="say">▶ સાંભળો</button><a class="sbtn" style="background:#25d366;color:#08311a" href="https://wa.me/?text=${encodeURIComponent('📅 આજનું પંચાંગ: '+x.vaar+', '+pLine(x)+' · નક્ષત્ર '+x.nak+'\n'+location.origin+'/panchang/')}" target="_blank" rel="noopener">WhatsApp</a>`;
+ <button type="button" class="sbtn spk-a" id="say">${SPK} સાંભળો</button><a class="sbtn" style="background:#25d366;color:#08311a" href="https://wa.me/?text=${encodeURIComponent('📅 આજનું પંચાંગ: '+x.vaar+', '+pLine(x)+' · નક્ષત્ર '+x.nak+'\n'+location.origin+'/panchang/')}" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-2.6-1.6 9.7 9.7 0 0 1-1.8-2.2c-.2-.3 0-.5.1-.7l.5-.6.3-.5a.6.6 0 0 0 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.4z"/></svg> WhatsApp પર મોકલો</a>`;
  $('say').onclick=e=>speak(said,e.target);
  const ci=$('chs').querySelector('.in');
  if(T){const list=tab==='day'?chogs(T.sr,T.ss,T.nsr,wd).day:nightList(T,wd,nm),m2=nm;

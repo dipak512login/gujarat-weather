@@ -15,6 +15,7 @@ from datetime import datetime, timedelta, timezone
 import news
 from pashu_topics import TOPICS, MONTHLY, MONTHS
 import hashlib
+import urllib.parse
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 SITE = "https://gujarathavaman.in/"
@@ -181,17 +182,17 @@ def _build(arts, dists, one, rules, pashu, month, animal):
     seas = "".join(
         f'<details class="acc"{" open" if month in ms else ""}><summary>{ic} {html.escape(n)}{" <span class=now>અત્યારે</span>" if month in ms else ""}</summary><div>'
         f'<h4>✅ શું કરવું</h4><ul>{li(do)}</ul><h4>⛔ શું ન કરવું</h4><ul>{li(av)}</ul>'
-        f'<button type="button" class="sbtn" data-say="{html.escape(n + ". શું કરવું. " + " ".join(do) + " શું ન કરવું. " + " ".join(av))}">▶ સાંભળો</button></div></details>'
+        f'<button type="button" class="sbtn" data-say="{html.escape(n + ". શું કરવું. " + " ".join(do) + " શું ન કરવું. " + " ".join(av))}">{news.SPK} સાંભળો</button></div></details>'
         for n, ic, ms, do, av in SEASONS)
     secs = "".join(f'<details class="acc"><summary>{html.escape(t)}</summary><div><ul>{li(xs)}</ul>'
-                   f'<button type="button" class="sbtn" data-say="{html.escape(re.sub(r"[^઀-૿ 0-9,.()-]", "", t).strip() + ". " + " ".join(xs))}">▶ સાંભળો</button></div></details>' for t, xs in SECTIONS)
+                   f'<button type="button" class="sbtn" data-say="{html.escape(re.sub(r"[^઀-૿ 0-9,.()-]", "", t).strip() + ". " + " ".join(xs))}">{news.SPK} સાંભળો</button></div></details>' for t, xs in SECTIONS)
     faq = "".join(f'<details class="q"><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q, a in FAQ)
     guides = "".join(f'<li><a href="/news/{a["id"]}/">{html.escape(str(a["title"]))}</a></li>' for a in animal)
     dlinks = " · ".join(f'<a href="/pashupalan/{s}/">{html.escape(gu)}</a>' for s, _, gu, *_ in dists)
     upd = datetime.now(IST).strftime("%d-%m-%Y %H:%M")
     body = f"""
 <h1 id="ph">🐄 {html.escape(gu1 + "માં " if one else "")}પશુપાલન અને ડેરી: હવામાન પ્રમાણે સંભાળ</h1>
-<p style="margin:4px 0">જિલ્લો પસંદ કરો: આજે ગાય-ભેંસ, વાછરડાં અને બકરાં માટે શું કરવું, તે જુઓ કે ▶ દબાવીને સાંભળો.</p>
+<p style="margin:4px 0">જિલ્લો પસંદ કરો: આજે ગાય-ભેંસ, વાછરડાં અને બકરાં માટે શું કરવું, તે જુઓ કે 🔊 દબાવીને સાંભળો.</p>
 <div class="ctl"><label for="ds"><b>જિલ્લો:</b></label><select id="ds">{opts}</select></div>
 <nav class="jump"><a href="#live">📅 આજની સલાહ</a><a href="#topics">🧭 વિષયો</a><a href="#season">🌦️ ઋતુ</a><a href="#animals">🐄 પશુ</a><a href="/pashupalan/rog-lakshan/">🚨 લક્ષણો</a><a href="#faq">❓ પ્રશ્નો</a></nav>
 <div class="box" id="live" style="scroll-margin-top:12px;border:2px solid #1b5632"><p class="crumb">આગાહી લોડ થાય છે…</p></div>
@@ -225,12 +226,12 @@ function render(){{if(!S)return;const k=D.findIndex(d=>d.slug===slug),i0=day(),p
  const link=location.origin+'/pashupalan/'+slug+'/';
  $('live').innerHTML=`<h2 style="margin:0 0 6px;font-size:22px">${{esc(D[k].gu)}}: પશુઓ માટે ${{i0?'આવતીકાલનું':'આજનું'}} હવામાન</h2>
  <div class="days">${{days}}</div><p style="margin:8px 0 0;font-weight:700;font-size:18px">${{p.lv?'🟡':'🟢'}} ${{esc(pashuTag(p))}}</p><p class="dsum">${{esc(pashuHead(k,i0))}}</p><p style="margin:0 0 8px;font-size:17px;background:#fff8e6;border-radius:12px;padding:10px 14px">🥛 <b>દૂધ પર અસર:</b> ${{esc(pashuMilk(p))}}</p>
- <div class="btns"><button type="button" class="sbtn" id="pl">▶ પશુપાલન સલાહ સાંભળો</button><a class="wa" href="https://wa.me/?text=${{encodeURIComponent('🐄 '+D[k].gu+': પશુઓ માટે હવામાન સલાહ (ગુજરાતીમાં સાંભળો): '+link)}}" target="_blank" rel="noopener">WhatsApp પર મોકલો</a><a href="/${{slug}}/">🌤️ ${{esc(D[k].gu)}}નું પૂરું હવામાન</a></div>
+ <div class="btns"><button type="button" class="sbtn spk-a" id="pl">{news.SPK} પશુપાલન સલાહ સાંભળો</button><a class="wa" href="https://wa.me/?text=${{encodeURIComponent('🐄 '+D[k].gu+': પશુઓ માટે હવામાન સલાહ (ગુજરાતીમાં સાંભળો): '+link)}}" target="_blank" rel="noopener">{news.WA.replace(chr(34)+'22'+chr(34), chr(34)+'20'+chr(34))}WhatsApp પર મોકલો</a><a href="/${{slug}}/">🌤️ ${{esc(D[k].gu)}}નું પૂરું હવામાન</a></div>
  <div class="tiles" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr));margin-top:8px">${{p.todo.length>1?`<div style="background:#e8f4ec"><b>✅ શું કરવું</b><ul style="margin:4px 0 0;padding-left:20px">${{li(p.todo.slice(1))}}</ul></div>`:''}}${{p.avoid.length?`<div style="background:#fdeceb"><b>⛔ શું ન કરવું</b><ul style="margin:4px 0 0;padding-left:20px">${{li(p.avoid)}}</ul></div>`:''}}</div>`;
  document.title=(location.pathname.length>13?D[k].gu+'માં પશુપાલન: આજનું હવામાન અને સંભાળ':'{html.escape("પશુપાલન અને ડેરી: હવામાન પ્રમાણે સંભાળ")}')+' | ગુજરાત હવામાન'}}
 document.addEventListener('click',e=>{{const b=e.target.closest('button');if(!b)return;
- if(b.id==='pl'){{const k=D.findIndex(d=>d.slug===slug);pSpeak(pashuSay(k,day()),b,'▶ પશુપાલન સલાહ સાંભળો');return}}
- if(b.dataset.say)pSpeak(b.dataset.say,b,'▶ સાંભળો')}});
+ if(b.id==='pl'){{const k=D.findIndex(d=>d.slug===slug);pSpeak(pashuSay(k,day()),b,SPK+' પશુપાલન સલાહ સાંભળો');return}}
+ if(b.dataset.say)pSpeak(b.dataset.say,b,SPK+' સાંભળો')}});
 $('ds').addEventListener('change',e=>{{slug=e.target.value;st.set('gw-d',slug);history.replaceState(null,'','/pashupalan/'+slug+'/');head();render()}});
 fetch('/data/summary.json?'+Math.floor(Date.now()/6e5),{{cache:'no-store'}}).then(r=>r.json()).then(j=>{{S=j;render()}}).catch(()=>{{$('live').innerHTML='<p>આગાહી હમણાં લોડ થઈ શકી નથી. થોડી વાર પછી ફરી પ્રયાસ કરો.</p>'}});
 if('IntersectionObserver' in window){{const f=document.querySelector('.fab'),bars=[...document.querySelectorAll('.sos')];const vis=new Set();const io=new IntersectionObserver(es=>{{es.forEach(x=>x.isIntersecting?vis.add(x.target):vis.delete(x.target));f&&f.classList.toggle('hide',vis.size>0)}});bars.forEach(b=>io.observe(b))}}
@@ -264,7 +265,7 @@ def _topic(t, rules, pashu, month, dates):
     e = html.escape
     url = SITE + f"pashupalan/{t['slug']}/"
     li = lambda xs: "".join(f"<li>{e(x)}</li>" for x in xs)
-    say = lambda text: f'<button type="button" class="sbtn" data-say="{e(text)}">▶ સાંભળો</button>'
+    say = lambda text: f'<button type="button" class="sbtn" data-say="{e(text)}">{news.SPK} સાંભળો</button>'
     ld = [{"@context": "https://schema.org", "@type": "FAQPage",
            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]]},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -297,11 +298,12 @@ def _topic(t, rules, pashu, month, dates):
            f'<p style="margin:0 0 6px;font-size:17px;line-height:1.6">{e(note)}</p>{say(mname + "માં ધ્યાન રાખો. " + note)}</div>') if note else ""
     y, m_, d_ = t["reviewed"].split("-")
     rv = f"{d_}-{m_}-{y}"
+    wa_url = e("https://wa.me/?text=" + urllib.parse.quote(t["icon"] + " " + t["h1"] + "\n\n" + t["answer"] + "\n\n🔊 સાંભળો અને વાંચો: " + url))
     more = "".join(f'<a href="/pashupalan/{o["slug"]}/" style="--c:{o["color"]}">{o["icon"]} {e(o["tile"])}</a>' for o in TOPICS if o is not t)
     body = f"""
 <p class="crumbs"><a href="/pashupalan/">🐄 પશુપાલન</a> › {e(t["tile"])}</p>
 <h1>{t["icon"]} {e(t["h1"])}</h1>
-<div class="ans">{e(t["answer"])}<div style="margin-top:8px">{say(t["h1"] + ". " + t["answer"])}<a class="sbtn" href="/pashupalan/" style="background:#fff;color:#1b5632;text-decoration:none">🌦️ આજે પશુઓ પર હવામાનની અસર</a></div></div>
+<div class="ans">{e(t["answer"])}<div style="margin-top:8px">{say(t["h1"] + ". " + t["answer"])}<a class="sbtn wa" href="{wa_url}" target="_blank" rel="noopener" style="text-decoration:none">{news.WA.replace(chr(34)+'22'+chr(34), chr(34)+'20'+chr(34))}WhatsApp પર મોકલો</a><a class="sbtn" href="/pashupalan/" style="background:#fff;color:#1b5632;text-decoration:none">🌦️ આજે પશુઓ પર હવામાનની અસર</a></div></div>
 <div class="sos"><b>📞 પશુ બીમાર છે? 1962 પર મફત ફોન કરો</b><a class="call" href="tel:1962">ફોન કરો</a></div>
 {now}{"".join(parts)}
 <section class="sec" style="--c:#eef1ef"><h2>❓ વારંવાર પૂછાતા પ્રશ્નો</h2><div class="in">{faq}</div></section>
@@ -315,10 +317,10 @@ let S=null;
 {pashu}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}})[c]);
 document.addEventListener('click',ev=>{{const b=ev.target.closest('button');if(!b)return;
- if(b.dataset.say){{pSpeak(b.dataset.say,b,'▶ સાંભળો');return}}
+ if(b.dataset.say){{pSpeak(b.dataset.say,b,SPK+' સાંભળો');return}}
  if(b.dataset.ck!=null&&typeof CK!=='undefined'){{const c=CK[+b.dataset.ck];document.querySelectorAll('[data-ck]').forEach(x=>x.setAttribute('aria-pressed',x===b));
   const txt=c[1]+'. '+c[2]+' તરત શું કરવું: '+c[3].join(' ')+' પશુ ચિકિત્સકને બતાવો કે 1962 પર ફોન કરો.';
-  const r=document.getElementById('res');r.innerHTML=`<div class="card" style="--c:#fbd9d6"><h3>${{c[0]}} ${{esc(c[1])}}</h3><p style="margin:8px 14px 0;font-size:17px"><b>${{esc(c[2])}}</b></p><p style="margin:8px 14px 0"><b>✅ તરત શું કરવું:</b></p><ul>${{c[3].map(x=>`<li>${{esc(x)}}</li>`).join('')}}</ul><div style="padding:0 14px 12px"><a class="call" href="tel:1962" style="background:#c62828;color:#fff;font-weight:700;padding:9px 16px;border-radius:999px;text-decoration:none;display:inline-block;margin:4px 8px 4px 0">📞 1962 પર ફોન કરો</a><button type="button" class="sbtn" data-say="${{esc(txt)}}">▶ સાંભળો</button></div></div>`;r.scrollIntoView({{behavior:'smooth',block:'nearest'}})}}}});
+  const r=document.getElementById('res');r.innerHTML=`<div class="card" style="--c:#fbd9d6"><h3>${{c[0]}} ${{esc(c[1])}}</h3><p style="margin:8px 14px 0;font-size:17px"><b>${{esc(c[2])}}</b></p><p style="margin:8px 14px 0"><b>✅ તરત શું કરવું:</b></p><ul>${{c[3].map(x=>`<li>${{esc(x)}}</li>`).join('')}}</ul><div style="padding:0 14px 12px"><a class="call" href="tel:1962" style="background:#c62828;color:#fff;font-weight:700;padding:9px 16px;border-radius:999px;text-decoration:none;display:inline-block;margin:4px 8px 4px 0">📞 1962 પર ફોન કરો</a><button type="button" class="sbtn" data-say="${{esc(txt)}}">{news.SPK} સાંભળો</button></div></div>`;r.scrollIntoView({{behavior:'smooth',block:'nearest'}})}}}});
 if('IntersectionObserver' in window){{const f=document.querySelector('.fab'),bars=[...document.querySelectorAll('.sos')];const vis=new Set();const io=new IntersectionObserver(es=>{{es.forEach(x=>x.isIntersecting?vis.add(x.target):vis.delete(x.target));f&&f.classList.toggle('hide',vis.size>0)}});bars.forEach(b=>io.observe(b))}}
 if('speechSynthesis' in window)speechSynthesis.getVoices();
 </script>"""

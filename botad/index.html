@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-#lsnPrompt[hidden]{display:none!important}#pstrip[hidden],#buCopy[hidden]{display:none!important}
+#lsnPrompt[hidden]{display:none!important}.spk{flex:none;vertical-align:-5px;margin-right:2px}.spk-a .spk .w1,.spk-a .spk .w2{animation:spw 2.4s ease-in-out infinite}.spk-a .spk .w2{animation-delay:.3s}[data-on="1"] .spk .w1,[data-on="1"] .spk .w2,.on .spk .w1,.on .spk .w2{animation:spw .9s ease-in-out infinite}[data-on="1"] .spk .w2,.on .spk .w2{animation-delay:.2s}@keyframes spw{0%,100%{opacity:.25}50%{opacity:1}}@media(prefers-reduced-motion:reduce){.spk .w1,.spk .w2{animation:none!important}}#pstrip[hidden],#buCopy[hidden]{display:none!important}
 /* VOICE: a regional newsroom's weather desk: plain advice first, numbers second
    IDEA: the district weather bulletin board at a Gujarat agriculture office, made live
    PICTURE: today's sky for the chosen district, then a tile map of all districts
@@ -677,12 +677,13 @@ function pashuSay(k,i){const p=pashuDay(k,i);return `${D[k].gu} જિલ્લ�
  'દૂધ પર અસર: '+pashuMilk(p)+' '+(p.todo.length>1?'શું કરવું: '+p.todo.slice(1).join(' ')+' ':'')+(p.avoid.length?'શું ટાળવું: '+p.avoid.join(' ')+' ':'')+
  'પશુ બીમાર લાગે તો તરત એક નવ છ બે, એટલે કે 1962 પર મફત ફોન કરો, કે નજીકના પશુ ચિકિત્સકની સલાહ લો.'}
 // Speak any Gujarati text with the phone's own voice.
+const SPK='<svg class="spk" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 9.5h4l5.5-4.5v14L7 14.5H3z" fill="currentColor"/><path class="w1" d="M16 9a4.2 4.2 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="w2" d="M18.8 6.2a8 8 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 let pTok=0;const pVoice=()=>'speechSynthesis' in window&&speechSynthesis.getVoices().find(v=>/^gu/i.test(v.lang));
-function pSpeak(text,btn,lab){if(!('speechSynthesis' in window))return;const me=++pTok;if(btn&&btn.dataset.on==='1'){speechSynthesis.cancel();btn.dataset.on='';btn.textContent=lab;return}
- document.querySelectorAll('[data-on="1"]').forEach(b=>{b.dataset.on='';if(b.dataset.lab)b.textContent=b.dataset.lab});speechSynthesis.cancel();
+function pSpeak(text,btn,lab){if(!('speechSynthesis' in window))return;const me=++pTok;if(btn&&btn.dataset.on==='1'){speechSynthesis.cancel();btn.dataset.on='';btn.innerHTML=lab;return}
+ document.querySelectorAll('[data-on="1"]').forEach(b=>{b.dataset.on='';if(b.dataset.lab)b.innerHTML=b.dataset.lab});speechSynthesis.cancel();
  const v=pVoice();if(!v){if(btn){btn.textContent='આ ફોનમાં ગુજરાતી અવાજ નથી: Settings → Text-to-speech → Google → ગુજરાતી ડાઉનલોડ કરો'}return}
- const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=.9;if(btn){btn.dataset.on='1';btn.dataset.lab=lab;btn.textContent='⏸ રોકો'}
- u.onend=u.onerror=()=>{if(me===pTok&&btn){btn.dataset.on='';btn.textContent=lab}};speechSynthesis.speak(u)}
+ const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=.9;if(btn){btn.dataset.on='1';btn.dataset.lab=lab;btn.innerHTML=SPK+' રોકો'}
+ u.onend=u.onerror=()=>{if(me===pTok&&btn){btn.dataset.on='';btn.innerHTML=lab}};speechSynthesis.speak(u)}
 //@pashu}
 function pashuPanel(){const gu=L==='gu',k=sel,n=Math.min(3,S.data[k].daily.time.length),i0=sayDay(),p=pashuDay(k,i0);
  const days=[...Array(n).keys()].map(i=>{const q=pashuDay(k,i);return `<div style="flex:1;min-width:90px;border-radius:12px;padding:8px 10px;background:${PCOL[q.lv]};color:${ink(PCOL[q.lv])}"><b style="font-size:14px">${i===0?'આજે':i===1?'આવતીકાલે':esc(dlab(S.data[0].daily.time[i]))}</b><div style="font-size:20px">${q.ico}</div><div style="font-size:14px">${esc(pashuShort(q))}</div></div>`}).join('');
@@ -692,7 +693,7 @@ function pashuPanel(){const gu=L==='gu',k=sel,n=Math.min(3,S.data[k].daily.time.
  <p style="margin:0 0 4px;font-weight:700;font-size:17px">${p.lv?'🟡':'🟢'} ${esc(pashuTag(p))}</p>
  <p class="dsum" style="margin:0 0 8px">${esc(pashuHead(k,i0))}</p>
  <p style="margin:0 0 8px;font-size:16px;background:#fff8e6;border-radius:10px;padding:8px 12px">🥛 <b>દૂધ પર અસર:</b> ${esc(pashuMilk(p))}</p>
- <button type="button" class="play" data-psay="1" style="margin:4px 0 8px">▶ ${gu?'પશુપાલન સલાહ સાંભળો':'Listen (Gujarati)'}</button>
+ <button type="button" class="play spk-a" data-psay="1" style="margin:4px 0 8px;display:inline-flex;align-items:center;gap:6px">${SPK} ${gu?'પશુપાલન સલાહ સાંભળો':'Listen (Gujarati)'}</button>
  ${p.todo.length>1?`<h4 style="margin:8px 0 2px;font-size:16px">✅ ${gu?'શું કરવું':'Do'}</h4><ul style="margin:0 0 6px;padding-left:20px;font-size:16px">${li(p.todo.slice(1))}</ul>`:''}
  ${p.avoid.length?`<h4 style="margin:8px 0 2px;font-size:16px">⛔ ${gu?'શું ટાળવું':'Avoid'}</h4><ul style="margin:0 0 6px;padding-left:20px;font-size:16px">${li(p.avoid)}</ul>`:''}
  <p style="margin:10px 0 8px"><a href="/pashupalan/${D[k].slug}/" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#e3efc9;color:#174d2a;font-weight:700;font-size:15px;text-decoration:none;border:1px solid #b9d39a;box-shadow:0 2px 0 #b9d39a">🐄 ${gu?'પશુપાલનની પૂરી માહિતી':'Full livestock guide'} ›</a></p>
@@ -1252,8 +1253,8 @@ function sayText(k){const i=sayDay(),f=Math.round,dt=S.data[0].daily.time,n=dt.l
  return t+'આ આગાહી કમ્પ્યુટર મોડેલની છે; સત્તાવાર ચેતવણી માટે હવામાન વિભાગની સૂચના જુઓ. વધુ માહિતી: ગુજરાત હવામાન ડોટ ઇન.'}
 const WA='<svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-2.6-1.6 9.7 9.7 0 0 1-1.8-2.2c-.2-.3 0-.5.1-.7l.5-.6.3-.5a.6.6 0 0 0 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.4z"/></svg>';
 function sayBar(k){if(!S)return'';const gu=L==='gu',on=playing===k,i=sayDay(),when=i?(gu?'આવતીકાલની':"tomorrow's"):(gu?'આજની':"today's");
- const lab=on?(gu?'⏸ રોકો':'⏸ Stop'):(gu?`▶ ${when} ચેતવણી સાંભળો`:`▶ Listen to ${when} alert (Gujarati)`);
- return `<div class="say">${hasTTS?`<button type="button" class="play" data-say="${k}">${esc(lab)}</button>`:''}<button type="button" class="wa" data-share="${k}" aria-label="WhatsApp">${WA}WhatsApp</button><button type="button" class="pic" data-card="${k}">📷 ${gu?'ચિત્ર મોકલો':'Share picture'}</button>${hasTTS?`<button type="button" class="auto" data-auto aria-pressed="${SND}" title="${esc(gu?'નકશા પર જિલ્લો દબાવતાં ચેતવણી બોલે':'Speak the alert when a district is tapped on the map')}">${SND?'🔊 '+(gu?'ચાલુ':'On'):'🔇 '+(gu?'બંધ':'Off')}</button>`:''}</div>`+
+ const lab=on?(gu?'રોકો':'Stop'):(gu?`${when} ચેતવણી સાંભળો`:`Listen to ${when} alert (Gujarati)`);
+ return `<div class="say">${hasTTS?`<button type="button" class="play ${on?'on':'spk-a'}" data-say="${k}" style="display:inline-flex;align-items:center;gap:6px">${SPK} ${esc(lab)}</button>`:''}<button type="button" class="wa" data-share="${k}" aria-label="WhatsApp">${WA}WhatsApp</button><button type="button" class="pic" data-card="${k}">📷 ${gu?'ચિત્ર મોકલો':'Share picture'}</button>${hasTTS?`<button type="button" class="auto" data-auto aria-pressed="${SND}" title="${esc(gu?'નકશા પર જિલ્લો દબાવતાં ચેતવણી બોલે':'Speak the alert when a district is tapped on the map')}">${SND?'🔊 '+(gu?'ચાલુ':'On'):'🔇 '+(gu?'બંધ':'Off')}</button>`:''}</div>`+
   (noVoice?`<p class="novoice">${esc(gu?'આ ફોનમાં ગુજરાતી અવાજ નથી. ફોનના Settings માં "Text-to-speech" શોધો → Speech Services by Google → Install voice data → ગુજરાતી ડાઉનલોડ કરો.':'This phone has no Gujarati voice. In Settings search "Text-to-speech" → Speech Services by Google → Install voice data → download Gujarati.')}</p>`:'')}
 function stopSay(){sayTok++;if(hasTTS)speechSynthesis.cancel();playing=-1}
 async function playD(k){if(playing===k){stopSay();renderWhy();return}stopSay();if(!hasTTS)return;gcEv('listen-'+D[k].slug);const tok=++sayTok;await Promise.race([ensureH(k),new Promise(r=>setTimeout(r,1500))]);if(tok!==sayTok)return;const v=guVoice();
@@ -1329,7 +1330,7 @@ const ro=new ResizeObserver(drawHours);ro.observe($('hrFig'));
 function pick(k){sel=k;CROPMORE=false;store.set('gw-d',D[k].slug);loadDistrict();renderAll()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-card],[data-crop],[data-say],[data-share],[data-auto],[data-mode],[data-day],[data-met],[data-alf],[data-cyb],[data-storm],[data-sort],.tile,.gmap path[data-k],tbody tr');if(!b)return;
  if(b.dataset.card!=null){shareCard(+b.dataset.card);return}
- if(b.dataset.psay){stopSay();gcEv('listen-pashu-'+D[sel].slug);pSpeak(pashuSay(sel,sayDay()),b,'▶ '+(L==='gu'?'પશુપાલન સલાહ સાંભળો':'Listen (Gujarati)'));return}if(b.dataset.crop){const v=b.dataset.crop;if(v==='-more'||v==='-less'){CROPMORE=v==='-more';renderFarm();return}CROP=v;store.set('gw-crop',CROP);gcEv('crop-'+CROP);renderFarm();return}
+ if(b.dataset.psay){stopSay();gcEv('listen-pashu-'+D[sel].slug);pSpeak(pashuSay(sel,sayDay()),b,SPK+' '+(L==='gu'?'પશુપાલન સલાહ સાંભળો':'Listen (Gujarati)'));return}if(b.dataset.crop){const v=b.dataset.crop;if(v==='-more'||v==='-less'){CROPMORE=v==='-more';renderFarm();return}CROP=v;store.set('gw-crop',CROP);gcEv('crop-'+CROP);renderFarm();return}
  if(b.dataset.say!=null){playD(+b.dataset.say);return}
  if(b.dataset.share!=null){shareD(+b.dataset.share);return}
  if(b.dataset.auto!=null){SND=!SND;store.set('gw-snd',SND?'1':'0');if(!SND)stopSay();renderWhy();return}

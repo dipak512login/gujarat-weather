@@ -92,14 +92,15 @@ const D={json.dumps([{"slug": s, "gu": gu} for s, _, gu, *_ in dists], ensure_as
 {panch}
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}})[c]);
 const st={{get:k=>{{try{{return localStorage.getItem(k)}}catch(e){{return null}}}},set:(k,v)=>{{try{{localStorage.setItem(k,v)}}catch(e){{}}}}}};
+const SPK='{news.SPK}';
 const RAIN={json.dumps(RAIN_NAK, ensure_ascii=False)},GMON={json.dumps(GMON, ensure_ascii=False)};
 const gd=s=>{{const [y,m,d]=s.split('-').map(Number);return d+' '+GMON[m-1]}};
 let P=null,S=null,tab='day',slug=new URLSearchParams(location.search).get('d')||st.get('gw-d')||'ahmedabad';if(!D.some(d=>d.slug===slug))slug='ahmedabad';$('ds').value=slug;
 function speak(text,btn){{if(!('speechSynthesis' in window))return;const v=speechSynthesis.getVoices().find(v=>/^gu/i.test(v.lang));
- if(btn.dataset.on){{speechSynthesis.cancel();btn.dataset.on='';btn.textContent='▶ સાંભળો';return}}
+ if(btn.dataset.on){{speechSynthesis.cancel();btn.dataset.on='';btn.innerHTML=SPK+' સાંભળો';btn.classList.add('spk-a');return}}
  if(!v){{btn.textContent='આ ફોનમાં ગુજરાતી અવાજ નથી: Settings → Text-to-speech → Google → ગુજરાતી';return}}
- speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=.9;btn.dataset.on='1';btn.textContent='⏸ રોકો';
- u.onend=u.onerror=()=>{{btn.dataset.on='';btn.textContent='▶ સાંભળો'}};speechSynthesis.speak(u)}}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=.9;btn.dataset.on='1';btn.innerHTML=SPK+' રોકો';btn.classList.remove('spk-a');
+ u.onend=u.onerror=()=>{{btn.dataset.on='';btn.innerHTML=SPK+' સાંભળો';btn.classList.add('spk-a')}};speechSynthesis.speak(u)}}
 function times(){{const k=D.findIndex(d=>d.slug===slug);if(!S||k<0)return null;const d=S.data[k].daily,t=ymd(istNow()),i=Math.max(0,d.time.indexOf(t));
  return{{sr:isoMin(d.sunrise[i]),ss:isoMin(d.sunset[i]),nsr:d.sunrise[i+1]?isoMin(d.sunrise[i+1])+1440:isoMin(d.sunrise[i])+1440}}}}
 function render(){{const x=pToday(P);if(!x)return;const T=times(),now=istNow(),nm=now.getHours()*60+now.getMinutes(),wd=now.getDay(),dn=D.find(d=>d.slug===slug).gu;
@@ -113,7 +114,7 @@ function render(){{const x=pToday(P);if(!x)return;const T=times(),now=istNow(),n
  <div><b>ચંદ્ર રાશિ</b><span>${{esc(x.moon_rashi)}}</span></div>
  <div><b>🌅 સૂર્યોદય / 🌇 સૂર્યાસ્ત</b><span>${{sr}} / ${{ss||'—'}}</span><small>${{esc(dn)}}</small></div>
  <div><b>⛔ રાહુ કાળ</b><span>${{rk||'—'}}</span></div></div>
- <button type="button" class="sbtn" id="say">▶ સાંભળો</button><a class="sbtn" style="background:#25d366;color:#08311a" href="https://wa.me/?text=${{encodeURIComponent('📅 આજનું પંચાંગ: '+x.vaar+', '+pLine(x)+' · નક્ષત્ર '+x.nak+'\\n'+location.origin+'/panchang/')}}" target="_blank" rel="noopener">WhatsApp</a>`;
+ <button type="button" class="sbtn spk-a" id="say">${{SPK}} સાંભળો</button><a class="sbtn" style="background:#25d366;color:#08311a" href="https://wa.me/?text=${{encodeURIComponent('📅 આજનું પંચાંગ: '+x.vaar+', '+pLine(x)+' · નક્ષત્ર '+x.nak+'\\n'+location.origin+'/panchang/')}}" target="_blank" rel="noopener">{news.WA.replace(chr(34)+"22"+chr(34), chr(34)+"20"+chr(34))} WhatsApp પર મોકલો</a>`;
  $('say').onclick=e=>speak(said,e.target);
  const ci=$('chs').querySelector('.in');
  if(T){{const list=tab==='day'?chogs(T.sr,T.ss,T.nsr,wd).day:nightList(T,wd,nm),m2=nm;

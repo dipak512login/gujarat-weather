@@ -23,7 +23,7 @@ GC = '<script data-goatcounter="https://gujarathavaman.goatcounter.com/count" as
 ORG = {"@type": "Organization", "name": "ગુજરાત હવામાન", "url": SITE,
        "logo": {"@type": "ImageObject", "url": SITE + "icons/icon-512.png", "width": 512, "height": 512}}
 
-CSS = """:root{--band:#1b5632;--ink:#16231b;--mut:#5b6b61;--bg:#f3f6f3;--card:#fff;--line:#dfe6e0}
+CSS = """.spk{flex:none;vertical-align:-5px;margin-right:2px}.spk-a .spk .w1,.spk-a .spk .w2{animation:spw 2.4s ease-in-out infinite}.spk-a .spk .w2{animation-delay:.3s}[data-on="1"] .spk .w1,[data-on="1"] .spk .w2,.on .spk .w1,.on .spk .w2{animation:spw .9s ease-in-out infinite}[data-on="1"] .spk .w2,.on .spk .w2{animation-delay:.2s}@keyframes spw{0%,100%{opacity:.25}50%{opacity:1}}@media(prefers-reduced-motion:reduce){.spk .w1,.spk .w2{animation:none!important}}:root{--band:#1b5632;--ink:#16231b;--mut:#5b6b61;--bg:#f3f6f3;--card:#fff;--line:#dfe6e0}
 *{box-sizing:border-box}body{margin:0;font-family:'Hind Vadodara','Noto Sans Gujarati',system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:19px;line-height:1.7}
 header{background:var(--band);color:#fff}.wrap{max-width:760px;margin:0 auto;padding:18px 20px}
 header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px;display:inline-flex;align-items:center;gap:10px}header img{width:36px;height:36px;border-radius:9px}
@@ -39,7 +39,8 @@ a{color:var(--band)}ul{padding-left:22px}li{margin:4px 0}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.tag{display:inline-block;padding:4px 12px;border-radius:999px;background:#e6f1e9;color:var(--band);font-weight:600;font-size:15px;text-decoration:none}.tag.d{background:#fff;border:1px solid var(--line);font-weight:500}
 .card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;text-decoration:none;color:inherit}
 .card img{width:100%;height:auto;border-radius:10px}.card b{font-size:19px;display:block;margin:8px 0 2px}.card small{color:var(--mut)}"""
-WA = '<svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm5.9 15.7c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.2-.3 0-.5.1-.7l.5-.6.3-.5a.6.6 0 0 0 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.4z"/></svg>'
+SPK = '<svg class="spk" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 9.5h4l5.5-4.5v14L7 14.5H3z" fill="currentColor"/><path class="w1" d="M16 9a4.2 4.2 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="w2" d="M18.8 6.2a8 8 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
+WA = '<svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-2.6-1.6 9.7 9.7 0 0 1-1.8-2.2c-.2-.3 0-.5.1-.7l.5-.6.3-.5a.6.6 0 0 0 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.4z"/></svg>'
 
 
 TOPICS = [  # (address slug, label, pattern in headline + summary)
@@ -69,20 +70,20 @@ def tag_article(a, dists):
 AUDIO_JS = r"""<script>
 (function(){var b=document.getElementById('listen');if(!b)return;
 if(!('speechSynthesis' in window)){b.hidden=true;return}
-var q=[],on=false,paused=false,lab=b.textContent;
+var q=[],on=false,paused=false,lab=b.innerHTML,spk=b.querySelector('svg').outerHTML;
 function voice(){return speechSynthesis.getVoices().find(function(v){return /^gu/i.test(v.lang)})}
 function textParts(){var out=[document.querySelector('h1').innerText];
  document.querySelectorAll('.art > p, .art > h2, .art > ul > li').forEach(function(e){if(e.closest('.skip'))return;var t=e.innerText.trim();if(t)out.push(t)});
  var parts=[];out.join('. ').replace(/\s+/g,' ').split(/(?<=[.?!।])\s+/).forEach(function(s){
   while(s.length>220){var i=s.lastIndexOf(',',220);if(i<60)i=220;parts.push(s.slice(0,i+1));s=s.slice(i+1)}if(s.trim())parts.push(s)});return parts}
-function stop(){speechSynthesis.cancel();q=[];on=false;paused=false;b.textContent=lab;st.hidden=true}
+function stop(){speechSynthesis.cancel();q=[];on=false;paused=false;b.innerHTML=lab;b.classList.remove('on');b.classList.add('spk-a');st.hidden=true}
 function next(){if(!on)return;var s=q.shift();if(!s){stop();return}var u=new SpeechSynthesisUtterance(s),v=voice();if(v){u.voice=v;u.lang=v.lang}else u.lang='gu-IN';u.rate=.92;u.onend=next;u.onerror=function(e){if(e.error!=='interrupted'&&e.error!=='canceled')stop()};speechSynthesis.speak(u)}
 var st=document.getElementById('listenStop');
 b.addEventListener('click',function(){
  if(!on){if(!voice()){var n=document.getElementById('novoice');n.hidden=false}
   try{goatcounter.count({path:'listen-article',title:'listen-article',event:true})}catch(e){}
-  q=textParts();on=true;b.textContent='⏸ થોભો';st.hidden=false;next();return}
- if(!paused){speechSynthesis.pause();paused=true;b.textContent='▶ ચાલુ રાખો'}else{speechSynthesis.resume();paused=false;b.textContent='⏸ થોભો'}});
+  q=textParts();on=true;b.innerHTML=spk+' થોભો';b.classList.add('on');b.classList.remove('spk-a');st.hidden=false;next();return}
+ if(!paused){speechSynthesis.pause();paused=true;b.innerHTML=spk+' ચાલુ રાખો';b.classList.remove('on')}else{speechSynthesis.resume();paused=false;b.innerHTML=spk+' થોભો';b.classList.add('on')}});
 st.addEventListener('click',stop);addEventListener('pagehide',stop);speechSynthesis.getVoices();})();
 </script>"""
 
@@ -175,7 +176,7 @@ def build(dists):
         body = (f'<p class="crumb"><a href="/">ગુજરાત હવામાન</a> › <a href="/news/">લેખ</a></p>'
                 f'<h1>{html.escape(a["title"])}</h1>'
                 f'<p class="meta">પ્રકાશિત: {when(pub)} · સંપાદક: {html.escape(editor)}</p>'
-                f'<div class="btns top"><button type="button" class="btn home" id="listen">▶ લેખ સાંભળો</button>'
+                f'<div class="btns top"><button type="button" class="btn home spk-a" id="listen">{SPK} લેખ સાંભળો</button>'
                 f'<button type="button" class="btn stop" id="listenStop" hidden>■ બંધ કરો</button>'
                 f'<a class="btn wa" href="{html.escape(share_top)}" onclick="try{{goatcounter.count({{path:\'whatsapp-article\',title:\'whatsapp-article\',event:true}})}}catch(e){{}}">{WA}WhatsApp પર મોકલો</a></div>'
                 f'<p class="meta" id="novoice" hidden>આ ફોનમાં ગુજરાતી અવાજ નથી. ફોનના Settings માં “Text-to-speech” શોધો → Speech Services by Google → Install voice data → ગુજરાતી ડાઉનલોડ કરો.</p>'
