@@ -40,7 +40,7 @@ details{margin:16px 0}summary{cursor:pointer;font-weight:700;font-size:18px}
 .stg{display:inline-block;font-size:15px;background:#eef4ef;border-radius:8px;padding:2px 10px;margin:6px 0 2px}
 .cc h4{margin:10px 0 0;font-size:16px;color:#1b5632}.cc .ok{color:var(--mut)}.cc .dry{margin:8px 0 0;font-size:15px}
 .tm{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 14px}.tm h2{margin:0 0 4px;font-size:20px}.tm ul{margin:0;padding-left:20px;font-size:16px}
-.dl{columns:2;font-size:16px}.dl li{break-inside:avoid}
+.rg{border:1px solid #00000014;border-radius:14px;margin:8px 0;background:#fff;overflow:hidden}.rg>summary{cursor:pointer;list-style:none;padding:12px 14px;font-weight:700;font-size:18px;background:var(--c);display:flex;align-items:center;gap:8px}.rg>summary::-webkit-details-marker{display:none}.rg>summary span{margin-left:auto;font-size:14px;font-weight:600;color:#3d4a42}.rg>summary:after{content:'▾';color:#3d4a42}.rg[open]>summary:after{content:'▴'}.rgt{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;padding:10px}.rgt a{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;background:var(--c);text-decoration:none;color:#16231b;border:1px solid #00000012;box-shadow:0 2px 0 #00000012}.rgt a b{font-size:16px}.rgt a small{font-size:13px;color:#3d4a42}.rgt a.on{outline:2px solid #1b5632}
 """
 
 
@@ -69,9 +69,26 @@ def _build(arts, dists, one):
             img = SITE + f"icons/share/{s1}.png"
     guides = [a for a in arts if a.get("kind") == "special"][:8]
     glist = "".join(f'<li><a href="/news/{a["id"]}/">{html.escape(str(a["title"]))}</a></li>' for a in guides)
+    regions = [("🏜️ કચ્છ", "#fbe9d0", ["kutch"]),
+               ("🌾 ઉત્તર ગુજરાત", "#e3efc9", ["banaskantha", "vav-tharad", "patan", "mehsana", "sabarkantha", "aravalli", "gandhinagar"]),
+               ("🥜 સૌરાષ્ટ્ર", "#fff1c9", ["rajkot", "morbi", "surendranagar", "jamnagar", "devbhoomi-dwarka", "porbandar", "junagadh", "gir-somnath", "amreli", "bhavnagar", "botad"]),
+               ("🌿 મધ્ય ગુજરાત", "#e0eaf8", ["ahmedabad", "kheda", "anand", "vadodara", "panchmahal", "mahisagar", "dahod", "chhota-udaipur"]),
+               ("🥭 દક્ષિણ ગુજરાત", "#dcefe2", ["bharuch", "narmada", "surat", "tapi", "navsari", "valsad", "dang"])]
+    gname = {s_: gu for s_, _, gu, *_ in dists}
+    seen = {x for _, _, xs in regions for x in xs}
+    rest = [s_ for s_ in gname if s_ not in seen]
+    if rest:
+        regions.append(("📍 બીજા જિલ્લા", "#eef1ef", rest))
+    cur = one[0] if one else ""
+
+    def tile(s_):
+        cs = [names[c] for c in dcrops.get(s_, "").split() if c in names][:3]
+        on = ' class="on"' if s_ == cur else ""
+        return f'<a href="/crop-advice/{s_}/"{on}><b>{html.escape(gname[s_])}</b><small>{html.escape(" · ".join(cs))}</small></a>'
     dl = "".join(
-        f'<li><a href="/crop-advice/{s}/">{html.escape(gu)}</a>: {html.escape(", ".join(names[c] for c in dcrops.get(s, "").split() if c in names))}</li>'
-        for s, _, gu, *_ in dists)
+        f'<details class="rg" style="--c:{c}"{" open" if cur in xs else ""}><summary>{t} <span>{len([x for x in xs if x in gname])} જિલ્લા</span></summary>'
+        f'<div class="rgt">{"".join(tile(x) for x in xs if x in gname)}</div></details>'
+        for t, c, xs in regions)
     opts = "".join(f'<option value="{s}">{html.escape(gu)}</option>' for s, _, gu, *_ in dists)
     head = (f'<meta property="og:type" content="website"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">'
             f'<meta property="og:image" content="{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><style>{CSS}</style>')
@@ -89,8 +106,8 @@ def _build(arts, dists, one):
 <p class="crumb" style="font-size:15px">⚠️ આ ફક્ત હવામાન આધારિત જાણકારી છે. કોઈ પણ દવા, ખાતર કે પગલું લેતાં પહેલાં કૃષિ વૈજ્ઞાનિક, નજીકના કૃષિ વિજ્ઞાન કેન્દ્ર (KVK) કે IMD ની કૃષિ-હવામાન સલાહ જરૂર લો.</p>
 {f'<h2>ખેડૂતો માટે માર્ગદર્શિકા</h2><ul>{glist}</ul>' if glist else ''}
 <h2>જિલ્લા પ્રમાણે મુખ્ય પાક</h2>
-<p class="crumb">દરેક જિલ્લામાં તે જિલ્લાના મુખ્ય પાક પહેલાં બતાવીએ છીએ. યાદી અંદાજિત છે; તમારો પાક ન દેખાય તો "બીજા પાક" ખોલો.</p>
-<ul class="dl">{dl}</ul>
+<p class="crumb">વિસ્તાર ખોલો અને તમારો જિલ્લો દબાવો. દરેક જિલ્લામાં તે જિલ્લાના મુખ્ય પાક પહેલાં બતાવીએ છીએ. યાદી અંદાજિત છે; તમારો પાક ન દેખાય તો "બીજા પાક" ખોલો.</p>
+<div class="rgs">{dl}</div>
 <script>
 let S=null;
 {rules}
