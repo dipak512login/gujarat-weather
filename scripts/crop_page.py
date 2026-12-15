@@ -56,7 +56,7 @@ def _build(arts, dists, one):
     names = {k: gu for k, gu in re.findall(r"\['([a-z]+)','([^']+)','[^']+',\[", crops)}
     dcrops = dict(re.findall(r"'([a-z-]+)':'([a-z ]+)'", crops[crops.index("const DCROPS"):]))
     url = SITE + "crop-advice/"
-    title = "પાક મુજબ હવામાન સલાહ: તમારા જિલ્લાના પાક માટે આગામી 3 દિવસ | ગુજરાત હવામાન"
+    title = "હવામાન મુજબ પાક વિશે સલાહ: તમારા જિલ્લાના પાક માટે આગામી 3 દિવસ | ગુજરાત હવામાન"
     desc = "ગુજરાતના દરેક જિલ્લાના મુખ્ય પાક (જીરું, ઘઉં, કપાસ, મગફળી, ચણા, બટાટા, કેરી અને વધુ) માટે આગામી 3 દિવસના હવામાનનું જોખમ અને સરળ સલાહ."
     img = SITE + "icons/share-1200x630.png"
     if one:
@@ -77,7 +77,7 @@ def _build(arts, dists, one):
             f'<meta property="og:image" content="{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><style>{CSS}</style>')
     gjs = json.dumps(G, ensure_ascii=False)
     body = f"""
-<h1>🌾 {(one[2] + "ના પાક માટે હવામાન સલાહ") if one else "પાક મુજબ હવામાન સલાહ"}</h1>
+<h1>🌾 {(one[2] + "ના પાક માટે હવામાન સલાહ") if one else "હવામાન મુજબ પાક વિશે સલાહ"}</h1>
 <p>તમારો જિલ્લો પસંદ કરો: આગામી 3 દિવસનું હવામાન તમારા જિલ્લાના મુખ્ય પાક પર શું અસર કરી શકે, તે અહીં એક સાથે દેખાશે. દરેક પાક માટે: અત્યારની અવસ્થા, હવામાનની અસર, અત્યારે શું કરવું અને ખેતરમાં શું તપાસવું. હવામાનની સલાહ રોજ આગાહી પ્રમાણે બદલાય છે.</p>
 <div class="ctl"><label for="ds"><b>જિલ્લો:</b></label><select id="ds">{opts}</select></div>
 <p id="st" class="crumb">આગાહી લોડ થાય છે…</p>
