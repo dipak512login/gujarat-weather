@@ -4,7 +4,7 @@ title: "હીટવેવમાં પાક અને પશુઓને ક�
 description: "હવામાન વિભાગ ક્યારે હીટવેવ જાહેર કરે છે, અને ભારે ગરમીમાં પાક, પશુઓ અને ખેતમજૂરોની સંભાળ કેવી રીતે રાખવી તે જાણો."
 kind: special
 editor: "Bhini ‘Farmer’"
-image: "/icons/share-1200x630.png"
+image: "/news/img/guide-heatwave-pak-pashu.png"
 image_alt: "હીટવેવમાં પાક અને પશુઓની સંભાળ"
 drafted_at: "2026-12-12T02:28:01+00:00"
 published_at: ""

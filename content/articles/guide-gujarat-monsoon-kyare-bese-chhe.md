@@ -4,7 +4,7 @@ title: "ગુજરાતમાં ચોમાસું ક્યારે બ
 description: "ગુજરાતમાં ચોમાસું સામાન્ય રીતે 15 જૂનની આસપાસ બેસે છે. પહેલાં દક્ષિણ ગુજરાતમાં, પછી સૌરાષ્ટ્ર અને ઉત્તર ગુજરાતમાં, અને છેલ્લે કચ્છમાં ચોમાસું પહોંચે છે."
 kind: special
 editor: "Bhini ‘Farmer’"
-image: "/icons/share-1200x630.png"
+image: "/news/img/guide-gujarat-monsoon-kyare-bese-chhe.png"
 image_alt: "ગુજરાતમાં ચોમાસાનું આગમન"
 drafted_at: "2026-12-12T02:21:26+00:00"
 published_at: ""

@@ -138,6 +138,9 @@ def build(dists):
         if not meta.get("published_at"):
             stamp_published(f, meta)
         meta["id"] = os.path.basename(f)[:-3]
+        if not str(meta.get("image") or "").strip():  # never show a broken picture
+            own = f"/news/img/{meta['id']}.png"
+            meta["image"] = own if os.path.exists(os.path.join(ROOT, own.lstrip("/"))) else "/icons/share-1200x630.png"
         meta["body"] = body
         tag_article(meta, dists)
         arts.append(meta)

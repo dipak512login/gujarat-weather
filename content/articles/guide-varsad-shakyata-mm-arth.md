@@ -4,7 +4,7 @@ title: "\"60% વરસાદની શક્યતા\" એટલે શું?
 description: "આગાહીમાં લખેલી વરસાદની ટકાવારી અને હળવો, મધ્યમ, ભારે વરસાદ જેવા શબ્દોનો સાચો અર્થ. મિલીમીટર અને ઇંચમાં વરસાદ કેટલો ગણાય તે પણ જાણો."
 kind: special
 editor: "Bhini ‘Farmer’"
-image: "/icons/share-1200x630.png"
+image: "/news/img/guide-varsad-shakyata-mm-arth.png"
 image_alt: "વરસાદની શક્યતા અને માપ"
 drafted_at: "2026-12-12T02:28:01+00:00"
 published_at: ""

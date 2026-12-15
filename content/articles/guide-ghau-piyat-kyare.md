@@ -4,7 +4,7 @@ title: "ઘઉંમાં કયું પિયત ચૂકી જવાય �
 description: "ઘઉંને આખી સીઝનમાં ઘણાં પિયત જોઈએ, પણ અમુક અવસ્થાએ પાણીની ખેંચ પડે તો ઉત્પાદન સીધું ઘટે છે. પાણી ઓછું હોય ત્યારે કયા પિયતને પ્રાથમિકતા આપવી તે જાણો."
 kind: special
 editor: "Bhini ‘Farmer’"
-image: "/icons/share-1200x630.png"
+image: "/news/img/guide-ghau-piyat-kyare.png"
 image_alt: "ઘઉંના ખેતરમાં પિયત"
 drafted_at: "2026-12-14T00:05:47+00:00"
 published_at: ""

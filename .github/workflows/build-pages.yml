@@ -20,9 +20,24 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+      - name: Pictures for new guides (and guides whose picture was cleared in the editor)
+        run: |
+          pip install --quiet markdown pyyaml
+          need=0
+          for f in content/articles/guide-*.md; do
+            n=$(basename "$f" .md)
+            if [ ! -f "news/img/$n.png" ] || ! grep -q "^image: \"/news/img/$n.png\"" "$f"; then need=1; fi
+          done
+          if [ "$need" = 1 ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin >/dev/null
+            mkdir -p ~/.fonts
+            for w in Medium SemiBold Bold; do curl -sfL -o ~/.fonts/HindVadodara-$w.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/hindvadodara/HindVadodara-$w.ttf"; done
+            fc-cache -f >/dev/null
+            python3 scripts/guide_image.py
+          fi
       - name: Build pages
         run: pip install --quiet markdown pyyaml && python3 scripts/make_pages.py
       - name: Commit if changed

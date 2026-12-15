@@ -4,7 +4,7 @@ title: "રવિ પાકની વાવણી ક્યારે કરવ�
 description: "રવિ પાકમાં વાવણીનો સમય ઉત્પાદન નક્કી કરે છે. ઘઉં, જીરું અને ચણાની વાવણી માટે કેવું તાપમાન જોઈએ અને મોડું થાય તો શું થાય તે જાણો."
 kind: special
 editor: "Bhini ‘Farmer’"
-image: "/icons/share-1200x630.png"
+image: "/news/img/guide-ravi-vavni-kyare.png"
 image_alt: "રવિ પાકની વાવણી"
 drafted_at: "2026-12-12T02:28:01+00:00"
 published_at: ""

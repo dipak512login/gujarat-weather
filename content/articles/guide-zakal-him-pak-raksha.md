@@ -4,7 +4,7 @@ title: "ઝાકળ અને હિમથી પાક કેવી રીત�
 description: "શિયાળામાં ઝાકળ અને ભેજથી જીરુંમાં રોગ ફેલાય છે, અને કડકડતી ઠંડીમાં હિમ (ઠાર)થી પાક બળી જાય છે. બંનેથી પાક બચાવવાની સાદી રીતો જાણો."
 kind: special
 editor: "Bhini ‘Farmer’"
-image: "/icons/share-1200x630.png"
+image: "/news/img/guide-zakal-him-pak-raksha.png"
 image_alt: "ઝાકળ અને હિમથી પાકનું રક્ષણ"
 drafted_at: "2026-12-12T02:28:01+00:00"
 published_at: ""

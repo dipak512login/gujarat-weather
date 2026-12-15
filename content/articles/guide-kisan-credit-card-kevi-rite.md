@@ -4,7 +4,7 @@ title: "કિસાન ક્રેડિટ કાર્ડથી પાક �
 description: "કિસાન ક્રેડિટ કાર્ડ (KCC) પર ખેડૂતોને ઓછા વ્યાજે પાક લોન મળે છે, પણ શરત છે સમયસર ચુકવણી. કોણ અરજી કરી શકે, કયા દસ્તાવેજ જોઈએ અને ક્યાં અરજી કરવી તે જાણો."
 kind: special
 editor: "Bhini ‘Farmer’"
-image: "/icons/share-1200x630.png"
+image: "/news/img/guide-kisan-credit-card-kevi-rite.png"
 image_alt: "કિસાન ક્રેડિટ કાર્ડ માટે બેંકમાં અરજી"
 drafted_at: "2026-12-14T00:05:47+00:00"
 published_at: ""

@@ -4,7 +4,7 @@ title: "ડ્રિપમાં પાણી ઓછું કેમ આવે �
 description: "ફિલ્ટર ભરાઈ જાય કે ડ્રિપર બંધ થઈ જાય તો આખા ખેતરમાં સરખું પાણી નથી પહોંચતું. ફિલ્ટર સફાઈ, લાઇન ફ્લશિંગ અને ડ્રિપર તપાસવાની રીત જાણો."
 kind: special
 editor: "Bhini ‘Farmer’"
-image: "/icons/share-1200x630.png"
+image: "/news/img/guide-drip-fuvara-jalvani.png"
 image_alt: "ખેતરમાં ડ્રિપ સિંચાઈની લાઇન"
 drafted_at: "2026-12-14T00:05:47+00:00"
 published_at: ""

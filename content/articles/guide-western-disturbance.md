@@ -4,7 +4,7 @@ title: "વેસ્ટર્ન ડિસ્ટર્બન્સ એટલે 
 description: "શિયાળા અને વસંતમાં આવતા માવઠા પાછળ મોટે ભાગે વેસ્ટર્ન ડિસ્ટર્બન્સ જવાબદાર હોય છે. આ શું છે, ક્યાંથી આવે છે અને ગુજરાત પર તેની શું અસર થાય છે તે સાદી ભાષામાં."
 kind: special
 editor: "Bhini ‘Farmer’"
-image: "/icons/share-1200x630.png"
+image: "/news/img/guide-western-disturbance.png"
 image_alt: "વેસ્ટર્ન ડિસ્ટર્બન્સ"
 drafted_at: "2026-12-12T02:28:01+00:00"
 published_at: ""

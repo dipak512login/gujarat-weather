@@ -4,7 +4,7 @@ title: "યલો, ઓરેન્જ કે રેડ એલર્ટ: હવ�
 description: "હવામાન વિભાગ ચેતવણી માટે લીલો, પીળો, નારંગી અને લાલ એમ ચાર રંગ વાપરે છે. દરેક રંગનો અર્થ અને ખેડૂતોએ શું કરવું તે સાદી ભાષામાં જાણો."
 kind: special
 editor: "Bhini ‘Farmer’"
-image: "/icons/share-1200x630.png"
+image: "/news/img/guide-imd-alert-rang-arth.png"
 image_alt: "હવામાન વિભાગની રંગ આધારિત ચેતવણી"
 drafted_at: "2026-12-12T02:28:01+00:00"
 published_at: ""

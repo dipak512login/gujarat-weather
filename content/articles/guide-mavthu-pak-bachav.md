@@ -4,7 +4,7 @@ title: "માવઠું આવે તો પાકને કેવી રી�
 description: "કમોસમી વરસાદ (માવઠું)થી કાપેલો પાક, ખળામાં પડેલું અનાજ અને ઊભો પાક બગડી શકે છે. ખેતીવાડી વિભાગની સલાહ પ્રમાણે ખેડૂતોએ લેવાની મુખ્ય સાવચેતી જાણો."
 kind: special
 editor: "Bhini ‘Farmer’"
-image: "/icons/share-1200x630.png"
+image: "/news/img/guide-mavthu-pak-bachav.png"
 image_alt: "માવઠાથી પાકનું રક્ષણ"
 drafted_at: "2026-12-12T02:21:26+00:00"
 published_at: ""

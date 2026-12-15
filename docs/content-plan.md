@@ -33,6 +33,10 @@ Write each guide for the season it will be read in: aim 2–6 weeks ahead of whe
 
 ## Draft format
 
+Pictures: after pushing, the "Build pages after an edit" workflow draws each new guide's picture
+(scripts/guide_image.py) into news/img and sets the image field. If rsvg-convert and the Hind Vadodara
+font are available, you may run `python3 scripts/guide_image.py` yourself before committing.
+
 File: `content/articles/guide-<latin-slug>.md`. Never overwrite an existing file. Front matter:
 
 ```
@@ -42,7 +46,7 @@ title: "<curiosity-style Gujarati headline>"
 description: "<1–2 sentence summary>"
 kind: special
 editor: "Bhini ‘Farmer’"
-image: "/icons/share-1200x630.png"
+image: "/news/img/guide-<latin-slug>.png"
 image_alt: "<short Gujarati alt>"
 drafted_at: "<UTC ISO time>"
 published_at: ""

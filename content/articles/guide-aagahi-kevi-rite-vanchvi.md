@@ -4,7 +4,7 @@ title: "હવામાનની આગાહી કેવી રીતે વ�
 description: "આજની અને આવતીકાલની આગાહી 7 દિવસ પછીની આગાહી કરતાં વધુ ભરોસાપાત્ર હોય છે. આગાહી વાંચવાની સાચી રીત અને તેના આધારે ખેતીના નિર્ણય કેવી રીતે લેવા તે જાણો."
 kind: special
 editor: "Bhini ‘Farmer’"
-image: "/icons/share-1200x630.png"
+image: "/news/img/guide-aagahi-kevi-rite-vanchvi.png"
 image_alt: "હવામાનની આગાહી વાંચવાની રીત"
 drafted_at: "2026-12-12T02:28:01+00:00"
 published_at: ""

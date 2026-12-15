@@ -4,7 +4,7 @@ title: "વાવાઝોડાની ચેતવણી આવે ત્યા
 description: "હવામાન વિભાગ વાવાઝોડા માટે ચાર તબક્કામાં ચેતવણી આપે છે. દરેક તબક્કે ખેડૂતો, પશુપાલકો અને દરિયાકાંઠાના લોકોએ શું તૈયારી કરવી તે જાણો."
 kind: special
 editor: "Bhini ‘Farmer’"
-image: "/icons/share-1200x630.png"
+image: "/news/img/guide-vavazodu-khedut-taiyari.png"
 image_alt: "વાવાઝોડા સામે તૈયારી"
 drafted_at: "2026-12-12T02:28:01+00:00"
 published_at: ""
