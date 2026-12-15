@@ -684,7 +684,7 @@ function pSpeak(text,btn,lab){if(!('speechSynthesis' in window))return;const me=
 function pashuPanel(){const gu=L==='gu',k=sel,n=Math.min(3,S.data[k].daily.time.length),i0=sayDay(),p=pashuDay(k,i0);
  const days=[...Array(n).keys()].map(i=>{const q=pashuDay(k,i);return `<div style="flex:1;min-width:90px;border-radius:12px;padding:8px 10px;background:${PCOL[q.lv]};color:${ink(PCOL[q.lv])}"><b style="font-size:14px">${i===0?'આજે':i===1?'આવતીકાલે':esc(dlab(S.data[0].daily.time[i]))}</b><div style="font-size:20px">${q.ico}</div><div style="font-size:14px">${esc(pashuShort(q))}</div></div>`}).join('');
  const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
- return `<div class="pnl" style="margin-top:16px"><h3 style="margin:0 0 8px">🐄 ${gu?'પશુપાલન':'Livestock'} <span class="mut" style="font-weight:500;font-size:15px">· ${gu?'આગામી 3 દિવસ':'next 3 days'} · ${esc(nm(k))}</span></h3>
+ return `<div class="pnl" style="margin-top:16px"><h3 style="margin:0 0 8px">🐄 ${gu?'તમારા પશુ માટે સલાહ':'Advice for your animals'} <span class="mut" style="font-weight:500;font-size:15px">· ${esc(nm(k))}</span></h3>
  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">${days}</div>
  <p style="margin:0 0 4px;font-weight:700;font-size:17px">${p.lv?'🟡':'🟢'} ${esc(pashuTag(p))}</p>
  <p class="dsum" style="margin:0 0 8px">${esc(pashuHead(k,i0))}</p>
@@ -692,7 +692,7 @@ function pashuPanel(){const gu=L==='gu',k=sel,n=Math.min(3,S.data[k].daily.time.
  <button type="button" class="play" data-psay="1" style="margin:4px 0 8px">▶ ${gu?'પશુપાલન સલાહ સાંભળો':'Listen (Gujarati)'}</button>
  ${p.todo.length>1?`<h4 style="margin:8px 0 2px;font-size:16px">✅ ${gu?'શું કરવું':'Do'}</h4><ul style="margin:0 0 6px;padding-left:20px;font-size:16px">${li(p.todo.slice(1))}</ul>`:''}
  ${p.avoid.length?`<h4 style="margin:8px 0 2px;font-size:16px">⛔ ${gu?'શું ટાળવું':'Avoid'}</h4><ul style="margin:0 0 6px;padding-left:20px;font-size:16px">${li(p.avoid)}</ul>`:''}
- <p style="margin:8px 0 6px;font-size:16px"><a href="/pashupalan/${D[k].slug}/">${gu?'પશુપાલનની પૂરી માહિતી જુઓ →':'Full livestock guide →'}</a></p>
+ <p style="margin:10px 0 8px"><a href="/pashupalan/${D[k].slug}/" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#e3efc9;color:#174d2a;font-weight:700;font-size:15px;text-decoration:none;border:1px solid #b9d39a;box-shadow:0 2px 0 #b9d39a">🐄 ${gu?'પશુપાલનની પૂરી માહિતી':'Full livestock guide'} ›</a></p>
  <p class="mut" style="margin:0;font-size:14px">🩺 ${gu?'આ ફક્ત હવામાન આધારિત સંભાળની સલાહ છે. પશુ બીમાર લાગે તો 1962 (મફત પશુ હેલ્પલાઇન) પર ફોન કરો કે પશુ ચિકિત્સકની સલાહ લો.':'Weather-based care only. For a sick animal call 1962 (free animal helpline) or a vet.'}</p></div>`}
 
 //@panch{
@@ -734,7 +734,7 @@ function irr(k,i){const G=f=>g(k,f,i),G1=f=>g(k,f,i+1),et=G('et0_fao_evapotransp
  return{lv,why,tips,lab:IRL[lv]}}
 function irrPanel(){const gu=L==='gu',k=sel,i0=sayDay(),n=Math.min(3,S.data[k].daily.time.length),p=irr(k,i0);
  const days=[...Array(n).keys()].map(i=>{const q=irr(k,i);return `<div style="flex:1;min-width:90px;border-radius:12px;padding:8px 10px;background:${IRC[q.lv]};color:${ink(IRC[q.lv])}"><b style="font-size:14px">${i===0?'આજે':i===1?'આવતીકાલે':esc(dlab(S.data[0].daily.time[i]))}</b><div style="font-size:20px">💧</div><div style="font-size:14px">${esc(q.lab.replace('પિયતની જરૂર ',''))}</div></div>`}).join('');
- return `<div class="pnl" style="margin-top:16px"><h3 style="margin:0 0 8px">💧 ${gu?'આજે પિયતની જરૂર':'Irrigation today'} <span class="mut" style="font-weight:500;font-size:15px">· ${gu?'આગામી 3 દિવસ':'next 3 days'}</span></h3>
+ return `<div class="pnl" style="margin-top:16px"><h3 style="margin:0 0 8px">💧 ${gu?'આજે પિયતની જરૂર':'Irrigation today'}</h3>
  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">${days}</div>
  <p style="margin:0 0 4px;font-weight:700;font-size:18px">💧 ${esc(p.lab)}</p><p style="margin:0 0 6px;font-size:16px">${esc(p.why)}</p>
  ${p.tips.length?`<ul style="margin:0 0 6px;padding-left:20px;font-size:16px">${p.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
