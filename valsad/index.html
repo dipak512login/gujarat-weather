@@ -28,6 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+#lsnPrompt[hidden]{display:none!important}
 /* VOICE: a regional newsroom's weather desk: plain advice first, numbers second
    IDEA: the district weather bulletin board at a Gujarat agriculture office, made live
    PICTURE: today's sky for the chosen district, then a tile map of all districts
@@ -1164,8 +1165,9 @@ async function shareCard(k){gcEv('card-'+D[k].slug);await Promise.race([ensureH(
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
 
 // WhatsApp opens directly with a short written alert and the district's own page link.
-async function shareD(k){gcEv('whatsapp-'+D[k].slug);await Promise.race([ensureH(k),new Promise(r=>setTimeout(r,1500))]);const i=sayDay(),url=SITE+D[k].slug+'/',al=fullAlerts(k,i,'gu').slice(0,3);
- const tx=`🌦️ *${D[k].gu} હવામાન (${i?'આવતીકાલે':'આજે'}): ${T.gu.lv[lvl(k,i)]}*\n\n`+(al.length?al.map(x=>`${x.icon} *${x.title}*\n${x.text}`).join('\n\n'):`${PL(k,'gu')} કોઈ ખાસ ચેતવણી નથી.`)+`\n\n🔊 ગુજરાતીમાં સાંભળો અને વધુ જુઓ: ${url}`;
+async function shareD(k){gcEv('whatsapp-'+D[k].slug);await Promise.race([ensureH(k),new Promise(r=>setTimeout(r,1500))]);const i=sayDay(),url=SITE+D[k].slug+'/?listen=1',al=fullAlerts(k,i,'gu').slice(0,3);
+ const tx=`🌦️ *${D[k].gu} હવામાન (${i?'આવતીકાલે':'આજે'}): ${T.gu.lv[lvl(k,i)]}*\n\n`+(al.length?al.map(x=>`${x.icon} *${x.title}*\n${x.text}`).join('\n\n'):`${PL(k,'gu')} કોઈ ખાસ ચેતવણી નથી.`)+`\n\n🔊 લિંક ખોલો અને સ્ક્રીન પર એક વાર ટચ કરો: હવામાન ગુજરાતીમાં સંભળાશે
+${url}`;
  location.href='https://wa.me/?text='+encodeURIComponent(tx)}
 if(hasTTS){speechSynthesis.getVoices();speechSynthesis.addEventListener?.('voiceschanged',()=>renderWhy())}
 
@@ -1214,6 +1216,20 @@ $('installBtn').addEventListener('click',async()=>{if(!instEv)return;gcEv('insta
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js').catch(()=>{});
 $('langBtn').addEventListener('click',()=>{L=L==='gu'?'en':'gu';store.set('gw-lang',L);renderAll()});
 }
+</script>
+<div id="lsnPrompt" hidden role="button" tabindex="0" style="position:fixed;left:12px;right:12px;bottom:16px;z-index:60;background:#e9b61b;color:#16231b;border-radius:20px;padding:16px 18px;box-shadow:0 8px 24px rgba(0,0,0,.3);font-weight:700;font-size:20px;display:flex;align-items:center;gap:12px;cursor:pointer">
+ <span style="font-size:38px;line-height:1">🔊</span><span id="lsnTxt" style="flex:1">હવામાન સાંભળવા સ્ક્રીન પર ક્યાંય પણ એક વાર ટચ કરો</span><span id="lsnX" aria-label="બંધ કરો" style="font-size:26px;padding:0 4px">✕</span></div>
+<script>
+// Opened from a shared WhatsApp link (?listen=1): phones never let a page speak before the first touch,
+// so the very first touch anywhere on the page starts the Gujarati audio.
+(function(){const q=new URLSearchParams(location.search);if(q.get('listen')!=='1'||!('speechSynthesis' in window))return;
+ const box=document.getElementById('lsnPrompt');box.hidden=false;let done=false;
+ try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
+ const go=e=>{if(done)return;done=true;box.hidden=true;document.removeEventListener('click',go,true);
+  if(e&&e.target&&e.target.id==='lsnX')return;
+  try{gcEv('listen-autoprompt')}catch(_){}
+  const t=()=>{window.__lsn=1;if(typeof playD==='function'&&typeof sel!=='undefined'&&typeof S!=='undefined'&&S)playD(sel);else setTimeout(t,300)};t()};
+ document.addEventListener('click',go,true);})();
 </script>
 </body>
 </html>

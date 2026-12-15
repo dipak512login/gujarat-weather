@@ -62,7 +62,7 @@ def _build(arts, dists, one):
     if one:
         s1, gu1 = one[0], one[2]
         url = SITE + f"crop-advice/{s1}/"
-        title = f"{gu1}ના પાક માટે હવામાન સલાહ: આગામી 3 દિવસ | ગુજરાત હવામાન"
+        title = f"{gu1}ના પાક માટે હવામાન સલાહ: આગામી 3 દિવસ | {one[1]} Crop Weather Advice (Pak Salah)"
         mc = ", ".join(names[c] for c in dcrops.get(s1, "").split() if c in names)
         desc = f"{gu1} જિલ્લાના મુખ્ય પાક ({mc}) માટે અત્યારની અવસ્થા, હવામાનની અસર, અત્યારે શું કરવું અને આગામી 3 દિવસનો ખેતીકામનો સમય."
         if os.path.exists(os.path.join(ROOT, "icons", "share", s1 + ".png")):
