@@ -1,0 +1,139 @@
+"""Build /panchang/: today's Gujarati panchang, choghadiya and rahu kaal for the chosen district,
+the sun's nakshatra (traditional rain nakshatras in the monsoon), and the next 7 days.
+
+Numbers come from data/panchang.json (scripts/panchang.py). The page also reads it in the browser,
+so it stays right after midnight even before the next build. Tradition is labelled as tradition.
+"""
+import html
+import json
+import os
+import re
+from datetime import datetime, timedelta, timezone
+
+import news
+
+ROOT = os.path.join(os.path.dirname(__file__), "..")
+SITE = "https://gujarathavaman.in/"
+IST = timezone(timedelta(hours=5, minutes=30))
+GMON = ["જાન્યુઆરી", "ફેબ્રુઆરી", "માર્ચ", "એપ્રિલ", "મે", "જૂન", "જુલાઈ", "ઑગસ્ટ", "સપ્ટેમ્બર", "ઑક્ટોબર", "નવેમ્બર", "ડિસેમ્બર"]
+RAIN_NAK = ["રોહિણી", "મૃગશીર્ષ", "આર્દ્રા", "પુનર્વસુ", "પુષ્ય", "આશ્લેષા", "મઘા", "પૂર્વા ફાલ્ગુની", "ઉત્તરા ફાલ્ગુની", "હસ્ત", "ચિત્રા", "સ્વાતિ"]
+
+FAQ = [
+    ("ચોઘડિયું એટલે શું?", "સૂર્યોદયથી સૂર્યાસ્ત સુધીના દિવસને અને સૂર્યાસ્તથી બીજા સૂર્યોદય સુધીની રાતને આઠ-આઠ સરખા ભાગમાં વહેંચવામાં આવે છે. દરેક ભાગને ચોઘડિયું કહે છે. પરંપરામાં અમૃત, શુભ અને લાભ સારાં, ચલ સામાન્ય, અને ઉદ્વેગ, રોગ અને કાળ ટાળવા જેવાં ગણાય છે."),
+    ("રાહુ કાળ શું છે?", "પરંપરા મુજબ દિવસના આઠ ભાગમાંથી એક ભાગને રાહુ કાળ ગણવામાં આવે છે, અને તે વારે વારે બદલાય છે. ઘણા લોકો આ સમયમાં નવું કામ શરૂ કરવાનું ટાળે છે."),
+    ("ચોઘડિયાનો સમય દરેક જિલ્લામાં કેમ અલગ છે?", "ચોઘડિયું સૂર્યોદય અને સૂર્યાસ્ત પરથી ગણાય છે. કચ્છમાં સૂર્ય ડાંગ કે દાહોદ કરતાં થોડો મોડો ઊગે છે, એટલે સમય થોડી મિનિટ બદલાય છે. ઉપર જિલ્લો પસંદ કરો."),
+    ("ગુજરાતી પંચાંગમાં મહિનો ક્યારે પૂરો થાય છે?", "ગુજરાતી પંચાંગમાં મહિનો અમાસે પૂરો થાય છે, અને નવું વર્ષ (વિક્રમ સંવત) દિવાળી પછી કારતક સુદ એકમે શરૂ થાય છે."),
+    ("વરસાદી નક્ષત્ર શું છે?", "પરંપરામાં સૂર્ય જે નક્ષત્રમાં હોય તે પરથી ચોમાસાનો સમય ગણાય છે; રોહિણીથી સ્વાતિ સુધીનાં નક્ષત્રો વરસાદી નક્ષત્રો કહેવાય છે. આ પરંપરાગત માન્યતા છે; વરસાદની આગાહી માટે હવામાનની વૈજ્ઞાનિક આગાહી જુઓ."),
+    ("આ પંચાંગ કેવી રીતે ગણાય છે?", "તિથિ, નક્ષત્ર અને યોગ સૂર્ય-ચંદ્રની ખગોળીય સ્થિતિ પરથી (લાહિરી અયનાંશ) અમદાવાદના સૂર્યોદય મુજબ ગણાય છે. સ્થાનિક છાપેલા પંચાંગ સાથે થોડી મિનિટનો ફરક હોઈ શકે. તહેવાર અને મુહૂર્ત માટે તમારા પંચાંગ કે ગોર મહારાજની સલાહ લો."),
+]
+
+CSS = """
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 8px}
+.ctl select{font:inherit;font-size:18px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#fff}
+.pc{background:linear-gradient(135deg,#fff8e6,#fdecc8);border:2px solid #e9b61b;border-radius:18px;padding:16px 18px;margin:10px 0}
+.pc .dt{font-size:16px;color:#5b4a1a;margin:0}.pc .big{font-size:26px;font-weight:700;margin:4px 0 2px;color:#3a2a00}.pc .vs{font-size:16px;margin:0 0 10px;color:#5b4a1a}
+.pg{display:grid;gap:8px;grid-template-columns:repeat(2,1fr)}@media(min-width:700px){.pg{grid-template-columns:repeat(3,1fr)}}
+.pg div{background:#fff;border-radius:12px;padding:9px 12px}.pg b{display:block;font-size:13px;color:#6b5a2a;font-weight:600}.pg span{font-size:18px;font-weight:700}.pg small{display:block;font-size:13px;color:#5b6a60}
+.sbtn{display:inline-flex;align-items:center;gap:6px;margin:10px 8px 0 0;padding:8px 14px;border-radius:999px;background:#1b5632;color:#fff;border:0;font:inherit;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none}
+.sec{border-radius:16px;margin:18px 0;overflow:hidden;border:1px solid var(--line);background:#fff}
+.sec>h2{margin:0;padding:12px 16px;font-size:20px;background:var(--c,#e8f1ea)}.sec>.in{padding:12px 16px}
+.ch{display:grid;gap:6px;grid-template-columns:repeat(2,1fr)}@media(min-width:700px){.ch{grid-template-columns:repeat(4,1fr)}}
+.ch div{border-radius:10px;padding:8px 10px;font-size:15px;border:1px solid transparent}.ch div b{display:block;font-size:17px}
+.q2{background:#e3f3e7;color:#174d2a}.q1{background:#e6eefb;color:#1d3e72}.q0{background:#fdeceb;color:#7a1f1a}
+.ch .cur{border:2px solid #16231b;box-shadow:0 2px 8px #0002}.ch .cur b:after{content:" · હમણાં";font-size:13px}
+.lg{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;margin:8px 0 0}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+table.wk{width:100%;border-collapse:collapse;font-size:16px}table.wk td,table.wk th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+details.q{border-bottom:1px solid var(--line);padding:8px 0}details.q summary{cursor:pointer;font-weight:700;font-size:17px}
+.note{font-size:14px;color:#5b6a60;margin:8px 0 0}
+.tabs{display:flex;gap:8px;margin:0 0 10px}.tabs button{font:inherit;font-size:16px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}.tabs button[aria-pressed=true]{background:#1b5632;color:#fff;border-color:#1b5632}
+"""
+
+
+def _gdate(iso):
+    y, m, d = map(int, iso.split("-"))
+    return f"{d} {GMON[m - 1]} {y}"
+
+
+def build(dists):
+    p = json.load(open(os.path.join(ROOT, "data", "panchang.json"), encoding="utf-8"))
+    today = datetime.now(IST).date().isoformat()
+    x = next((d for d in p["days"] if d["date"] == today), p["days"][1])
+    src = open(os.path.join(ROOT, "template.html"), encoding="utf-8").read()
+    panch = re.search(r"//@panch\{(.*?)//@panch\}", src, re.S).group(1)
+    e = html.escape
+    line = f'{x["month"]}{" (અધિક)" if x["adhik"] else ""} {x["paksha"]} {x["tithi"]}'
+    title = f"આજનું પંચાંગ: {line}, ચોઘડિયું અને તિથિ | Aaj Nu Panchang Gujarati"
+    desc = (f"આજે {_gdate(x['date'])}, {x['vaar']}: વિક્રમ સંવત {x['samvat']}, {line}, નક્ષત્ર {x['nak']}, યોગ {x['yoga']}. "
+            "તમારા જિલ્લાનું આજનું ચોઘડિયું, રાહુ કાળ, સૂર્યોદય-સૂર્યાસ્ત અને વરસાદી નક્ષત્ર.")
+    url = SITE + "panchang/"
+    ld = {"@context": "https://schema.org", "@type": "FAQPage",
+          "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in
+                         [("આજે કઈ તિથિ છે?", f"{_gdate(x['date'])}, {x['vaar']}: {line} (વિક્રમ સંવત {x['samvat']}). નક્ષત્ર {x['nak']}.")] + FAQ]}
+    head = (f'<meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">'
+            f'<meta property="og:image" content="{SITE}icons/share-1200x630.png">'
+            f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script><style>{CSS}</style>')
+    opts = "".join(f'<option value="{s}">{e(gu)}</option>' for s, _, gu, *_ in dists)
+    faq = "".join(f'<details class="q"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQ)
+    body = f"""
+<h1>📅 આજનું પંચાંગ, તિથિ અને ચોઘડિયું</h1>
+<div class="ctl"><label for="ds"><b>જિલ્લો:</b></label><select id="ds">{opts}</select></div>
+<div class="pc" id="pc">
+ <p class="dt">{e(_gdate(x['date']))}, {e(x['vaar'])}</p>
+ <p class="big">{e(line)}</p>
+ <p class="vs">વિક્રમ સંવત {x['samvat']} · નક્ષત્ર {e(x['nak'])}</p>
+</div>
+<section class="sec" id="chs" style="--c:#e3f3e7"><h2>🕰️ આજનું ચોઘડિયું</h2><div class="in"><p>ચોઘડિયું લોડ થાય છે…</p></div></section>
+<section class="sec" id="rain" style="--c:#dbe9f7"><h2>🌧️ સૂર્ય નક્ષત્ર અને વરસાદી નક્ષત્ર</h2><div class="in"></div></section>
+<section class="sec" id="wk" style="--c:#fff1c9"><h2>📆 આગામી 7 દિવસ</h2><div class="in"></div></section>
+<section class="sec" style="--c:#eef1ef"><h2>❓ વારંવાર પૂછાતા પ્રશ્નો</h2><div class="in">{faq}</div></section>
+<p class="note">🙏 આ માહિતી પરંપરાગત પંચાંગ મુજબ છે; તિથિ-નક્ષત્ર ખગોળીય ગણતરી (લાહિરી અયનાંશ) પરથી, અમદાવાદના સૂર્યોદય મુજબ. ચોઘડિયું અને રાહુ કાળ પસંદ કરેલા જિલ્લાના સૂર્યોદય-સૂર્યાસ્ત પરથી. સ્થાનિક છાપેલા પંચાંગ સાથે થોડી મિનિટનો ફરક હોઈ શકે; તહેવાર અને મુહૂર્ત માટે તમારું પંચાંગ જુઓ. હવામાનની આગાહી વૈજ્ઞાનિક મોડેલ પરથી છે, પંચાંગ પરથી નહીં.</p>
+<script>
+const D={json.dumps([{"slug": s, "gu": gu} for s, _, gu, *_ in dists], ensure_ascii=False)};
+{panch}
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}})[c]);
+const st={{get:k=>{{try{{return localStorage.getItem(k)}}catch(e){{return null}}}},set:(k,v)=>{{try{{localStorage.setItem(k,v)}}catch(e){{}}}}}};
+const RAIN={json.dumps(RAIN_NAK, ensure_ascii=False)},GMON={json.dumps(GMON, ensure_ascii=False)};
+const gd=s=>{{const [y,m,d]=s.split('-').map(Number);return d+' '+GMON[m-1]}};
+let P=null,S=null,tab='day',slug=new URLSearchParams(location.search).get('d')||st.get('gw-d')||'ahmedabad';if(!D.some(d=>d.slug===slug))slug='ahmedabad';$('ds').value=slug;
+function speak(text,btn){{if(!('speechSynthesis' in window))return;const v=speechSynthesis.getVoices().find(v=>/^gu/i.test(v.lang));
+ if(btn.dataset.on){{speechSynthesis.cancel();btn.dataset.on='';btn.textContent='▶ સાંભળો';return}}
+ if(!v){{btn.textContent='આ ફોનમાં ગુજરાતી અવાજ નથી: Settings → Text-to-speech → Google → ગુજરાતી';return}}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=.9;btn.dataset.on='1';btn.textContent='⏸ રોકો';
+ u.onend=u.onerror=()=>{{btn.dataset.on='';btn.textContent='▶ સાંભળો'}};speechSynthesis.speak(u)}}
+function times(){{const k=D.findIndex(d=>d.slug===slug);if(!S||k<0)return null;const d=S.data[k].daily,t=ymd(istNow()),i=Math.max(0,d.time.indexOf(t));
+ return{{sr:isoMin(d.sunrise[i]),ss:isoMin(d.sunset[i]),nsr:d.sunrise[i+1]?isoMin(d.sunrise[i+1])+1440:isoMin(d.sunrise[i])+1440}}}}
+function render(){{const x=pToday(P);if(!x)return;const T=times(),now=istNow(),nm=now.getHours()*60+now.getMinutes(),wd=now.getDay(),dn=D.find(d=>d.slug===slug).gu;
+ const sr=T?mm2(T.sr):pT(x.sunrise).h+':'+String(pT(x.sunrise).m).padStart(2,'0'),ss=T?mm2(T.ss):'';
+ let rk='';if(T){{const r=rahu(T.sr,T.ss,wd);rk=`${{mm2(r[0])}} થી ${{mm2(r[1])}}`}}
+ const said=`આજે ${{gd(x.date)}}, ${{x.vaar}}. વિક્રમ સંવત ${{x.samvat}}, ${{pLine(x)}}. ${{x.tithi}} તિથિ ${{gTime(x.tithi_end,x.date)}} સુધી, પછી ${{x.next_tithi}}. નક્ષત્ર ${{x.nak}}, ${{gTime(x.nak_end,x.date)}} સુધી. યોગ ${{x.yoga}}. ચંદ્ર ${{x.moon_rashi}} રાશિમાં.${{T?` ${{dn}}માં સૂર્યોદય સવારે ${{sr}} અને સૂર્યાસ્ત સાંજે ${{ss}}. રાહુ કાળ ${{rk}}.`:''}}`;
+ $('pc').innerHTML=`<p class="dt">${{esc(gd(x.date))}} ${{x.date.slice(0,4)}}, <b>${{esc(x.vaar)}}</b></p><p class="big">${{esc(pLine(x))}}</p><p class="vs">વિક્રમ સંવત ${{x.samvat}}</p>
+ <div class="pg"><div><b>તિથિ</b><span>${{esc(x.tithi)}}</span><small>${{esc(gTime(x.tithi_end,x.date))}} સુધી, પછી ${{esc(x.next_tithi)}}</small></div>
+ <div><b>નક્ષત્ર</b><span>${{esc(x.nak)}}</span><small>${{esc(gTime(x.nak_end,x.date))}} સુધી, પછી ${{esc(x.next_nak)}}</small></div>
+ <div><b>યોગ</b><span>${{esc(x.yoga)}}</span><small>${{esc(gTime(x.yoga_end,x.date))}} સુધી</small></div>
+ <div><b>ચંદ્ર રાશિ</b><span>${{esc(x.moon_rashi)}}</span></div>
+ <div><b>🌅 સૂર્યોદય / 🌇 સૂર્યાસ્ત</b><span>${{sr}} / ${{ss||'—'}}</span><small>${{esc(dn)}}</small></div>
+ <div><b>⛔ રાહુ કાળ</b><span>${{rk||'—'}}</span></div></div>
+ <button type="button" class="sbtn" id="say">▶ સાંભળો</button><a class="sbtn" style="background:#25d366;color:#08311a" href="https://wa.me/?text=${{encodeURIComponent('📅 આજનું પંચાંગ: '+x.vaar+', '+pLine(x)+' · નક્ષત્ર '+x.nak+'\\n'+location.origin+'/panchang/')}}" target="_blank" rel="noopener">WhatsApp</a>`;
+ $('say').onclick=e=>speak(said,e.target);
+ const ci=$('chs').querySelector('.in');
+ if(T){{const list=tab==='day'?chogs(T.sr,T.ss,T.nsr,wd).day:nightList(T,wd,nm),m2=nm;
+  ci.innerHTML=`<div class="tabs"><button type="button" data-tab="day" aria-pressed="${{tab==='day'}}">☀️ દિવસ</button><button type="button" data-tab="night" aria-pressed="${{tab==='night'}}">🌙 રાત</button></div>
+  <div class="ch">${{list.map(z=>`<div class="q${{z.q}}${{m2>=z.a&&m2<z.b?' cur':''}}"><b>${{z.n}}</b>${{mm2(z.a)}} – ${{mm2(z.b)}}</div>`).join('')}}</div>
+  <div class="lg"><span><i style="background:#bfe3c9"></i>સારું (અમૃત, શુભ, લાભ)</span><span><i style="background:#c9d8f3"></i>સામાન્ય (ચલ)</span><span><i style="background:#f6c9c5"></i>ટાળવું (ઉદ્વેગ, રોગ, કાળ)</span></div>
+  <p class="note">${{esc(dn)}}ના સૂર્યોદય-સૂર્યાસ્ત મુજબ. પરંપરાગત માન્યતા.</p>`}}
+ const rn=RAIN.includes(x.sun_nak);
+ $('rain').querySelector('.in').innerHTML=`<p style="font-size:18px;margin:0 0 6px">☀️ સૂર્ય હાલ <b>${{esc(x.sun_nak)}}</b> નક્ષત્રમાં છે (${{gd(x.sun_nak_from)}} થી).</p>
+ <p style="margin:0 0 6px">${{gd(x.sun_nak_next_on)}} થી સૂર્ય <b>${{esc(x.sun_nak_next)}}</b> નક્ષત્રમાં જશે.</p>
+ <p style="margin:0 0 6px">${{rn?'🌧️ પરંપરામાં આ <b>વરસાદી નક્ષત્ર</b> ગણાય છે.':'વરસાદી નક્ષત્રો (રોહિણીથી સ્વાતિ) આશરે મે મહિનાના અંતથી નવેમ્બરની શરૂઆત સુધી રહે છે.'}}</p>
+ <p class="note">વરસાદ પડશે કે નહીં તે માટે વૈજ્ઞાનિક આગાહી જુઓ: <a href="/${{slug}}/">${{esc(dn)}}નું 7 દિવસનું હવામાન →</a></p>`;
+ const i0=P.days.indexOf(x);
+ $('wk').querySelector('.in').innerHTML=`<table class="wk"><tr><th>તારીખ</th><th>તિથિ</th><th>નક્ષત્ર</th></tr>${{P.days.slice(i0,i0+7).map(y=>`<tr><td>${{gd(y.date)}}<br><small>${{esc(y.vaar)}}</small></td><td>${{esc(y.paksha+' '+y.tithi)}}</td><td>${{esc(y.nak)}}</td></tr>`).join('')}}</table>`}}
+document.addEventListener('click',ev=>{{const b=ev.target.closest('[data-tab]');if(b){{tab=b.dataset.tab;render()}}}});
+$('ds').addEventListener('change',ev=>{{slug=ev.target.value;st.set('gw-d',slug);render()}});
+const J=p=>fetch(p+'?'+Math.floor(Date.now()/6e5),{{cache:'no-store'}}).then(r=>r.json());
+J('/data/panchang.json').then(j=>{{P=j;render()}});J('/data/summary.json').then(j=>{{S=j;render()}}).catch(()=>{{}});
+{{const h=istNow().getHours();if(h>=18||h<6)tab='night'}}
+setInterval(render,60000);if('speechSynthesis' in window)speechSynthesis.getVoices();
+</script>"""
+    os.makedirs(os.path.join(ROOT, "panchang"), exist_ok=True)
+    open(os.path.join(ROOT, "panchang", "index.html"), "w", encoding="utf-8").write(news.page(title, desc, url, head, body))

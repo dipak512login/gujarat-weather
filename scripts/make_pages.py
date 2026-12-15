@@ -20,6 +20,8 @@ from datetime import datetime, timedelta, timezone
 
 import crop_page
 import pashu_page
+import panchang
+import panchang_page
 import news
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
@@ -87,6 +89,11 @@ def main():
     news.build_yojana(arts)
     crop_page.build(arts, dists)
     pashu_page.build(arts, dists)
+    try:
+        panchang.build()
+    except Exception as ex:  # keep the old panchang.json rather than fail the whole build
+        print('panchang:', ex)
+    panchang_page.build(dists)
     news.redirect("yojana", "government-schemes")
     def latest_box(items, head):
         """Small article cards under the bulletin: newest overall on the home page,
@@ -102,7 +109,7 @@ def main():
     MONS = ["જાન્યુ", "ફેબ્રુ", "માર્ચ", "એપ્રિ", "મે", "જૂન", "જુલા", "ઑગ", "સપ્ટે", "ઑક્ટો", "નવે", "ડિસે"]
     dist_links = ('<h3 style="margin:0">જિલ્લાવાર હવામાન</h3><ul class="dlinks">'
                   + "".join(f'<li><a href="/{s_}/">{html.escape(g_)}</a></li>' for s_, _, g_, *_ in sorted(dists, key=lambda d: d[2]))
-                  + '</ul><p style="margin:0 0 6px"><a href="/crop-advice/">🌾 પાક સલાહ</a> · <a href="/pashupalan/">🐄 પશુપાલન</a> · <a href="/news/">📰 હવામાન લેખ</a> · <a href="/government-schemes/">🏛️ સરકારી યોજનાઓ</a> · '
+                  + '</ul><p style="margin:0 0 6px"><a href="/crop-advice/">🌾 પાક સલાહ</a> · <a href="/pashupalan/">🐄 પશુપાલન</a> · <a href="/panchang/">📅 પંચાંગ</a> · <a href="/news/">📰 હવામાન લેખ</a> · <a href="/government-schemes/">🏛️ સરકારી યોજનાઓ</a> · '
                     '<a href="/about/">ℹ️ આ વેબસાઇટ વિશે</a> · <a href="/about/#privacy">ગોપનીયતા</a></p>')
     src = src.replace("<!--DISTLINKS-->", dist_links, 1)
 
@@ -265,6 +272,7 @@ def main():
         + f"  <url><loc>{SITE}crop-advice/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n"
         + "".join(f"  <url><loc>{SITE}crop-advice/{d[0]}/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n" for d in dists)
         + f"  <url><loc>{SITE}pashupalan/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n"
+        + f"  <url><loc>{SITE}panchang/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n"
         + "".join(f"  <url><loc>{SITE}pashupalan/{t}/</loc><lastmod>{pashu_page.changed_on(f'pashupalan/{t}/') or mod[:10]}</lastmod><changefreq>monthly</changefreq></url>\n" for t in ("doodh-fat-snf", "khorak", "garbh", "rog-lakshan", "jaat", "yojana"))
         + "".join(f"  <url><loc>{SITE}pashupalan/{d[0]}/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n" for d in dists)
         + f"  <url><loc>{SITE}government-schemes/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n"

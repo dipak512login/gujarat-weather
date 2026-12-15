@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-#lsnPrompt[hidden]{display:none!important}
+#lsnPrompt[hidden]{display:none!important}#pstrip[hidden]{display:none!important}
 /* VOICE: a regional newsroom's weather desk: plain advice first, numbers second
    IDEA: the district weather bulletin board at a Gujarat agriculture office, made live
    PICTURE: today's sky for the chosen district, then a tile map of all districts
@@ -98,6 +98,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{
   <div class="now"><svg id="nowIcon"><use href="#i-sun"/></svg><div><h1 id="place">વલસાડ</h1><div class="t num" id="nowT">19°</div><p id="nowTxt">સાફ આકાશ · અનુભવાતું 18°</p><p id="nowHL" class="num">આજે મહત્તમ 29° · લઘુતમ 18°</p></div></div>
   <div class="stats" id="stats"></div>
  </div>
+ <a id="pstrip" href="/panchang/" hidden style="display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:12px 0 2px;padding:9px 14px;border-radius:12px;background:#ffffff14;color:#fff;text-decoration:none;font-size:15px"></a>
 </div></header>
 <nav class="secnav" id="secnav" aria-label="Sections"></nav>
 <a href="#top" class="totop" id="totop" hidden><span aria-hidden="true">⬆</span> <span id="totopT">ઉપર જાઓ</span></a>
@@ -295,7 +296,7 @@ section.band{scroll-margin-top:56px}
 <style>
 .foot{font-size:15px;color:var(--mut)}.foot h3{color:var(--ink);margin:16px 0 6px}.foot ul{padding-left:20px;margin:6px 0}.foot a{color:inherit}.foot details{border-top:1px solid var(--line);padding-top:4px}.foot summary{color:var(--ink)}.foot summary::before{content:'▸';margin-right:8px}.foot details[open] summary::before{content:'▾'}
 </style>
-<nav class="band foot" id="allD" aria-label="Districts"><div class="wrap"><h3 style="margin:0">જિલ્લાવાર હવામાન</h3><ul class="dlinks"><li><a href="/ahmedabad/">અમદાવાદ</a></li><li><a href="/amreli/">અમરેલી</a></li><li><a href="/aravalli/">અરવલ્લી</a></li><li><a href="/anand/">આણંદ</a></li><li><a href="/kutch/">કચ્છ</a></li><li><a href="/kheda/">ખેડા</a></li><li><a href="/gandhinagar/">ગાંધીનગર</a></li><li><a href="/gir-somnath/">ગીર સોમનાથ</a></li><li><a href="/chhota-udaipur/">છોટા ઉદેપુર</a></li><li><a href="/jamnagar/">જામનગર</a></li><li><a href="/junagadh/">જૂનાગઢ</a></li><li><a href="/dang/">ડાંગ</a></li><li><a href="/tapi/">તાપી</a></li><li><a href="/dahod/">દાહોદ</a></li><li><a href="/devbhoomi-dwarka/">દેવભૂમિ દ્વારકા</a></li><li><a href="/narmada/">નર્મદા</a></li><li><a href="/navsari/">નવસારી</a></li><li><a href="/panchmahal/">પંચમહાલ</a></li><li><a href="/patan/">પાટણ</a></li><li><a href="/porbandar/">પોરબંદર</a></li><li><a href="/banaskantha/">બનાસકાંઠા</a></li><li><a href="/botad/">બોટાદ</a></li><li><a href="/bharuch/">ભરૂચ</a></li><li><a href="/bhavnagar/">ભાવનગર</a></li><li><a href="/mahisagar/">મહીસાગર</a></li><li><a href="/mehsana/">મહેસાણા</a></li><li><a href="/morbi/">મોરબી</a></li><li><a href="/rajkot/">રાજકોટ</a></li><li><a href="/vadodara/">વડોદરા</a></li><li><a href="/valsad/">વલસાડ</a></li><li><a href="/vav-tharad/">વાવ-થરાદ</a></li><li><a href="/sabarkantha/">સાબરકાંઠા</a></li><li><a href="/surat/">સુરત</a></li><li><a href="/surendranagar/">સુરેન્દ્રનગર</a></li></ul><p style="margin:0 0 6px"><a href="/crop-advice/">🌾 પાક સલાહ</a> · <a href="/pashupalan/">🐄 પશુપાલન</a> · <a href="/news/">📰 હવામાન લેખ</a> · <a href="/government-schemes/">🏛️ સરકારી યોજનાઓ</a> · <a href="/about/">ℹ️ આ વેબસાઇટ વિશે</a> · <a href="/about/#privacy">ગોપનીયતા</a></p></div></nav>
+<nav class="band foot" id="allD" aria-label="Districts"><div class="wrap"><h3 style="margin:0">જિલ્લાવાર હવામાન</h3><ul class="dlinks"><li><a href="/ahmedabad/">અમદાવાદ</a></li><li><a href="/amreli/">અમરેલી</a></li><li><a href="/aravalli/">અરવલ્લી</a></li><li><a href="/anand/">આણંદ</a></li><li><a href="/kutch/">કચ્છ</a></li><li><a href="/kheda/">ખેડા</a></li><li><a href="/gandhinagar/">ગાંધીનગર</a></li><li><a href="/gir-somnath/">ગીર સોમનાથ</a></li><li><a href="/chhota-udaipur/">છોટા ઉદેપુર</a></li><li><a href="/jamnagar/">જામનગર</a></li><li><a href="/junagadh/">જૂનાગઢ</a></li><li><a href="/dang/">ડાંગ</a></li><li><a href="/tapi/">તાપી</a></li><li><a href="/dahod/">દાહોદ</a></li><li><a href="/devbhoomi-dwarka/">દેવભૂમિ દ્વારકા</a></li><li><a href="/narmada/">નર્મદા</a></li><li><a href="/navsari/">નવસારી</a></li><li><a href="/panchmahal/">પંચમહાલ</a></li><li><a href="/patan/">પાટણ</a></li><li><a href="/porbandar/">પોરબંદર</a></li><li><a href="/banaskantha/">બનાસકાંઠા</a></li><li><a href="/botad/">બોટાદ</a></li><li><a href="/bharuch/">ભરૂચ</a></li><li><a href="/bhavnagar/">ભાવનગર</a></li><li><a href="/mahisagar/">મહીસાગર</a></li><li><a href="/mehsana/">મહેસાણા</a></li><li><a href="/morbi/">મોરબી</a></li><li><a href="/rajkot/">રાજકોટ</a></li><li><a href="/vadodara/">વડોદરા</a></li><li><a href="/valsad/">વલસાડ</a></li><li><a href="/vav-tharad/">વાવ-થરાદ</a></li><li><a href="/sabarkantha/">સાબરકાંઠા</a></li><li><a href="/surat/">સુરત</a></li><li><a href="/surendranagar/">સુરેન્દ્રનગર</a></li></ul><p style="margin:0 0 6px"><a href="/crop-advice/">🌾 પાક સલાહ</a> · <a href="/pashupalan/">🐄 પશુપાલન</a> · <a href="/panchang/">📅 પંચાંગ</a> · <a href="/news/">📰 હવામાન લેખ</a> · <a href="/government-schemes/">🏛️ સરકારી યોજનાઓ</a> · <a href="/about/">ℹ️ આ વેબસાઇટ વિશે</a> · <a href="/about/#privacy">ગોપનીયતા</a></p></div></nav>
 <footer class="band foot" id="about"><div class="wrap" id="footIn"></div></footer>
 
 <script>
@@ -694,7 +695,52 @@ function pashuPanel(){const gu=L==='gu',k=sel,n=Math.min(3,S.data[k].daily.time.
  ${p.avoid.length?`<h4 style="margin:8px 0 2px;font-size:16px">⛔ ${gu?'શું ટાળવું':'Avoid'}</h4><ul style="margin:0 0 6px;padding-left:20px;font-size:16px">${li(p.avoid)}</ul>`:''}
  <p style="margin:8px 0 6px;font-size:16px"><a href="/pashupalan/${D[k].slug}/">${gu?'પશુપાલનની પૂરી માહિતી જુઓ →':'Full livestock guide →'}</a></p>
  <p class="mut" style="margin:0;font-size:14px">🩺 ${gu?'આ ફક્ત હવામાન આધારિત સંભાળની સલાહ છે. પશુ બીમાર લાગે તો 1962 (મફત પશુ હેલ્પલાઇન) પર ફોન કરો કે પશુ ચિકિત્સકની સલાહ લો.':'Weather-based care only. For a sick animal call 1962 (free animal helpline) or a vet.'}</p></div>`}
-function renderFarm(){{const cb=$('cropBtn');if(cb){cb.href='/crop-advice/'+D[sel].slug+'/';cb.textContent=L==='gu'?'🌾 પાક સલાહ':'🌾 Crop advice'}const pb=$('pashuBtn');if(pb){pb.href='/pashupalan/'+D[sel].slug+'/';pb.textContent=L==='gu'?'🐄 પશુપાલન':'🐄 Livestock'}}$('fmTitle').textContent=t('fmT')(nm(sel));const b=$('farmBody');
+
+//@panch{
+// ---- Panchang helpers: data/panchang.json is computed daily by scripts/panchang.py -----------------
+const CHG=['ઉદ્વેગ','ચલ','લાભ','અમૃત','કાળ','શુભ','રોગ'],CHQ={'ઉદ્વેગ':0,'ચલ':1,'લાભ':2,'અમૃત':2,'કાળ':0,'શુભ':2,'રોગ':0};
+const CHD=[0,3,6,2,5,1,4],CHN=[5,1,4,0,3,6,2];// start index by JS weekday (0=Sun): day [ઉદ્વેગ..] and night
+const RAHU=[7,1,6,4,5,3,2];// Rahu kaal: which eighth of the day, by JS weekday
+const istNow=()=>new Date(Date.now()+(330+new Date().getTimezoneOffset())*6e4);
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function pToday(P){if(!P||!P.days)return null;const t=ymd(istNow());return P.days.find(x=>x.date===t)||null}
+const pT=s=>{const [d,t]=s.split('T'),[h,m]=t.split(':').map(Number);return{d,h,m,min:h*60+m}};
+function gTime(s,base){const x=pT(s),h=x.h,p=h<4?'રાત્રે':h<12?'સવારે':h<16?'બપોરે':h<19?'સાંજે':'રાત્રે',h12=((h+11)%12)+1;
+ return `${base&&x.d>base?'આવતીકાલે ':''}${p} ${h12}:${String(x.m).padStart(2,'0')}`}
+function pLine(x){return `${x.month}${x.adhik?' (અધિક)':''} ${x.paksha} ${x.tithi}`}
+function chogs(sr,ss,nsr,wd){const seg=(a,b,st,stp)=>{const L=(b-a)/8;return [...Array(8).keys()].map(i=>{const n=CHG[(st+stp*i+70)%7];return{n,a:a+L*i,b:a+L*(i+1),q:CHQ[n]}})};
+ return{day:seg(sr,ss,CHD[wd],1),night:seg(ss,nsr,CHN[wd],-2)}}
+function rahu(sr,ss,wd){const L=(ss-sr)/8;return[sr+L*RAHU[wd],sr+L*(RAHU[wd]+1)]}
+// Before sunrise the running night is the previous day's night (previous weekday).
+function nightList(T,wd,nm){return nm<T.sr?chogs(T.sr-1440,T.ss-1440,T.sr,(wd+6)%7).night:chogs(T.sr,T.ss,T.nsr,wd).night}
+function curChog(T,wd,nm){return[...chogs(T.sr,T.ss,T.nsr,wd).day,...nightList(T,wd,nm)].find(z=>nm>=z.a&&nm<z.b)}
+const mm2=m=>{m=((Math.round(m)%1440)+1440)%1440;const h=Math.floor(m/60),mi=m%60,h12=((h+11)%12)+1;return `${h12}:${String(mi).padStart(2,'0')}`};
+const isoMin=s=>pT(s).min;
+//@panch}
+
+// ---- Irrigation need (પિયત): evaporation (ET0) + coming rain + soil moisture + frost/wind ---------------
+const IRL=['પિયત રોકો','પિયતની જરૂર ઓછી','પિયતની જરૂર મધ્યમ','પિયતની જરૂર વધુ'],IRC=['#3f7fd0','#2a7440','#f5cf3a','#f39233'];
+function irr(k,i){const G=f=>g(k,f,i),G1=f=>g(k,f,i+1),et=G('et0_fao_evapotranspiration')||0,tx=G('temperature_2m_max'),tn=G('temperature_2m_min'),w=G('wind_gusts_10m_max')||0;
+ const r0=(G('precipitation_sum')||0),r1=(G1('precipitation_sum')??0),p0=G('precipitation_probability_max')||0,p1=G1('precipitation_probability_max')??0;
+ const h=i===0&&typeof H!=='undefined'&&H[D[k].slug],sm=h&&h.soil_moisture_3_to_9cm?h.soil_moisture_3_to_9cm.slice(0,24).reduce((a,b)=>a+(b||0),0)/24:null;
+ const p30=(S.data[k].past30||{}).rain_mm||0;let lv,why;
+ if((r0>=5&&p0>=50)||(r1>=8&&p1>=60)){lv=0;why=r0>=5?'આજે વરસાદની શક્યતા છે, એટલે પિયત ન કરો.':'આવતીકાલે વરસાદની શક્યતા છે; પિયત એક દિવસ રાહ જોઈ શકે.'}
+ else if((sm!=null&&sm>0.32)||et<3||(p30>=60&&et<4.5)){lv=1;why=sm!=null&&sm>0.32?'જમીનમાં હજી ભેજ છે, અને પાણી ધીમું ઊડશે. પિયત ઉતાવળે ન કરો.':'આજે ખેતરમાંથી પાણી ધીમું ઊડશે; જમીનનો ભેજ લાંબો ટકશે.'}
+ else if(et<5&&!(sm!=null&&sm<0.12)){lv=2;why='આજે ખેતરમાંથી પાણી સામાન્ય ઝડપે ઊડશે. પાકના સમયપત્રક પ્રમાણે પિયત કરો.'}
+ else{lv=3;why=et>=7?'આજે ગરમી અને પવનથી ખેતરમાંથી પાણી ખૂબ ઝડપથી ઊડશે. પિયત મોડું ન કરો.':'આજે ખેતરમાંથી પાણી ઝડપથી ઊડશે, જમીન જલદી સુકાશે. પિયત સમયસર કરો.'}
+ const tips=[];
+ if(tn<=4&&lv)tips.push('હિમની શક્યતા: સાંજે હળવું પિયત આપવાથી પાક હિમથી બચે છે.');
+ if(lv&&tx>=35)tips.push('પિયત સવારે વહેલા કે સાંજે કરો; બપોરે પાણી વધુ ઊડી જાય છે.');
+ if(lv&&w>=30)tips.push('પવનના આંચકા વધુ છે: સ્પ્રિંકલર ટાળો, ધોરિયા કે ટપકથી પાણી આપો.');
+ return{lv,why,tips,lab:IRL[lv]}}
+function irrPanel(){const gu=L==='gu',k=sel,i0=sayDay(),n=Math.min(3,S.data[k].daily.time.length),p=irr(k,i0);
+ const days=[...Array(n).keys()].map(i=>{const q=irr(k,i);return `<div style="flex:1;min-width:90px;border-radius:12px;padding:8px 10px;background:${IRC[q.lv]};color:${ink(IRC[q.lv])}"><b style="font-size:14px">${i===0?'આજે':i===1?'આવતીકાલે':esc(dlab(S.data[0].daily.time[i]))}</b><div style="font-size:20px">💧</div><div style="font-size:14px">${esc(q.lab.replace('પિયતની જરૂર ',''))}</div></div>`}).join('');
+ return `<div class="pnl" style="margin-top:16px"><h3 style="margin:0 0 8px">💧 ${gu?'આજે પિયતની જરૂર':'Irrigation today'} <span class="mut" style="font-weight:500;font-size:15px">· ${gu?'આગામી 3 દિવસ':'next 3 days'}</span></h3>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">${days}</div>
+ <p style="margin:0 0 4px;font-weight:700;font-size:18px">💧 ${esc(p.lab)}</p><p style="margin:0 0 6px;font-size:16px">${esc(p.why)}</p>
+ ${p.tips.length?`<ul style="margin:0 0 6px;padding-left:20px;font-size:16px">${p.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+ <p class="mut" style="margin:0;font-size:14px">${gu?'આ સામાન્ય માર્ગદર્શન છે: પાકની અવસ્થા અને ખેતરની જમીન જોઈને પિયતનો નિર્ણય કરો.':'General guide: decide by crop stage and your field soil.'}</p></div>`}
+function renderFarm(){try{renderPstrip()}catch(e){}{const cb=$('cropBtn');if(cb){cb.href='/crop-advice/'+D[sel].slug+'/';cb.textContent=L==='gu'?'🌾 પાક સલાહ':'🌾 Crop advice'}const pb=$('pashuBtn');if(pb){pb.href='/pashupalan/'+D[sel].slug+'/';pb.textContent=L==='gu'?'🐄 પશુપાલન':'🐄 Livestock'}}$('fmTitle').textContent=t('fmT')(nm(sel));const b=$('farmBody');
  if(MODE!=='farm'){b.innerHTML=`<div class="teaser"><p style="margin:0;max-width:62ch">${esc(t('fmTeaser'))}</p><button type="button" class="chip" data-mode="farm" style="background:var(--band);color:#fff;border-color:var(--band)">${esc(t('fmOpen'))}</button></div>`;return}
  const h=H[D[sel].slug];if(!h||!S){b.innerHTML=`<div class="empty">${esc(t('load'))}</div>`;return}
  const n=Math.min(24,h.time.length),sp=[...Array(n).keys()].map(i=>sprayAt(h,i)),w=bestWindow(h);
@@ -715,7 +761,7 @@ function renderFarm(){{const cb=$('cropBtn');if(cb){cb.href='/crop-advice/'+D[se
  const d=S.data[sel].daily,p=S.data[sel].past30||{};const et7=sum(d.et0_fao_evapotranspiration),rain7=sum(d.precipitation_sum),gdd7=sum(d.temperature_2m_max.map((x,i)=>Math.max(0,(x+d.temperature_2m_min[i])/2-10)));
  const bal=rain7-et7,wv=bal>=0?0:bal>-10?1:2;
  const water=`<div class="pnl sev${[0,1,2][wv]}" style="border-left:6px solid var(--s)"><h3>${esc(t('cwT'))}</h3><p style="margin:0 0 6px;font-size:16px">${esc(t('cwTxt')(r1(d.et0_fao_evapotranspiration[0]),r0(rain7),r0(et7)))}</p><p class="big" style="font-size:17px">${esc(T[L].cwV[wv])}</p></div>`;
- b.innerHTML=`<div class="farm">${cropPanel()}${pashuPanel()}${spray}${soil}${water}</div>`}
+ b.innerHTML=`<div class="farm">${cropPanel()}${irrPanel()}${pashuPanel()}${spray}${soil}${water}</div>`}
 
 function mix(a,b,p){p=Math.max(0,Math.min(1,p));const hx=x=>[1,3,5].map(j=>parseInt(x.slice(j,j+2),16));const A1=hx(a),B1=hx(b);return'#'+A1.map((v,j)=>Math.round(v+(B1[j]-v)*p).toString(16).padStart(2,'0')).join('')}
 function ink(hex){const [r,gg,b]=[1,3,5].map(j=>parseInt(hex.slice(j,j+2),16));return(0.299*r+0.587*gg+0.114*b)>150?'#14201a':'#ffffff'}
@@ -1115,7 +1161,7 @@ function renderGov(){const box=$('govBox'),sec=$('govSec');if(!GOV||!(GOV.items|
  box.innerHTML=`<h3 style="margin:0">🏛️ ${gu?'ખેડૂતો માટે સરકારી યોજનાઓ અને જાહેરાતો':'Government schemes and announcements for farmers'}</h3><p class="mut" style="font-size:14px;margin:4px 0 0">${gu?'સ્ત્રોત: આકાશવાણી (ઓલ ઇન્ડિયા રેડિયો) ગુજરાતી સમાચાર. અરજી, તારીખ કે સહાય માટે હંમેશાં સત્તાવાર પોર્ટલ કે ખેતીવાડી કચેરીમાં ખાતરી કરો.':'Source: Akashvani (All India Radio) Gujarati news. For applications, dates or aid, always confirm on the official portal or with the agriculture office.'}</p><ul class="govl">${it.slice(0,3).map(li).join('')}</ul><a href="/government-schemes/" style="display:inline-block;margin-top:8px;font-weight:700">${gu?'બધી યોજનાઓ અને જાહેરાતો →':'All schemes and announcements →'}</a>`}
 // Section strip: jump to any section; the current one lights up.
 const SECS=[['today','📍 આજે','📍 Today'],['state','🗺️ નકશો','🗺️ Map'],['next','📅 આગાહી','📅 Forecast'],['farmer','👨‍🌾 ખેડૂત','👨‍🌾 Farmers'],['bulletin','📢 બુલેટિન','📢 Bulletin'],['dtable','📊 જિલ્લા કોષ્ટક','📊 Table'],['imd','🛰️ IMD','🛰️ IMD'],['alertsSec','⚠️ ચેતવણી','⚠️ Alerts'],['cyclones','🌀 ચક્રવાત','🌀 Cyclones']];
-const LINKS=[['/crop-advice/','🌾 પાક સલાહ','🌾 Crop advice'],['/pashupalan/','🐄 પશુપાલન','🐄 Livestock'],['/news/','📰 લેખ','📰 Articles'],['/government-schemes/','🏛️ યોજનાઓ','🏛️ Schemes']];
+const LINKS=[['/crop-advice/','🌾 પાક સલાહ','🌾 Crop advice'],['/pashupalan/','🐄 પશુપાલન','🐄 Livestock'],['/panchang/','📅 પંચાંગ','📅 Panchang'],['/news/','📰 લેખ','📰 Articles'],['/government-schemes/','🏛️ યોજનાઓ','🏛️ Schemes']];
 function renderNav(){const gu=L==='gu',nav=$('secnav');$('totopT').textContent=gu?'ઉપર જાઓ':'Back to top';
  nav.innerHTML=SECS.filter(([id])=>{const e=$(id);return e&&!e.hidden&&e.offsetParent!==null}).map(([id,g,e])=>`<a href="#${id}" data-sec="${id}">${gu?g:e}</a>`).join('')+LINKS.map(([h,g,e])=>`<a href="${h}">${gu?g:e}</a>`).join('');
  navSpy()}
@@ -1190,12 +1236,14 @@ function sayText(k){const i=sayDay(),f=Math.round,dt=S.data[0].daily.time,n=dt.l
  const sky=j=>{const c=G('weather_code',j),w=T.gu.wc[c];return c<=1?'આકાશ ચોખ્ખું રહેશે':c===2?'આકાશ થોડું વાદળછાયું રહેશે':c===3?'આકાશ વાદળછાયું રહેશે':w?w+' થઈ શકે છે':'આકાશ મોટે ભાગે ચોખ્ખું રહેશે'};
  const rainS=j=>{const rp=f(G('precipitation_probability_max',j)||0),mm=G('precipitation_sum',j)||0;return rp<20?'વરસાદની શક્યતા નથી':rp<40?`વરસાદની થોડી, ${rp} ટકા શક્યતા છે`:`વરસાદની ${rp} ટકા શક્યતા છે${mm>=1?`, અને આશરે ${f(mm)} મિલીમીટર વરસાદ પડી શકે`:''}`};
  const W=i?'આવતીકાલે':'આજે',tn=G('temperature_2m_min',i),tx=G('temperature_2m_max',i),w=G('wind_speed_10m_max',i),rh=G('relative_humidity_2m_max',i);
- let t=`${D[k].gu} જિલ્લાનું ${i?'આવતીકાલનું':'આજનું'} હવામાન. ${W} ${sky(i)}. સવારે તાપમાન આશરે ${f(tn)} ડિગ્રી રહેશે, અને બપોરે ${f(tx)} ડિગ્રી સુધી જશે. ${rainS(i)}. પવન ${w<10?'ધીમો રહેશે':w<20?`મધ્યમ, આશરે ${f(w)} કિલોમીટર પ્રતિ કલાક રહેશે`:`વધારે, ${f(w)} કિલોમીટર પ્રતિ કલાક સુધી રહેશે`}.${rh>=90?' વહેલી સવારે હવામાં ભેજ ઘણો રહેશે.':''} `;
+ const px=pToday(P),pd=px&&(i?P.days[P.days.indexOf(px)+1]:px);
+ let t=`${D[k].gu} જિલ્લાનું ${i?'આવતીકાલનું':'આજનું'} હવામાન.${pd?` ${W} ${pd.vaar}, ${pLine(pd)} છે.`:''} ${W} ${sky(i)}. સવારે તાપમાન આશરે ${f(tn)} ડિગ્રી રહેશે, અને બપોરે ${f(tx)} ડિગ્રી સુધી જશે. ${rainS(i)}. પવન ${w<10?'ધીમો રહેશે':w<20?`મધ્યમ, આશરે ${f(w)} કિલોમીટર પ્રતિ કલાક રહેશે`:`વધારે, ${f(w)} કિલોમીટર પ્રતિ કલાક સુધી રહેશે`}.${rh>=90?' વહેલી સવારે હવામાં ભેજ ઘણો રહેશે.':''} `;
  const al=fullAlerts(k,i,'gu').filter(x=>x.key!=='good').slice(0,3);
  t+=al.length?'ધ્યાન રાખવા જેવી વાત. '+al.map(x=>x.text).join(' ')+' ':`${W} હવામાનની કોઈ ચેતવણી નથી.${advs(k,i).includes('good')?' દવાના છંટકાવ અને ખેતીકામ માટે દિવસ સારો છે.':''} `;
  const nx=[i+1,i+2].filter(j=>j<n);
  if(nx.length){const a=nx.map(j=>G('temperature_2m_min',j)),b=nx.map(j=>G('temperature_2m_max',j)),d=a[a.length-1]-tn,wet=nx.filter(j=>(G('precipitation_probability_max',j)||0)>=40);
   t+=`આગામી બે દિવસ: સવારનું તાપમાન ${f(Math.min(...a))} થી ${f(Math.max(...a))} ડિગ્રી, અને બપોરનું ${f(Math.min(...b))} થી ${f(Math.max(...b))} ડિગ્રી રહેશે.${d<=-2?' ઠંડી થોડી વધશે.':d>=2?' ઠંડી થોડી ઘટશે.':''} ${wet.length?wet.map(j=>j===i+1?(i?'પરમ દિવસે':'આવતીકાલે'):dlab(dt[j])+'ના રોજ').join(' અને ')+' વરસાદની શક્યતા છે.':'વરસાદની શક્યતા નથી.'} `}
+ {const q=irr(k,i);t+=`પિયત: ${q.lab}. ${q.why} `}
  {const p=pashuDay(k,i);t+=`પશુપાલકો માટે: ${pashuTag(p).split(' · ').join(', ')}. ${pashuMilk(p)} `}
  return t+'આ આગાહી કમ્પ્યુટર મોડેલની છે; સત્તાવાર ચેતવણી માટે હવામાન વિભાગની સૂચના જુઓ. વધુ માહિતી: ગુજરાત હવામાન ડોટ ઇન.'}
 const WA='<svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-2.6-1.6 9.7 9.7 0 0 1-1.8-2.2c-.2-.3 0-.5.1-.7l.5-.6.3-.5a.6.6 0 0 0 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.4z"/></svg>';
@@ -1256,6 +1304,13 @@ const J=p=>fetch(p+'?'+Math.floor(Date.now()/6e5),{cache:'no-store'}).then(r=>r.
 function loadDistrict(){const s=D[sel].slug;if(H[s])return;J('data/d/'+s+'.json').then(j=>{H[s]=j.hourly;if(D[sel].slug===s){renderActions();renderHours();renderFarm()}}).catch(()=>{})}
 renderAll();
 J('data/summary.json').then(j=>{if(Array.isArray(j.data)&&j.data.length===D.length){S=j;renderAll()}}).catch(()=>{$('status').textContent='—'});
+let P=null;
+function renderPstrip(){const a=$('pstrip'),x=pToday(P);if(!a||!x)return;let ch='';
+ if(S){const d=S.data[sel].daily,now=istNow(),nm=now.getHours()*60+now.getMinutes(),sr=isoMin(d.sunrise[0]),ss=isoMin(d.sunset[0]),nsr=d.sunrise[1]?isoMin(d.sunrise[1])+1440:sr+1440;
+  const cur=curChog({sr,ss,nsr},now.getDay(),nm);if(cur)ch=` · ચોઘડિયું: <b>${cur.n}</b> (${mm2(cur.b)} સુધી)`}
+ a.innerHTML=`<span>📅 <b>${esc(x.vaar)}</b> · ${esc(pLine(x))} · નક્ષત્ર: ${esc(x.nak)}${ch}</span><span style="margin-left:auto;font-weight:700;color:#ffe08a">પંચાંગ →</span>`;a.hidden=false}
+J('data/panchang.json').then(j=>{P=j;renderPstrip()}).catch(()=>{});
+setInterval(()=>{try{renderPstrip()}catch(e){}},60000);
 loadDistrict();
 J('data/alerts.json').then(j=>{AL=j;renderAlerts()}).catch(()=>{AL={ok:false,checked_at:new Date().toISOString()};renderAlerts()});
 J('data/gov.json').then(j=>{GOV=j;renderGov()}).catch(()=>{});

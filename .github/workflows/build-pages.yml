@@ -25,7 +25,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Pictures for new guides (and guides whose picture was cleared in the editor)
         run: |
-          pip install --quiet markdown pyyaml
+          pip install --quiet markdown pyyaml ephem
           need=0
           for f in content/articles/guide-*.md; do
             n=$(basename "$f" .md)
@@ -39,7 +39,7 @@ jobs:
             python3 scripts/guide_image.py
           fi
       - name: Build pages
-        run: pip install --quiet markdown pyyaml && python3 scripts/make_pages.py
+        run: pip install --quiet markdown pyyaml ephem && python3 scripts/make_pages.py
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
