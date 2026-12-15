@@ -133,6 +133,70 @@ def main():
                 + f'<p class="en" lang="en">{html.escape(en)} weather today (Havaman): {round(t["min_c"])}°C to {round(t["max_c"])}°C, '
                   f'rain chance {rp(t)}%. 7-day forecast and farmer advice in Gujarati, updated every 3 hours.</p></div>')
 
+    # Neighbouring districts, from shared borders on the district map.
+    geo = json.load(open(os.path.join(ROOT, "geo", "gujarat-districts.json"), encoding="utf-8"))
+    cells = {}
+    for gd in geo["districts"]:
+        for ring in gd["rings"]:
+            for lo, la in ring:
+                cells.setdefault((int(lo / 0.04), int(la / 0.04)), set()).add(gd["slug"])
+    NEAR = {}
+    for (cx, cy), here in cells.items():
+        around = set().union(*(cells.get((cx + a, cy + b), set()) for a in (-1, 0, 1) for b in (-1, 0, 1)))
+        for a in here:
+            NEAR.setdefault(a, set()).update(around - {a})
+    GU = {d[0]: d[2] for d in dists}
+    # Crops grown in each district and their season, taken from the page template.
+    crop_names = dict(re.findall(r"\['([a-z]+)','([^']+)','[^']+',\[", src))
+    crop_mon = {k: [int(x) for x in m.split(",")] for k, m in re.findall(r"\['([a-z]+)','[^']+','[^']+',\[([\d,]+)\]\]", src)}
+    dcrops = dict(re.findall(r"'([a-z-]+)':'([a-z ]+)'", src[src.index("const DCROPS"):src.index("let CROPMORE")]))
+
+    def near(slug, gu):
+        ns = sorted(NEAR.get(slug, set()) & set(GU), key=lambda x: GU[x])
+        links = "".join(f'<a href="/{n}/">{html.escape(GU[n])}</a>' for n in ns)
+        return (f'<div class="near"><h2 style="font-size:20px;margin:0 0 4px">આસપાસના જિલ્લાનું હવામાન</h2>{links}'
+                f'<p style="margin:10px 0 0"><a href="/crop-advice/{slug}/" style="border-color:var(--band);font-weight:700">🌾 {html.escape(gu)}ના પાક માટે હવામાન સલાહ →</a></p></div>')
+
+    def summary(slug, gu, hq):
+        """3–4 sentences about this district only, written from its own forecast."""
+        try:
+            dd = json.load(open(os.path.join(ROOT, "api", "v1", slug + ".json"), encoding="utf-8"))["district"]
+        except Exception:  # noqa: BLE001
+            return ""
+        t, days, air = dd["today"], dd["daily"], dd.get("air") or {}
+        if len(days) < 2:
+            return ""
+        d0, d1 = days[0], days[1]
+        rp, mm = t.get("rain_chance_pct") or 0, t.get("rain_mm") or 0
+        sky = (d0.get("sky_gu") or "").strip()
+        place = f"{gu} ({hq})" if hq else gu
+        wcd = d0.get("weather_code")
+        skyp = ("આકાશ સાફ રહેશે" if wcd in (0, 1) else "આકાશ થોડું વાદળછાયું રહેશે" if wcd == 2 else "વાદળછાયું વાતાવરણ રહેશે" if wcd == 3
+                else f"{sky}ની શક્યતા છે" if sky else "હવામાન સામાન્ય રહેશે")
+        a = f"આજે {place}માં " + skyp + \
+            (f", અને વરસાદની {rp}% શક્યતા છે" + (f" (આશરે {round(mm)} મિમી)" if mm >= 1 else "") if rp >= 30 else
+             f", અને વરસાદની થોડી ({rp}%) શક્યતા છે" if rp >= 15 else ", અને વરસાદની શક્યતા નથી") + "."
+        w = t.get("wind_max_kmh") or 0
+        b = f"તાપમાન સવારે આશરે {round(t['min_c'])}° અને બપોરે {round(t['max_c'])}° સુધી રહેશે, " + \
+            ("પવન ધીમો રહેશે" if w < 15 else f"પવન {round(w)} km/h સુધી રહેશે" if w < 30 else f"પવન જોરદાર, {round(w)} km/h સુધી રહેશે") + \
+            (f" અને હવાની ગુણવત્તા {air['category_gu']} (AQI {air['us_aqi']}) છે." if air.get("us_aqi") is not None and air.get("category_gu") else ".")
+        if (d0.get("humidity_max_pct") or 0) >= 90:
+            b += " વહેલી સવારે ઝાકળ કે ભેજ રહી શકે."
+        m = int(t["date"][5:7])
+        crops = [re.sub(r" \(.*\)", "", crop_names[c]) for c in dcrops.get(slug, "").split() if c in crop_names and m in crop_mon.get(c, [])][:3]
+        cr = (", ".join(crops[:-1]) + " અને " + crops[-1]) if len(crops) > 1 else (crops[0] if crops else "")
+        items = (dd.get("alert") or {}).get("items") or []
+        if items:
+            c = "ખેડૂતો માટે ધ્યાન રાખવા જેવું: " + "; ".join(x["title_gu"] for x in items[:2]) + "." + (f" {cr}ના ખેડૂતો નીચેની સલાહ જુએ." if cr else "")
+        elif rp >= 40:
+            c = "ખેડૂતો કાપેલો પાક ઢાંકી રાખે અને દવાનો છંટકાવ મુલતવી રાખે."
+        else:
+            c = "ખેડૂતો માટે આજે કોઈ ખાસ ચેતવણી નથી" + (f"; {cr}માં" if cr else ";") + " દવાના છંટકાવ અને ખેતીકામ માટે દિવસ અનુકૂળ છે."
+        dt = (d1["min_c"] - d0["min_c"])
+        e = "આવતીકાલે " + ("ઠંડી થોડી વધશે" if dt <= -2 else "ઠંડી થોડી ઘટશે" if dt >= 2 else "હવામાન લગભગ આવું જ રહેશે") + \
+            (f", અને વરસાદની {d1.get('rain_chance_pct')}% શક્યતા છે." if (d1.get("rain_chance_pct") or 0) >= 30 else ".")
+        return f'<p class="dsum" id="dsum">{html.escape(" ".join([a, b, c, e]))}</p>'
+
     def week(slug):
         """Seven days as plain text for the page HTML (the script redraws them as cards)."""
         try:
@@ -148,7 +212,7 @@ def main():
         return "".join(out)
 
     # Home page
-    home = hero(src, DEFAULT).replace("<!--WEEK-->", week(dists[DEFAULT][0]), 1).replace("<!--JSONLD-->", ld(website), 1).replace("<!--LATEST-->", latest_box(arts[:1], "તાજો લેખ"), 1).replace("<!--QA-->", "", 1)
+    home = hero(src, DEFAULT).replace("<!--WEEK-->", week(dists[DEFAULT][0]), 1).replace("<!--JSONLD-->", ld(website), 1).replace("<!--LATEST-->", latest_box(arts[:1], "તાજો લેખ"), 1).replace("<!--QA-->", "", 1).replace("<!--NEAR-->", "", 1).replace("<!--SUM-->", "", 1)
     open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(home)
 
     hq = json.load(open(os.path.join(ROOT, "scripts", "hq.json"), encoding="utf-8"))
@@ -184,7 +248,7 @@ def main():
         p = re.sub(r'<meta property="og:description" content="[^"]*">',
                    f'<meta property="og:description" content="{html.escape(desc)}">', p, count=1)
         p = p.replace("<!--JSONLD-->", ld(page) + "\n" + ld(crumbs), 1)
-        p = hero(p, k).replace("<!--WEEK-->", week(slug), 1).replace("<!--QA-->", qa(slug, gu, en), 1)
+        p = hero(p, k).replace("<!--WEEK-->", week(slug), 1).replace("<!--QA-->", qa(slug, gu, en), 1).replace("<!--NEAR-->", near(slug, gu), 1).replace("<!--SUM-->", summary(slug, gu, (h or {}).get("gu", "")), 1)
         mine = [x for x in arts if any(d[0] == slug for d in x.get("districts", []))][:3]
         p = p.replace("<!--LATEST-->", latest_box(mine, f"{gu}ના તાજા લેખ") if mine else latest_box(arts[:1], "તાજો લેખ"), 1)
         os.makedirs(os.path.join(ROOT, slug), exist_ok=True)
