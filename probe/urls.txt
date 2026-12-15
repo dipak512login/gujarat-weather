@@ -1,0 +1,30 @@
+data.gov.in API|https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070?format=json&limit=1
+AGMARKNET|https://agmarknet.gov.in/
+AGMARKNET 2.0|https://agmarknet.gov.in/home
+e-NAM live price|https://enam.gov.in/web/dashboard/live_price
+Gujarat agri marketing (GSAMB)|https://agrimarketing.gujarat.gov.in/
+Unjha APMC|https://apmcunjha.com/
+Unjha APMC market page|https://apmcunjha.com/index.php/market
+Rajkot APMC|https://www.apmcrajkot.com/
+Rajkot APMC (alt)|https://apmcrajkot.org/
+Gondal APMC|https://www.apmcgondal.com/
+Gondal APMC (alt)|https://apmcgondal.org/
+Ahmedabad APMC|https://www.apmcahmedabad.com/
+Junagadh APMC|https://www.apmcjunagadh.com/
+Amreli APMC|https://www.apmcamreli.com/
+Mehsana APMC|https://www.apmcmehsana.com/
+Deesa APMC|https://www.apmcdeesa.com/
+Himatnagar APMC|https://www.apmchimatnagar.com/
+Jamnagar (Hapa) APMC|https://www.apmcjamnagar.com/
+Bhavnagar APMC|https://www.apmcbhavnagar.com/
+Mahuva APMC|https://www.apmcmahuva.com/
+Morbi APMC|https://www.apmcmorbi.com/
+Jasdan APMC|https://www.apmcjasdan.com/
+Botad APMC|https://www.apmcbotad.com/
+Surat APMC|https://www.apmcsurat.com/
+Vadodara APMC|https://www.apmcvadodara.com/
+Visnagar APMC|https://www.apmcvisnagar.com/
+Patan APMC|https://www.apmcpatan.com/
+Palanpur APMC|https://www.apmcpalanpur.com/
+Dhoraji APMC|https://www.apmcdhoraji.com/
+Upleta APMC|https://www.apmcupleta.com/

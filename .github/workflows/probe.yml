@@ -1,0 +1,13 @@
+name: APMC reachability probe (temporary)
+on: { push: { branches: [probe-apmc] } }
+permissions: { contents: write }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash probe/run.sh && cat probe/results.md
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898599+github-actions[bot]@users.noreply.github.com"
+          git add probe/results.md && git commit -m "probe results" && git push origin HEAD:probe-apmc
