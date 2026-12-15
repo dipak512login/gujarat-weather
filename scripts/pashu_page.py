@@ -97,17 +97,33 @@ FAQ = [
 ]
 
 CSS = """
-.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 8px}
 .ctl select{font:inherit;font-size:18px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#fff}
+.jump{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;margin:0 0 6px;scrollbar-width:none}.jump::-webkit-scrollbar{display:none}
+.jump a{flex:none;padding:7px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:15px;font-weight:600}
 .box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
-.dsum{font-size:18px;line-height:1.6;background:#fff;border-left:6px solid #1b5632;border-radius:12px;padding:12px 16px;margin:8px 0}
+.dsum{font-size:18px;line-height:1.6;background:#f3f6f3;border-left:6px solid #1b5632;border-radius:12px;padding:12px 16px;margin:8px 0}
 .days{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.days div{flex:1;min-width:92px;border-radius:12px;padding:8px 10px}
 .sbtn,.btns a{display:inline-flex;align-items:center;gap:6px;margin:4px 8px 4px 0;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
 .sbtn{background:#1b5632;color:#fff;border-color:#1b5632;font-weight:700}
 .wa{background:#25d366!important;color:#08311a!important;border-color:#1fb457!important;font-weight:700}
-.seas{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}.seas .box.now{border:2px solid #1b5632}
-.box h3{margin:0 0 6px;font-size:20px}.box ul{margin:4px 0 6px;padding-left:20px;font-size:16px}.box h4{margin:8px 0 2px;font-size:16px}
+.sos{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fdeceb;border:1px solid #f3c2be;border-radius:14px;padding:12px 16px;margin:12px 0}
+.sos b{font-size:19px;flex:1;min-width:200px}.sos a.call{background:#c62828;color:#fff;font-weight:700;padding:9px 16px;border-radius:999px;text-decoration:none;font-size:17px}
+.sos small{flex-basis:100%;color:#6b2a25;font-size:14px}
+.sec{border-radius:16px;margin:18px 0;overflow:hidden;border:1px solid var(--line);background:#fff;scroll-margin-top:12px}
+.sec>h2{margin:0;padding:12px 16px;font-size:20px;background:var(--c,#e8f1ea);color:#16231b}
+.sec>.in{padding:12px 16px}
+.acc{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#fff}
+.acc>summary{cursor:pointer;list-style:none;padding:12px 14px;font-weight:700;font-size:18px;display:flex;align-items:center;gap:8px}
+.acc>summary::-webkit-details-marker{display:none}.acc>summary:after{content:"▾";margin-left:auto;color:#6b7a70;transition:transform .2s}
+.acc[open]>summary:after{transform:rotate(180deg)}.acc>div{padding:0 14px 12px}
+.acc .now{font-size:13px;background:#1b5632;color:#fff;border-radius:999px;padding:2px 8px;font-weight:600}
+.acc ul{margin:4px 0 6px;padding-left:20px;font-size:16px;line-height:1.55}.acc h4{margin:8px 0 2px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{background:#fdeceb;border:1px solid #f3c2be;border-radius:12px;padding:8px 12px;font-size:16px}
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.tiles div{border-radius:12px;padding:10px 12px;background:var(--t,#f3f6f3)}.tiles b{display:block;font-size:15px;color:#3d4a42}.tiles span{font-size:17px;font-weight:700}
 details.q{border-bottom:1px solid var(--line);padding:8px 0}details.q summary{cursor:pointer;font-weight:700;font-size:17px}
+.note{font-size:14px;color:#5b6a60;margin:8px 0 0}
 """
 
 
@@ -143,62 +159,51 @@ def _build(arts, dists, one, rules, pashu, month, animal):
     opts = "".join(f'<option value="{s}">{html.escape(gu)}</option>' for s, _, gu, *_ in dists)
     li = lambda xs: "".join(f"<li>{html.escape(x)}</li>" for x in xs)
     seas = "".join(
-        f'<div class="box{" now" if month in ms else ""}"><h3>{ic} {html.escape(n)}{" <small style=\'font-size:14px;color:#1b5632\'>· અત્યારની ઋતુ</small>" if month in ms else ""}</h3>'
-        f'<h4>✅ શું કરવું</h4><ul>{li(do)}</ul><h4>⛔ શું ટાળવું</h4><ul>{li(av)}</ul>'
-        f'<button type="button" class="sbtn" data-say="{html.escape(n + ". શું કરવું. " + " ".join(do) + " શું ટાળવું. " + " ".join(av))}">▶ સાંભળો</button></div>'
+        f'<details class="acc"{" open" if month in ms else ""}><summary>{ic} {html.escape(n)}{" <span class=now>અત્યારે</span>" if month in ms else ""}</summary><div>'
+        f'<h4>✅ શું કરવું</h4><ul>{li(do)}</ul><h4>⛔ શું ન કરવું</h4><ul>{li(av)}</ul>'
+        f'<button type="button" class="sbtn" data-say="{html.escape(n + ". શું કરવું. " + " ".join(do) + " શું ન કરવું. " + " ".join(av))}">▶ સાંભળો</button></div></details>'
         for n, ic, ms, do, av in SEASONS)
-    secs = "".join(f'<div class="box"><h3>{html.escape(t)}</h3><ul>{li(xs)}</ul>'
-                   f'<button type="button" class="sbtn" data-say="{html.escape(re.sub(r"[^઀-૿ 0-9,.()-]", "", t).strip() + ". " + " ".join(xs))}">▶ સાંભળો</button></div>' for t, xs in SECTIONS)
+    secs = "".join(f'<details class="acc"><summary>{html.escape(t)}</summary><div><ul>{li(xs)}</ul>'
+                   f'<button type="button" class="sbtn" data-say="{html.escape(re.sub(r"[^઀-૿ 0-9,.()-]", "", t).strip() + ". " + " ".join(xs))}">▶ સાંભળો</button></div></details>' for t, xs in SECTIONS)
     faq = "".join(f'<details class="q"><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q, a in FAQ)
     guides = "".join(f'<li><a href="/news/{a["id"]}/">{html.escape(str(a["title"]))}</a></li>' for a in animal)
     dlinks = " · ".join(f'<a href="/pashupalan/{s}/">{html.escape(gu)}</a>' for s, _, gu, *_ in dists)
     upd = datetime.now(IST).strftime("%d-%m-%Y %H:%M")
     body = f"""
 <h1>🐄 {html.escape(gu1 + "માં " if one else "")}પશુપાલન અને ડેરી: હવામાન પ્રમાણે સંભાળ</h1>
-<p>તમારા જિલ્લાના હવામાન પ્રમાણે આજે ગાય-ભેંસ, વાછરડાં અને બકરાં માટે શું કરવું અને શું ન કરવું, તે સાદી ભાષામાં. દરેક વિભાગ ▶ દબાવીને સાંભળી પણ શકાય.</p>
+<p style="margin:4px 0">જિલ્લો પસંદ કરો: આજે ગાય-ભેંસ, વાછરડાં અને બકરાં માટે શું કરવું, તે જુઓ કે ▶ દબાવીને સાંભળો.</p>
 <div class="ctl"><label for="ds"><b>જિલ્લો:</b></label><select id="ds">{opts}</select></div>
-<div class="box" id="live"><p class="crumb">આગાહી લોડ થાય છે…</p></div>
-<div class="box" style="border-left:6px solid #e0483c"><h3 style="margin:0 0 6px">📞 પશુ બીમાર હોય તો: 1962 પર મફત ફોન કરો</h3>
-<p style="margin:0 0 6px">ગુજરાત સરકારની આ પશુ હેલ્પલાઇન ફરતું પશુ દવાખાનું કે કરુણા એનિમલ એમ્બ્યુલન્સ મોકલે છે. આ નંબરો પણ ફોનમાં સાચવી રાખો: ગામની દૂધ મંડળીના મંત્રી, નજીકનું સરકારી પશુ દવાખાનું, અને તાલુકાના પશુ ચિકિત્સા અધિકારી.</p>
-<a class="sbtn" href="tel:1962" style="text-decoration:none">📞 1962 પર ફોન કરો</a></div>
+<nav class="jump"><a href="#live">📅 આજની સલાહ</a><a href="#help">📞 1962</a><a href="#season">🌦️ ઋતુ</a><a href="#animals">🐄 પશુ</a><a href="#signs">🚨 ચિહ્નો</a><a href="#vaccine">💉 રસી</a><a href="#fodder">🌾 ચારો</a><a href="#sahay">📝 સહાય</a><a href="#faq">❓ પ્રશ્નો</a></nav>
+<div class="box" id="live" style="scroll-margin-top:12px;border:2px solid #1b5632"><p class="crumb">આગાહી લોડ થાય છે…</p></div>
+<div class="sos" id="help"><b>📞 પશુ બીમાર છે? 1962 પર મફત ફોન કરો</b><a class="call" href="tel:1962">ફોન કરો</a>
+<small>સરકારી પશુ હેલ્પલાઇન: ફરતું પશુ દવાખાનું કે કરુણા એનિમલ એમ્બ્યુલન્સ આવે છે. દૂધ મંડળીના મંત્રી અને નજીકના પશુ દવાખાનાનો નંબર પણ ફોનમાં સાચવી રાખો.</small></div>
 
-<h2>ઋતુ પ્રમાણે પશુઓની સંભાળ</h2>
-<div class="seas">{seas}</div>
+<section class="sec" id="season" style="--c:#dcefe2"><h2>🌦️ ઋતુ પ્રમાણે સંભાળ</h2><div class="in">{seas}</div></section>
 
-<h2>કયા પશુની કેવી સંભાળ?</h2>
-<div class="seas">{secs}</div>
+<section class="sec" id="animals" style="--c:#fbeccc"><h2>🐄 કયા પશુની કેવી સંભાળ?</h2><div class="in">{secs}</div></section>
 
+<section class="sec" id="signs" style="--c:#fbd9d6"><h2>🚨 આ દેખાય તો તરત પશુ ચિકિત્સકને બોલાવો</h2><div class="in">
+<div class="chips">{"".join(f"<span>{html.escape(x)}</span>" for x in SIGNS)}</div>
+<p class="note">ઘરગથ્થુ ઉપાયમાં સમય ન બગાડો; તરત 1962 પર ફોન કરો.</p>
+<button type="button" class="sbtn" data-say="{html.escape("આ દેખાય તો તરત પશુ ચિકિત્સકને બોલાવો. " + ". ".join(SIGNS) + ". ઘરગથ્થુ ઉપાયમાં સમય ન બગાડો, તરત 1962 પર ફોન કરો.")}">▶ સાંભળો</button></div></section>
 
-<h2>પશુ ચિકિત્સકને તરત ક્યારે બોલાવવા?</h2>
-<div class="box"><p style="margin:0 0 4px">આમાંનું કંઈ પણ દેખાય તો ઘરગથ્થુ ઉપાયમાં સમય ન બગાડો; તરત 1962 કે પશુ ચિકિત્સકને ફોન કરો:</p><ul>{"".join(f"<li>{html.escape(x)}</li>" for x in SIGNS)}</ul>
-<button type="button" class="sbtn" data-say="{html.escape("પશુ ચિકિત્સકને તરત ક્યારે બોલાવવા. " + ". ".join(SIGNS) + ". આમાંનું કંઈ પણ દેખાય તો તરત 1962 પર ફોન કરો.")}">▶ સાંભળો</button></div>
+<section class="sec" id="vaccine" style="--c:#e6e0f5"><h2>💉 રસી: યાદ રાખો</h2><div class="in">
+<div class="tiles" style="--t:#f1edfa"><div><b>ખરવા-મોવાસા</b><span>વર્ષમાં 2 વાર</span></div><div><b>ગળસૂંઢો</b><span>ચોમાસા પહેલાં</span></div><div><b>કૃમિ, ઇતરડી</b><span>પશુ ચિકિત્સકને પૂછો</span></div></div>
+<p class="note">ગામમાં રસી કેમ્પની તારીખ દૂધ મંડળી કે સરકારી પશુ દવાખાને પૂછો.</p></div></section>
 
-<h2>રસી અને કૃમિનાશક: યાદ રાખો</h2>
-<div class="box"><ul>
-<li>ખરવા-મોવાસા (મોં અને ખરીનો રોગ) ની રસી સામાન્ય રીતે વર્ષમાં બે વાર મુકાય છે.</li>
-<li>ગળસૂંઢાની રસી ચોમાસા પહેલાં મુકાય છે.</li>
-<li>કૃમિનાશક દવા અને ઇતરડી-માખીના નિયંત્રણ માટે પશુ ચિકિત્સકની સલાહ લો.</li>
-<li>ગામમાં રસી કેમ્પની તારીખ દૂધ મંડળી કે સરકારી પશુ દવાખાને પૂછો.</li></ul></div>
+<section class="sec" id="fodder" style="--c:#e3efc9"><h2>🌾 કઈ ઋતુમાં કયો ઘાસચારો વાવવો?</h2><div class="in">
+<div class="tiles" style="--t:#f2f7e6">{"".join(f"<div><b>{html.escape(a)}</b><span>{html.escape(b)}</span></div>" for a, b in FODDER)}</div>
+<p class="note">જાત અને વાવેતરનો સમય તમારા વિસ્તાર પ્રમાણે કૃષિ યુનિવર્સિટી કે ગ્રામ સેવક પાસેથી જાણો.</p></div></section>
 
-<h2>કઈ ઋતુમાં કયો ઘાસચારો વાવવો?</h2>
-<div class="box"><ul>{"".join(f"<li><b>{html.escape(a)}:</b> {html.escape(b)}</li>" for a, b in FODDER)}</ul>
-<p class="crumb" style="margin:4px 0 0">જાત અને વાવેતરનો સમય તમારા વિસ્તાર પ્રમાણે કૃષિ યુનિવર્સિટી કે ગ્રામ સેવક પાસેથી જાણો.</p></div>
+<section class="sec" id="sahay" style="--c:#d9e8f6"><h2>📝 સરકારી સહાય</h2><div class="in">
+<p style="margin:0 0 6px;font-size:17px">દૂધાળ પશુ, કોઢ, ડેરી ફાર્મ, ચાફ કટર અને બકરાં એકમ માટે સહાયની અરજી <a href="https://ikhedut.gujarat.gov.in/" target="_blank" rel="noopener"><b>i-Khedut પોર્ટલ</b></a> પર “પશુપાલનની યોજનાઓ” માં થાય છે.</p>
+<details class="acc"><summary>📄 કયા દસ્તાવેજ જોઈએ?</summary><div><ul><li>આધાર કાર્ડ</li><li>બેંક પાસબુક</li><li>જમીન કે રહેઠાણનો પુરાવો</li><li>જરૂર હોય તો દૂધ મંડળીનો દાખલો</li></ul></div></details>
+<p class="note">તારીખ, સહાયની રકમ અને પાત્રતા પોર્ટલ પર કે તાલુકા પશુપાલન કચેરીએ જ ખાતરી કરો. · <a href="/government-schemes/">સરકારી જાહેરાતો</a></p></div></section>
 
-<h2>પશુપાલનની સરકારી સહાય</h2>
-<div class="box"><ul>
-<li>દૂધાળ પશુ ખરીદી, પશુ રહેઠાણ (કોઢ), ડેરી ફાર્મ, ચાફ કટર જેવાં સાધનો અને બકરાં એકમ માટે સહાયની અરજી <a href="https://ikhedut.gujarat.gov.in/" target="_blank" rel="noopener">i-Khedut પોર્ટલ</a> પર “પશુપાલનની યોજનાઓ” વિભાગમાં થાય છે.</li>
-<li>અરજી વખતે સામાન્ય રીતે આધાર કાર્ડ, બેંક પાસબુક, જમીન કે રહેઠાણનો પુરાવો અને જરૂર હોય તો દૂધ મંડળીનો દાખલો માગવામાં આવે છે.</li>
-<li>અરજી ક્યારે ખુલ્લી છે, કેટલી સહાય મળે અને કોણ અરજી કરી શકે, તે પોર્ટલ પર કે તાલુકા/જિલ્લા પશુપાલન કચેરીએ જ ખાતરી કરો.</li>
-<li>સરકારી જાહેરાતો: <a href="/government-schemes/">સરકારી યોજનાઓ અને જાહેરાતો</a></li>
-</ul></div>
-
-<h2>વારંવાર પૂછાતા પ્રશ્નો</h2>
-<div class="box">{faq}</div>
-{f'<h2>પશુપાલન વિશેના લેખ</h2><ul>{guides}</ul>' if guides else ''}
-<div class="box" style="border-left:6px solid #e0483c"><p style="margin:0">🩺 <b>મહત્વની સૂચના:</b> અહીંની માહિતી હવામાન પ્રમાણે પશુઓની સંભાળ અને બચાવ માટે છે; કોઈ રોગનું નિદાન કે દવા/ડોઝની ભલામણ નથી. પશુ બીમાર લાગે તો 1962 પર ફોન કરો કે પશુ ચિકિત્સકની સલાહ લો.</p>
-<p class="crumb" style="margin:8px 0 0">આગાહી: Open-Meteo (ECMWF). ગરમીની અસર તાપમાન અને ભેજ બંને પરથી, ડેરી વિજ્ઞાનમાં વપરાતા માપદંડ (THI) પ્રમાણે. પાનું અપડેટ: {upd} IST.</p></div>
-<h2>બધા જિલ્લા</h2>
-<p style="line-height:2">{dlinks}</p>
+<section class="sec" id="faq" style="--c:#eef1ef"><h2>❓ વારંવાર પૂછાતા પ્રશ્નો</h2><div class="in">{faq}</div></section>
+{f'<section class="sec" style="--c:#eef1ef"><h2>📰 પશુપાલન વિશેના લેખ</h2><div class="in"><ul>{guides}</ul></div></section>' if guides else ''}
+<p class="note">🩺 આ માહિતી હવામાન પ્રમાણે સંભાળ અને બચાવ માટે છે; રોગનું નિદાન કે દવાની ભલામણ નથી. પશુ બીમાર લાગે તો 1962 પર ફોન કરો કે પશુ ચિકિત્સકની સલાહ લો.<br>આગાહી: Open-Meteo (ECMWF). ગરમીની અસર તાપમાન અને ભેજ પરથી (ડેરી વિજ્ઞાનનો THI માપદંડ). અપડેટ: {upd} IST.</p>
+<details class="acc"><summary>📍 બધા જિલ્લાનું પશુપાલન હવામાન</summary><div><p style="line-height:2;margin:0">{dlinks}</p></div></details>
 <script>
 let S=null;
 {rules}
@@ -215,7 +220,7 @@ function render(){{if(!S)return;const k=D.findIndex(d=>d.slug===slug),i0=day(),p
  $('live').innerHTML=`<h2 style="margin:0 0 6px;font-size:22px">${{esc(D[k].gu)}}: પશુઓ માટે ${{i0?'આવતીકાલનું':'આજનું'}} હવામાન</h2>
  <div class="days">${{days}}</div><p style="margin:8px 0 0;font-weight:700;font-size:18px">${{p.lv?'🟡':'🟢'}} ${{esc(pashuTag(p))}}</p><p class="dsum">${{esc(pashuHead(k,i0))}}</p>
  <div class="btns"><button type="button" class="sbtn" id="pl">▶ પશુપાલન સલાહ સાંભળો</button><a class="wa" href="https://wa.me/?text=${{encodeURIComponent('🐄 '+D[k].gu+': પશુઓ માટે હવામાન સલાહ (ગુજરાતીમાં સાંભળો): '+link)}}" target="_blank" rel="noopener">WhatsApp પર મોકલો</a><a href="/${{slug}}/">🌤️ ${{esc(D[k].gu)}}નું પૂરું હવામાન</a></div>
- ${{p.todo.length>1?`<h4>✅ શું કરવું</h4><ul>${{li(p.todo.slice(1))}}</ul>`:''}}${{p.avoid.length?`<h4>⛔ શું ટાળવું</h4><ul>${{li(p.avoid)}}</ul>`:''}}`;
+ <div class="tiles" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr));margin-top:8px">${{p.todo.length>1?`<div style="background:#e8f4ec"><b>✅ શું કરવું</b><ul style="margin:4px 0 0;padding-left:20px">${{li(p.todo.slice(1))}}</ul></div>`:''}}${{p.avoid.length?`<div style="background:#fdeceb"><b>⛔ શું ન કરવું</b><ul style="margin:4px 0 0;padding-left:20px">${{li(p.avoid)}}</ul></div>`:''}}</div>`;
  document.title=(location.pathname.length>13?D[k].gu+'માં પશુપાલન: આજનું હવામાન અને સંભાળ':'{html.escape("પશુપાલન અને ડેરી: હવામાન પ્રમાણે સંભાળ")}')+' | ગુજરાત હવામાન'}}
 document.addEventListener('click',e=>{{const b=e.target.closest('button');if(!b)return;
  if(b.id==='pl'){{const k=D.findIndex(d=>d.slug===slug);pSpeak(pashuSay(k,day()),b,'▶ પશુપાલન સલાહ સાંભળો');return}}
