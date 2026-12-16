@@ -101,14 +101,14 @@ def _page(dists, one, S, k=None):
     line = f'{x["month"]}{" (અધિક)" if x["adhik"] else ""} {x["paksha"]} {x["tithi"]}'
     gu1 = one[2] if one else ""
     if one:
-        title = f"{gu1}નું આજનું ચોઘડિયું અને પંચાંગ: {line} | {one[1]} Choghadiya Today"
-        desc = (f"{gu1}માં આજે {_gdate(x['date'])}, {x['vaar']}: આજનું ચોઘડિયું, રાહુ કાળ, સૂર્યોદય-સૂર્યાસ્ત, અને પંચાંગ: "
+        title = f"{gu1}નાં આજનાં ચોઘડિયાં અને પંચાંગ: {line} | {one[1]} Choghadiya Today"
+        desc = (f"{gu1}માં આજે {_gdate(x['date'])}, {x['vaar']}: આજનું ચોઘડિયું હમણાં કયું ચાલે છે, દિવસ-રાતનાં બધાં ચોઘડિયાં, રાહુ કાળ, સૂર્યોદય-સૂર્યાસ્ત અને પંચાંગ: "
                 f"વિક્રમ સંવત {x['samvat']}, {line}, નક્ષત્ર {x['nak']}.")
         url = SITE + f"panchang/{one[0]}/"
     else:
-        title = f"આજનું પંચાંગ: {line}, ચોઘડિયું અને તિથિ | Aaj Nu Panchang Gujarati"
+        title = f"આજનું પંચાંગ અને આજનાં ચોઘડિયાં: {line} | Aaj Nu Panchang Gujarati"
         desc = (f"આજે {_gdate(x['date'])}, {x['vaar']}: વિક્રમ સંવત {x['samvat']}, {line}, નક્ષત્ર {x['nak']}, યોગ {x['yoga']}. "
-                "તમારા જિલ્લાનું આજનું ચોઘડિયું, રાહુ કાળ, સૂર્યોદય-સૂર્યાસ્ત અને વરસાદી નક્ષત્ર.")
+                "આજનું ચોઘડિયું હમણાં કયું ચાલે છે, તમારા જિલ્લાનાં દિવસ-રાતનાં ચોઘડિયાં, રાહુ કાળ, સૂર્યોદય-સૂર્યાસ્ત અને વરસાદી નક્ષત્ર.")
         url = SITE + "panchang/"
     kk = k if one else next((i for i, d in enumerate(dists) if d[0] == "ahmedabad"), 0)
     tm = _static_times(S, kk, datetime.now(IST).date())
@@ -127,18 +127,18 @@ def _page(dists, one, S, k=None):
     opts = "".join(f'<option value="{s}">{e(gu)}</option>' for s, _, gu, *_ in dists)
     faq = "".join(f'<details class="q"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQ)
     body = f"""
-<h1 id="ph">📅 {e(gu1 + "નું ") if one else ""}આજનું પંચાંગ, તિથિ અને ચોઘડિયું</h1>
+<h1 id="ph">📅 {e(gu1 + ": ") if one else ""}આજનું પંચાંગ અને ચોઘડિયાં</h1>
 <div class="ctl"><label for="ds"><b>જિલ્લો:</b></label><select id="ds">{opts}</select></div>
 <div class="pc" id="pc">
  <p class="dt">{e(_gdate(x['date']))}, {e(x['vaar'])}</p>
  <p class="big">{e(line)}</p>
  <p class="vs">વિક્રમ સંવત {x['samvat']} · નક્ષત્ર {e(x['nak'])}</p>
 </div>
-<section class="sec" id="chs" style="--c:#e3f3e7"><h2>🕰️ આજનું ચોઘડિયું</h2><div class="in">{ch_html}</div></section>
+<section class="sec" id="chs" style="--c:#e3f3e7"><h2>🕰️ આજનાં ચોઘડિયાં</h2><div class="in">{ch_html}</div></section>
 <section class="sec" id="rain" style="--c:#dbe9f7"><h2>🌧️ સૂર્ય નક્ષત્ર અને વરસાદી નક્ષત્ર</h2><div class="in"></div></section>
 <section class="sec" id="wk" style="--c:#fff1c9"><h2>📆 આગામી 7 દિવસ</h2><div class="in"></div></section>
 <section class="sec" style="--c:#eef1ef"><h2>❓ વારંવાર પૂછાતા પ્રશ્નો</h2><div class="in">{faq}</div></section>
-<details class="sec" style="--c:#eef1ef;padding:0"><summary style="padding:12px 16px;font-weight:700;font-size:18px;cursor:pointer;background:#eef1ef">📍 બધા જિલ્લાનું આજનું ચોઘડિયું</summary><p style="padding:8px 16px;line-height:2;margin:0">{" · ".join(f'<a href="/panchang/{d[0]}/">{e(d[2])}</a>' for d in dists)}</p></details>
+<details class="sec" style="--c:#eef1ef;padding:0"><summary style="padding:12px 16px;font-weight:700;font-size:18px;cursor:pointer;background:#eef1ef">📍 બધા જિલ્લાનાં આજનાં ચોઘડિયાં</summary><p style="padding:8px 16px;line-height:2;margin:0">{" · ".join(f'<a href="/panchang/{d[0]}/">{e(d[2])}</a>' for d in dists)}</p></details>
 <p class="note">🙏 આ માહિતી પરંપરાગત પંચાંગ મુજબ છે; તિથિ-નક્ષત્ર ખગોળીય ગણતરી (લાહિરી અયનાંશ) પરથી, અમદાવાદના સૂર્યોદય મુજબ. ચોઘડિયું અને રાહુ કાળ પસંદ કરેલા જિલ્લાના સૂર્યોદય-સૂર્યાસ્ત પરથી. સ્થાનિક છાપેલા પંચાંગ સાથે થોડી મિનિટનો ફરક હોઈ શકે; તહેવાર અને મુહૂર્ત માટે તમારું પંચાંગ જુઓ. હવામાનની આગાહી વૈજ્ઞાનિક મોડેલ પરથી છે, પંચાંગ પરથી નહીં.</p>
 <script>
 const D={json.dumps([{"slug": s, "gu": gu} for s, _, gu, *_ in dists], ensure_ascii=False)};
@@ -171,7 +171,8 @@ function render(){{const x=pToday(P);if(!x)return;const T=times(),now=istNow(),n
  $('say').onclick=e=>speak(said,e.target);
  const ci=$('chs').querySelector('.in');
  if(T){{const list=tab==='day'?chogs(T.sr,T.ss,T.nsr,wd).day:nightList(T,wd,nm),m2=nm;
-  ci.innerHTML=`<div class="tabs"><button type="button" data-tab="day" aria-pressed="${{tab==='day'}}">☀️ દિવસ</button><button type="button" data-tab="night" aria-pressed="${{tab==='night'}}">🌙 રાત</button></div>
+  const cur=curChog(T,wd,nm);
+  ci.innerHTML=`${{cur?`<p style="margin:0 0 10px;font-size:18px">⏱️ આજનું ચોઘડિયું હમણાં: <b class="q${{cur.q}}" style="padding:2px 10px;border-radius:8px">${{cur.n}}</b> <small>(${{mm2(cur.b)}} સુધી)</small></p>`:''}}<div class="tabs"><button type="button" data-tab="day" aria-pressed="${{tab==='day'}}">☀️ દિવસ</button><button type="button" data-tab="night" aria-pressed="${{tab==='night'}}">🌙 રાત</button></div>
   <div class="ch">${{list.map(z=>`<div class="q${{z.q}}${{m2>=z.a&&m2<z.b?' cur':''}}"><b>${{z.n}}</b>${{mm2(z.a)}} – ${{mm2(z.b)}}</div>`).join('')}}</div>
   <div class="lg"><span><i style="background:#bfe3c9"></i>સારું (અમૃત, શુભ, લાભ)</span><span><i style="background:#c9d8f3"></i>સામાન્ય (ચલ)</span><span><i style="background:#f6c9c5"></i>ટાળવું (ઉદ્વેગ, રોગ, કાળ)</span></div>
   <p class="note">${{esc(dn)}}ના સૂર્યોદય-સૂર્યાસ્ત મુજબ. પરંપરાગત માન્યતા.</p>`}}
@@ -183,7 +184,7 @@ function render(){{const x=pToday(P);if(!x)return;const T=times(),now=istNow(),n
  const i0=P.days.indexOf(x);
  $('wk').querySelector('.in').innerHTML=`<table class="wk"><tr><th>તારીખ</th><th>તિથિ</th><th>નક્ષત્ર</th></tr>${{P.days.slice(i0,i0+7).map(y=>`<tr><td>${{gd(y.date)}}<br><small>${{esc(y.vaar)}}</small></td><td>${{esc(y.paksha+' '+y.tithi)}}</td><td>${{esc(y.nak)}}</td></tr>`).join('')}}</table>`}}
 document.addEventListener('click',ev=>{{const b=ev.target.closest('[data-tab]');if(b){{tab=b.dataset.tab;render()}}}});
-$('ds').addEventListener('change',ev=>{{slug=ev.target.value;st.set('gw-d',slug);history.replaceState(null,'','/panchang/'+slug+'/');const dn=D.find(d=>d.slug===slug).gu;$('ph').textContent='📅 '+dn+'નું આજનું પંચાંગ, તિથિ અને ચોઘડિયું';document.title=dn+'નું આજનું ચોઘડિયું અને પંચાંગ | ગુજરાત હવામાન';render()}});
+$('ds').addEventListener('change',ev=>{{slug=ev.target.value;st.set('gw-d',slug);history.replaceState(null,'','/panchang/'+slug+'/');const dn=D.find(d=>d.slug===slug).gu;$('ph').textContent='📅 '+dn+': આજનું પંચાંગ અને ચોઘડિયાં';document.title=dn+'નાં આજનાં ચોઘડિયાં અને પંચાંગ | ગુજરાત હવામાન';render()}});
 const J=p=>fetch(p+'?'+Math.floor(Date.now()/6e5),{{cache:'no-store'}}).then(r=>r.json());
 J('/data/panchang.json').then(j=>{{P=j;render()}});J('/data/summary.json').then(j=>{{S=j;render()}}).catch(()=>{{}});
 {{const h=istNow().getHours();if(h>=18||h<6)tab='night'}}
