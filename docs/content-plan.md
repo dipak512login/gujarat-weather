@@ -14,7 +14,7 @@ Write each guide for the season it will be read in: aim 2–6 weeks ahead of whe
 ## Livestock pages: keeping them current
 
 - **One livestock guide a month at least:** in the first run of each month, slot 2 is an animal husbandry guide (not machinery), chosen from the season calendar below. Titles with પશુ/ગાય/ભેંસ/દૂધ/ચારો/બકર/વાછર are listed on /pashupalan/ automatically.
-- **Every 3 months (first run of Jan, Apr, Jul, Oct):** check the /pashupalan/yojana/ page text (scripts/pashu_topics.py, slug "yojana") against ikhedut.gujarat.gov.in. Do not edit the live page: write what is outdated (and the fix you suggest) in a draft note at content/articles/review-yojana-<date>.md with published: false, so the editor sees it in Pages CMS. Mention it in the run summary.
+- **Every 3 months (first run of Jan, Apr, Jul, Oct):** check the /pashupalan/animal-husbandry-schemes-gujarat/ page text (scripts/pashu_topics.py, slug "animal-husbandry-schemes-gujarat") against ikhedut.gujarat.gov.in. Do not edit the live page: write what is outdated (and the fix you suggest) in a draft note at content/articles/review-yojana-<date>.md with published: false, so the editor sees it in Pages CMS. Mention it in the run summary.
 - The topic pages change on their own each month ("📌 …માં ધ્યાન રાખો", MONTHLY in scripts/pashu_topics.py) and their sitemap date changes only when their text changes (scripts/page_dates.json). Never bump dates without a real change.
 
 ## Season calendar (Gujarat)

@@ -54,7 +54,44 @@ def _gdate(iso):
     return f"{d} {GMON[m - 1]} {y}"
 
 
+CHG = ["ઉદ્વેગ", "ચલ", "લાભ", "અમૃત", "કાળ", "શુભ", "રોગ"]
+CHQ = {"ઉદ્વેગ": 0, "ચલ": 1, "લાભ": 2, "અમૃત": 2, "કાળ": 0, "શુભ": 2, "રોગ": 0}
+CHD = [3, 6, 2, 5, 1, 4, 0]  # day start by Python weekday (Mon=0): Mon અમૃત, Tue રોગ, Wed લાભ ... Sun ઉદ્વેગ
+RAHU = [1, 6, 4, 5, 3, 2, 7]
+
+
+def _mins(iso):
+    h, m = iso.split("T")[1].split(":")[:2]
+    return int(h) * 60 + int(m)
+
+
+def _hm(m):
+    m = round(m) % 1440
+    return f"{((m // 60) + 11) % 12 + 1}:{m % 60:02d}"
+
+
+def _static_times(S, k, day):
+    """Sunrise, sunset, day choghadiya and rahu kaal for district k, written into the page for Google."""
+    try:
+        d = S["data"][k]["daily"]
+        i = d["time"].index(day.isoformat())
+        sr, ss = _mins(d["sunrise"][i]), _mins(d["sunset"][i])
+    except Exception:
+        return None
+    wd, L = day.weekday(), (ss - sr) / 8
+    day_ch = [(CHG[(CHD[wd] + j) % 7], sr + L * j, sr + L * (j + 1)) for j in range(8)]
+    r = RAHU[wd]
+    return {"sr": _hm(sr), "ss": _hm(ss), "day": day_ch, "rahu": (_hm(sr + L * r), _hm(sr + L * (r + 1)))}
+
+
 def build(dists):
+    S = json.load(open(os.path.join(ROOT, "data", "summary.json"), encoding="utf-8"))
+    _page(dists, None, S)
+    for i, one in enumerate(dists):
+        _page(dists, one, S, i)
+
+
+def _page(dists, one, S, k=None):
     p = json.load(open(os.path.join(ROOT, "data", "panchang.json"), encoding="utf-8"))
     today = datetime.now(IST).date().isoformat()
     x = next((d for d in p["days"] if d["date"] == today), p["days"][1])
@@ -62,10 +99,25 @@ def build(dists):
     panch = re.search(r"//@panch\{(.*?)//@panch\}", src, re.S).group(1)
     e = html.escape
     line = f'{x["month"]}{" (અધિક)" if x["adhik"] else ""} {x["paksha"]} {x["tithi"]}'
-    title = f"આજનું પંચાંગ: {line}, ચોઘડિયું અને તિથિ | Aaj Nu Panchang Gujarati"
-    desc = (f"આજે {_gdate(x['date'])}, {x['vaar']}: વિક્રમ સંવત {x['samvat']}, {line}, નક્ષત્ર {x['nak']}, યોગ {x['yoga']}. "
-            "તમારા જિલ્લાનું આજનું ચોઘડિયું, રાહુ કાળ, સૂર્યોદય-સૂર્યાસ્ત અને વરસાદી નક્ષત્ર.")
-    url = SITE + "panchang/"
+    gu1 = one[2] if one else ""
+    if one:
+        title = f"{gu1}નું આજનું ચોઘડિયું અને પંચાંગ: {line} | {one[1]} Choghadiya Today"
+        desc = (f"{gu1}માં આજે {_gdate(x['date'])}, {x['vaar']}: આજનું ચોઘડિયું, રાહુ કાળ, સૂર્યોદય-સૂર્યાસ્ત, અને પંચાંગ: "
+                f"વિક્રમ સંવત {x['samvat']}, {line}, નક્ષત્ર {x['nak']}.")
+        url = SITE + f"panchang/{one[0]}/"
+    else:
+        title = f"આજનું પંચાંગ: {line}, ચોઘડિયું અને તિથિ | Aaj Nu Panchang Gujarati"
+        desc = (f"આજે {_gdate(x['date'])}, {x['vaar']}: વિક્રમ સંવત {x['samvat']}, {line}, નક્ષત્ર {x['nak']}, યોગ {x['yoga']}. "
+                "તમારા જિલ્લાનું આજનું ચોઘડિયું, રાહુ કાળ, સૂર્યોદય-સૂર્યાસ્ત અને વરસાદી નક્ષત્ર.")
+        url = SITE + "panchang/"
+    kk = k if one else next((i for i, d in enumerate(dists) if d[0] == "ahmedabad"), 0)
+    tm = _static_times(S, kk, datetime.now(IST).date())
+    place = gu1 or dists[kk][2]
+    if tm:
+        ch_html = ("<div class=\"ch\">" + "".join(f'<div class="q{CHQ[n]}"><b>{n}</b>{_hm(a)} – {_hm(b)}</div>' for n, a, b in tm["day"]) + "</div>"
+                   f'<p class="note">{e(place)}: સૂર્યોદય સવારે {tm["sr"]}, સૂર્યાસ્ત સાંજે {tm["ss"]}, રાહુ કાળ {tm["rahu"][0]} થી {tm["rahu"][1]}.</p>')
+    else:
+        ch_html = "<p>ચોઘડિયું લોડ થાય છે…</p>"
     ld = {"@context": "https://schema.org", "@type": "FAQPage",
           "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in
                          [("આજે કઈ તિથિ છે?", f"{_gdate(x['date'])}, {x['vaar']}: {line} (વિક્રમ સંવત {x['samvat']}). નક્ષત્ર {x['nak']}.")] + FAQ]}
@@ -75,17 +127,18 @@ def build(dists):
     opts = "".join(f'<option value="{s}">{e(gu)}</option>' for s, _, gu, *_ in dists)
     faq = "".join(f'<details class="q"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQ)
     body = f"""
-<h1>📅 આજનું પંચાંગ, તિથિ અને ચોઘડિયું</h1>
+<h1 id="ph">📅 {e(gu1 + "નું ") if one else ""}આજનું પંચાંગ, તિથિ અને ચોઘડિયું</h1>
 <div class="ctl"><label for="ds"><b>જિલ્લો:</b></label><select id="ds">{opts}</select></div>
 <div class="pc" id="pc">
  <p class="dt">{e(_gdate(x['date']))}, {e(x['vaar'])}</p>
  <p class="big">{e(line)}</p>
  <p class="vs">વિક્રમ સંવત {x['samvat']} · નક્ષત્ર {e(x['nak'])}</p>
 </div>
-<section class="sec" id="chs" style="--c:#e3f3e7"><h2>🕰️ આજનું ચોઘડિયું</h2><div class="in"><p>ચોઘડિયું લોડ થાય છે…</p></div></section>
+<section class="sec" id="chs" style="--c:#e3f3e7"><h2>🕰️ આજનું ચોઘડિયું</h2><div class="in">{ch_html}</div></section>
 <section class="sec" id="rain" style="--c:#dbe9f7"><h2>🌧️ સૂર્ય નક્ષત્ર અને વરસાદી નક્ષત્ર</h2><div class="in"></div></section>
 <section class="sec" id="wk" style="--c:#fff1c9"><h2>📆 આગામી 7 દિવસ</h2><div class="in"></div></section>
 <section class="sec" style="--c:#eef1ef"><h2>❓ વારંવાર પૂછાતા પ્રશ્નો</h2><div class="in">{faq}</div></section>
+<details class="sec" style="--c:#eef1ef;padding:0"><summary style="padding:12px 16px;font-weight:700;font-size:18px;cursor:pointer;background:#eef1ef">📍 બધા જિલ્લાનું આજનું ચોઘડિયું</summary><p style="padding:8px 16px;line-height:2;margin:0">{" · ".join(f'<a href="/panchang/{d[0]}/">{e(d[2])}</a>' for d in dists)}</p></details>
 <p class="note">🙏 આ માહિતી પરંપરાગત પંચાંગ મુજબ છે; તિથિ-નક્ષત્ર ખગોળીય ગણતરી (લાહિરી અયનાંશ) પરથી, અમદાવાદના સૂર્યોદય મુજબ. ચોઘડિયું અને રાહુ કાળ પસંદ કરેલા જિલ્લાના સૂર્યોદય-સૂર્યાસ્ત પરથી. સ્થાનિક છાપેલા પંચાંગ સાથે થોડી મિનિટનો ફરક હોઈ શકે; તહેવાર અને મુહૂર્ત માટે તમારું પંચાંગ જુઓ. હવામાનની આગાહી વૈજ્ઞાનિક મોડેલ પરથી છે, પંચાંગ પરથી નહીં.</p>
 <script>
 const D={json.dumps([{"slug": s, "gu": gu} for s, _, gu, *_ in dists], ensure_ascii=False)};
@@ -95,7 +148,7 @@ const st={{get:k=>{{try{{return localStorage.getItem(k)}}catch(e){{return null}}
 const SPK='{news.SPK}';
 const RAIN={json.dumps(RAIN_NAK, ensure_ascii=False)},GMON={json.dumps(GMON, ensure_ascii=False)};
 const gd=s=>{{const [y,m,d]=s.split('-').map(Number);return d+' '+GMON[m-1]}};
-let P=null,S=null,tab='day',slug=new URLSearchParams(location.search).get('d')||st.get('gw-d')||'ahmedabad';if(!D.some(d=>d.slug===slug))slug='ahmedabad';$('ds').value=slug;
+let P=null,S=null,tab='day',slug=(location.pathname.match(/panchang[/]([a-z-]+)[/]/)||[])[1]||new URLSearchParams(location.search).get('d')||st.get('gw-d')||'ahmedabad';if(!D.some(d=>d.slug===slug))slug='ahmedabad';$('ds').value=slug;
 function speak(text,btn){{if(!('speechSynthesis' in window))return;const v=speechSynthesis.getVoices().find(v=>/^gu/i.test(v.lang));
  if(btn.dataset.on){{speechSynthesis.cancel();btn.dataset.on='';btn.innerHTML=SPK+' સાંભળો';btn.classList.add('spk-a');return}}
  if(!v){{btn.textContent='આ ફોનમાં ગુજરાતી અવાજ નથી: Settings → Text-to-speech → Google → ગુજરાતી';return}}
@@ -130,11 +183,12 @@ function render(){{const x=pToday(P);if(!x)return;const T=times(),now=istNow(),n
  const i0=P.days.indexOf(x);
  $('wk').querySelector('.in').innerHTML=`<table class="wk"><tr><th>તારીખ</th><th>તિથિ</th><th>નક્ષત્ર</th></tr>${{P.days.slice(i0,i0+7).map(y=>`<tr><td>${{gd(y.date)}}<br><small>${{esc(y.vaar)}}</small></td><td>${{esc(y.paksha+' '+y.tithi)}}</td><td>${{esc(y.nak)}}</td></tr>`).join('')}}</table>`}}
 document.addEventListener('click',ev=>{{const b=ev.target.closest('[data-tab]');if(b){{tab=b.dataset.tab;render()}}}});
-$('ds').addEventListener('change',ev=>{{slug=ev.target.value;st.set('gw-d',slug);render()}});
+$('ds').addEventListener('change',ev=>{{slug=ev.target.value;st.set('gw-d',slug);history.replaceState(null,'','/panchang/'+slug+'/');const dn=D.find(d=>d.slug===slug).gu;$('ph').textContent='📅 '+dn+'નું આજનું પંચાંગ, તિથિ અને ચોઘડિયું';document.title=dn+'નું આજનું ચોઘડિયું અને પંચાંગ | ગુજરાત હવામાન';render()}});
 const J=p=>fetch(p+'?'+Math.floor(Date.now()/6e5),{{cache:'no-store'}}).then(r=>r.json());
 J('/data/panchang.json').then(j=>{{P=j;render()}});J('/data/summary.json').then(j=>{{S=j;render()}}).catch(()=>{{}});
 {{const h=istNow().getHours();if(h>=18||h<6)tab='night'}}
 setInterval(render,60000);if('speechSynthesis' in window)speechSynthesis.getVoices();
 </script>"""
-    os.makedirs(os.path.join(ROOT, "panchang"), exist_ok=True)
-    open(os.path.join(ROOT, "panchang", "index.html"), "w", encoding="utf-8").write(news.page(title, desc, url, head, body))
+    out = os.path.join(ROOT, "panchang", *([one[0]] if one else []))
+    os.makedirs(out, exist_ok=True)
+    open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(news.page(title, desc, url, head, body))

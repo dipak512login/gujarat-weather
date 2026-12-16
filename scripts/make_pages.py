@@ -279,6 +279,7 @@ def main():
         + "".join(f"  <url><loc>{SITE}crop-advice/{d[0]}/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n" for d in dists)
         + f"  <url><loc>{SITE}pashupalan/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n"
         + f"  <url><loc>{SITE}panchang/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n"
+        + "".join(f"  <url><loc>{SITE}panchang/{d[0]}/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n" for d in dists)
         + "".join(f"  <url><loc>{SITE}pashupalan/{t}/</loc><lastmod>{pashu_page.changed_on(f'pashupalan/{t}/') or mod[:10]}</lastmod><changefreq>monthly</changefreq></url>\n" for t in [x["slug"] for x in pashu_page.TOPICS])
         + "".join(f"  <url><loc>{SITE}pashupalan/{d[0]}/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n" for d in dists)
         + f"  <url><loc>{SITE}government-schemes/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n"

@@ -744,7 +744,7 @@ function irrPanel(){const gu=L==='gu',k=sel,i0=sayDay(),n=Math.min(3,S.data[k].d
  <p style="margin:0 0 4px;font-weight:700;font-size:18px">💧 ${esc(p.lab)}</p><p style="margin:0 0 6px;font-size:16px">${esc(p.why)}</p>
  ${p.tips.length?`<ul style="margin:0 0 6px;padding-left:20px;font-size:16px">${p.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
  <p class="mut" style="margin:0;font-size:14px">${gu?'આ સામાન્ય માર્ગદર્શન છે: પાકની અવસ્થા અને ખેતરની જમીન જોઈને પિયતનો નિર્ણય કરો.':'General guide: decide by crop stage and your field soil.'}</p></div>`}
-function renderFarm(){try{renderPstrip();markDist()}catch(e){}{const cb=$('cropBtn');if(cb){cb.href='/crop-advice/'+D[sel].slug+'/';cb.textContent=L==='gu'?'🌾 પાક સલાહ':'🌾 Crop advice'}const pb=$('pashuBtn');if(pb){pb.href='/pashupalan/'+D[sel].slug+'/';pb.innerHTML=BUFI(20)+(L==='gu'?'પશુપાલન':'Livestock')}const nb=$('panchBtn');if(nb){nb.href='/panchang/?d='+D[sel].slug;nb.textContent=L==='gu'?'📅 આજનું પંચાંગ':'📅 Panchang'}}$('fmTitle').textContent=t('fmT')(nm(sel));const b=$('farmBody');
+function renderFarm(){try{renderPstrip();markDist()}catch(e){}{const cb=$('cropBtn');if(cb){cb.href='/crop-advice/'+D[sel].slug+'/';cb.textContent=L==='gu'?'🌾 પાક સલાહ':'🌾 Crop advice'}const pb=$('pashuBtn');if(pb){pb.href='/pashupalan/'+D[sel].slug+'/';pb.innerHTML=BUFI(20)+(L==='gu'?'પશુપાલન':'Livestock')}const nb=$('panchBtn');if(nb){nb.href='/panchang/'+D[sel].slug+'/';nb.textContent=L==='gu'?'📅 આજનું પંચાંગ':'📅 Panchang'}}$('fmTitle').textContent=t('fmT')(nm(sel));const b=$('farmBody');
  if(MODE!=='farm'){b.innerHTML=`<div class="teaser"><p style="margin:0;max-width:62ch">${esc(t('fmTeaser'))}</p><button type="button" class="chip" data-mode="farm" style="background:var(--band);color:#fff;border-color:var(--band)">${esc(t('fmOpen'))}</button></div>`;return}
  const h=H[D[sel].slug];if(!h||!S){b.innerHTML=`<div class="empty">${esc(t('load'))}</div>`;return}
  const n=Math.min(24,h.time.length),sp=[...Array(n).keys()].map(i=>sprayAt(h,i)),w=bestWindow(h);
@@ -1311,7 +1311,7 @@ function loadDistrict(){const s=D[sel].slug;if(H[s])return;J('data/d/'+s+'.json'
 renderAll();
 J('data/summary.json').then(j=>{if(Array.isArray(j.data)&&j.data.length===D.length){S=j;renderAll()}}).catch(()=>{$('status').textContent='—'});
 let P=null;
-function renderPstrip(){const a=$('pstrip'),x=pToday(P);if(!a||!x)return;let ch='';
+function renderPstrip(){const a=$('pstrip'),x=pToday(P);if(!a||!x)return;a.href='/panchang/'+D[sel].slug+'/';let ch='';
  if(S){const d=S.data[sel].daily,now=istNow(),nm=now.getHours()*60+now.getMinutes(),sr=isoMin(d.sunrise[0]),ss=isoMin(d.sunset[0]),nsr=d.sunrise[1]?isoMin(d.sunrise[1])+1440:sr+1440;
   const cur=curChog({sr,ss,nsr},now.getDay(),nm);if(cur)ch=` · ચોઘડિયું: <b>${cur.n}</b> (${mm2(cur.b)} સુધી)`}
  a.innerHTML=`<span>📅 <b>${esc(x.vaar)}</b> · ${esc(pLine(x))} · નક્ષત્ર: ${esc(x.nak)}${ch}</span><span style="margin-left:auto;font-weight:700;color:#ffe08a">પંચાંગ →</span>`;a.hidden=false}

@@ -159,7 +159,8 @@ def build(arts, dists):
     dates = _load_dates()
     for t in TOPICS:
         _topic(t, rules, pashu, month, dates)
-    _save_dates(dates)
+    keep = {f"pashupalan/{t['slug']}/" for t in TOPICS}
+    _save_dates({k: v for k, v in dates.items() if k in keep})
     for old, new in MOVED.items():
         _redirect(old, new)
     for d in dists:
@@ -196,7 +197,7 @@ def _build(arts, dists, one, rules, pashu, month, animal):
 <h1 id="ph"><img src="/icons/buffalo-192.png" alt="" width="44" height="44" style="vertical-align:-10px;margin-right:4px">{html.escape(gu1 + "માં " if one else "")}પશુપાલન અને ડેરી: હવામાન પ્રમાણે સંભાળ</h1>
 <p style="margin:4px 0">જિલ્લો પસંદ કરો: આજે ગાય-ભેંસ, વાછરડાં અને બકરાં માટે શું કરવું, તે જુઓ કે 🔊 દબાવીને સાંભળો.</p>
 <div class="ctl"><label for="ds"><b>જિલ્લો:</b></label><select id="ds">{opts}</select></div>
-<nav class="jump"><a href="#live">📅 આજની સલાહ</a><a href="#topics">🧭 વિષયો</a><a href="#season">🌦️ ઋતુ</a><a href="#animals"><img src="/icons/buffalo-96.png" alt="" width="18" height="18" style="vertical-align:-4px;margin-right:2px">પશુ</a><a href="/pashupalan/rog-lakshan/">🚨 લક્ષણો</a><a href="#faq">❓ પ્રશ્નો</a></nav>
+<nav class="jump"><a href="#live">📅 આજની સલાહ</a><a href="#topics">🧭 વિષયો</a><a href="#season">🌦️ ઋતુ</a><a href="#animals"><img src="/icons/buffalo-96.png" alt="" width="18" height="18" style="vertical-align:-4px;margin-right:2px">પશુ</a><a href="/pashupalan/animal-disease-symptoms/">🚨 લક્ષણો</a><a href="#faq">❓ પ્રશ્નો</a></nav>
 <div class="box" id="live" style="scroll-margin-top:12px;border:2px solid #1b5632"><p class="crumb">આગાહી લોડ થાય છે…</p></div>
 <div class="sos" id="help"><b>📞 પશુ બીમાર છે? 1962 પર મફત ફોન કરો</b><a class="call" href="tel:1962">ફોન કરો</a>
 <small>સરકારી પશુ હેલ્પલાઇન: ફરતું પશુ દવાખાનું કે કરુણા એનિમલ એમ્બ્યુલન્સ આવે છે. દૂધ મંડળીના મંત્રી અને નજીકના પશુ દવાખાનાનો નંબર પણ ફોનમાં સાચવી રાખો.</small></div>
