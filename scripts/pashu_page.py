@@ -191,10 +191,10 @@ def _build(arts, dists, one, rules, pashu, month, animal):
     dlinks = " · ".join(f'<a href="/pashupalan/{s}/">{html.escape(gu)}</a>' for s, _, gu, *_ in dists)
     upd = datetime.now(IST).strftime("%d-%m-%Y %H:%M")
     body = f"""
-<h1 id="ph">🐄 {html.escape(gu1 + "માં " if one else "")}પશુપાલન અને ડેરી: હવામાન પ્રમાણે સંભાળ</h1>
+<h1 id="ph"><img src="/icons/buffalo-192.png" alt="" width="44" height="44" style="vertical-align:-10px;margin-right:4px">{html.escape(gu1 + "માં " if one else "")}પશુપાલન અને ડેરી: હવામાન પ્રમાણે સંભાળ</h1>
 <p style="margin:4px 0">જિલ્લો પસંદ કરો: આજે ગાય-ભેંસ, વાછરડાં અને બકરાં માટે શું કરવું, તે જુઓ કે 🔊 દબાવીને સાંભળો.</p>
 <div class="ctl"><label for="ds"><b>જિલ્લો:</b></label><select id="ds">{opts}</select></div>
-<nav class="jump"><a href="#live">📅 આજની સલાહ</a><a href="#topics">🧭 વિષયો</a><a href="#season">🌦️ ઋતુ</a><a href="#animals">🐄 પશુ</a><a href="/pashupalan/rog-lakshan/">🚨 લક્ષણો</a><a href="#faq">❓ પ્રશ્નો</a></nav>
+<nav class="jump"><a href="#live">📅 આજની સલાહ</a><a href="#topics">🧭 વિષયો</a><a href="#season">🌦️ ઋતુ</a><a href="#animals"><img src="/icons/buffalo-96.png" alt="" width="18" height="18" style="vertical-align:-4px;margin-right:2px">પશુ</a><a href="/pashupalan/rog-lakshan/">🚨 લક્ષણો</a><a href="#faq">❓ પ્રશ્નો</a></nav>
 <div class="box" id="live" style="scroll-margin-top:12px;border:2px solid #1b5632"><p class="crumb">આગાહી લોડ થાય છે…</p></div>
 <div class="sos" id="help"><b>📞 પશુ બીમાર છે? 1962 પર મફત ફોન કરો</b><a class="call" href="tel:1962">ફોન કરો</a>
 <small>સરકારી પશુ હેલ્પલાઇન: ફરતું પશુ દવાખાનું કે કરુણા એનિમલ એમ્બ્યુલન્સ આવે છે. દૂધ મંડળીના મંત્રી અને નજીકના પશુ દવાખાનાનો નંબર પણ ફોનમાં સાચવી રાખો.</small></div>
@@ -203,7 +203,7 @@ def _build(arts, dists, one, rules, pashu, month, animal):
 
 <section class="sec" id="season" style="--c:#dcefe2"><h2>🌦️ ઋતુ પ્રમાણે સંભાળ</h2><div class="in">{seas}</div></section>
 
-<section class="sec" id="animals" style="--c:#fbeccc"><h2>🐄 કયા પશુની કેવી સંભાળ?</h2><div class="in">{secs}</div></section>
+<section class="sec" id="animals" style="--c:#fbeccc"><h2><img src="/icons/buffalo-96.png" alt="" width="28" height="28" style="vertical-align:-7px;margin-right:2px">કયા પશુની કેવી સંભાળ?</h2><div class="in">{secs}</div></section>
 
 <section class="sec" id="faq" style="--c:#eef1ef"><h2>❓ વારંવાર પૂછાતા પ્રશ્નો</h2><div class="in">{faq}</div></section>
 {f'<section class="sec" style="--c:#eef1ef"><h2>📰 પશુપાલન વિશેના લેખ</h2><div class="in"><ul>{guides}</ul></div></section>' if guides else ''}
@@ -220,7 +220,7 @@ const st={{get:k=>{{try{{return localStorage.getItem(k)}}catch(e){{return null}}
 let slug=(location.pathname.match(/pashupalan[/]([a-z-]+)[/]/)||[])[1]||new URLSearchParams(location.search).get('d')||st.get('gw-d')||'ahmedabad';if(!D.some(d=>d.slug===slug))slug='ahmedabad';$('ds').value=slug;
 const day=()=>S&&new Date().getHours()>=18&&S.data[0].daily.time.length>1?1:0;
 const DL=i=>i===0?'આજે':i===1?'આવતીકાલે':new Date(S.data[0].daily.time[i]+'T12:00').toLocaleDateString('gu-IN',{{weekday:'long'}});
-function head(){{const k=D.findIndex(d=>d.slug===slug);$('ph').textContent='🐄 '+D[k].gu+'માં પશુપાલન અને ડેરી: હવામાન પ્રમાણે સંભાળ';document.title=D[k].gu+'માં પશુપાલન: આજનું હવામાન અને સંભાળ | ગુજરાત હવામાન'}}
+function head(){{const k=D.findIndex(d=>d.slug===slug);$('ph').innerHTML='<img src="/icons/buffalo-192.png" alt="" width="44" height="44" style="vertical-align:-10px;margin-right:4px">'+D[k].gu+'માં પશુપાલન અને ડેરી: હવામાન પ્રમાણે સંભાળ';document.title=D[k].gu+'માં પશુપાલન: આજનું હવામાન અને સંભાળ | ગુજરાત હવામાન'}}
 function render(){{if(!S)return;const k=D.findIndex(d=>d.slug===slug),i0=day(),p=pashuDay(k,i0),li=a=>a.map(x=>`<li>${{esc(x)}}</li>`).join('');
  const days=[0,1,2].filter(i=>i<S.data[0].daily.time.length).map(i=>{{const q=pashuDay(k,i);return `<div style="background:${{PCOL[q.lv]}};color:${{ink(PCOL[q.lv])}}"><b style="font-size:14px">${{DL(i)}}</b><div style="font-size:22px">${{q.ico}}</div><div style="font-size:14px">${{pashuShort(q)}}</div></div>`}}).join('');
  const link=location.origin+'/pashupalan/'+slug+'/';
@@ -301,7 +301,7 @@ def _topic(t, rules, pashu, month, dates):
     wa_url = e("https://wa.me/?text=" + urllib.parse.quote(t["icon"] + " " + t["h1"] + "\n\n" + t["answer"] + "\n\n🔊 સાંભળો અને વાંચો: " + url))
     more = "".join(f'<a href="/pashupalan/{o["slug"]}/" style="--c:{o["color"]}">{o["icon"]} {e(o["tile"])}</a>' for o in TOPICS if o is not t)
     body = f"""
-<p class="crumbs"><a href="/pashupalan/">🐄 પશુપાલન</a> › {e(t["tile"])}</p>
+<p class="crumbs"><a href="/pashupalan/"><img src="/icons/buffalo-96.png" alt="" width="20" height="20" style="vertical-align:-5px;margin-right:2px">પશુપાલન</a> › {e(t["tile"])}</p>
 <h1>{t["icon"]} {e(t["h1"])}</h1>
 <div class="ans">{e(t["answer"])}<div style="margin-top:8px">{say(t["h1"] + ". " + t["answer"])}<a class="sbtn wa" href="{wa_url}" target="_blank" rel="noopener" style="text-decoration:none">{news.WA.replace(chr(34)+'22'+chr(34), chr(34)+'20'+chr(34))}WhatsApp પર મોકલો</a><a class="sbtn" href="/pashupalan/" style="background:#fff;color:#1b5632;text-decoration:none">🌦️ આજે પશુઓ પર હવામાનની અસર</a></div></div>
 <div class="sos"><b>📞 પશુ બીમાર છે? 1962 પર મફત ફોન કરો</b><a class="call" href="tel:1962">ફોન કરો</a></div>
