@@ -13,7 +13,7 @@ import re
 from datetime import datetime, timedelta, timezone
 
 import news
-from pashu_topics import TOPICS, MONTHLY, MONTHS
+from pashu_topics import TOPICS, MONTHLY, MONTHS, MOVED
 import hashlib
 import urllib.parse
 
@@ -160,6 +160,8 @@ def build(arts, dists):
     for t in TOPICS:
         _topic(t, rules, pashu, month, dates)
     _save_dates(dates)
+    for old, new in MOVED.items():
+        _redirect(old, new)
     for d in dists:
         _build(arts, dists, d, rules, pashu, month, animal)
 
@@ -331,3 +333,15 @@ if('speechSynthesis' in window)speechSynthesis.getVoices();
     out = os.path.join(ROOT, "pashupalan", t["slug"])
     os.makedirs(out, exist_ok=True)
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(news.page(t["title"], t["desc"], url, head, body))
+
+
+def _redirect(old, new):
+    """A small page at the old address that sends people and Google to the new one."""
+    to = f"/pashupalan/{new}/"
+    out = os.path.join(ROOT, "pashupalan", old)
+    os.makedirs(out, exist_ok=True)
+    open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(
+        f'<!doctype html><html lang="gu"><head><meta charset="utf-8"><title>પાનું ખસેડ્યું છે</title>'
+        f'<link rel="canonical" href="{SITE}pashupalan/{new}/"><meta name="robots" content="noindex">'
+        f'<meta http-equiv="refresh" content="0; url={to}"><script>location.replace("{to}"+location.search+location.hash)</script></head>'
+        f'<body><p>આ પાનું હવે <a href="{to}">અહીં</a> છે.</p></body></html>')
