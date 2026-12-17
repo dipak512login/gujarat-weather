@@ -119,7 +119,7 @@ def page(title, desc, url, head_extra, body):
 <html lang="gu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{url}"><meta name="robots" content="max-image-preview:large"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#1b5632">
-<link rel="icon" href="/icons/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="icon" href="/icons/favicon-32.png" sizes="32x32"><link rel="icon" href="/icons/favicon-48.png" sizes="48x48"><link rel="icon" href="/icons/favicon-96.png" sizes="96x96"><link rel="icon" href="/icons/favicon-192.png" sizes="192x192"><link rel="icon" href="/icons/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta property="og:site_name" content="ગુજરાત હવામાન"><meta property="og:url" content="{url}"><meta name="twitter:card" content="summary_large_image">
 {head_extra}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
