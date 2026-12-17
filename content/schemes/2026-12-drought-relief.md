@@ -3,6 +3,7 @@ published: true
 status: "apply"
 badge: "અરજી ચાલુ · આશરે 27 ડિસે. સુધી"
 expires_on: "2026-12-28"
+districts: "kutch, jamnagar, devbhoomi-dwarka, porbandar"
 title: "દુષ્કાળ રાહત પેકેજ: ₹11,000 પ્રતિ હેક્ટર"
 link: "https://krp.gujarat.gov.in/"
 link_text: "krp.gujarat.gov.in"

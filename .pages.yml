@@ -79,6 +79,9 @@ content:
       - name: link_text
         label: લિંકનું લખાણ (Link text)
         type: string
+      - name: districts
+        label: "જિલ્લા (English, comma: kutch, jamnagar). ખાલી = આખું ગુજરાત"
+        type: string
       - name: expires_on
         label: આ તારીખ પછી છુપાવો (Hide after, YYYY-MM-DD)
         type: string

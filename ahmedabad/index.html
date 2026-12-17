@@ -96,7 +96,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{
   </div>
  </div>
  <div class="hero">
-  <div class="now"><svg id="nowIcon"><use href="#i-sun"/></svg><div><h1 id="place">અમદાવાદ</h1><div class="t num" id="nowT">18°</div><p id="nowTxt">આંશિક વાદળછાયું · અનુભવાતું 16°</p><p id="nowHL" class="num">આજે મહત્તમ 29° · લઘુતમ 17°</p></div></div>
+  <div class="now"><svg id="nowIcon"><use href="#i-sun"/></svg><div><h1 id="place">અમદાવાદ</h1><div class="t num" id="nowT">18°</div><p id="nowTxt">વાદળછાયું · અનુભવાતું 16°</p><p id="nowHL" class="num">આજે મહત્તમ 29° · લઘુતમ 17°</p></div></div>
   <div class="stats" id="stats"></div>
  </div>
  <a id="pstrip" href="/panchang/" hidden style="display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:12px 0 2px;padding:9px 14px;border-radius:12px;background:#ffffff14;color:#fff;text-decoration:none;font-size:15px"></a>
@@ -744,7 +744,7 @@ function irrPanel(){const gu=L==='gu',k=sel,i0=sayDay(),n=Math.min(3,S.data[k].d
  <p style="margin:0 0 4px;font-weight:700;font-size:18px">💧 ${esc(p.lab)}</p><p style="margin:0 0 6px;font-size:16px">${esc(p.why)}</p>
  ${p.tips.length?`<ul style="margin:0 0 6px;padding-left:20px;font-size:16px">${p.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
  <p class="mut" style="margin:0;font-size:14px">${gu?'આ સામાન્ય માર્ગદર્શન છે: પાકની અવસ્થા અને ખેતરની જમીન જોઈને પિયતનો નિર્ણય કરો.':'General guide: decide by crop stage and your field soil.'}</p></div>`}
-function renderFarm(){try{renderPstrip();markDist()}catch(e){}{const cb=$('cropBtn');if(cb){cb.href='/crop-advice/'+D[sel].slug+'/';cb.textContent=L==='gu'?'🌾 પાક સલાહ':'🌾 Crop advice'}const pb=$('pashuBtn');if(pb){pb.href='/pashupalan/'+D[sel].slug+'/';pb.innerHTML=BUFI(20)+(L==='gu'?'પશુપાલન':'Livestock')}const nb=$('panchBtn');if(nb){nb.href='/panchang/'+D[sel].slug+'/';nb.textContent=L==='gu'?'📅 આજનું પંચાંગ':'📅 Panchang'}}$('fmTitle').textContent=t('fmT')(nm(sel));const b=$('farmBody');
+function renderFarm(){try{renderPstrip();markDist();renderGov()}catch(e){}{const cb=$('cropBtn');if(cb){cb.href='/crop-advice/'+D[sel].slug+'/';cb.textContent=L==='gu'?'🌾 પાક સલાહ':'🌾 Crop advice'}const pb=$('pashuBtn');if(pb){pb.href='/pashupalan/'+D[sel].slug+'/';pb.innerHTML=BUFI(20)+(L==='gu'?'પશુપાલન':'Livestock')}const nb=$('panchBtn');if(nb){nb.href='/panchang/'+D[sel].slug+'/';nb.textContent=L==='gu'?'📅 આજનું પંચાંગ':'📅 Panchang'}}$('fmTitle').textContent=t('fmT')(nm(sel));const b=$('farmBody');
  if(MODE!=='farm'){b.innerHTML=`<div class="teaser"><p style="margin:0;max-width:62ch">${esc(t('fmTeaser'))}</p><button type="button" class="chip" data-mode="farm" style="background:var(--band);color:#fff;border-color:var(--band)">${esc(t('fmOpen'))}</button></div>`;return}
  const h=H[D[sel].slug];if(!h||!S){b.innerHTML=`<div class="empty">${esc(t('load'))}</div>`;return}
  const n=Math.min(24,h.time.length),sp=[...Array(n).keys()].map(i=>sprayAt(h,i)),w=bestWindow(h);
@@ -1161,10 +1161,14 @@ function renderFoot(){const gu=L==='gu';$('footIn').innerHTML=`<p style="margin:
 <details><summary>Rules: how the alerts are decided</summary><ul><li>Pesticide spraying: rain chance 40%+, wind 15 km/h+ or gusts 25 km/h+ = do not spray. Wind under 2 or over 12, 32°C+, humidity under 35% or night = caution.</li><li>Soil moisture (3–9 cm): under 12% dry, over 35% wet (varies with soil type). Soil temperature (6 cm) 15–25°C = good for rabi sowing.</li><li>Irrigation: next 7 days' rain compared with crop evaporation (ET₀).</li><li>Fog: visibility under 1 km or weather code 45/48.</li><li>Each district = its headquarters town.</li></ul></details>`)}
 
 // Government announcements for farmers: headlines from Akashvani Gujarati, linked, not rewritten.
-let GOV=null;
-function renderGov(){const box=$('govBox'),sec=$('govSec');if(!GOV||!(GOV.items||[]).length){box.hidden=sec.hidden=true;return}box.hidden=sec.hidden=false;const gu=L==='gu',it=GOV.items;
- const li=x=>`<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a><small>${esc(new Date(x.date).toLocaleDateString(loc(),{timeZone:'Asia/Kolkata',day:'numeric',month:'short',year:'numeric'}))} · ${gu?'આકાશવાણી':'Akashvani'}<a class="gsh" href="https://wa.me/?text=${encodeURIComponent(x.title+'\n'+x.link+'\n\nવધુ યોજનાઓ: '+SITE+'government-schemes/')}" aria-label="WhatsApp">${WA.replace('width="22" height="22"','width="16" height="16"')} ${gu?'મોકલો':'Share'}</a></small></li>`;
- box.innerHTML=`<h3 style="margin:0">🏛️ ${gu?'ખેડૂતો માટે સરકારી યોજનાઓ અને જાહેરાતો':'Government schemes and announcements for farmers'}</h3><p class="mut" style="font-size:14px;margin:4px 0 0">${gu?'સ્ત્રોત: આકાશવાણી (ઓલ ઇન્ડિયા રેડિયો) ગુજરાતી સમાચાર. અરજી, તારીખ કે સહાય માટે હંમેશાં સત્તાવાર પોર્ટલ કે ખેતીવાડી કચેરીમાં ખાતરી કરો.':'Source: Akashvani (All India Radio) Gujarati news. For applications, dates or aid, always confirm on the official portal or with the agriculture office.'}</p><ul class="govl">${it.slice(0,3).map(li).join('')}</ul><a href="/government-schemes/" style="display:inline-block;margin-top:8px;font-weight:700">${gu?'બધી યોજનાઓ અને જાહેરાતો →':'All schemes and announcements →'}</a>`}
+let GOV=null,SCH=null;
+function renderGov(){const box=$('govBox'),sec=$('govSec');const k=D[sel]&&D[sel].slug,it=(SCH&&SCH.items||[]).filter(x=>!x.districts.length||x.districts.includes(k));
+ if(!it.length){box.hidden=sec.hidden=true;return}box.hidden=sec.hidden=false;const gu=L==='gu';
+ const ST={apply:['#fdeceb','#c62828','#fff','#5a1a14'],ongoing:['#fff8e1','#e9b61b','#3a2a00','#4a3500'],group:['#eef6e4','#2a7440','#fff','#1d4a20'],always:['#eaf1fc','#3f6fb5','#fff','#1d3e72'],coming:['#f6f7f6','#eef1ef','#3d4a42','#16231b']};
+ const card=x=>{const c=ST[x.status]||ST.always,own=x.districts.length?`<div style="font-size:13px;margin-top:4px">📍 ${esc(D[sel].gu)} ${gu?'માટે':''}</div>`:'';
+  return `<div style="background:${c[0]};border-radius:12px;padding:10px 12px"><span style="background:${c[1]};color:${c[2]};font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px">${esc(x.badge||'')}</span><div style="font-weight:700;font-size:17px;margin:6px 0 2px;color:${c[3]}">${esc(x.title)}</div><div style="font-size:15px;color:${c[3]}">${esc(x.body)}</div>${own}${x.link?`<a href="${esc(x.link)}" target="_blank" rel="noopener" style="font-size:14px;font-weight:700;color:${c[3]}">${esc(x.link_text||x.link)} ↗</a>`:''}</div>`};
+ const mine=it.filter(x=>x.districts.length),rest=it.filter(x=>!x.districts.length),show=[...mine,...rest].slice(0,4);
+ box.innerHTML=`<h3 style="margin:0 0 8px">📌 ${gu?'હાલ ચાલુ યોજનાઓ અને અરજીઓ':'Open schemes and applications'}</h3><div style="display:grid;gap:8px">${show.map(card).join('')}</div><a href="/government-schemes/" style="display:inline-flex;margin-top:10px;padding:8px 14px;border-radius:999px;background:#d9e8f6;color:#1d3e72;font-weight:700;text-decoration:none">🏛️ ${gu?'બધી યોજનાઓ અને જાહેરાતો ›':'All schemes ›'}</a><p class="mut" style="font-size:13px;margin:8px 0 0">${gu?'અરજી પહેલાં સત્તાવાર પોર્ટલ પર ખાતરી કરો.':'Confirm on the official portal before applying.'}</p>`}
 // Section strip: jump to any section; the current one lights up.
 const SECS=[['today','📍 આજે','📍 Today'],['state','🗺️ નકશો','🗺️ Map'],['next','📅 આગાહી','📅 Forecast'],['farmer','👨‍🌾 ખેડૂત','👨‍🌾 Farmers'],['bulletin','📢 બુલેટિન','📢 Bulletin'],['dtable','📊 જિલ્લા કોષ્ટક','📊 Table'],['imd','🛰️ IMD','🛰️ IMD'],['alertsSec','⚠️ ચેતવણી','⚠️ Alerts'],['cyclones','🌀 ચક્રવાત','🌀 Cyclones']];
 const LINKS=[['/crop-advice/','🌾 પાક સલાહ','🌾 Crop advice'],['/pashupalan/',BUFI(20)+'પશુપાલન',BUFI(20)+'Livestock'],['/panchang/','📅 પંચાંગ','📅 Panchang'],['/news/','📰 લેખ','📰 Articles'],['/government-schemes/','🏛️ યોજનાઓ','🏛️ Schemes']];
@@ -1319,7 +1323,7 @@ J('data/panchang.json').then(j=>{P=j;renderPstrip()}).catch(()=>{});
 setInterval(()=>{try{renderPstrip()}catch(e){}},60000);
 loadDistrict();
 J('data/alerts.json').then(j=>{AL=j;renderAlerts()}).catch(()=>{AL={ok:false,checked_at:new Date().toISOString()};renderAlerts()});
-J('data/gov.json').then(j=>{GOV=j;renderGov()}).catch(()=>{});
+J('data/schemes.json').then(j=>{SCH=j;renderGov()}).catch(()=>{});
 J('data/imd.json').then(j=>{IMD=j;renderIMD();renderFarm()}).catch(()=>{IMD={checked_at:new Date().toISOString(),observed:{ok:false},documents:{}};renderIMD()});
 J('geo/gujarat-districts.json').then(j=>{GEO=j;drawGuj()}).catch(()=>{});
 new ResizeObserver(()=>drawGuj()).observe($('map'));

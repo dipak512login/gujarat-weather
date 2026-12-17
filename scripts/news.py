@@ -232,26 +232,33 @@ SCHEME_STYLE = {  # status -> (border, background, badge background, badge text,
 SCHEME_ORDER = ["apply", "ongoing", "group", "always", "coming"]
 
 
-def open_schemes():
-    """'હાલ ચાલુ યોજનાઓ' box: entries in content/schemes (edited in Pages CMS). Hidden when not published
-    or when their expiry date has passed, so an old last date never stays on the page."""
+def load_schemes():
+    """Published, not yet expired entries from content/schemes (edited in Pages CMS), in display order.
+    districts: comma-separated district slugs (kutch, jamnagar...); empty means the whole state."""
     import yaml
     today = datetime.now(IST).date().isoformat()
     rows = []
     for f in sorted(glob.glob(os.path.join(ROOT, "content", "schemes", "*.md"))):
-        t = open(f, encoding="utf-8").read()
-        m = re.match(r"---\n(.*?)\n---\n?(.*)", t, re.S)
+        m = re.match(r"---\n(.*?)\n---\n?(.*)", open(f, encoding="utf-8").read(), re.S)
         if not m:
             continue
-        meta, body = yaml.safe_load(m.group(1)) or {}, m.group(2).strip()
+        meta = yaml.safe_load(m.group(1)) or {}
         exp = str(meta.get("expires_on") or "").strip()
         if not meta.get("published") or (exp and exp < today):
             continue
-        meta["body"] = body
+        meta["body"] = m.group(2).strip()
+        meta["districts"] = [d.strip().lower() for d in re.split(r"[,\s]+", str(meta.get("districts") or "")) if d.strip()]
+        meta = {k: (str(v) if k not in ("districts", "published") and v is not None else v) for k, v in meta.items()}
         rows.append(meta)
+    rows.sort(key=lambda r: (SCHEME_ORDER.index(r.get("status")) if r.get("status") in SCHEME_ORDER else 9, str(r.get("expires_on") or "9999")))
+    return rows
+
+
+def open_schemes(district=None, names=None):
+    """'હાલ ચાલુ યોજનાઓ' box. With district: only that district's items and statewide ones."""
+    rows = [r for r in load_schemes() if not district or not r["districts"] or district in r["districts"]]
     if not rows:
         return ""
-    rows.sort(key=lambda r: (SCHEME_ORDER.index(r.get("status")) if r.get("status") in SCHEME_ORDER else 9, str(r.get("expires_on") or "9999")))
     chk = max((str(r.get("checked") or "") for r in rows), default="")
     chk = "-".join(reversed(chk.split("-"))) if chk else ""
     cards = ""
@@ -260,14 +267,18 @@ def open_schemes():
         dashed = "dashed" if r.get("status") == "coming" else "solid"
         link = (f'<div style="font-size:14px;margin-top:6px"><a href="{html.escape(r["link"])}" target="_blank" rel="noopener" style="color:{xc};font-weight:700">'
                 f'{html.escape(r.get("link_text") or r["link"])} ↗</a></div>') if r.get("link") else ""
+        where = ""
+        if r["districts"] and names and not district:
+            where = '<div style="font-size:13px;margin-top:6px;color:' + xc + '">📍 ' + html.escape(", ".join(names.get(d, d) for d in r["districts"])) + "</div>"
         cards += (f'<div style="border:1px {dashed} {bd};background:{bg};border-radius:12px;padding:12px 14px">'
                   f'<span style="background:{bb};color:{bt};font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px">{html.escape(str(r.get("badge") or ""))}</span>'
                   f'<div style="font-size:18px;font-weight:700;margin:8px 0 4px;color:{tc}">{html.escape(str(r.get("title") or ""))}</div>'
-                  f'<div style="font-size:16px;line-height:1.55;color:{xc}">{html.escape(r["body"])}</div>{link}</div>')
+                  f'<div style="font-size:16px;line-height:1.55;color:{xc}">{html.escape(r["body"])}</div>{where}{link}</div>')
+    more = '' if not district else '<a href="/government-schemes/" style="display:inline-block;margin:0 12px 12px;font-weight:700;color:#1b5632">બધી યોજનાઓ અને જાહેરાતો ›</a>'
     return ('<section style="border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:16px 0 22px">'
             '<div style="background:#1b5632;color:#fff;padding:12px 16px"><div style="font-size:20px;font-weight:700">📌 હાલ ચાલુ યોજનાઓ અને અરજીઓ</div>'
             f'<div style="font-size:13px;opacity:.85">છેલ્લે ચકાસ્યું: {chk} · અરજી પહેલાં સત્તાવાર પોર્ટલ પર ખાતરી કરો</div></div>'
-            f'<div style="padding:12px;display:grid;gap:10px">{cards}</div></section>')
+            f'<div style="padding:12px;display:grid;gap:10px">{cards}</div>{more}</section>')
 
 
 def build_yojana(arts):
@@ -285,7 +296,13 @@ def build_yojana(arts):
             '<h1>ખેડૂતો માટે સરકારી યોજનાઓ અને જાહેરાતો</h1>'
             '<p class="meta">સરકારની યોજનાઓ, સહાય, ટેકાના ભાવ અને ખેડૂતોને લગતી જાહેરાતો. '
             'અરજી, છેલ્લી તારીખ કે સહાયની વિગતો માટે હંમેશાં સત્તાવાર પોર્ટલ કે ખેતીવાડી કચેરીમાં ખાતરી કરો.</p>')
-    body += open_schemes()
+    try:
+        tpl = open(os.path.join(ROOT, "template.html"), encoding="utf-8").read()
+        names = {s_: gu for s_, _, gu in re.findall(r"\['([a-z-]+)','([^']+)','([^']+)',[\d.]+,[\d.]+,\d+,\d+\]", tpl)}
+    except Exception:  # noqa: BLE001
+        names = {}
+    body += open_schemes(names=names)
+    json.dump({"items": load_schemes()}, open(os.path.join(ROOT, "data", "schemes.json"), "w", encoding="utf-8"), ensure_ascii=False)
     if special:
         body += "<h2>અમારા ખાસ લેખ</h2>" + "".join(
             f'<a class="card" href="/news/{a["id"]}/"><b>{html.escape(a["title"])}</b><small>{when(a["published_at"])}</small></a>' for a in special)

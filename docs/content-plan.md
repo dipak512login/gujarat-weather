@@ -14,7 +14,7 @@ Write each guide for the season it will be read in: aim 2–6 weeks ahead of whe
 ## Open schemes box (/government-schemes/, every run)
 
 - Search the web for farmer schemes, relief packages, MSP registration or purchase windows and i-Khedut application windows that are open now or announced for Gujarat. Prefer official sources (gujarat.gov.in sites, i-Khedut, PIB, Akashvani); a news report is fine to find it, but give the official portal as the link.
-- For each new item, add a file in content/schemes/ (see the existing ones for the fields) with **published: false**, so the editor approves it in Pages CMS ("હાલ ચાલુ યોજનાઓ"). Plain Gujarati, 2-3 lines, no amounts or dates you could not confirm; badge with the last date; expires_on one day after the last date.
+- For each new item, add a file in content/schemes/ (see the existing ones for the fields) with **published: false**, so the editor approves it in Pages CMS ("હાલ ચાલુ યોજનાઓ"). Plain Gujarati, 2-3 lines, no amounts or dates you could not confirm; badge with the last date; expires_on one day after the last date; districts: the district slugs it applies to (comma-separated, as in the site's addresses), empty if it is for all of Gujarat.
 - For existing items: if a last date was extended or an item ended, do not edit the live file; write the suggested change in the run summary.
 - Never add a phone number or amount you could not confirm from an official or two independent sources.
 
