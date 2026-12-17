@@ -82,7 +82,7 @@ jobs:
           fi
           git commit -m "Update data $(date -u +'%Y-%m-%d %H:%M UTC')"
           for i in 1 2 3 4; do
-            if git pull --rebase -X theirs origin main && git push; then exit 0; fi
+            if git pull --rebase -X theirs origin main && git push; then python3 scripts/indexnow.py daily || true; exit 0; fi
             git rebase --abort 2>/dev/null || true
             # Fallback when another run changed the same generated files: start from the
             # latest main, put back this run's fresh data and rebuild the pages from it.
@@ -95,7 +95,7 @@ jobs:
             git add -A
             if git diff --cached --quiet; then exit 0; fi
             git commit -q -m "Update data $(date -u +'%Y-%m-%d %H:%M UTC') (rebuilt)"
-            git push && exit 0
+            if git push; then python3 scripts/indexnow.py daily || true; exit 0; fi
             sleep $((i * 7))
           done
           exit 1

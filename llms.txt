@@ -1,0 +1,27 @@
+# ગુજરાત હવામાન (Gujarat Havaman) — gujarathavaman.in
+
+> Free, Gujarati-first weather site for Gujarat, India: 7-day forecast for all 34 districts, plus weather-based advice for farmers (crops, irrigation, livestock), the Gujarati panchang and current government schemes for farmers. Updated several times a day. Non-commercial, no ads.
+
+Language: Gujarati (with English district names). Forecast data: Open-Meteo (ECMWF and other models); official warnings come from the India Meteorological Department (IMD). Advice is general guidance based on the forecast, not official advisories. Publisher: Bhini 'Farmer'. Contact: gujarathavaman.in@gmail.com
+
+## Weather
+
+- [Gujarat weather today](https://gujarathavaman.in/): state map, district table, bulletin, IMD warnings, cyclone tracker
+- District pages: https://gujarathavaman.in/<district>/ (for example [Rajkot](https://gujarathavaman.in/rajkot/), [Surat](https://gujarathavaman.in/surat/), [Kutch](https://gujarathavaman.in/kutch/)): today, hourly and 7-day forecast, rain chance, wind, humidity, air quality, sunrise and sunset
+- [Machine-readable forecast (JSON)](https://gujarathavaman.in/api/v1/rajkot.json): one file per district at /api/v1/<district>.json
+
+## Farmers
+
+- [Crop advice by weather](https://gujarathavaman.in/crop-advice/): next 3 days for each district's main crops; per district at /crop-advice/<district>/
+- [Livestock (pashupalan)](https://gujarathavaman.in/pashupalan/): heat and cold stress for cows and buffaloes, effect on milk; per district at /pashupalan/<district>/
+- [Milk fat and SNF](https://gujarathavaman.in/pashupalan/milk-fat-snf/), [cattle feed and fodder](https://gujarathavaman.in/pashupalan/cattle-feed-fodder/), [heat detection and breeding](https://gujarathavaman.in/pashupalan/cow-buffalo-heat-breeding/), [disease warning signs](https://gujarathavaman.in/pashupalan/animal-disease-symptoms/), [Gujarat cow and buffalo breeds](https://gujarathavaman.in/pashupalan/gujarat-cow-buffalo-breeds/), [animal husbandry schemes](https://gujarathavaman.in/pashupalan/animal-husbandry-schemes-gujarat/)
+- [Government schemes and open applications for farmers](https://gujarathavaman.in/government-schemes/)
+- [Articles and guides](https://gujarathavaman.in/news/)
+
+## Panchang
+
+- [Today's Gujarati panchang](https://gujarathavaman.in/panchang/): tithi, nakshatra, yoga, Vikram Samvat; per district choghadiya and rahu kaal at /panchang/<district>/
+
+## About
+
+- [About the site, sources and method](https://gujarathavaman.in/about/)

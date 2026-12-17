@@ -48,7 +48,7 @@ jobs:
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Publish pages $(date -u +'%Y-%m-%d %H:%M') UTC"
           for i in 1 2 3 4; do
-            git pull --rebase -X theirs origin main && git push && exit 0
+            if git pull --rebase -X theirs origin main && git push; then python3 scripts/indexnow.py changed || true; exit 0; fi
             sleep 5
           done
           exit 1
