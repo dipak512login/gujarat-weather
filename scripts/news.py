@@ -222,6 +222,54 @@ def build(dists):
     return arts
 
 
+SCHEME_STYLE = {  # status -> (border, background, badge background, badge text, title colour, text colour)
+    "apply": ("#f3c2be", "#fdeceb", "#c62828", "#fff", "#5a1a14", "#6b2a25"),
+    "ongoing": ("#f1d58a", "#fff8e1", "#e9b61b", "#3a2a00", "#4a3500", "#5b4a1a"),
+    "group": ("#b9d39a", "#eef6e4", "#2a7440", "#fff", "#1d4a20", "#2f5a2f"),
+    "always": ("#c9d8f3", "#eaf1fc", "#3f6fb5", "#fff", "#1d3e72", "#2a4a7a"),
+    "coming": ("#c9d0cc", "#ffffff", "#eef1ef", "#3d4a42", "#16231b", "#3d4a42"),
+}
+SCHEME_ORDER = ["apply", "ongoing", "group", "always", "coming"]
+
+
+def open_schemes():
+    """'હાલ ચાલુ યોજનાઓ' box: entries in content/schemes (edited in Pages CMS). Hidden when not published
+    or when their expiry date has passed, so an old last date never stays on the page."""
+    import yaml
+    today = datetime.now(IST).date().isoformat()
+    rows = []
+    for f in sorted(glob.glob(os.path.join(ROOT, "content", "schemes", "*.md"))):
+        t = open(f, encoding="utf-8").read()
+        m = re.match(r"---\n(.*?)\n---\n?(.*)", t, re.S)
+        if not m:
+            continue
+        meta, body = yaml.safe_load(m.group(1)) or {}, m.group(2).strip()
+        exp = str(meta.get("expires_on") or "").strip()
+        if not meta.get("published") or (exp and exp < today):
+            continue
+        meta["body"] = body
+        rows.append(meta)
+    if not rows:
+        return ""
+    rows.sort(key=lambda r: (SCHEME_ORDER.index(r.get("status")) if r.get("status") in SCHEME_ORDER else 9, str(r.get("expires_on") or "9999")))
+    chk = max((str(r.get("checked") or "") for r in rows), default="")
+    chk = "-".join(reversed(chk.split("-"))) if chk else ""
+    cards = ""
+    for r in rows:
+        bd, bg, bb, bt, tc, xc = SCHEME_STYLE.get(r.get("status"), SCHEME_STYLE["always"])
+        dashed = "dashed" if r.get("status") == "coming" else "solid"
+        link = (f'<div style="font-size:14px;margin-top:6px"><a href="{html.escape(r["link"])}" target="_blank" rel="noopener" style="color:{xc};font-weight:700">'
+                f'{html.escape(r.get("link_text") or r["link"])} ↗</a></div>') if r.get("link") else ""
+        cards += (f'<div style="border:1px {dashed} {bd};background:{bg};border-radius:12px;padding:12px 14px">'
+                  f'<span style="background:{bb};color:{bt};font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px">{html.escape(str(r.get("badge") or ""))}</span>'
+                  f'<div style="font-size:18px;font-weight:700;margin:8px 0 4px;color:{tc}">{html.escape(str(r.get("title") or ""))}</div>'
+                  f'<div style="font-size:16px;line-height:1.55;color:{xc}">{html.escape(r["body"])}</div>{link}</div>')
+    return ('<section style="border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:16px 0 22px">'
+            '<div style="background:#1b5632;color:#fff;padding:12px 16px"><div style="font-size:20px;font-weight:700">📌 હાલ ચાલુ યોજનાઓ અને અરજીઓ</div>'
+            f'<div style="font-size:13px;opacity:.85">છેલ્લે ચકાસ્યું: {chk} · અરજી પહેલાં સત્તાવાર પોર્ટલ પર ખાતરી કરો</div></div>'
+            f'<div style="padding:12px;display:grid;gap:10px">{cards}</div></section>')
+
+
 def build_yojana(arts):
     """/government-schemes/ (the old /yojana/ address redirects here): government announcements for farmers. Your own 'special' articles first,
     then Akashvani headlines (date + link, never rewritten)."""
@@ -237,6 +285,7 @@ def build_yojana(arts):
             '<h1>ખેડૂતો માટે સરકારી યોજનાઓ અને જાહેરાતો</h1>'
             '<p class="meta">સરકારની યોજનાઓ, સહાય, ટેકાના ભાવ અને ખેડૂતોને લગતી જાહેરાતો. '
             'અરજી, છેલ્લી તારીખ કે સહાયની વિગતો માટે હંમેશાં સત્તાવાર પોર્ટલ કે ખેતીવાડી કચેરીમાં ખાતરી કરો.</p>')
+    body += open_schemes()
     if special:
         body += "<h2>અમારા ખાસ લેખ</h2>" + "".join(
             f'<a class="card" href="/news/{a["id"]}/"><b>{html.escape(a["title"])}</b><small>{when(a["published_at"])}</small></a>' for a in special)

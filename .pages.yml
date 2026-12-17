@@ -47,3 +47,44 @@ content:
       - name: published_at
         label: Publish time (automatic, do not change)
         type: string
+
+  - name: schemes
+    label: હાલ ચાલુ યોજનાઓ (Open schemes box)
+    type: collection
+    path: content/schemes
+    fields:
+      - name: published
+        label: બતાવો (Show on site)
+        type: boolean
+        default: false
+      - name: status
+        label: પ્રકાર (Colour)
+        type: select
+        options:
+          values: [apply, ongoing, group, always, coming]
+        default: apply
+      - name: badge
+        label: નાની પટ્ટી (Badge, e.g. અરજી ચાલુ · 27 ડિસે. સુધી)
+        type: string
+      - name: title
+        label: શીર્ષક (Title)
+        type: string
+        required: true
+      - name: body
+        label: વિગત (2-3 lines)
+        type: text
+      - name: link
+        label: સત્તાવાર લિંક (Official link)
+        type: string
+      - name: link_text
+        label: લિંકનું લખાણ (Link text)
+        type: string
+      - name: expires_on
+        label: આ તારીખ પછી છુપાવો (Hide after, YYYY-MM-DD)
+        type: string
+      - name: announced
+        label: જાહેરાતની તારીખ (YYYY-MM-DD)
+        type: string
+      - name: checked
+        label: છેલ્લે ચકાસ્યું (YYYY-MM-DD)
+        type: string

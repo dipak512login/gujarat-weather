@@ -11,6 +11,13 @@ Drafts only: the editor (Dipak) checks and publishes them in Pages CMS.
 
 Write each guide for the season it will be read in: aim 2–6 weeks ahead of when farmers need it.
 
+## Open schemes box (/government-schemes/, every run)
+
+- Search the web for farmer schemes, relief packages, MSP registration or purchase windows and i-Khedut application windows that are open now or announced for Gujarat. Prefer official sources (gujarat.gov.in sites, i-Khedut, PIB, Akashvani); a news report is fine to find it, but give the official portal as the link.
+- For each new item, add a file in content/schemes/ (see the existing ones for the fields) with **published: false**, so the editor approves it in Pages CMS ("હાલ ચાલુ યોજનાઓ"). Plain Gujarati, 2-3 lines, no amounts or dates you could not confirm; badge with the last date; expires_on one day after the last date.
+- For existing items: if a last date was extended or an item ended, do not edit the live file; write the suggested change in the run summary.
+- Never add a phone number or amount you could not confirm from an official or two independent sources.
+
 ## Livestock pages: keeping them current
 
 - **One livestock guide a month at least:** in the first run of each month, slot 2 is an animal husbandry guide (not machinery), chosen from the season calendar below. Titles with પશુ/ગાય/ભેંસ/દૂધ/ચારો/બકર/વાછર are listed on /pashupalan/ automatically.
