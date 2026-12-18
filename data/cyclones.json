@@ -1,1 +1,1 @@
-{"checked_at":"2026-12-18T00:09:37+00:00","ok":false,"source":"GDACS (EC-JRC / UN-OCHA)","storms":[],"error":"GDACS could not be read: URLError"}
+{"checked_at":"2026-12-18T01:07:42+00:00","ok":false,"source":"GDACS (EC-JRC / UN-OCHA)","storms":[],"error":"GDACS could not be read: HTTPError"}
