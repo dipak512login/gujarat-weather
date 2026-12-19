@@ -172,6 +172,28 @@ def main():
         return (f'<div class="near"><h2 style="font-size:20px;margin:0 0 4px">આસપાસના જિલ્લાનું હવામાન</h2>{links}'
                 f'<p style="margin:10px 0 0"><a href="/crop-advice/{slug}/" style="border-color:var(--band);font-weight:700">🌾 {html.escape(gu)}ના પાક માટે હવામાન સલાહ →</a></p></div>')
 
+    GMON = ["જાન્યુ.", "ફેબ્રુ.", "માર્ચ", "એપ્રિલ", "મે", "જૂન", "જુલાઈ", "ઑગસ્ટ", "સપ્ટે.", "ઑક્ટો.", "નવે.", "ડિસે."]
+
+    def today_desc(slug, gu, en):
+        """Search-result description with today's numbers (Google shows this instead of a random sentence).
+        Rebuilt with every data update, so it is current whenever Google reads the page."""
+        try:
+            dd = json.load(open(os.path.join(ROOT, "api", "v1", slug + ".json"), encoding="utf-8"))["district"]
+            t, d0 = dd["today"], dd["daily"][0]
+            lo, hi = round(t["min_c"]), round(t["max_c"])
+        except Exception:  # noqa: BLE001
+            return ""
+        wc = d0.get("weather_code") or 0
+        sky_gu, sky_en = ((("આકાશ સાફ", "clear sky") if wc <= 1 else ("થોડાં વાદળ", "partly cloudy") if wc == 2 else
+                          ("વાદળછાયું", "cloudy") if wc == 3 else ("ધુમ્મસ", "fog") if wc in (45, 48) else
+                          ("વાવાઝોડું અને વરસાદ", "thunderstorm") if wc >= 95 else ("વરસાદ", "rain")))
+        rp = t.get("rain_chance_pct") or 0
+        rain_gu, rain_en = (("વરસાદની શક્યતા નથી", "no rain") if rp < 15 else (f"વરસાદની {rp}% શક્યતા", f"{rp}% chance of rain"))
+        w = round(t.get("wind_max_kmh") or 0)
+        y, m, d = t["date"].split("-")
+        return (f"{gu} હવામાન આજે ({int(d)} {GMON[int(m) - 1]}): {lo}° થી {hi}°, {sky_gu}, {rain_gu}, પવન {w} km/h. "
+                f"{en} weather today: {hi}°/{lo}°, {sky_en}, {rain_en}. 7 દિવસની આગાહી અને ખેડૂત સલાહ.")
+
     def summary(slug, gu, hq):
         """3–4 sentences about this district only, written from its own forecast."""
         try:
@@ -237,7 +259,7 @@ def main():
         title = f"{name} હવામાન આજે | {en} Weather Today (Havaman) | ગુજરાત હવામાન"
         hq_gu = f" ({h['gu']})" if h else ""
         hq_en = f" ({h['en']})" if h else ""
-        desc = (f"{gu} જિલ્લા{hq_gu}નું આજનું અને 7 દિવસનું હવામાન: વરસાદ, તાપમાન, પવન, ધુમ્મસ, "
+        desc = today_desc(slug, gu, en) or (f"{gu} જિલ્લા{hq_gu}નું આજનું અને 7 દિવસનું હવામાન: વરસાદ, તાપમાન, પવન, ધુમ્મસ, "
                 f"દવાના છંટકાવનો સમય અને ગુજરાતીમાં બોલતી ચેતવણી. દર 3 કલાકે અપડેટ. {en}{hq_en} weather today and 7-day forecast (havaman): rain, temperature, farmer advice.")
         url = f"{SITE}{slug}/"
         page = {"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": url,
