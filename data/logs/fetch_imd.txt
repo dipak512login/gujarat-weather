@@ -1,1 +1,2 @@
+  attempt 1 failed for https://mausam.imd.gov.in/imd_latest/contents/Todaysweather_mc.php?id=9: <urlopen error timed out>
 saved data/imd.json (3 KB)
