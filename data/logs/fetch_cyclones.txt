@@ -1,4 +1,3 @@
-  attempt 1 failed for https://www.gdacs.org/gdacsapi/api/export/gettimeline?id=830831: HTTP Error 500: Internal Server Error
   attempt 1 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=830709: HTTP Error 404: Not Found
   attempt 2 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=830709: HTTP Error 404: Not Found
   attempt 1 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=830724: HTTP Error 404: Not Found
