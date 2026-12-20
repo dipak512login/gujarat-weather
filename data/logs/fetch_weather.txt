@@ -1,4 +1,3 @@
-  attempt 1 failed for https://api.open-meteo.com/v1/forecast?models=ecmwf_ifs,best_match&hourly=temperature_2m,a: <urlopen error _ssl.c:1063: The handshake operation timed out>
 saved data/d/vav-tharad.json (6 KB)
 saved data/d/banaskantha.json (6 KB)
 saved data/d/kutch.json (6 KB)
