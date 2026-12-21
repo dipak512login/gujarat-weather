@@ -326,6 +326,25 @@ def district_links(dist, gu_dist):
             '<style>.tlk a{background:#d9ede1;border-radius:12px;padding:9px 4px;text-align:center;color:#14201a;text-decoration:none;font-size:16px;line-height:1.35}.tlk a b{color:#1b5632}</style>')
 
 
+def index():
+    """{district: [[slug, Gujarati, English], ...]} for every taluka that has a page."""
+    T, G, _ = load()
+    out = {}
+    if not T:
+        return out
+    for d, s, en, gu, _ in all_rows():
+        if s != "*" and f"{d}/{s}" in T["t"] and f"{d}/{s}" in G:
+            out.setdefault(d, []).append([s, gu, en])
+    return out
+
+
+def picker(dist, gu_dist):
+    """The static links for the page as first sent (the page's script keeps them up to date)."""
+    rows = index().get(dist, [])
+    return (f"📍 તાલુકો પસંદ કરો ({len(rows)})",
+            "".join(f'<a href="/{dist}/{s}/">{E(g)}</a>' for s, g, _ in rows))
+
+
 def urls():
     """(url, lastmod) of every taluka page, for the sitemap."""
     T, _, _ = load()

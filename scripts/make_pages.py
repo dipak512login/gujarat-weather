@@ -56,6 +56,8 @@ def main():
     def hero(p, k):
         slug, en, gu = dists[k][:3]
         p = p.replace("{{D}}", gu)
+        sm, links = taluka_page.picker(slug, gu)
+        p = p.replace("<!--TLKSUM-->", html.escape(sm), 1).replace("<!--TLKLINKS-->", links, 1).replace("/*TLK*/{}", json.dumps(taluka_page.index(), ensure_ascii=False, separators=(",", ":")), 1)
         try:  # today's alerts as plain text (the page's script replaces them with the full cards)
             al = json.load(open(os.path.join(ROOT, "api", "v1", slug + ".json"), encoding="utf-8"))["district"]["alert"]["items"]
         except Exception:  # noqa: BLE001
@@ -412,7 +414,7 @@ def main():
         p = re.sub(r'<meta property="og:description" content="[^"]*">',
                    f'<meta property="og:description" content="{html.escape(desc)}">', p, count=1)
         p = p.replace("<!--JSONLD-->", ld(page) + "\n" + ld(crumbs), 1)
-        p = hero(p, k).replace("<!--WEEK-->", week(slug), 1).replace("<!--QA-->", qa(slug, gu, en), 1).replace("<!--NEAR-->", taluka_page.district_links(slug, gu) + near(slug, gu), 1).replace("<!--SUM-->", summary(slug, gu, (h or {}).get("gu", "")), 1).replace("<!--DNOW-->", now_html(slug, gu, k), 1).replace("<!--TMRW-->", tmrw_html(slug, gu, k), 1).replace("<!--EXT-->", ext_html(k), 1)
+        p = hero(p, k).replace("<!--WEEK-->", week(slug), 1).replace("<!--QA-->", qa(slug, gu, en), 1).replace("<!--NEAR-->", near(slug, gu), 1).replace("<!--SUM-->", summary(slug, gu, (h or {}).get("gu", "")), 1).replace("<!--DNOW-->", now_html(slug, gu, k), 1).replace("<!--TMRW-->", tmrw_html(slug, gu, k), 1).replace("<!--EXT-->", ext_html(k), 1)
         mine = [x for x in arts if any(d[0] == slug for d in x.get("districts", []))][:3]
         p = p.replace("<!--LATEST-->", latest_box(mine, f"{gu}ના તાજા લેખ") if mine else latest_box(arts[:1], "તાજો લેખ"), 1)
         os.makedirs(os.path.join(ROOT, slug), exist_ok=True)
