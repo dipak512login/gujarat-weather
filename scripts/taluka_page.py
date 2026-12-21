@@ -192,7 +192,7 @@ def strip_tags(s):
 
 
 CSS = """
-.locb[hidden]{display:none}
+.locb[hidden]{display:none}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.vsel{display:block;margin:8px 0 0}.vsel select{width:100%;min-height:46px;border:0;border-radius:12px;background:#fff;color:#14201a;font:inherit;font-size:16px;font-weight:600;padding:0 12px}
 .bc{font-size:14px;color:#53635a;margin:0}.bc a{color:#1e5d8f}
 h1.th{margin:2px 0 0;font-size:30px;line-height:1.25}.tsub{margin:0 0 10px;color:#53635a;font-size:15px}
 .now{background:linear-gradient(160deg,#2b74ad,#1b4f7c);color:#fff;border-radius:20px;padding:16px 18px;margin:8px 0 0}
@@ -294,6 +294,15 @@ def district_map(dist, rows_geo, me, temps, outline):
                     f'fill="#14201a" stroke="#e7f0ea" stroke-width="3" paint-order="stroke">{label}</text></a>')
     return (f'<div class="map"><svg viewBox="0 0 {W} {H:.0f}" role="img" aria-label="જિલ્લાના તાલુકાનો નકશો અને આજનું મહત્તમ તાપમાન">'
             f'<path d="{path}" fill="#fbfdfb" stroke="#9db5a6" stroke-width="1.2"/>{"".join(dots)}</svg></div>')
+
+
+@functools.lru_cache(maxsize=1)
+def villages():
+    """{taluka key: [[LGD code, Gujarati, English, lat, lon], ...]} (scripts/villages_build.py)."""
+    try:
+        return json.load(open(os.path.join(ROOT, "data", "villages.json"), encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return {}
 
 
 @functools.lru_cache(maxsize=1)
@@ -431,6 +440,11 @@ def build(dists):
                 f'<script type="application/ld+json">{json.dumps(crumbs, ensure_ascii=False)}</script>'
                 f'<script type="application/ld+json">{json.dumps(faq, ensure_ascii=False)}</script><style>{CSS}</style>')
         H = {"h0": T["h0"], "ht": x["ht"], "hc": x["hc"], "hw": x["hw"]}
+        vl = villages().get(k, [])
+        vsel = ("" if not vl else
+                f'<label class="vsel"><span class="sr">{E(gu)} તાલુકાનું ગામ પસંદ કરો</span><select id="vil"><option value="">🏡 ગામ પસંદ કરો ({len(vl)} ગામ)</option>'
+                + "".join(f'<option value="{c}" data-p="{la},{lo}" data-g="{E(g)}">{E(g)} ({E(en)})</option>' for c, g, en, la, lo in vl)
+                + "</select></label>")
         body = f"""
 <nav class="bc" aria-label="Breadcrumb"><a href="/">ગુજરાત</a> › <a href="/{d}/">{E(dg)}</a> › {E(gu)}</nav>
 <h1 class="th">{E(gu)} હવામાન</h1>
@@ -439,6 +453,7 @@ def build(dists):
  <div class="row"><div><div class="lbl" id="nl">હમણાં · {fetched.strftime('%H')}:00 આસપાસ</div><div class="tt" id="nt">{x['ht'][0]}°</div></div><div id="ni">{icon(ic0, 60, sky0)}</div></div>
  <p id="np">આજે {E(sky_say(x['c'][0]))}, {x['mn'][0]}° થી {x['mx'][0]}°, {E(rain0)}, પવન {E(wl0)} {x['w'][0]} કિમી.</p>
  <button type="button" class="locb" id="loc"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14201a" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>મારા ગામનું હવામાન</button>
+ {vsel}
  <p class="locn" id="locn" hidden></p>
 </section>
 <h2 class="s" id="wkh">આ અઠવાડિયાનું હવામાન</h2>
@@ -492,21 +507,28 @@ function table(d,fd){{const n=7,lo=Math.min(...d.temperature_2m_min.slice(0,n).m
 function fogdew(h,day){{let b=0;for(let i=0;i<h.time.length;i++){{const t=h.time[i];if(!t.startsWith(day)||+t.slice(11,13)>9)continue;
  const c=h.weather_code[i],rh=h.relative_humidity_2m[i],w=h.wind_speed_10m[i],cc=h.cloud_cover[i];if(rh==null||w==null)continue;
  if(c==45||c==48||(rh>=96&&w<=8))return 2;if(rh>=88&&w<=10&&(cc==null||cc<=50))b=1}}return b}}
+function point(la,lo,known,code){{const b=$('loc'),nn=$('locn'),sel=$('vil');
+ return fetch(`https://api.open-meteo.com/v1/forecast?latitude=${{la}}&longitude=${{lo}}&timezone=Asia%2FKolkata&forecast_days=7&current=temperature_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&hourly=weather_code,relative_humidity_2m,wind_speed_10m,cloud_cover`)
+  .then(r=>r.json()).then(j=>{{const d=j.daily,c=j.current,s=SKY(c.weather_code),fd=d.time.map(t=>fogdew(j.hourly,t));
+   $('nt').textContent=Math.round(c.temperature_2m)+'°';$('ni').innerHTML=ic(s[1],60,s[0]);
+   const w=Math.round(d.wind_speed_10m_max[0]),pp=d.precipitation_probability_max[0]||0;
+   $('np').textContent=`આજે ${{s[0]=='સાફ'?'આકાશ સાફ':s[0]}}, ${{Math.round(d.temperature_2m_min[0])}}° થી ${{Math.round(d.temperature_2m_max[0])}}°, ${{pp<25?'વરસાદ નહીં':'વરસાદની શક્યતા '+pp+'%'}}, પવન ${{WL(w)[0]}} ${{w}} કિમી.`;
+   $('wk').innerHTML=table(d,fd);
+   const done=nm=>{{$('nl').textContent='📍 '+(nm||'તમારું સ્થળ')+' · હમણાં';$('wkh').textContent=(nm?nm+'નું':'તમારા સ્થળનું')+' આ અઠવાડિયાનું હવામાન';
+    nn.hidden=false;nn.innerHTML=(nm?'<b>'+esc(nm)+'</b>':'તમારા સ્થળ ('+la+', '+lo+')')+' મુજબ. બુલેટિન {E(gu)} તાલુકા મુજબ છે. <a href="'+location.pathname+'">તાલુકાનું હવામાન ફરી જુઓ</a>'
+     +(code?'<br><small>ગામ: સરકારી યાદી (LGD); ગુજરાતી નામ અંગ્રેજી પરથી આપોઆપ બનાવેલ, સ્થાન: DataMeet (ODbL)</small>':nm?'<br><small>ગામનું નામ: © OpenStreetMap</small>':'')}};
+   if(known){{done(known)}}else{{done('');fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${{la}}&lon=${{lo}}&zoom=14&accept-language=gu`).then(r=>r.json())
+    .then(g=>{{const a=g.address||{{}};done(a.village||a.hamlet||a.town||a.suburb||a.city_district||a.city||a.county||'')}}).catch(()=>{{}})}}
+   if(!code){{b.hidden=true}}else{{b.hidden=false;b.disabled=false;b.lastChild.textContent='મારા ગામનું હવામાન'}}}})}}
 $('loc').onclick=()=>{{const b=$('loc'),nn=$('locn');if(!navigator.geolocation){{nn.hidden=false;nn.textContent='આ ફોનમાં સ્થાન મળી શકતું નથી.';return}}
  b.disabled=true;b.lastChild.textContent='સ્થાન શોધાય છે…';
  navigator.geolocation.getCurrentPosition(p=>{{const la=p.coords.latitude.toFixed(3),lo=p.coords.longitude.toFixed(3);
-  fetch(`https://api.open-meteo.com/v1/forecast?latitude=${{la}}&longitude=${{lo}}&timezone=Asia%2FKolkata&forecast_days=7&current=temperature_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&hourly=weather_code,relative_humidity_2m,wind_speed_10m,cloud_cover`)
-  .then(r=>r.json()).then(j=>{{const d=j.daily,c=j.current,s=SKY(c.weather_code),fd=d.time.map(t=>fogdew(j.hourly,t));
-   $('nt').textContent=Math.round(c.temperature_2m)+'°';$('ni').innerHTML=ic(s[1],60,s[0]);$('nl').textContent='📍 તમારું સ્થળ · હમણાં';
-   const w=Math.round(d.wind_speed_10m_max[0]),pp=d.precipitation_probability_max[0]||0;
-   $('np').textContent=`આજે ${{s[0]=='સાફ'?'આકાશ સાફ':s[0]}}, ${{Math.round(d.temperature_2m_min[0])}}° થી ${{Math.round(d.temperature_2m_max[0])}}°, ${{pp<25?'વરસાદ નહીં':'વરસાદની શક્યતા '+pp+'%'}}, પવન ${{WL(w)[0]}} ${{w}} કિમી.`;
-   $('wk').innerHTML=table(d,fd);$('wkh').textContent='તમારા સ્થળનું આ અઠવાડિયાનું હવામાન';b.hidden=true;
-   const done=nm=>{{const p=nm||'તમારું સ્થળ';$('nl').textContent='📍 '+p+' · હમણાં';$('wkh').textContent=(nm?nm+'નું':'તમારા સ્થળનું')+' આ અઠવાડિયાનું હવામાન';
-    nn.hidden=false;nn.innerHTML=(nm?'<b>'+esc(nm)+'</b> ('+la+', '+lo+')':'તમારા સ્થળ ('+la+', '+lo+')')+' મુજબ. બુલેટિન {E(gu)} તાલુકા મુજબ છે. <a href="">તાલુકાનું હવામાન ફરી જુઓ</a>'+(nm?'<br><small>ગામનું નામ: © OpenStreetMap</small>':'')}};
-   done('');fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${{la}}&lon=${{lo}}&zoom=14&accept-language=gu`).then(r=>r.json())
-    .then(g=>{{const a=g.address||{{}};done(a.village||a.hamlet||a.town||a.suburb||a.city_district||a.city||a.county||'')}}).catch(()=>{{}})}})
-  .catch(()=>{{b.disabled=false;b.lastChild.textContent='ફરી પ્રયાસ કરો';}})}},
-  ()=>{{b.disabled=false;b.lastChild.textContent='મારા ગામનું હવામાન';nn.hidden=false;nn.textContent='સ્થાનની પરવાનગી ન મળી. ફોનના Settingsમાં Location ચાલુ કરો.'}},{{timeout:15000,maximumAge:600000}})}};
+  if($('vil'))$('vil').value='';point(la,lo,'',0).catch(()=>{{b.disabled=false;b.lastChild.textContent='ફરી પ્રયાસ કરો'}})}},
+  ()=>{{b.disabled=false;b.lastChild.textContent='મારા ગામનું હવામાન';$('locn').hidden=false;$('locn').textContent='સ્થાનની પરવાનગી ન મળી. ફોનના Settingsમાં Location ચાલુ કરો, અથવા નીચેની યાદીમાંથી ગામ પસંદ કરો.'}},{{timeout:15000,maximumAge:600000}})}};
+{{const v=$('vil');if(v){{const go=()=>{{const o=v.selectedOptions[0];if(!o||!o.value)return;const [la,lo]=o.dataset.p.split(',');
+  try{{history.replaceState(null,'','#ગામ-'+o.value)}}catch(e){{}}$('nl').textContent='📍 '+o.dataset.g+' · લોડ થાય છે…';
+  point(la,lo,o.dataset.g,o.value).catch(()=>{{$('nl').textContent='ફરી પ્રયાસ કરો'}})}};v.onchange=go;
+ const m=decodeURIComponent(location.hash).match(/ગામ-(\\d+)/);if(m&&v.querySelector(`option[value="${{m[1]}}"]`)){{v.value=m[1];go()}}}}}}
 </script>"""
         out = os.path.join(ROOT, d, s)
         os.makedirs(out, exist_ok=True)
