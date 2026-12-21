@@ -10,7 +10,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/geocode_talukas.py
+      - run: python3 scripts/geocode_alt.py
       - run: |
           git config user.name "forecast-bot"; git config user.email "forecast-bot@users.noreply.github.com"
-          git add data/talukas_geo_raw.json && git commit -qm "geocode result" && git push -q origin HEAD:probe-geo
+          git add data/talukas_geo_alt.json && git commit -qm "geocode result" && git push -q origin HEAD:probe-geo
