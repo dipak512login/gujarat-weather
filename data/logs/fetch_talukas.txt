@@ -1,0 +1,7 @@
+  attempt 1 failed for https://api.open-meteo.com/v1/forecast?models=ecmwf_ifs,best_match&latitude=22.2068,21.930: HTTP Error 429: Too Many Requests
+  attempt 2 failed for https://api.open-meteo.com/v1/forecast?models=ecmwf_ifs,best_match&latitude=22.2068,21.930: HTTP Error 429: Too Many Requests
+  attempt 3 failed for https://api.open-meteo.com/v1/forecast?models=ecmwf_ifs,best_match&latitude=22.2068,21.930: HTTP Error 429: Too Many Requests
+  attempt 1 failed for https://api.open-meteo.com/v1/forecast?latitude=22.2068,21.9305,22.0189,22.2394,23.2167,23: HTTP Error 429: Too Many Requests
+  attempt 2 failed for https://api.open-meteo.com/v1/forecast?latitude=22.2068,21.9305,22.0189,22.2394,23.2167,23: <urlopen error _ssl.c:1063: The handshake operation timed out>
+talukas: ECMWF request failed, best match only: HTTP Error 429: Too Many Requests
+saved data/talukas.json (121 KB)
