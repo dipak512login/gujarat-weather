@@ -1,0 +1,797 @@
+{
+ "amreli/jafrabad": [
+  {
+   "q": "Jafarabad",
+   "name": "Jāfarābād",
+   "lat": 20.8661,
+   "lon": 71.3661,
+   "km": 83,
+   "admin2": "Amreli district",
+   "pop": 27167,
+   "fc": "PPL"
+  }
+ ],
+ "anand/tarapur": [],
+ "aravalli/shamlaji": [
+  {
+   "q": "Samlaji",
+   "name": "Shāmlālji",
+   "lat": 23.6881,
+   "lon": 73.3875,
+   "km": 27,
+   "admin2": "Arvalli",
+   "pop": null,
+   "fc": "PPL"
+  }
+ ],
+ "bhavnagar/vallabhipur": [
+  {
+   "q": "Vala",
+   "name": "Vala",
+   "lat": 21.8833,
+   "lon": 71.9,
+   "km": 29,
+   "admin2": "Bhavnagar",
+   "pop": null,
+   "fc": "PPL"
+  },
+  {
+   "q": "Vala",
+   "name": "Valabhīpur",
+   "lat": 21.8887,
+   "lon": 71.8794,
+   "km": 31,
+   "admin2": "Bhavnagar",
+   "pop": 18663,
+   "fc": "PPL"
+  },
+  {
+   "q": "Valabhipur",
+   "name": "Valabhīpur",
+   "lat": 21.8887,
+   "lon": 71.8794,
+   "km": 31,
+   "admin2": "Bhavnagar",
+   "pop": 18663,
+   "fc": "PPL"
+  }
+ ],
+ "chhota-udaipur/*Chhota Udaipur": [
+  {
+   "q": "Chhota Udepur",
+   "name": "Chhota Udepur",
+   "lat": 22.304,
+   "lon": 74.0158,
+   "km": 1,
+   "admin2": "Chhotaudepur",
+   "pop": 25787,
+   "fc": "PPLA2"
+  },
+  {
+   "q": "Chota Udaipur",
+   "name": "Chhota Udepur",
+   "lat": 22.304,
+   "lon": 74.0158,
+   "km": 1,
+   "admin2": "Chhotaudepur",
+   "pop": 25787,
+   "fc": "PPLA2"
+  }
+ ],
+ "chhota-udaipur/jetpur-pavi": [
+  {
+   "q": "Jetpur",
+   "name": "Jetpur",
+   "lat": 22.3447,
+   "lon": 73.8409,
+   "km": 18,
+   "admin2": "Chhotaudepur",
+   "pop": 8446,
+   "fc": "PPL"
+  },
+  {
+   "q": "Jetpur",
+   "name": "Jetpur",
+   "lat": 23.0763,
+   "lon": 74.1248,
+   "km": 86,
+   "admin2": "Dohad",
+   "pop": null,
+   "fc": "PPL"
+  },
+  {
+   "q": "Jetpur",
+   "name": "Jetpur",
+   "lat": 23.5659,
+   "lon": 73.5912,
+   "km": 146,
+   "admin2": "Arvalli",
+   "pop": null,
+   "fc": "PPL"
+  },
+  {
+   "q": "Jetpur",
+   "name": "Jetpur",
+   "lat": 23.8991,
+   "lon": 73.0355,
+   "km": 203,
+   "admin2": "Sabar Kantha",
+   "pop": null,
+   "fc": "PPL"
+  },
+  {
+   "q": "Jetpur",
+   "name": "Jetpur",
+   "lat": 23.0024,
+   "lon": 70.8918,
+   "km": 329,
+   "admin2": "Morbi",
+   "pop": null,
+   "fc": "PPL"
+  },
+  {
+   "q": "Jetpur",
+   "name": "Jetpur",
+   "lat": 21.7548,
+   "lon": 70.6235,
+   "km": 354,
+   "admin2": "Rajkot",
+   "pop": 118302,
+   "fc": "PPL"
+  }
+ ],
+ "dahod/*Dahod": [
+  {
+   "q": "Dohad",
+   "name": "Dohad",
+   "lat": 22.8328,
+   "lon": 74.2599,
+   "km": 1,
+   "admin2": "Dohad",
+   "pop": 118846,
+   "fc": "PPL"
+  }
+ ],
+ "dahod/devgadh-baria": [
+  {
+   "q": "Devgadh Bariya",
+   "name": "Devgadh Bāriya",
+   "lat": 22.7052,
+   "lon": 73.9088,
+   "km": 39,
+   "admin2": "Dohad",
+   "pop": 21030,
+   "fc": "PPL"
+  }
+ ],
+ "devbhoomi-dwarka/kalyanpur": [
+  {
+   "q": "Kalyanpur",
+   "name": "Kalyānpur",
+   "lat": 22.0189,
+   "lon": 69.4023,
+   "km": 33,
+   "admin2": "Devbhumi Dwarka",
+   "pop": null,
+   "fc": "PPL"
+  }
+ ],
+ "gir-somnath/gir-gadhada": [
+  {
+   "q": "Gadhada",
+   "name": "Gadhada",
+   "lat": 21.9696,
+   "lon": 71.5783,
+   "km": 172,
+   "admin2": "Botad",
+   "pop": 29872,
+   "fc": "PPL"
+  },
+  {
+   "q": "Gadhada",
+   "name": "Gadhada",
+   "lat": 23.8682,
+   "lon": 70.3756,
+   "km": 329,
+   "admin2": "Kutch",
+   "pop": null,
+   "fc": "PPL"
+  },
+  {
+   "q": "Gadhada",
+   "name": "Gadhada",
+   "lat": 24.0603,
+   "lon": 72.9536,
+   "km": 439,
+   "admin2": "Sabar Kantha",
+   "pop": null,
+   "fc": "PPL"
+  }
+ ],
+ "gir-somnath/sutrapada": [
+  {
+   "q": "Sutrapara",
+   "name": "Sutrāpāra",
+   "lat": 20.8435,
+   "lon": 70.4832,
+   "km": 14,
+   "admin2": "Gir Somnath",
+   "pop": 26132,
+   "fc": "PPL"
+  }
+ ],
+ "junagadh/malia-hatina": [
+  {
+   "q": "Malia",
+   "name": "Māliya",
+   "lat": 23.093,
+   "lon": 70.7588,
+   "km": 178,
+   "admin2": "Morbi",
+   "pop": 15964,
+   "fc": "PPL"
+  },
+  {
+   "q": "Malia",
+   "name": "Mālia",
+   "lat": 23.1361,
+   "lon": 73.5816,
+   "km": 368,
+   "admin2": "Mahisagar",
+   "pop": null,
+   "fc": "PPL"
+  }
+ ],
+ "junagadh/vanthali": [
+  {
+   "q": "Vanthli",
+   "name": "Vanthli",
+   "lat": 21.4774,
+   "lon": 70.3311,
+   "km": 14,
+   "admin2": "Jūnāgadh District",
+   "pop": 14554,
+   "fc": "PPL"
+  }
+ ],
+ "kheda/mehmedabad": [
+  {
+   "q": "Mahemdavad",
+   "name": "Mahemdāvād",
+   "lat": 22.8236,
+   "lon": 72.7555,
+   "km": 18,
+   "admin2": "Kheda district",
+   "pop": 35368,
+   "fc": "PPL"
+  },
+  {
+   "q": "Mehmadabad",
+   "name": "Mahemdāvād",
+   "lat": 22.8236,
+   "lon": 72.7555,
+   "km": 18,
+   "admin2": "Kheda district",
+   "pop": 35368,
+   "fc": "PPL"
+  }
+ ],
+ "kheda/fagvel": [],
+ "mahisagar/*Lunawada": [
+  {
+   "q": "Lunavada",
+   "name": "Lūnāvāda",
+   "lat": 23.1284,
+   "lon": 73.6104,
+   "km": 0,
+   "admin2": "Mahisagar",
+   "pop": 36954,
+   "fc": "PPLA2"
+  }
+ ],
+ "mehsana/satlasana": [
+  {
+   "q": "Satlasna",
+   "name": "Satlāsna",
+   "lat": 24.0253,
+   "lon": 72.7935,
+   "km": 63,
+   "admin2": "Mehsāna District",
+   "pop": null,
+   "fc": "PPL"
+  }
+ ],
+ "morbi/*Morbi": [
+  {
+   "q": "Morvi",
+   "name": "Morvi",
+   "lat": 22.8173,
+   "lon": 70.8377,
+   "km": 0,
+   "admin2": "Morbi",
+   "pop": 210451,
+   "fc": "PPLA2"
+  }
+ ],
+ "navsari/vansda": [
+  {
+   "q": "Bansda",
+   "name": "Vānsada",
+   "lat": 20.7582,
+   "lon": 73.3639,
+   "km": 50,
+   "admin2": "Navsari",
+   "pop": 14072,
+   "fc": "PPL"
+  },
+  {
+   "q": "Vasda",
+   "name": "Vāsda",
+   "lat": 24.0576,
+   "lon": 72.7444,
+   "km": 346,
+   "admin2": "Mehsāna District",
+   "pop": null,
+   "fc": "PPL"
+  },
+  {
+   "q": "Vasda",
+   "name": "Vāsda",
+   "lat": 24.2029,
+   "lon": 72.495,
+   "km": 364,
+   "admin2": "Banas Kantha",
+   "pop": null,
+   "fc": "PPL"
+  },
+  {
+   "q": "Vasda",
+   "name": "Vāsda",
+   "lat": 24.3215,
+   "lon": 72.2654,
+   "km": 381,
+   "admin2": "Banas Kantha",
+   "pop": null,
+   "fc": "PPL"
+  }
+ ],
+ "patan/shankheshwar": [],
+ "patan/sarasvati": [],
+ "rajkot/vinchhiya": [],
+ "sabarkantha/poshina": [
+  {
+   "q": "Posina",
+   "name": "Posina",
+   "lat": 23.7577,
+   "lon": 73.115,
+   "km": 23,
+   "admin2": "Sabar Kantha",
+   "pop": null,
+   "fc": "PPL"
+  },
+  {
+   "q": "Posina",
+   "name": "Posina",
+   "lat": 24.3734,
+   "lon": 73.0323,
+   "km": 86,
+   "admin2": "Sabar Kantha",
+   "pop": null,
+   "fc": "PPL"
+  }
+ ],
+ "sabarkantha/vijaynagar": [
+  {
+   "q": "Vijayanagar",
+   "name": "Vijayanagar",
+   "lat": 23.9975,
+   "lon": 73.2855,
+   "km": 55,
+   "admin2": "Sabar Kantha",
+   "pop": 6078,
+   "fc": "PPL"
+  },
+  {
+   "q": "Vijayanagar",
+   "name": "Vijayanagar",
+   "lat": 24.0062,
+   "lon": 73.359,
+   "km": 60,
+   "admin2": "Sabar Kantha",
+   "pop": null,
+   "fc": "PPL"
+  }
+ ],
+ "surat/ambika": [],
+ "tapi/nizar": [
+  {
+   "q": "Nijhar",
+   "name": "Nijhar",
+   "lat": 21.4773,
+   "lon": 74.1959,
+   "km": 93,
+   "admin2": "Tapi",
+   "pop": null,
+   "fc": "PPL"
+  }
+ ],
+ "tapi/dolvan": [
+  {
+   "q": "Dolwan",
+   "name": "Dolwān",
+   "lat": 20.8952,
+   "lon": 73.3325,
+   "km": 25,
+   "admin2": "Tapi",
+   "pop": null,
+   "fc": "PPL"
+  }
+ ],
+ "vadodara/waghodia": [
+  {
+   "q": "Vaghodia",
+   "name": "Vaghodia INA",
+   "lat": 22.2972,
+   "lon": 73.38,
+   "km": 21,
+   "admin2": "Vadodara",
+   "pop": 248,
+   "fc": "PPL"
+  },
+  {
+   "q": "Vaghodia",
+   "name": "Vāghodia",
+   "lat": 22.3051,
+   "lon": 73.4002,
+   "km": 23,
+   "admin2": "Vadodara",
+   "pop": 16604,
+   "fc": "PPL"
+  }
+ ],
+ "valsad/nana-pondha": [],
+ "vav-tharad/deodar": [
+  {
+   "q": "Diyodar",
+   "name": "Diyodar",
+   "lat": 24.1087,
+   "lon": 71.774,
+   "km": 35,
+   "admin2": "Banas Kantha",
+   "pop": 14912,
+   "fc": "PPL"
+  }
+ ],
+ "vav-tharad/rah": [],
+ "vav-tharad/lakhani": [
+  {
+   "q": "Lakhni",
+   "name": "Lakhīni",
+   "lat": 24.3089,
+   "lon": 71.8203,
+   "km": 21,
+   "admin2": "Banas Kantha",
+   "pop": null,
+   "fc": "PPL"
+  }
+ ],
+ "amreli/kunkavav-vadia": [
+  {
+   "q": "Kunkavav",
+   "name": "Kunkavav",
+   "lat": 21.6345,
+   "lon": 70.9831,
+   "km": 25,
+   "admin2": "Amreli district",
+   "pop": null,
+   "fc": "PPL"
+  },
+  {
+   "q": "Vadia",
+   "name": "Vādiāvir",
+   "lat": 23.8522,
+   "lon": 73.0963,
+   "km": 316,
+   "admin2": "Sabar Kantha",
+   "pop": null,
+   "fc": "PPL"
+  }
+ ],
+ "surat/mangrol": [
+  {
+   "q": "Mangrol",
+   "name": "Māngrol",
+   "lat": 21.1227,
+   "lon": 70.1148,
+   "km": 282,
+   "admin2": "Jūnāgadh District",
+   "pop": 69779,
+   "fc": "PPL"
+  }
+ ],
+ "dahod/fatepura": [
+  {
+   "q": "Fatehpura",
+   "name": "Fatehpura",
+   "lat": 23.2573,
+   "lon": 74.0391,
+   "km": 52,
+   "admin2": "Dohad",
+   "pop": null,
+   "fc": "PPL"
+  },
+  {
+   "q": "Fatepura",
+   "name": "Fatepura",
+   "lat": 23.0925,
+   "lon": 73.1599,
+   "km": 116,
+   "admin2": "Kheda district",
+   "pop": null,
+   "fc": "PPL"
+  },
+  {
+   "q": "Fatepura",
+   "name": "Fatepura",
+   "lat": 23.2123,
+   "lon": 73.1118,
+   "km": 125,
+   "admin2": "Arvalli",
+   "pop": null,
+   "fc": "PPL"
+  }
+ ],
+ "banaskantha/hadad": [
+  {
+   "q": "Hadad",
+   "name": "Hirād",
+   "lat": 24.2656,
+   "lon": 72.976,
+   "km": 56,
+   "admin2": "Banas Kantha",
+   "pop": null,
+   "fc": "PPL"
+  }
+ ],
+ "banaskantha/kankrej": [],
+ "mahisagar/virpur": [
+  {
+   "q": "Virpur",
+   "name": "Virpura Chaklia",
+   "lat": 23.1884,
+   "lon": 73.6831,
+   "km": 10,
+   "admin2": "Mahisagar",
+   "pop": null,
+   "fc": "PPL"
+  },
+  {
+   "q": "Virpur",
+   "name": "Virpura Mota",
+   "lat": 23.229,
+   "lon": 73.6516,
+   "km": 12,
+   "admin2": "Mahisagar",
+   "pop": null,
+   "fc": "PPL"
+  },
+  {
+   "q": "Virpur",
+   "name": "Virpur",
+   "lat": 23.1892,
+   "lon": 73.4799,
+   "km": 15,
+   "admin2": "Mahisagar",
+   "pop": 10238,
+   "fc": "PPL"
+  },
+  {
+   "q": "Virpur",
+   "name": "Virpur",
+   "lat": 24.1691,
+   "lon": 72.4697,
+   "km": 164,
+   "admin2": "Banas Kantha",
+   "pop": null,
+   "fc": "PPL"
+  },
+  {
+   "q": "Virpur",
+   "name": "Virpur",
+   "lat": 21.847,
+   "lon": 70.6974,
+   "km": 331,
+   "admin2": "Rajkot",
+   "pop": null,
+   "fc": "PPL"
+  }
+ ],
+ "dahod/sanjeli": [
+  {
+   "q": "Sanjeli",
+   "name": "Sanjeli Ganji",
+   "lat": 23.0444,
+   "lon": 73.988,
+   "km": 36,
+   "admin2": "Dohad",
+   "pop": null,
+   "fc": "PPL"
+  },
+  {
+   "q": "Sanjeli",
+   "name": "Sanjeli",
+   "lat": 23.0584,
+   "lon": 73.9702,
+   "km": 38,
+   "admin2": "Dohad",
+   "pop": 7448,
+   "fc": "PPL"
+  }
+ ],
+ "chhota-udaipur/kadwal": [
+  {
+   "q": "Kadval",
+   "name": "Kadvāl",
+   "lat": 22.4937,
+   "lon": 73.7625,
+   "km": 33,
+   "admin2": "Chhotaudepur",
+   "pop": null,
+   "fc": "PPL"
+  },
+  {
+   "q": "Kadwal",
+   "name": "Kadwāl",
+   "lat": 23.0645,
+   "lon": 74.1064,
+   "km": 84,
+   "admin2": "Dohad",
+   "pop": null,
+   "fc": "PPL"
+  },
+  {
+   "q": "Kadval",
+   "name": "Kadvāli",
+   "lat": 21.5269,
+   "lon": 73.4367,
+   "km": 105,
+   "admin2": "Bharūch District",
+   "pop": null,
+   "fc": "PPL"
+  },
+  {
+   "q": "Kadwal",
+   "name": "Kadwālān",
+   "lat": 23.5977,
+   "lon": 73.6023,
+   "km": 149,
+   "admin2": "Arvalli",
+   "pop": null,
+   "fc": "PPL"
+  }
+ ],
+ "surat/umarpada": [
+  {
+   "q": "Umarpada",
+   "name": "Umarpāda",
+   "lat": 21.45,
+   "lon": 73.5,
+   "km": 76,
+   "admin2": "Surat District",
+   "pop": null,
+   "fc": "PPL"
+  }
+ ],
+ "tapi/kukarmunda": [
+  {
+   "q": "Kukarmunda",
+   "name": "Kukarmunda",
+   "lat": 21.5135,
+   "lon": 74.1241,
+   "km": 88,
+   "admin2": "Tapi",
+   "pop": null,
+   "fc": "PPL"
+  }
+ ],
+ "tapi/ukai": [
+  {
+   "q": "Ukai",
+   "name": "Ukal",
+   "lat": 21.2374,
+   "lon": 73.5779,
+   "km": 24,
+   "admin2": "Tapi",
+   "pop": 7453,
+   "fc": "PPL"
+  }
+ ],
+ "mahisagar/balasinor": [
+  {
+   "q": "Balasinor",
+   "name": "Vādāsinor",
+   "lat": 22.9568,
+   "lon": 73.335,
+   "km": 34,
+   "admin2": "Mahisagar",
+   "pop": 39330,
+   "fc": "PPL"
+  }
+ ],
+ "surat/mahuva": [
+  {
+   "q": "Mahuva",
+   "name": "Mahuver",
+   "lat": 21.0267,
+   "lon": 72.8868,
+   "km": 17,
+   "admin2": "Navsari",
+   "pop": 10749,
+   "fc": "PPL"
+  },
+  {
+   "q": "Mahuva",
+   "name": "Mahuva",
+   "lat": 21.0183,
+   "lon": 73.1403,
+   "km": 36,
+   "admin2": "Surat District",
+   "pop": null,
+   "fc": "PPL"
+  },
+  {
+   "q": "Mahuva",
+   "name": "Mahuva",
+   "lat": 21.0901,
+   "lon": 71.769,
+   "km": 110,
+   "admin2": "Bhavnagar",
+   "pop": 98519,
+   "fc": "PPL"
+  },
+  {
+   "q": "Mahuva",
+   "name": "Bandar",
+   "lat": 21.0481,
+   "lon": 71.7766,
+   "km": 110,
+   "admin2": "Bhavnagar",
+   "pop": null,
+   "fc": "PPL"
+  }
+ ],
+ "ahmedabad/bavla": [
+  {
+   "q": "Bavla",
+   "name": "Bāola",
+   "lat": 22.8284,
+   "lon": 72.3636,
+   "km": 30,
+   "admin2": "Ahmadābād District",
+   "pop": 42458,
+   "fc": "PPL"
+  }
+ ],
+ "banaskantha/deesa": [
+  {
+   "q": "Deesa",
+   "name": "Deesa Airport",
+   "lat": 24.2681,
+   "lon": 72.2039,
+   "km": 25,
+   "admin2": "Banas Kantha",
+   "pop": null,
+   "fc": "AIRP"
+  },
+  {
+   "q": "Deesa",
+   "name": "Deesa",
+   "lat": 24.2561,
+   "lon": 72.1793,
+   "km": 27,
+   "admin2": "Banas Kantha",
+   "pop": 111160,
+   "fc": "PPLA3"
+  }
+ ]
+}
