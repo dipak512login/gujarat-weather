@@ -1,0 +1,1412 @@
+{
+ "errors": [
+  "HTTP Error 502: Bad Gateway",
+  "HTTP Error 502: Bad Gateway",
+  "HTTP Error 502: Bad Gateway"
+ ],
+ "talukas": [
+  [
+   "Abdasa Taluka",
+   null,
+   9652510
+  ],
+  [
+   "Adajan Taluka",
+   null,
+   10753379
+  ],
+  [
+   "Ahava Taluka",
+   null,
+   9885579
+  ],
+  [
+   "Amirgadh Taluka",
+   null,
+   9649520
+  ],
+  [
+   "Amod Taluka",
+   null,
+   9670695
+  ],
+  [
+   "Amreli Taluka",
+   null,
+   9659208
+  ],
+  [
+   "Anand City Taluka",
+   null,
+   16738287
+  ],
+  [
+   "Anand Rural Taluka",
+   null,
+   9664833
+  ],
+  [
+   "Anjar Taluka",
+   null,
+   9652507
+  ],
+  [
+   "Anklav Taluka",
+   null,
+   9664829
+  ],
+  [
+   "Ankleshwar Taluka",
+   null,
+   9670690
+  ],
+  [
+   "Asarva Taluka",
+   null,
+   16736466
+  ],
+  [
+   "Babra Taluka",
+   null,
+   9659205
+  ],
+  [
+   "Bagasara Taluka",
+   null,
+   9659202
+  ],
+  [
+   "Balasinor Taluka",
+   null,
+   9664718
+  ],
+  [
+   "Bardoli Taluka",
+   null,
+   9673374
+  ],
+  [
+   "Barwala Taluka",
+   null,
+   9661739
+  ],
+  [
+   "Bavla Taluka",
+   null,
+   9661741
+  ],
+  [
+   "Bayad Taluka",
+   null,
+   9650630
+  ],
+  [
+   "Becharaji Taluka",
+   null,
+   9649665
+  ],
+  [
+   "Bhabhar Taluka",
+   null,
+   9649513
+  ],
+  [
+   "Bhachau Taluka",
+   null,
+   9652505
+  ],
+  [
+   "Bhanvad Taluka",
+   null,
+   9656800
+  ],
+  [
+   "Bharuch Taluka",
+   null,
+   9670693
+  ],
+  [
+   "Bhavnagar Taluka",
+   null,
+   9659893
+  ],
+  [
+   "Bhesan Taluka",
+   null,
+   9657371
+  ],
+  [
+   "Bhiloda Taluka",
+   null,
+   9650638
+  ],
+  [
+   "Bhuj Taluka",
+   "ભુજ તાલુકો",
+   9652502
+  ],
+  [
+   "Bodeli Taluka",
+   null,
+   9677677
+  ],
+  [
+   "Borsad Taluka",
+   null,
+   9664830
+  ],
+  [
+   "Botad Taluka",
+   null,
+   9659897
+  ],
+  [
+   "Chanasma Taluka",
+   null,
+   9649823
+  ],
+  [
+   "Chhota Udaipur Taluka",
+   null,
+   9670257
+  ],
+  [
+   "Chikhli Taluka",
+   null,
+   9673508
+  ],
+  [
+   "Chorasi Taluka",
+   null,
+   9673376
+  ],
+  [
+   "Chotila Taluka",
+   null,
+   9652689
+  ],
+  [
+   "Chuda Taluka",
+   null,
+   9678829
+  ],
+  [
+   "Dabhoi Taluka",
+   null,
+   9670253
+  ],
+  [
+   "Dahod Taluka",
+   null,
+   9669615
+  ],
+  [
+   "Danta Taluka",
+   null,
+   9649519
+  ],
+  [
+   "Dantiwada Taluka",
+   null,
+   9649521
+  ],
+  [
+   "Dasada Taluka",
+   null,
+   9652693
+  ],
+  [
+   "Daskroi Taluka",
+   null,
+   9661743
+  ],
+  [
+   "Dediapada Taluka",
+   null,
+   9670765
+  ],
+  [
+   "Deesa Taluka",
+   null,
+   9649515
+  ],
+  [
+   "Dehgam Taluka",
+   null,
+   9661779
+  ],
+  [
+   "Deodar Taluka",
+   null,
+   9649514
+  ],
+  [
+   "Detroj Rampura Taluka",
+   null,
+   9661747
+  ],
+  [
+   "Devgadh Baria",
+   null,
+   9669613
+  ],
+  [
+   "Dhandhuka Taluka",
+   null,
+   9661738
+  ],
+  [
+   "Dhanera Taluka",
+   null,
+   9649509
+  ],
+  [
+   "Dhanpur Taluka",
+   null,
+   9669612
+  ],
+  [
+   "Dhansura Taluka",
+   null,
+   9650632
+  ],
+  [
+   "Dharampur Taluka",
+   null,
+   9673614
+  ],
+  [
+   "Dhari Taluka",
+   null,
+   9659201
+  ],
+  [
+   "Dholera Taluka",
+   null,
+   9675781
+  ],
+  [
+   "Dholka Taluka",
+   null,
+   9661742
+  ],
+  [
+   "Dhoraji Taluka",
+   null,
+   9653571
+  ],
+  [
+   "Dhrangadhra Taluka",
+   null,
+   9652694
+  ],
+  [
+   "Dhrol Taluka",
+   null,
+   9656805
+  ],
+  [
+   "Dolvan Taluka",
+   null,
+   16737765
+  ],
+  [
+   "Fatehpura Taluka",
+   null,
+   9669618
+  ],
+  [
+   "Gadhada Taluka",
+   null,
+   9659895
+  ],
+  [
+   "Galteshwar Taluka",
+   null,
+   9677902
+  ],
+  [
+   "Gandevi Taluka",
+   null,
+   9673509
+  ],
+  [
+   "Gandhidham Taluka",
+   null,
+   9652506
+  ],
+  [
+   "Gandhinagar Taluka",
+   null,
+   9661780
+  ],
+  [
+   "Garbada Taluka",
+   null,
+   9669614
+  ],
+  [
+   "Gariadhar Taluka",
+   null,
+   9659890
+  ],
+  [
+   "Garudeshwar Taluka",
+   null,
+   9677984
+  ],
+  [
+   "Ghatlodiya Taluka",
+   null,
+   16736467
+  ],
+  [
+   "Ghogha Taluka",
+   null,
+   9659892
+  ],
+  [
+   "Ghoghamba Taluka",
+   null,
+   9669118
+  ],
+  [
+   "Gir Gadhda Taluka",
+   null,
+   16738096
+  ],
+  [
+   "Godhra Taluka",
+   null,
+   9669120
+  ],
+  [
+   "Gondal Taluka",
+   null,
+   9653575
+  ],
+  [
+   "Halol Taluka",
+   null,
+   9669117
+  ],
+  [
+   "Halvad Taluka",
+   null,
+   9652695
+  ],
+  [
+   "Hansot Taluka",
+   null,
+   9670689
+  ],
+  [
+   "Harij Taluka",
+   null,
+   9649825
+  ],
+  [
+   "Himatnagar Taluka",
+   null,
+   9650636
+  ],
+  [
+   "Idar Taluka",
+   null,
+   9650639
+  ],
+  [
+   "Jafrabad Taluka",
+   null,
+   9659198
+  ],
+  [
+   "Jalalpore Taluka",
+   null,
+   9673510
+  ],
+  [
+   "Jam Kandoma Taluka",
+   null,
+   9653573
+  ],
+  [
+   "Jambughoda Taluka",
+   null,
+   9669116
+  ],
+  [
+   "Jambusar Taluka",
+   null,
+   9670696
+  ],
+  [
+   "Jamjodhpur Taluka",
+   null,
+   9656799
+  ],
+  [
+   "Jamnagar City Taluka",
+   null,
+   9885658
+  ],
+  [
+   "Jamnagar Taluka",
+   null,
+   9656807
+  ],
+  [
+   "Jasdan Taluka",
+   null,
+   9653576
+  ],
+  [
+   "Jesar Taluka",
+   null,
+   9676137
+  ],
+  [
+   "Jetpur Pavi Taluka",
+   null,
+   9670258
+  ],
+  [
+   "Jetpur Taluka",
+   null,
+   9653574
+  ],
+  [
+   "Jhagadiya Taluka",
+   null,
+   9670691
+  ],
+  [
+   "Jhalod Taluka",
+   null,
+   9669617
+  ],
+  [
+   "Jodiya Taluka",
+   null,
+   9656806
+  ],
+  [
+   "Jotana Taluka",
+   null,
+   9677956
+  ],
+  [
+   "Junagadh City Taluka",
+   null,
+   9885692
+  ],
+  [
+   "Junagadh Taluka",
+   null,
+   9657368
+  ],
+  [
+   "Kadana Taluka",
+   null,
+   9669125
+  ],
+  [
+   "Kadi Taluka",
+   null,
+   9649664
+  ],
+  [
+   "Kalavad Taluka",
+   null,
+   9656804
+  ],
+  [
+   "Kalol Taluka",
+   null,
+   9661782
+  ],
+  [
+   "Kalol Taluka",
+   null,
+   9669119
+  ],
+  [
+   "Kalyanpur Taluka",
+   null,
+   9656802
+  ],
+  [
+   "Kamrej Taluka",
+   null,
+   9673377
+  ],
+  [
+   "Kankrej Taluka",
+   null,
+   9649512
+  ],
+  [
+   "Kapadvanj Taluka",
+   null,
+   9664717
+  ],
+  [
+   "Kaparada Taluka",
+   null,
+   9673612
+  ],
+  [
+   "Karjan Taluka",
+   null,
+   9670251
+  ],
+  [
+   "Katargam Taluka",
+   null,
+   10753378
+  ],
+  [
+   "Kathlal Taluka",
+   null,
+   9664716
+  ],
+  [
+   "Kavant Taluka",
+   null,
+   9670256
+  ],
+  [
+   "Keshhod Taluka",
+   null,
+   9657411
+  ],
+  [
+   "Khambha Taluka",
+   null,
+   9659199
+  ],
+  [
+   "Khambhalia Taluka",
+   null,
+   9656808
+  ],
+  [
+   "Khambhat Taluka",
+   null,
+   9664831
+  ],
+  [
+   "Khanpur Taluka",
+   null,
+   9669126
+  ],
+  [
+   "Kheda Taluka",
+   null,
+   9664714
+  ],
+  [
+   "Khedbrahma Taluka",
+   null,
+   9650642
+  ],
+  [
+   "Kheralu Taluka",
+   null,
+   9649671
+  ],
+  [
+   "Khergam Taluka",
+   null,
+   9678047
+  ],
+  [
+   "Kodinar Taluka",
+   null,
+   9657505
+  ],
+  [
+   "Kotda Sangani Taluka",
+   null,
+   9653577
+  ],
+  [
+   "Kukarmunda Taluka",
+   null,
+   16737712
+  ],
+  [
+   "Kunkavav Vadia Taluka",
+   null,
+   9659206
+  ],
+  [
+   "Kutiyana Taluka",
+   null,
+   9656874
+  ],
+  [
+   "Lakhni Taluka",
+   null,
+   9677610
+  ],
+  [
+   "Lakhpat Taluka",
+   null,
+   9652511
+  ],
+  [
+   "Lakhtar Taluka",
+   null,
+   9652692
+  ],
+  [
+   "Lalpur Taluka",
+   null,
+   9656803
+  ],
+  [
+   "Lathi Taluka",
+   null,
+   9659204
+  ],
+  [
+   "Lilia Taluka",
+   null,
+   9659203
+  ],
+  [
+   "Limbdi Taluka",
+   null,
+   9652687
+  ],
+  [
+   "Limkheda Taluka",
+   null,
+   9669616
+  ],
+  [
+   "Lodhika Taluka",
+   null,
+   9653579
+  ],
+  [
+   "Lunavada Taluka",
+   null,
+   9669123
+  ],
+  [
+   "Mahesana Taluka",
+   null,
+   9649666
+  ],
+  [
+   "Mahudha Taluka",
+   null,
+   9664711
+  ],
+  [
+   "Mahuva Taluka",
+   null,
+   9659887
+  ],
+  [
+   "Mahuva Taluka",
+   null,
+   9673373
+  ],
+  [
+   "Majura Taluka",
+   null,
+   10753377
+  ],
+  [
+   "Malia Taluka",
+   null,
+   9657459
+  ],
+  [
+   "Maliya Taluka",
+   null,
+   9653584
+  ],
+  [
+   "Malpur Taluka",
+   null,
+   9650631
+  ],
+  [
+   "Manavadar Taluka",
+   null,
+   9657361
+  ],
+  [
+   "Mandal Taluka",
+   null,
+   9661748
+  ],
+  [
+   "Mandvi Taluka",
+   null,
+   9652509
+  ],
+  [
+   "Mandvi Taluka",
+   null,
+   9673378
+  ],
+  [
+   "Mangrol Taluka",
+   null,
+   9657455
+  ],
+  [
+   "Mangrol Taluka",
+   null,
+   9673380
+  ],
+  [
+   "Maninagar Taluka",
+   null,
+   16736464
+  ],
+  [
+   "Mansa Taluka",
+   null,
+   9661781
+  ],
+  [
+   "Matar Taluka",
+   null,
+   9664713
+  ],
+  [
+   "Meghraj Taluka",
+   null,
+   9650637
+  ],
+  [
+   "Mehmedabad Taluka",
+   null,
+   9664715
+  ],
+  [
+   "Mendarda Taluka",
+   null,
+   9657401
+  ],
+  [
+   "Modasa Taluka",
+   null,
+   9650633
+  ],
+  [
+   "Morbi Taluka",
+   null,
+   9653583
+  ],
+  [
+   "Morva (Hadaf) Taluka",
+   null,
+   9669121
+  ],
+  [
+   "Muli Taluka",
+   null,
+   9652690
+  ],
+  [
+   "Mundra Taluka",
+   null,
+   9652508
+  ],
+  [
+   "Nadiad Taluka",
+   null,
+   9664712
+  ],
+  [
+   "Nadlad City Taluka",
+   null,
+   9885702
+  ],
+  [
+   "Nakhatrana Taluka",
+   null,
+   9652503
+  ],
+  [
+   "Nandod Taluka",
+   null,
+   9670766
+  ],
+  [
+   "Nasvadi Taluka",
+   null,
+   9670255
+  ],
+  [
+   "Navsari Taluka",
+   null,
+   9673514
+  ],
+  [
+   "Netrang Taluka",
+   null,
+   9676011
+  ],
+  [
+   "Nizar Taluka",
+   null,
+   9674805
+  ],
+  [
+   "Okhamandal Taluka",
+   null,
+   9656809
+  ],
+  [
+   "Olpad Taluka",
+   null,
+   9673381
+  ],
+  [
+   "Paddhari Taluka",
+   null,
+   9653580
+  ],
+  [
+   "Padra Taluka",
+   null,
+   9670252
+  ],
+  [
+   "Palanpur Taluka",
+   null,
+   9649517
+  ],
+  [
+   "Palitana Taluka",
+   null,
+   9659889
+  ],
+  [
+   "Palsana Taluka",
+   null,
+   9673375
+  ],
+  [
+   "Pardi Taluka",
+   null,
+   9673613
+  ],
+  [
+   "Patan Taluka",
+   null,
+   9649826
+  ],
+  [
+   "Patan Veraval Taluka",
+   null,
+   9657467
+  ],
+  [
+   "Petlad Taluka",
+   null,
+   9664832
+  ],
+  [
+   "Porbandar Taluka",
+   null,
+   9656876
+  ],
+  [
+   "Poshira Taluka",
+   null,
+   9678749
+  ],
+  [
+   "Prantij Taluka",
+   null,
+   9650635
+  ],
+  [
+   "Puna Taluka",
+   null,
+   10753375
+  ],
+  [
+   "Radhanpur Taluka",
+   null,
+   9649828
+  ],
+  [
+   "Rajkot East Taluka",
+   null,
+   16739014
+  ],
+  [
+   "Rajkot South Taluka",
+   null,
+   16739013
+  ],
+  [
+   "Rajkot Taluka",
+   null,
+   9653578
+  ],
+  [
+   "Rajkot West Taluka",
+   null,
+   16739012
+  ],
+  [
+   "Rajula Taluka",
+   null,
+   9659197
+  ],
+  [
+   "Ranavav Taluka",
+   null,
+   9656875
+  ],
+  [
+   "Ranpur Taluka",
+   null,
+   9661740
+  ],
+  [
+   "Rapar Taluka",
+   null,
+   9652504
+  ],
+  [
+   "SabarmatiTaluka",
+   null,
+   16736468
+  ],
+  [
+   "Sagbara Taluka",
+   null,
+   9670764
+  ],
+  [
+   "Sami Taluka",
+   null,
+   9649824
+  ],
+  [
+   "Sanand Taluka",
+   null,
+   9661745
+  ],
+  [
+   "Sanjeli Taluka",
+   null,
+   9677683
+  ],
+  [
+   "Sankheda Taluka",
+   null,
+   9670254
+  ],
+  [
+   "Santalpur Taluka",
+   null,
+   9649829
+  ],
+  [
+   "Santrampur Taluka",
+   null,
+   9669124
+  ],
+  [
+   "Saraswati Taluka",
+   null,
+   9678677
+  ],
+  [
+   "Satlasana Taluka",
+   null,
+   9649672
+  ],
+  [
+   "Savar Kundla Taluka",
+   null,
+   9659200
+  ],
+  [
+   "Savli Taluka",
+   null,
+   9670261
+  ],
+  [
+   "Sayla Taluka",
+   null,
+   9652688
+  ],
+  [
+   "Shankheswar Taluka",
+   null,
+   9678563
+  ],
+  [
+   "Shehera Taluka",
+   null,
+   9669122
+  ],
+  [
+   "Sidhpur Taluka",
+   null,
+   9649827
+  ],
+  [
+   "Sihor Taluka",
+   null,
+   9659891
+  ],
+  [
+   "Singvad Taluka",
+   null,
+   9677820
+  ],
+  [
+   "Sinor Taluka",
+   null,
+   9670250
+  ],
+  [
+   "Sojitra Taluka",
+   null,
+   9664834
+  ],
+  [
+   "Songadh Taluka",
+   null,
+   9674803
+  ],
+  [
+   "Subir Taluka",
+   null,
+   9885578
+  ],
+  [
+   "Suigam Taluka",
+   null,
+   9677639
+  ],
+  [
+   "Sutrapada Taluka",
+   null,
+   9657501
+  ],
+  [
+   "Talaja Taluka",
+   null,
+   9659888
+  ],
+  [
+   "Talala Taluka",
+   null,
+   9657464
+  ],
+  [
+   "Talod Taluka",
+   null,
+   9650634
+  ],
+  [
+   "Tankara Taluka",
+   null,
+   9653582
+  ],
+  [
+   "Tarapur Taluka",
+   null,
+   9664835
+  ],
+  [
+   "Thangadh Taluka",
+   null,
+   9678914
+  ],
+  [
+   "Tharad Taluka",
+   null,
+   9649510
+  ],
+  [
+   "Thasra Taluka",
+   null,
+   9664710
+  ],
+  [
+   "Tilakvada Taluka",
+   null,
+   9670767
+  ],
+  [
+   "Uchchhal Taluka",
+   null,
+   9674804
+  ],
+  [
+   "Udhna Taluka",
+   null,
+   10753376
+  ],
+  [
+   "Umarpada Taluka",
+   null,
+   9673379
+  ],
+  [
+   "Umbergaon Taluka",
+   null,
+   9673611
+  ],
+  [
+   "Umrala Taluka",
+   null,
+   9659894
+  ],
+  [
+   "Umreth Taluka",
+   null,
+   9664836
+  ],
+  [
+   "Una Taluka",
+   null,
+   9657508
+  ],
+  [
+   "Unjha Taluka",
+   null,
+   9649670
+  ],
+  [
+   "Upleta Taluka",
+   null,
+   9653572
+  ],
+  [
+   "Vadali Taluka",
+   null,
+   9650640
+  ],
+  [
+   "Vadgam Taluka",
+   null,
+   9649518
+  ],
+  [
+   "Vadnagar Taluka",
+   null,
+   9649669
+  ],
+  [
+   "Vadodara East Taluka",
+   null,
+   16738881
+  ],
+  [
+   "Vadodara North Taluka",
+   null,
+   16738880
+  ],
+  [
+   "Vadodara Rural Taluka",
+   null,
+   9670260
+  ],
+  [
+   "Vadodara South Taluka",
+   null,
+   16738878
+  ],
+  [
+   "Vadodara West Taluka",
+   null,
+   16738879
+  ],
+  [
+   "Vaghai Taluka",
+   null,
+   9885580
+  ],
+  [
+   "Vagodhia Taluka",
+   null,
+   9670259
+  ],
+  [
+   "Vagra Taluka",
+   null,
+   9670694
+  ],
+  [
+   "Valia Taluka",
+   null,
+   9670688
+  ],
+  [
+   "Vallabhipur Taluka",
+   null,
+   9659896
+  ],
+  [
+   "Valod Taluka",
+   null,
+   9674801
+  ],
+  [
+   "Valsad Taluka",
+   null,
+   9673615
+  ],
+  [
+   "Vansda Taluka",
+   null,
+   9673507
+  ],
+  [
+   "Vanthali Taluka",
+   null,
+   9657366
+  ],
+  [
+   "Vapi Taluka",
+   null,
+   9679022
+  ],
+  [
+   "Vaso Taluka",
+   null,
+   9677901
+  ],
+  [
+   "Vatva Taluka",
+   null,
+   16736465
+  ],
+  [
+   "Vav Taluka",
+   null,
+   9649511
+  ],
+  [
+   "Vejalpur Taluka",
+   null,
+   16736469
+  ],
+  [
+   "Vijapur Taluka",
+   null,
+   9649667
+  ],
+  [
+   "Vijayanagar Taluka",
+   null,
+   9650641
+  ],
+  [
+   "Vinchhiya Taluka",
+   null,
+   9678731
+  ],
+  [
+   "Viramgam Taluka",
+   null,
+   9661746
+  ],
+  [
+   "Virpur Taluka",
+   null,
+   9664719
+  ],
+  [
+   "Visavadar Taluka",
+   null,
+   9657383
+  ],
+  [
+   "Visnagar Taluka",
+   null,
+   9649668
+  ],
+  [
+   "Vyara Taluka",
+   null,
+   9674802
+  ],
+  [
+   "Wadhwan Taluka",
+   null,
+   9652691
+  ],
+  [
+   "Wankaner Taluka",
+   null,
+   9653581
+  ]
+ ],
+ "taluka_count": 269,
+ "talaja": [
+  [
+   "",
+   "Alang",
+   "town"
+  ],
+  [
+   "",
+   "Bhadraval - 2",
+   "village"
+  ],
+  [
+   "ભદ્રાવળ 3",
+   "Bhadraval No.3",
+   "village"
+  ],
+  [
+   "",
+   "Bharoli",
+   "village"
+  ],
+  [
+   "",
+   "Manar",
+   "village"
+  ],
+  [
+   "",
+   "Pachpipla",
+   "village"
+  ],
+  [
+   "",
+   "Pasvi",
+   "village"
+  ],
+  [
+   "",
+   "Rajapara no.2",
+   "village"
+  ],
+  [
+   "",
+   "Sosiya",
+   "village"
+  ],
+  [
+   "",
+   "Talaja",
+   "town"
+  ],
+  [
+   "",
+   "Trapaj",
+   "village"
+  ]
+ ]
+}
