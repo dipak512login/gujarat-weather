@@ -1,0 +1,1062 @@
+{
+"ahmedabad/*Ahmedabad City": [
+23.0258,
+72.5873
+],
+"ahmedabad/bavla": [
+22.8284,
+72.3636
+],
+"ahmedabad/daskroi": [
+22.909,
+72.639
+],
+"ahmedabad/detroj-rampura": [
+23.3333,
+72.1889
+],
+"ahmedabad/dhandhuka": [
+22.3819,
+71.9866
+],
+"ahmedabad/dholera": [
+22.2481,
+72.1962
+],
+"ahmedabad/dholka": [
+22.7273,
+72.4413
+],
+"ahmedabad/mandal": [
+23.2887,
+71.9185
+],
+"ahmedabad/sanand": [
+22.9923,
+72.3818
+],
+"ahmedabad/viramgam": [
+23.1256,
+72.0501
+],
+"amreli/*Amreli": [
+21.5998,
+71.2117
+],
+"amreli/babra": [
+21.8458,
+71.3054
+],
+"amreli/bagasara": [
+21.4872,
+70.9552
+],
+"amreli/dhari": [
+21.3285,
+71.0264
+],
+"amreli/jafrabad": [
+20.8661,
+71.3661
+],
+"amreli/khambha": [
+21.1401,
+71.2556
+],
+"amreli/kunkavav-vadia": [
+21.6345,
+70.9831
+],
+"amreli/lathi": [
+21.7231,
+71.3884
+],
+"amreli/lilia": [
+21.5368,
+71.3636
+],
+"amreli/rajula": [
+21.0385,
+71.4434
+],
+"amreli/savarkundla": [
+21.3373,
+71.3035
+],
+"anand/*Anand": [
+22.5525,
+72.9552
+],
+"anand/anklav": [
+22.3774,
+73.0007
+],
+"anand/borsad": [
+22.4079,
+72.8982
+],
+"anand/khambhat": [
+22.3174,
+72.6192
+],
+"anand/petlad": [
+22.4768,
+72.7999
+],
+"anand/sojitra": [
+22.5388,
+72.7198
+],
+"anand/tarapur": [
+22.49,
+72.66
+],
+"anand/umreth": [
+22.6988,
+73.1156
+],
+"aravalli/*Modasa": [
+23.4625,
+73.2986
+],
+"aravalli/bayad": [
+23.2234,
+73.2149
+],
+"aravalli/bhiloda": [
+23.7676,
+73.247
+],
+"aravalli/dhansura": [
+23.348,
+73.209
+],
+"aravalli/malpur": [
+23.3604,
+73.466
+],
+"aravalli/meghraj": [
+23.498,
+73.5135
+],
+"aravalli/sathamba": [
+23.1705,
+73.3283
+],
+"aravalli/shamlaji": [
+23.6881,
+73.3875
+],
+"banaskantha/*Palanpur": [
+24.1713,
+72.4383
+],
+"banaskantha/amirgadh": [
+24.4072,
+72.6407
+],
+"banaskantha/danta": [
+24.1887,
+72.7659
+],
+"banaskantha/dantiwada": [
+24.3436,
+72.3396
+],
+"banaskantha/deesa": [
+24.2561,
+72.1793
+],
+"banaskantha/dhanera": [
+24.5097,
+72.0234
+],
+"banaskantha/kankrej": [
+24.0388,
+71.9411
+],
+"banaskantha/ogad": [
+23.9734,
+71.8192
+],
+"banaskantha/vadgam": [
+24.0788,
+72.4895
+],
+"bharuch/*Bharuch": [
+21.6948,
+72.9805
+],
+"bharuch/amod": [
+21.9932,
+72.8705
+],
+"bharuch/ankleshwar": [
+21.6324,
+72.99
+],
+"bharuch/hansot": [
+21.585,
+72.8076
+],
+"bharuch/jambusar": [
+22.0524,
+72.8007
+],
+"bharuch/jhagadia": [
+21.7143,
+73.151
+],
+"bharuch/netrang": [
+21.6383,
+73.3604
+],
+"bharuch/vagra": [
+21.8454,
+72.845
+],
+"bharuch/valia": [
+21.5708,
+73.1602
+],
+"bhavnagar/*Bhavnagar": [
+21.7629,
+72.1533
+],
+"bhavnagar/gariadhar": [
+21.5389,
+71.5774
+],
+"bhavnagar/ghogha": [
+21.6881,
+72.2763
+],
+"bhavnagar/jesar": [
+21.3677,
+71.6665
+],
+"bhavnagar/mahuva": [
+21.0901,
+71.769
+],
+"bhavnagar/palitana": [
+21.5252,
+71.8231
+],
+"bhavnagar/sihor": [
+21.7113,
+71.9618
+],
+"bhavnagar/talaja": [
+21.3527,
+72.0352
+],
+"bhavnagar/umrala": [
+21.8435,
+71.803
+],
+"bhavnagar/vallabhipur": [
+21.8887,
+71.8794
+],
+"botad/*Botad": [
+22.1692,
+71.6667
+],
+"botad/barwala": [
+22.15,
+71.9
+],
+"botad/gadhada": [
+21.9696,
+71.5783
+],
+"botad/ranpur": [
+22.3516,
+71.7118
+],
+"chhota-udaipur/*Chhota Udaipur": [
+22.304,
+74.0158
+],
+"chhota-udaipur/bodeli": [
+22.2731,
+73.7158
+],
+"chhota-udaipur/jetpur-pavi": [
+22.3447,
+73.8409
+],
+"chhota-udaipur/kadwal": [
+22.4937,
+73.7625
+],
+"chhota-udaipur/kavant": [
+22.0928,
+74.0508
+],
+"chhota-udaipur/nasvadi": [
+22.0452,
+73.7316
+],
+"chhota-udaipur/sankheda": [
+22.1702,
+73.5782
+],
+"dahod/*Dahod": [
+22.8328,
+74.2599
+],
+"dahod/devgadh-baria": [
+22.7052,
+73.9088
+],
+"dahod/dhanpur": [
+22.6364,
+74.0986
+],
+"dahod/fatepura": [
+23.2573,
+74.0391
+],
+"dahod/garbada": [
+22.6843,
+74.312
+],
+"dahod/govind-guru-limdi": [
+23.0086,
+74.1551
+],
+"dahod/jhalod": [
+23.101,
+74.1554
+],
+"dahod/limkheda": [
+22.8346,
+73.9921
+],
+"dahod/sanjeli": [
+23.0584,
+73.9702
+],
+"dahod/singvad": [
+22.9606,
+73.9577
+],
+"dahod/sukhsar": [
+23.1499,
+74.0271
+],
+"dang/*Ahwa": [
+20.7572,
+73.6863
+],
+"dang/subir": [
+20.9305,
+73.7753
+],
+"dang/waghai": [
+20.7705,
+73.5007
+],
+"devbhoomi-dwarka/*Khambhalia": [
+22.2068,
+69.6503
+],
+"devbhoomi-dwarka/bhanvad": [
+21.9305,
+69.7808
+],
+"devbhoomi-dwarka/kalyanpur": [
+22.0189,
+69.4023
+],
+"devbhoomi-dwarka/okhamandal": [
+22.2394,
+68.9678
+],
+"gandhinagar/*Gandhinagar": [
+23.2167,
+72.6833
+],
+"gandhinagar/dehgam": [
+23.169,
+72.8216
+],
+"gandhinagar/kalol": [
+23.2466,
+72.4951
+],
+"gandhinagar/mansa": [
+23.4256,
+72.6574
+],
+"gir-somnath/*Veraval": [
+20.9077,
+70.3679
+],
+"gir-somnath/gir-gadhada": [
+20.9231,
+70.9214
+],
+"gir-somnath/kodinar": [
+20.7939,
+70.7022
+],
+"gir-somnath/sutrapada": [
+20.8435,
+70.4832
+],
+"gir-somnath/talala": [
+21.0547,
+70.529
+],
+"gir-somnath/una": [
+20.8232,
+71.0379
+],
+"jamnagar/*Jamnagar": [
+22.4729,
+70.0667
+],
+"jamnagar/dhrol": [
+22.567,
+70.4177
+],
+"jamnagar/jamjodhpur": [
+21.9022,
+70.0357
+],
+"jamnagar/jodiya": [
+22.6945,
+70.3059
+],
+"jamnagar/kalavad": [
+22.2079,
+70.3834
+],
+"jamnagar/lalpur": [
+22.1907,
+69.9635
+],
+"junagadh/*Junagadh City": [
+21.5197,
+70.4598
+],
+"junagadh/*Junagadh Rural": [
+21.5197,
+70.4598
+],
+"junagadh/bhesan": [
+21.5521,
+70.7073
+],
+"junagadh/keshod": [
+21.3171,
+70.2704
+],
+"junagadh/malia-hatina": [
+21.16,
+70.34
+],
+"junagadh/manavadar": [
+21.4981,
+70.1377
+],
+"junagadh/mangrol": [
+21.1227,
+70.1148
+],
+"junagadh/mendarda": [
+21.3211,
+70.4408
+],
+"junagadh/vanthali": [
+21.4774,
+70.3311
+],
+"junagadh/visavadar": [
+21.3395,
+70.7497
+],
+"kheda/*Nadiad": [
+22.6939,
+72.8616
+],
+"kheda/fagvel": [
+22.9328,
+73.2301
+],
+"kheda/galteshwar": [
+22.8472,
+73.3119
+],
+"kheda/kapadvanj": [
+23.023,
+73.0711
+],
+"kheda/kathlal": [
+22.8982,
+72.9928
+],
+"kheda/kheda": [
+22.7522,
+72.6853
+],
+"kheda/mahudha": [
+22.8208,
+72.9403
+],
+"kheda/matar": [
+22.7067,
+72.6611
+],
+"kheda/mehmedabad": [
+22.8236,
+72.7555
+],
+"kheda/thasra": [
+22.7983,
+73.2117
+],
+"kheda/vaso": [
+22.6608,
+72.7552
+],
+"kutch/*Bhuj": [
+23.254,
+69.6693
+],
+"kutch/abdasa": [
+23.2606,
+68.8265
+],
+"kutch/anjar": [
+23.1132,
+70.0267
+],
+"kutch/bhachau": [
+23.2986,
+70.3428
+],
+"kutch/gandhidham": [
+23.0833,
+70.1333
+],
+"kutch/lakhpat": [
+23.6337,
+68.9019
+],
+"kutch/mandvi": [
+22.8328,
+69.3524
+],
+"kutch/mundra": [
+22.8392,
+69.7219
+],
+"kutch/nakhatrana": [
+23.3431,
+69.2669
+],
+"kutch/rapar": [
+23.5727,
+70.6472
+],
+"mahisagar/*Lunawada": [
+23.1284,
+73.6104
+],
+"mahisagar/balasinor": [
+22.9568,
+73.335
+],
+"mahisagar/godhar": [
+23.1458,
+73.7629
+],
+"mahisagar/kadana": [
+23.2891,
+73.8388
+],
+"mahisagar/khanpur": [
+23.2835,
+73.6815
+],
+"mahisagar/kothamba": [
+23.0161,
+73.5213
+],
+"mahisagar/santrampur": [
+23.1902,
+73.8953
+],
+"mahisagar/virpur": [
+23.1892,
+73.4799
+],
+"mehsana/*Mehsana": [
+23.5986,
+72.3847
+],
+"mehsana/becharaji": [
+23.4994,
+72.0447
+],
+"mehsana/jotana": [
+23.4696,
+72.2929
+],
+"mehsana/kadi": [
+23.2991,
+72.3336
+],
+"mehsana/kheralu": [
+23.8853,
+72.6187
+],
+"mehsana/satlasana": [
+24.0253,
+72.7935
+],
+"mehsana/unjha": [
+23.8037,
+72.391
+],
+"mehsana/vadnagar": [
+23.7859,
+72.6389
+],
+"mehsana/vijapur": [
+23.5623,
+72.7485
+],
+"mehsana/visnagar": [
+23.6986,
+72.5521
+],
+"morbi/*Morbi": [
+22.8173,
+70.8377
+],
+"morbi/halvad": [
+23.0152,
+71.1803
+],
+"morbi/maliya": [
+23.093,
+70.7588
+],
+"morbi/tankara": [
+22.6562,
+70.7494
+],
+"morbi/wankaner": [
+22.612,
+70.9438
+],
+"narmada/*Nandod (Rajpipla)": [
+21.8667,
+73.5
+],
+"narmada/chikda": [
+21.517,
+73.6462
+],
+"narmada/dediapada": [
+21.6277,
+73.5903
+],
+"narmada/garudeshwar": [
+21.8909,
+73.6523
+],
+"narmada/sagbara": [
+21.5445,
+73.7917
+],
+"narmada/tilakwada": [
+21.9522,
+73.5905
+],
+"navsari/*Navsari": [
+20.9424,
+72.9247
+],
+"navsari/chikhli": [
+20.7575,
+73.0627
+],
+"navsari/gandevi": [
+20.8121,
+72.9981
+],
+"navsari/jalalpore": [
+20.949,
+72.8983
+],
+"navsari/khergam": [
+20.6319,
+73.0945
+],
+"navsari/vansda": [
+20.7582,
+73.3639
+],
+"panchmahal/*Godhra": [
+22.7755,
+73.6149
+],
+"panchmahal/ghoghamba": [
+22.5708,
+73.6446
+],
+"panchmahal/halol": [
+22.5032,
+73.4724
+],
+"panchmahal/jambughoda": [
+22.3692,
+73.7304
+],
+"panchmahal/kalol": [
+22.6078,
+73.4627
+],
+"panchmahal/morwa-hadaf": [
+22.9047,
+73.8391
+],
+"panchmahal/shehera": [
+22.9508,
+73.6312
+],
+"patan/*Patan": [
+23.8507,
+72.1296
+],
+"patan/chanasma": [
+23.7147,
+72.1128
+],
+"patan/harij": [
+23.6936,
+71.907
+],
+"patan/radhanpur": [
+23.8324,
+71.6047
+],
+"patan/sami": [
+23.6839,
+71.7771
+],
+"patan/santalpur": [
+23.7645,
+71.1681
+],
+"patan/sarasvati": [
+23.9371,
+72.097
+],
+"patan/shankheshwar": [
+23.5,
+71.79
+],
+"patan/sidhpur": [
+23.9178,
+72.3721
+],
+"porbandar/*Porbandar": [
+21.6422,
+69.6093
+],
+"porbandar/kutiyana": [
+21.6241,
+69.9849
+],
+"porbandar/ranavav": [
+21.6873,
+69.7448
+],
+"rajkot/*Rajkot": [
+22.2916,
+70.7932
+],
+"rajkot/dhoraji": [
+21.7336,
+70.45
+],
+"rajkot/gondal": [
+21.9607,
+70.8025
+],
+"rajkot/jamkandorna": [
+21.8971,
+70.4999
+],
+"rajkot/jasdan": [
+22.0371,
+71.2079
+],
+"rajkot/jetpur": [
+21.7548,
+70.6235
+],
+"rajkot/kotda-sangani": [
+22.0441,
+70.865
+],
+"rajkot/lodhika": [
+22.1339,
+70.6327
+],
+"rajkot/paddhari": [
+22.4365,
+70.6016
+],
+"rajkot/upleta": [
+21.7401,
+70.2826
+],
+"rajkot/vinchhiya": [
+22.21,
+71.38
+],
+"sabarkantha/*Himatnagar": [
+23.5989,
+72.966
+],
+"sabarkantha/idar": [
+23.8414,
+73.0007
+],
+"sabarkantha/khedbrahma": [
+24.0299,
+73.0463
+],
+"sabarkantha/poshina": [
+24.3734,
+73.0323
+],
+"sabarkantha/prantij": [
+23.4361,
+72.8448
+],
+"sabarkantha/talod": [
+23.3514,
+72.95
+],
+"sabarkantha/vadali": [
+23.9423,
+73.0378
+],
+"sabarkantha/vijaynagar": [
+23.9975,
+73.2855
+],
+"surat/*Surat City": [
+21.1959,
+72.8302
+],
+"surat/areth": [
+21.3053,
+73.1644
+],
+"surat/bardoli": [
+21.123,
+73.1115
+],
+"surat/choryasi": [
+21.0917,
+72.8591
+],
+"surat/kamrej": [
+21.2848,
+72.9724
+],
+"surat/mahuva": [
+21.0161,
+73.1373
+],
+"surat/mandvi": [
+21.2553,
+73.3041
+],
+"surat/mangrol": [
+21.4428,
+73.0127
+],
+"surat/olpad": [
+21.3365,
+72.7516
+],
+"surat/palsana": [
+21.0827,
+72.9862
+],
+"surat/umarpada": [
+21.45,
+73.5
+],
+"surendranagar/*Wadhwan": [
+22.7271,
+71.6486
+],
+"surendranagar/chotila": [
+22.4235,
+71.1964
+],
+"surendranagar/chuda": [
+22.4818,
+71.6878
+],
+"surendranagar/dasada": [
+23.196,
+71.7917
+],
+"surendranagar/dhrangadhra": [
+22.9917,
+71.4679
+],
+"surendranagar/lakhtar": [
+22.8568,
+71.7884
+],
+"surendranagar/limbdi": [
+22.5651,
+71.8108
+],
+"surendranagar/muli": [
+22.6371,
+71.4584
+],
+"surendranagar/sayla": [
+22.5493,
+71.4832
+],
+"surendranagar/thangadh": [
+22.5742,
+71.1994
+],
+"tapi/*Vyara": [
+21.1108,
+73.3936
+],
+"tapi/dolvan": [
+20.8952,
+73.3325
+],
+"tapi/kukarmunda": [
+21.5135,
+74.1241
+],
+"tapi/nizar": [
+21.4773,
+74.1959
+],
+"tapi/songadh": [
+21.1697,
+73.5636
+],
+"tapi/uchhal": [
+21.1729,
+73.7706
+],
+"tapi/ukai": [
+21.2374,
+73.5779
+],
+"tapi/valod": [
+21.0491,
+73.2636
+],
+"vadodara/*Vadodara": [
+22.2994,
+73.2081
+],
+"vadodara/dabhoi": [
+22.1833,
+73.4333
+],
+"vadodara/desar": [
+22.7156,
+73.2927
+],
+"vadodara/karjan": [
+22.0467,
+73.1181
+],
+"vadodara/padra": [
+22.2398,
+73.0845
+],
+"vadodara/savli": [
+22.5619,
+73.2232
+],
+"vadodara/sinor": [
+21.9112,
+73.3397
+],
+"vadodara/waghodia": [
+22.3051,
+73.4002
+],
+"valsad/*Valsad": [
+20.6101,
+72.9343
+],
+"valsad/dharampur": [
+20.5369,
+73.1737
+],
+"valsad/kaprada": [
+20.3433,
+73.2175
+],
+"valsad/nana-pondha": [
+20.416,
+73.1241
+],
+"valsad/pardi": [
+20.5087,
+72.9457
+],
+"valsad/umbergaon": [
+20.1691,
+72.775
+],
+"valsad/vapi": [
+20.3717,
+72.9049
+],
+"vav-tharad/*Tharad": [
+24.396,
+71.6258
+],
+"vav-tharad/bhabhar": [
+24.0717,
+71.5974
+],
+"vav-tharad/deodar": [
+24.1087,
+71.774
+],
+"vav-tharad/dharnidhar": [
+24.4617,
+71.5192
+],
+"vav-tharad/lakhani": [
+24.3089,
+71.8203
+],
+"vav-tharad/suigam": [
+24.1513,
+71.3575
+],
+"vav-tharad/vav": [
+24.3646,
+71.512
+]
+}

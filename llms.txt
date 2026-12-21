@@ -8,6 +8,7 @@ Language: Gujarati (with English district names). Forecast data: Open-Meteo (ECM
 
 - [Gujarat weather today](https://gujarathavaman.in/): state map, district table, bulletin, IMD warnings, cyclone tracker
 - District pages: https://gujarathavaman.in/<district>/ (for example [Rajkot](https://gujarathavaman.in/rajkot/), [Surat](https://gujarathavaman.in/surat/), [Kutch](https://gujarathavaman.in/kutch/)): today, hourly and 7-day forecast, rain chance, wind, humidity, air quality, sunrise and sunset
+- Taluka pages: https://gujarathavaman.in/<district>/<taluka>/ (for example [Talaja](https://gujarathavaman.in/bhavnagar/talaja/), [Deesa](https://gujarathavaman.in/banaskantha/deesa/)): about 230 talukas, now and the week's weather (rain, wind, dew and fog), a plain weekly bulletin and the nearest talukas
 - [Machine-readable forecast (JSON)](https://gujarathavaman.in/api/v1/rajkot.json): one file per district at /api/v1/<district>.json
 
 ## Farmers

@@ -22,6 +22,7 @@ import crop_page
 import pashu_page
 import panchang
 import panchang_page
+import taluka_page
 import news
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
@@ -94,6 +95,7 @@ def main():
     except Exception as ex:  # keep the old panchang.json rather than fail the whole build
         print('panchang:', ex)
     panchang_page.build(dists)
+    print("taluka pages:", taluka_page.build(dists))
     news.redirect("yojana", "government-schemes")
     def latest_box(items, head):
         """Small article cards under the bulletin: newest overall on the home page,
@@ -410,7 +412,7 @@ def main():
         p = re.sub(r'<meta property="og:description" content="[^"]*">',
                    f'<meta property="og:description" content="{html.escape(desc)}">', p, count=1)
         p = p.replace("<!--JSONLD-->", ld(page) + "\n" + ld(crumbs), 1)
-        p = hero(p, k).replace("<!--WEEK-->", week(slug), 1).replace("<!--QA-->", qa(slug, gu, en), 1).replace("<!--NEAR-->", near(slug, gu), 1).replace("<!--SUM-->", summary(slug, gu, (h or {}).get("gu", "")), 1).replace("<!--DNOW-->", now_html(slug, gu, k), 1).replace("<!--TMRW-->", tmrw_html(slug, gu, k), 1).replace("<!--EXT-->", ext_html(k), 1)
+        p = hero(p, k).replace("<!--WEEK-->", week(slug), 1).replace("<!--QA-->", qa(slug, gu, en), 1).replace("<!--NEAR-->", taluka_page.district_links(slug, gu) + near(slug, gu), 1).replace("<!--SUM-->", summary(slug, gu, (h or {}).get("gu", "")), 1).replace("<!--DNOW-->", now_html(slug, gu, k), 1).replace("<!--TMRW-->", tmrw_html(slug, gu, k), 1).replace("<!--EXT-->", ext_html(k), 1)
         mine = [x for x in arts if any(d[0] == slug for d in x.get("districts", []))][:3]
         p = p.replace("<!--LATEST-->", latest_box(mine, f"{gu}ના તાજા લેખ") if mine else latest_box(arts[:1], "તાજો લેખ"), 1)
         os.makedirs(os.path.join(ROOT, slug), exist_ok=True)
@@ -429,6 +431,7 @@ def main():
         + "".join(f"  <url><loc>{SITE}panchang/{d[0]}/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n" for d in dists)
         + "".join(f"  <url><loc>{SITE}pashupalan/{t}/</loc><lastmod>{pashu_page.changed_on(f'pashupalan/{t}/') or mod[:10]}</lastmod><changefreq>monthly</changefreq></url>\n" for t in [x["slug"] for x in pashu_page.TOPICS])
         + "".join(f"  <url><loc>{SITE}pashupalan/{d[0]}/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n" for d in dists)
+        + "".join(f"  <url><loc>{u}</loc><lastmod>{m or mod}</lastmod><changefreq>daily</changefreq></url>\n" for u, m in taluka_page.urls())
         + f"  <url><loc>{SITE}government-schemes/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n"
         + "".join(f"  <url><loc>{SITE}news/tag/{t}/</loc><lastmod>{mod}</lastmod></url>\n" for t in sorted({t[0] for x in arts for t in x.get('topics', [])}))
         + f"  <url><loc>{SITE}news/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n"

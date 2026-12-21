@@ -33,6 +33,14 @@ jobs:
           OPENMETEO_API_KEY: ${{ secrets.OPENMETEO_API_KEY }}
         run: mkdir -p data/logs && python3 scripts/fetch_weather.py > data/logs/fetch_weather.txt 2>&1; rc=$?; tail -c 4000 data/logs/fetch_weather.txt > data/logs/t && mv data/logs/t data/logs/fetch_weather.txt; exit $rc
 
+      - name: Taluka forecasts (Open-Meteo, at most every 6 hours)
+        if: github.event.schedule != '47 * * * *'
+        continue-on-error: true
+        timeout-minutes: 6
+        env:
+          OPENMETEO_API_KEY: ${{ secrets.OPENMETEO_API_KEY }}
+        run: mkdir -p data/logs && python3 scripts/fetch_talukas.py > data/logs/fetch_talukas.txt 2>&1; rc=$?; tail -c 3000 data/logs/fetch_talukas.txt > data/logs/t && mv data/logs/t data/logs/fetch_talukas.txt; exit $rc
+
       - name: Government announcements for farmers (Akashvani Gujarati)
         if: github.event.schedule != '47 * * * *'
         continue-on-error: true

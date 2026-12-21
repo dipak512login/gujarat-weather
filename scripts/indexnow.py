@@ -37,6 +37,12 @@ def daily():
     for d in sorted(os.listdir(ROOT)):
         if os.path.isfile(os.path.join(ROOT, d, "index.html")) and d not in ("news", "about", "assets", "icons") and real(f"{d}/index.html"):
             urls.append(SITE + d + "/")
+    from common import DISTRICTS  # taluka pages: /<district>/<taluka>/
+    for slug, *_ in DISTRICTS:
+        base = os.path.join(ROOT, slug)
+        for t in sorted(os.listdir(base)) if os.path.isdir(base) else []:
+            if os.path.isfile(os.path.join(base, t, "index.html")) and real(f"{slug}/{t}/index.html"):
+                urls.append(f"{SITE}{slug}/{t}/")
     for sec in ("crop-advice", "pashupalan", "panchang"):
         base = os.path.join(ROOT, sec)
         for d in sorted(os.listdir(base)) if os.path.isdir(base) else []:
