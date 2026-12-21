@@ -203,9 +203,8 @@ def main():
         if not x or not x.get("time"):
             return ""
         out = []
-        for i, tm in enumerate(x["time"][:15]):
-            if i == 7:
-                out.append('<div class="sep">આગળના દિવસો: ફક્ત અંદાજ (ઓછી ચોકસાઈ)</div>')
+        out.append('<div class="sep">આગળના 8 દિવસ: ફક્ત અંદાજ (ઓછી ચોકસાઈ)</div>')
+        for i, tm in list(enumerate(x["time"][:15]))[7:]:
             d = datetime.fromisoformat(tm)
             pr = (x.get("precipitation_probability_max") or [None] * 16)[i]
             out.append(f'<div class="r{" far" if i >= 7 else ""}"><b>{WD[d.weekday()]} {d.day} {MONS[d.month-1]}</b><span></span>'
@@ -276,7 +275,7 @@ def main():
             tip += " વહેલી સવારે ઝાંખપ/ધુમ્મસ; વાહન ધીમે ચલાવો."
         tip = tip.strip() or "આજે હવામાન બહારનાં કામ માટે સામાન્ય અને અનુકૂળ છે."
         out.append(f'<p><b>બહાર જતાં પહેલાં:</b> {tip}</p>')
-        return f'<div class="dnow" id="dnow"><h2>{html.escape(gu)}માં આજનું હવામાન: હમણાં અને દિવસ દરમિયાન</h2>{"".join(out)}</div>'
+        return f'<h2>{html.escape(gu)}માં આજનું હવામાન: હમણાં અને દિવસ દરમિયાન</h2>{"".join(out)}'
 
     def tmrw_html(slug, gu, k):
         """Tomorrow (and yesterday's actual weather) near the top: what people search as 'weather tomorrow'."""
@@ -293,10 +292,10 @@ def main():
         if yd and yd.get("max") is not None and yd.get("min") is not None:
             y = (f'<p class="tmy">🕘 ગઈકાલે {gu}માં: {round(yd["min"])}° થી {round(yd["max"])}°'
                  + (f', વરસાદ {round(yd["rain"], 1)} મિમી' if (yd.get("rain") or 0) >= 0.5 else ", વરસાદ નહીં") + " <small>(model estimate)</small></p>")
-        return (f'<div class="tmrw" id="tmrw"><h2>આવતીકાલનું હવામાન <small>({WD[dt.weekday()]} {dt.day} {MONS[dt.month-1]} · {html.escape(gu)} weather tomorrow)</small></h2>'
+        return (f'<h2>આવતીકાલનું હવામાન <small>({WD[dt.weekday()]} {dt.day} {MONS[dt.month-1]} · {html.escape(gu)} weather tomorrow)</small></h2>'
                 f'<p><b>{round(d1["min_c"])}° થી {round(d1["max_c"])}°</b>{" · " + html.escape(sky) if sky else ""} · '
                 f'{"વરસાદની " + str(rp) + "% શક્યતા" if rp >= 15 else "વરસાદની શક્યતા નથી"}'
-                f'{" · પવન " + str(round(d1.get("wind_max_kmh") or 0)) + " km/h" if d1.get("wind_max_kmh") is not None else ""}</p>{y}</div>')
+                f'{" · પવન " + str(round(d1.get("wind_max_kmh") or 0)) + " km/h" if d1.get("wind_max_kmh") is not None else ""}</p>{y}')
 
     GMON = ["જાન્યુ.", "ફેબ્રુ.", "માર્ચ", "એપ્રિલ", "મે", "જૂન", "જુલાઈ", "ઑગસ્ટ", "સપ્ટે.", "ઑક્ટો.", "નવે.", "ડિસે."]
 
@@ -375,7 +374,7 @@ def main():
         return "".join(out)
 
     # Home page
-    home = hero(src, DEFAULT).replace("<!--WEEK-->", week(dists[DEFAULT][0]), 1).replace("<!--EXT-->", ext_html(DEFAULT), 1).replace("<!--JSONLD-->", ld(website), 1).replace("<!--LATEST-->", latest_box(arts[:1], "તાજો લેખ"), 1).replace("<!--QA-->", "", 1).replace("<!--NEAR-->", "", 1).replace("<!--SUM-->", "", 1)
+    home = hero(src, DEFAULT).replace("<!--WEEK-->", week(dists[DEFAULT][0]), 1).replace("<!--EXT-->", ext_html(DEFAULT), 1).replace("<!--DNOW-->", now_html(dists[DEFAULT][0], dists[DEFAULT][2], DEFAULT), 1).replace("<!--TMRW-->", tmrw_html(dists[DEFAULT][0], dists[DEFAULT][2], DEFAULT), 1).replace("<!--JSONLD-->", ld(website), 1).replace("<!--LATEST-->", latest_box(arts[:1], "તાજો લેખ"), 1).replace("<!--QA-->", "", 1).replace("<!--NEAR-->", "", 1).replace("<!--SUM-->", "", 1)
     open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(home)
 
     hq = json.load(open(os.path.join(ROOT, "scripts", "hq.json"), encoding="utf-8"))
@@ -411,7 +410,7 @@ def main():
         p = re.sub(r'<meta property="og:description" content="[^"]*">',
                    f'<meta property="og:description" content="{html.escape(desc)}">', p, count=1)
         p = p.replace("<!--JSONLD-->", ld(page) + "\n" + ld(crumbs), 1)
-        p = hero(p, k).replace("<!--WEEK-->", week(slug), 1).replace("<!--QA-->", qa(slug, gu, en), 1).replace("<!--NEAR-->", near(slug, gu), 1).replace("<!--SUM-->", summary(slug, gu, (h or {}).get("gu", "")) + now_html(slug, gu, k) + tmrw_html(slug, gu, k), 1).replace("<!--EXT-->", ext_html(k), 1)
+        p = hero(p, k).replace("<!--WEEK-->", week(slug), 1).replace("<!--QA-->", qa(slug, gu, en), 1).replace("<!--NEAR-->", near(slug, gu), 1).replace("<!--SUM-->", summary(slug, gu, (h or {}).get("gu", "")), 1).replace("<!--DNOW-->", now_html(slug, gu, k), 1).replace("<!--TMRW-->", tmrw_html(slug, gu, k), 1).replace("<!--EXT-->", ext_html(k), 1)
         mine = [x for x in arts if any(d[0] == slug for d in x.get("districts", []))][:3]
         p = p.replace("<!--LATEST-->", latest_box(mine, f"{gu}ના તાજા લેખ") if mine else latest_box(arts[:1], "તાજો લેખ"), 1)
         os.makedirs(os.path.join(ROOT, slug), exist_ok=True)
