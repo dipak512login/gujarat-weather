@@ -1,1 +1,2 @@
+  attempt 1 failed for https://sachet.ndma.gov.in/cap_public_website/rss/rss_india.xml: <urlopen error [Errno -5] No address associated with hostname>
 saved data/alerts.json (0 KB)
