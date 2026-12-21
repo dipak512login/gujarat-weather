@@ -1,0 +1,16 @@
+name: Probe village data (one-off, test branch)
+on:
+  push:
+    branches: [probe-villages]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/probe_villages.py
+      - run: |
+          git config user.name "forecast-bot"; git config user.email "forecast-bot@users.noreply.github.com"
+          git add data/probe_villages.json; git commit -qm "probe result"; git push -q origin HEAD:probe-villages
