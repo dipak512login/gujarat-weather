@@ -123,6 +123,12 @@ def main():
     past, _ = merged("past", {"daily": ["precipitation_sum", "temperature_2m_max", "temperature_2m_min"]},
                      daily="precipitation_sum,temperature_2m_max,temperature_2m_min", past_days=30, forecast_days=1)
     cmp, ai_model = ai_compare()
+    try:  # 16-day outlook (best available model per place); days 8-16 are shown as a rough guide only
+        ext = check(get(url(FC, daily="weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum",
+                            forecast_days=16)), "ext")
+    except (Exception, SystemExit) as exc:  # optional
+        print("16-day outlook unavailable:", exc)
+        ext = [None] * len(DISTRICTS)
     try:
         aq = check(get(url(AQ, current="us_aqi,pm2_5,pm10", hourly="us_aqi,pm2_5", forecast_days=3)), "aqi")
     except Exception as exc:  # air quality is optional: keep going without it
@@ -147,6 +153,10 @@ def main():
             "model_check": {"yday_max": p["temperature_2m_max"][29] if len(p["temperature_2m_max"]) > 29 else None,
                             "today_min": p["temperature_2m_min"][30] if len(p["temperature_2m_min"]) > 30 else None},
             "cmp": cmp[i] if cmp else None,
+            "ext": (ext[i] or {}).get("daily"),
+            "yday": {"max": p["temperature_2m_max"][29] if len(p["temperature_2m_max"]) > 29 else None,
+                     "min": p["temperature_2m_min"][29] if len(p["temperature_2m_min"]) > 29 else None,
+                     "rain": p["precipitation_sum"][29] if len(p["precipitation_sum"]) > 29 else None},
         })
         # per-district hourly file, next 48 hours, with matching hourly AQI
         h = hourly[i]["hourly"]

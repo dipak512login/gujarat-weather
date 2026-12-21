@@ -140,6 +140,19 @@ def main():
               (f"{sky(tm)}; " if sky(tm) else "") + f'તાપમાન {round(tm["min_c"])}° થી {round(tm["max_c"])}°, વરસાદની શક્યતા {rp(tm)}%.'),
              (f"આ અઠવાડિયે {gu}માં વરસાદ આવશે? <small>({en} rain this week)</small>",
               ("હા, " + ", ".join(days(x) + f" ({rp(x)}%)" for x in wet) + " વરસાદની શક્યતા છે.") if wet else "ના, આગામી 7 દિવસમાં વરસાદની મોટી શક્યતા નથી.")]
+        try:
+            kx = [d[0] for d in dists].index(slug)
+            xx, _ = ext_of(kx)
+        except ValueError:
+            xx = None
+        if xx and xx.get("time") and len(xx["time"]) >= 15:
+            pr = xx.get("precipitation_probability_max") or [0] * 16
+            wet15 = [i for i in range(7, 15) if (pr[i] or 0) >= 40]
+            lo, hi = round(min(xx["temperature_2m_min"][:15])), round(max(xx["temperature_2m_max"][:15]))
+            Q.append((f"આગામી 15 દિવસ {gu}નું હવામાન કેવું રહેશે? <small>({en} weather next 15 days)</small>",
+                      f"આગામી 15 દિવસમાં તાપમાન આશરે {lo}° થી {hi}° વચ્ચે રહેવાનો અંદાજ છે. "
+                      + (("બીજા અઠવાડિયે " + ", ".join(f"{datetime.fromisoformat(xx['time'][i]).day} {MONS[datetime.fromisoformat(xx['time'][i]).month-1]}" for i in wet15[:3]) + " આસપાસ વરસાદની શક્યતા દેખાય છે.") if wet15 else "બીજા અઠવાડિયે વરસાદના ખાસ સંકેત નથી.")
+                      + " 7 દિવસ પછીનો અંદાજ ઓછો ચોક્કસ હોય છે."))
         faq = {"@context": "https://schema.org", "@type": "FAQPage",
                "mainEntity": [{"@type": "Question", "name": re.sub(r"<[^>]+>", "", q).strip(),
                                "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in Q]}
@@ -171,6 +184,54 @@ def main():
         links = "".join(f'<a href="/{n}/">{html.escape(GU[n])}</a>' for n in ns)
         return (f'<div class="near"><h2 style="font-size:20px;margin:0 0 4px">આસપાસના જિલ્લાનું હવામાન</h2>{links}'
                 f'<p style="margin:10px 0 0"><a href="/crop-advice/{slug}/" style="border-color:var(--band);font-weight:700">🌾 {html.escape(gu)}ના પાક માટે હવામાન સલાહ →</a></p></div>')
+
+    try:
+        SUMMARY = json.load(open(os.path.join(ROOT, "data", "summary.json"), encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        SUMMARY = {"data": []}
+
+    def ext_of(k):
+        x = (SUMMARY["data"][k] if k < len(SUMMARY["data"]) else {}) or {}
+        return x.get("ext"), x.get("yday")
+
+    WSKY = lambda c: ("આકાશ સાફ" if (c or 0) <= 1 else "થોડાં વાદળ" if c == 2 else "વાદળછાયું" if c == 3 else
+                      "ધુમ્મસ" if c in (45, 48) else "વાવાઝોડું" if (c or 0) >= 95 else "વરસાદ")
+
+    def ext_html(k):
+        """15 days as plain text for Google (the script redraws them); days 8-15 marked as a rough guide."""
+        x, _ = ext_of(k)
+        if not x or not x.get("time"):
+            return ""
+        out = []
+        for i, tm in enumerate(x["time"][:15]):
+            if i == 7:
+                out.append('<div class="sep">આગળના દિવસો: ફક્ત અંદાજ (ઓછી ચોકસાઈ)</div>')
+            d = datetime.fromisoformat(tm)
+            pr = (x.get("precipitation_probability_max") or [None] * 16)[i]
+            out.append(f'<div class="r{" far" if i >= 7 else ""}"><b>{WD[d.weekday()]} {d.day} {MONS[d.month-1]}</b><span></span>'
+                       f'<span class="num"><b>{round(x["temperature_2m_max"][i])}°</b> / {round(x["temperature_2m_min"][i])}° · {WSKY(x["weather_code"][i])}</span>'
+                       f'<span class="rn num">☂ {"—" if pr is None else str(pr) + "%"}</span></div>')
+        return "".join(out)
+
+    def tmrw_html(slug, gu, k):
+        """Tomorrow (and yesterday's actual weather) near the top: what people search as 'weather tomorrow'."""
+        try:
+            dd = json.load(open(os.path.join(ROOT, "api", "v1", slug + ".json"), encoding="utf-8"))["district"]["daily"]
+            d1 = dd[1]
+        except Exception:  # noqa: BLE001
+            return ""
+        _, yd = ext_of(k)
+        dt = datetime.fromisoformat(d1["date"])
+        rp = d1.get("rain_chance_pct") or 0
+        sky = (d1.get("sky_gu") or "").strip()
+        y = ""
+        if yd and yd.get("max") is not None and yd.get("min") is not None:
+            y = (f'<p class="tmy">🕘 ગઈકાલે {gu}માં: {round(yd["min"])}° થી {round(yd["max"])}°'
+                 + (f', વરસાદ {round(yd["rain"], 1)} મિમી' if (yd.get("rain") or 0) >= 0.5 else ", વરસાદ નહીં") + " <small>(model estimate)</small></p>")
+        return (f'<div class="tmrw" id="tmrw"><h2>આવતીકાલનું હવામાન <small>({WD[dt.weekday()]} {dt.day} {MONS[dt.month-1]} · {html.escape(gu)} weather tomorrow)</small></h2>'
+                f'<p><b>{round(d1["min_c"])}° થી {round(d1["max_c"])}°</b>{" · " + html.escape(sky) if sky else ""} · '
+                f'{"વરસાદની " + str(rp) + "% શક્યતા" if rp >= 15 else "વરસાદની શક્યતા નથી"}'
+                f'{" · પવન " + str(round(d1.get("wind_max_kmh") or 0)) + " km/h" if d1.get("wind_max_kmh") is not None else ""}</p>{y}</div>')
 
     GMON = ["જાન્યુ.", "ફેબ્રુ.", "માર્ચ", "એપ્રિલ", "મે", "જૂન", "જુલાઈ", "ઑગસ્ટ", "સપ્ટે.", "ઑક્ટો.", "નવે.", "ડિસે."]
 
@@ -249,14 +310,14 @@ def main():
         return "".join(out)
 
     # Home page
-    home = hero(src, DEFAULT).replace("<!--WEEK-->", week(dists[DEFAULT][0]), 1).replace("<!--JSONLD-->", ld(website), 1).replace("<!--LATEST-->", latest_box(arts[:1], "તાજો લેખ"), 1).replace("<!--QA-->", "", 1).replace("<!--NEAR-->", "", 1).replace("<!--SUM-->", "", 1)
+    home = hero(src, DEFAULT).replace("<!--WEEK-->", week(dists[DEFAULT][0]), 1).replace("<!--EXT-->", ext_html(DEFAULT), 1).replace("<!--JSONLD-->", ld(website), 1).replace("<!--LATEST-->", latest_box(arts[:1], "તાજો લેખ"), 1).replace("<!--QA-->", "", 1).replace("<!--NEAR-->", "", 1).replace("<!--SUM-->", "", 1)
     open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(home)
 
     hq = json.load(open(os.path.join(ROOT, "scripts", "hq.json"), encoding="utf-8"))
     for k, (slug, en, gu, lat, lon) in enumerate(dists):
         h = hq.get(slug)
         name = f"{gu} ({h['gu']})" if h else gu
-        title = f"{name} હવામાન આજે | {en} Weather Today (Havaman) | ગુજરાત હવામાન"
+        title = f"{name} હવામાન આજે, આવતીકાલે અને 15 દિવસ | {en} Weather Today, Tomorrow, 15 Days (Havaman)"
         hq_gu = f" ({h['gu']})" if h else ""
         hq_en = f" ({h['en']})" if h else ""
         desc = today_desc(slug, gu, en) or (f"{gu} જિલ્લા{hq_gu}નું આજનું અને 7 દિવસનું હવામાન: વરસાદ, તાપમાન, પવન, ધુમ્મસ, "
@@ -285,7 +346,7 @@ def main():
         p = re.sub(r'<meta property="og:description" content="[^"]*">',
                    f'<meta property="og:description" content="{html.escape(desc)}">', p, count=1)
         p = p.replace("<!--JSONLD-->", ld(page) + "\n" + ld(crumbs), 1)
-        p = hero(p, k).replace("<!--WEEK-->", week(slug), 1).replace("<!--QA-->", qa(slug, gu, en), 1).replace("<!--NEAR-->", near(slug, gu), 1).replace("<!--SUM-->", summary(slug, gu, (h or {}).get("gu", "")), 1)
+        p = hero(p, k).replace("<!--WEEK-->", week(slug), 1).replace("<!--QA-->", qa(slug, gu, en), 1).replace("<!--NEAR-->", near(slug, gu), 1).replace("<!--SUM-->", summary(slug, gu, (h or {}).get("gu", "")) + tmrw_html(slug, gu, k), 1).replace("<!--EXT-->", ext_html(k), 1)
         mine = [x for x in arts if any(d[0] == slug for d in x.get("districts", []))][:3]
         p = p.replace("<!--LATEST-->", latest_box(mine, f"{gu}ના તાજા લેખ") if mine else latest_box(arts[:1], "તાજો લેખ"), 1)
         os.makedirs(os.path.join(ROOT, slug), exist_ok=True)
