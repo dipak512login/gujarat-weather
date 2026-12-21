@@ -213,6 +213,71 @@ def main():
                        f'<span class="rn num">☂ {"—" if pr is None else str(pr) + "%"}</span></div>')
         return "".join(out)
 
+    DIR8 = ["ઉત્તર", "ઈશાન", "પૂર્વ", "અગ્નિ", "દક્ષિણ", "નૈઋત્ય", "પશ્ચિમ", "વાયવ્ય"]
+    WSKY2 = lambda c: ("આકાશ સાફ" if (c or 0) <= 1 else "આંશિક વાદળછાયું" if c == 2 else "વાદળછાયું" if c == 3 else
+                       "ધુમ્મસ" if c in (45, 48) else "ઝરમર" if 51 <= (c or 0) <= 57 else "વાવાઝોડું અને વરસાદ" if (c or 0) >= 95 else "વરસાદ")
+
+    def now_html(slug, gu, k):
+        """Right now + the day in four parts + one practical line: the facts search answers quote for 'X weather today'."""
+        try:
+            cur = SUMMARY["data"][k].get("current") or {}
+            hh = json.load(open(os.path.join(ROOT, "data", "d", slug + ".json"), encoding="utf-8"))["hourly"]
+            dd = json.load(open(os.path.join(ROOT, "api", "v1", slug + ".json"), encoding="utf-8"))["district"]
+            t0 = dd["daily"][0]
+        except Exception:  # noqa: BLE001
+            return ""
+        out = []
+        if cur.get("temperature_2m") is not None:
+            hm_ = cur.get("time", "T--:--")[11:16]
+            d8 = DIR8[round((cur.get("wind_direction_10m") or 0) / 45) % 8]
+            out.append(f'<p><b>હમણાં ({hm_} વાગ્યે):</b> {round(cur["temperature_2m"])}°, અનુભવાતું {round(cur.get("apparent_temperature", cur["temperature_2m"]))}°, '
+                       f'{WSKY2(cur.get("weather_code"))}, ભેજ {cur.get("relative_humidity_2m", "—")}%, પવન {round(cur.get("wind_speed_10m") or 0)} km/h ({d8} દિશાથી).</p>')
+        parts = [("સવાર", 6, 11), ("બપોર", 12, 16), ("સાંજ", 17, 20), ("રાત", 21, 23)]
+        rows = []
+        tm = hh["time"]
+        today = tm[0][:10] if tm else ""
+        for day_i in (0, 1):
+            for name, a, b in parts:
+                if len(rows) >= 4:
+                    break
+                idx = [i for i, x in enumerate(tm) if x[:10] > today or (x[:10] == today)] if False else None
+                idx = [i for i, x in enumerate(tm) if int(x[11:13]) in range(a, b + 1) and
+                       ((day_i == 0 and x[:10] == today) or (day_i == 1 and x[:10] > today and x[:10] == min(y[:10] for y in tm if y[:10] > today)))]
+                if not idx:
+                    continue
+                temps = [hh["temperature_2m"][i] for i in idx if hh["temperature_2m"][i] is not None]
+                codes = [hh["weather_code"][i] for i in idx if hh["weather_code"][i] is not None]
+                rain = max([hh["precipitation_probability"][i] or 0 for i in idx] or [0])
+                if not temps:
+                    continue
+                code = max(set(codes), key=codes.count) if codes else 0
+                lab = ("" if day_i == 0 else "આવતીકાલે ") + name
+                rows.append(f'<tr><td>{lab} <small>({tm[idx[0]][11:16]}–{tm[idx[-1]][11:16]})</small></td><td>{WSKY2(code)}</td>'
+                            f'<td class="num">{round(min(temps))}°–{round(max(temps))}°</td><td class="num">☂ {rain}%</td></tr>')
+        if rows:
+            out.append('<table class="dparts"><tr><th>સમય</th><th>આકાશ</th><th>તાપમાન</th><th>વરસાદ</th></tr>' + "".join(rows) + "</table>")
+        lo, hi = round(t0["min_c"]), round(t0["max_c"])
+        rp, w = t0.get("rain_chance_pct") or 0, t0.get("wind_max_kmh") or 0
+        aqi = (dd.get("air") or {}).get("us_aqi")
+        tip = ("છત્રી કે રેઇનકોટ સાથે રાખો." if rp >= 50 else "બહાર નીકળતા પહેલાં આકાશ જોઈ લો; છત્રી સાથે રાખવી સારી." if rp >= 25 else "")
+        if hi >= 38:
+            tip += " બપોરે 12 થી 4 તડકો ટાળો, પાણી પીતા રહો અને ટોપી પહેરો."
+        elif hi >= 33:
+            tip += " બપોરે હળવાં સુતરાઉ કપડાં અને પૂરતું પાણી."
+        if lo <= 12:
+            tip += " વહેલી સવાર અને રાત્રે ગરમ કપડાં, સ્વેટર કે શાલ જરૂરી."
+        elif lo <= 18:
+            tip += " વહેલી સવાર અને રાત્રે હળવું જેકેટ કે શાલ રાખો."
+        if w >= 35:
+            tip += " પવન જોરદાર રહેશે; બાઇક પર ધ્યાન રાખો."
+        if aqi is not None and aqi > 150:
+            tip += " હવા પ્રદૂષિત છે; સવારે ચાલવા કે કસરત બહાર કરવાનું ટાળો."
+        elif any((hh["visibility"][i] or 99999) < 1500 for i in range(min(12, len(tm)))):
+            tip += " વહેલી સવારે ઝાંખપ/ધુમ્મસ; વાહન ધીમે ચલાવો."
+        tip = tip.strip() or "આજે હવામાન બહારનાં કામ માટે સામાન્ય અને અનુકૂળ છે."
+        out.append(f'<p><b>બહાર જતાં પહેલાં:</b> {tip}</p>')
+        return f'<div class="dnow" id="dnow"><h2>{html.escape(gu)}માં આજનું હવામાન: હમણાં અને દિવસ દરમિયાન</h2>{"".join(out)}</div>'
+
     def tmrw_html(slug, gu, k):
         """Tomorrow (and yesterday's actual weather) near the top: what people search as 'weather tomorrow'."""
         try:
@@ -346,7 +411,7 @@ def main():
         p = re.sub(r'<meta property="og:description" content="[^"]*">',
                    f'<meta property="og:description" content="{html.escape(desc)}">', p, count=1)
         p = p.replace("<!--JSONLD-->", ld(page) + "\n" + ld(crumbs), 1)
-        p = hero(p, k).replace("<!--WEEK-->", week(slug), 1).replace("<!--QA-->", qa(slug, gu, en), 1).replace("<!--NEAR-->", near(slug, gu), 1).replace("<!--SUM-->", summary(slug, gu, (h or {}).get("gu", "")) + tmrw_html(slug, gu, k), 1).replace("<!--EXT-->", ext_html(k), 1)
+        p = hero(p, k).replace("<!--WEEK-->", week(slug), 1).replace("<!--QA-->", qa(slug, gu, en), 1).replace("<!--NEAR-->", near(slug, gu), 1).replace("<!--SUM-->", summary(slug, gu, (h or {}).get("gu", "")) + now_html(slug, gu, k) + tmrw_html(slug, gu, k), 1).replace("<!--EXT-->", ext_html(k), 1)
         mine = [x for x in arts if any(d[0] == slug for d in x.get("districts", []))][:3]
         p = p.replace("<!--LATEST-->", latest_box(mine, f"{gu}ના તાજા લેખ") if mine else latest_box(arts[:1], "તાજો લેખ"), 1)
         os.makedirs(os.path.join(ROOT, slug), exist_ok=True)
