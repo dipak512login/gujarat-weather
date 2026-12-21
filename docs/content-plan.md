@@ -86,3 +86,6 @@ End every guide with:
 - 2026-12-14 · crop · guide-ghau-piyat-kyare
 - 2026-12-14 · machinery · guide-drip-fuvara-jalvani
 - 2026-12-14 · scheme · guide-kisan-credit-card-kevi-rite
+- 2026-12-21 · crop · guide-aamba-mor-sambhal
+- 2026-12-21 · animal · guide-thandi-gay-bhens-doodh
+- 2026-12-21 · scheme · guide-soil-health-card-kevi-rite
