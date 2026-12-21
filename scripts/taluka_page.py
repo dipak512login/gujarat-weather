@@ -192,16 +192,16 @@ def strip_tags(s):
 
 
 CSS = """
-header{background:#f2c230!important}header a{color:#14201a!important}header a.back{background:#1b5632!important;color:#fff!important}
+header{background:#1e5d8f!important}header a{color:#fff!important}header a.back{background:#dff0ff!important;color:#123a5c!important}
 .locb[hidden]{display:none}
-.bc{font-size:14px;color:#53635a;margin:0}.bc a{color:#1b5632}
+.bc{font-size:14px;color:#53635a;margin:0}.bc a{color:#1e5d8f}
 h1.th{margin:2px 0 0;font-size:30px;line-height:1.25}.tsub{margin:0 0 10px;color:#53635a;font-size:15px}
-.now{background:#1b5632;color:#fff;border-radius:20px;padding:16px 18px;margin:8px 0 0}
+.now{background:linear-gradient(160deg,#2b74ad,#1b4f7c);color:#fff;border-radius:20px;padding:16px 18px;margin:8px 0 0}
 .now .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.now .lbl{font-size:14px;color:#cfe3d6}.now .tt{font-size:56px;font-weight:700;line-height:1}
+.now .lbl{font-size:14px;color:#d6e9fb}.now .tt{font-size:56px;font-weight:700;line-height:1}
 .now p{margin:8px 0 12px;font-size:17px;line-height:1.5}
 .locb{width:100%;min-height:46px;border:0;border-radius:12px;background:#e9b61b;color:#14201a;font:inherit;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
-.locn{font-size:14px;color:#cfe3d6;margin:8px 0 0}.locn a{color:#fff}
+.locn{font-size:14px;color:#d6e9fb;margin:8px 0 0}.locn a{color:#fff}
 h2.s{font-size:21px;margin:26px 0 2px}.leg{font-size:14px;color:#53635a;margin:0 0 8px;line-height:1.45}
 .wkb{background:#fff;border-radius:16px;padding:4px;border:1px solid var(--line);overflow-x:auto}@media(max-width:430px){.wkb{margin:0 -12px}}
 table.wkt{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14.5px;min-width:318px}
@@ -349,7 +349,7 @@ def index():
 def picker(dist, gu_dist):
     """The static links for the page as first sent (the page's script keeps them up to date)."""
     rows = index().get(dist, [])
-    return (f"📍 તાલુકો પસંદ કરો ({len(rows)})",
+    return (f"📍 તમારા તાલુકાનું હવામાન ({len(rows)})",
             "".join(f'<a href="/{dist}/{s}/">{E(g)}</a>' for s, g, _ in rows))
 
 
@@ -511,7 +511,7 @@ $('loc').onclick=()=>{{const b=$('loc'),nn=$('locn');if(!navigator.geolocation){
 </script>"""
         out = os.path.join(ROOT, d, s)
         os.makedirs(out, exist_ok=True)
-        page = news.page(title, desc, url, head, body).replace('<meta name="theme-color" content="#1b5632">', '<meta name="theme-color" content="#f2c230">', 1)
+        page = news.page(title, desc, url, head, body).replace('<meta name="theme-color" content="#1b5632">', '<meta name="theme-color" content="#1e5d8f">', 1)
         open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page)
         n += 1
     return n

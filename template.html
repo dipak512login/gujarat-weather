@@ -1221,7 +1221,7 @@ addEventListener('scroll',()=>{$('totop').hidden=scrollY<700},{passive:true});
 const TLK=/*TLK*/{};
 function renderTlk(){const e=$('tlkd');if(!e)return;const d=D[sel],T=TLK[d.slug]||[];if(!T.length){e.hidden=true;return}e.hidden=false;
  const sm=$('tlks'),g=$('tlkg'),key=d.slug+L;if(g.dataset.k===key)return;g.dataset.k=key;e.open=false;
- sm.textContent=(L==='en'?'📍 Choose taluka':'📍 તાલુકો પસંદ કરો')+' ('+T.length+')';
+ sm.textContent=(L==='en'?'📍 Your taluka weather':'📍 તમારા તાલુકાનું હવામાન')+' ('+T.length+')';
  g.innerHTML=T.map(x=>`<a href="/${d.slug}/${x[0]}/">${esc(L==='en'?x[2]:x[1])}</a>`).join('')}
 function renderAll(){try{renderTlk()}catch(e){}renderHeader();renderGov();renderActions();renderIMD();renderHours();renderWeek();renderExt();renderFarm();renderState();renderTable();renderBulletin();renderAlerts();renderCyclones();renderFoot();renderNav()}
 
