@@ -1,0 +1,16 @@
+name: Geocode talukas (one-off)
+on:
+  push:
+    branches: [probe-geo]
+permissions:
+  contents: write
+jobs:
+  geo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/geocode_talukas.py
+      - run: |
+          git config user.name "forecast-bot"; git config user.email "forecast-bot@users.noreply.github.com"
+          git add data/talukas_geo_raw.json && git commit -qm "geocode result" && git push -q origin HEAD:probe-geo
