@@ -1,0 +1,19 @@
+name: GeoNames extract (one-off, test branch)
+on:
+  push:
+    branches: [probe-geonames]
+permissions:
+  contents: write
+jobs:
+  geo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sfL -A "gujarat-weather-dashboard (github.com/dipak512login/gujarat-weather)" -o IN.zip https://download.geonames.org/export/dump/IN.zip
+          curl -sfL -A "gujarat-weather-dashboard (github.com/dipak512login/gujarat-weather)" -o admin2Codes.txt https://download.geonames.org/export/dump/admin2Codes.txt
+          python3 scripts/probe_geonames.py
+      - run: |
+          git config user.name "forecast-bot"; git config user.email "forecast-bot@users.noreply.github.com"
+          git add data/geonames_gj.json; git commit -qm "GeoNames extract"; git push -q origin HEAD:probe-geonames
