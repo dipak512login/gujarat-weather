@@ -51,6 +51,12 @@ ICON = {  # 24x24, stroke icons
 }
 
 
+def sky_say(c):
+    """Sky in a sentence: આકાશ સાફ / થોડાં વાદળ / વાદળછાયું / ધુમ્મસ / વરસાદ."""
+    t = sky(c)[0]
+    return "આકાશ સાફ" if t == "સાફ" else t
+
+
 def icon(kind, size=22, label=""):
     a = f'role="img" aria-label="{E(label)}"' if label else 'aria-hidden="true"'
     return (f'<svg {a} width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke-width="1.8" '
@@ -186,6 +192,8 @@ def strip_tags(s):
 
 
 CSS = """
+header{background:#f2c230!important}header a{color:#14201a!important}header a.back{background:#1b5632!important;color:#fff!important}
+.locb[hidden]{display:none}
 .bc{font-size:14px;color:#53635a;margin:0}.bc a{color:#1b5632}
 h1.th{margin:2px 0 0;font-size:30px;line-height:1.25}.tsub{margin:0 0 10px;color:#53635a;font-size:15px}
 .now{background:#1b5632;color:#fff;border-radius:20px;padding:16px 18px;margin:8px 0 0}
@@ -412,7 +420,7 @@ def build(dists):
         mp = district_map(d, mine, k, temps, O.get(d))
         qa = [(f"આજે {gu}માં વરસાદ પડશે?", strip_tags(paras[0]) if (x["pp"][0] or 0) >= 25 else f"આજે {gu}માં વરસાદની શક્યતા નથી (શક્યતા {x['pp'][0] or 0}%)."),
               (f"{gu}નું આજનું તાપમાન કેટલું છે?", f"આજે {gu}માં મહત્તમ {x['mx'][0]}° અને લઘુત્તમ {x['mn'][0]}° તાપમાન રહેવાની આગાહી છે."),
-              (f"કાલે {gu}માં હવામાન કેવું રહેશે?", f"કાલે {sky(x['c'][1])[0]} આકાશ, {x['mn'][1]}° થી {x['mx'][1]}°, વરસાદની શક્યતા {x['pp'][1] or 0}%, પવન {wind_level(x['w'][1])[0]} {x['w'][1]} કિમી.")]
+              (f"કાલે {gu}માં હવામાન કેવું રહેશે?", f"કાલે {sky_say(x['c'][1])}, {x['mn'][1]}° થી {x['mx'][1]}°, વરસાદની શક્યતા {x['pp'][1] or 0}%, પવન {wind_level(x['w'][1])[0]} {x['w'][1]} કિમી.")]
         crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "ગુજરાત હવામાન", "item": SITE},
             {"@type": "ListItem", "position": 2, "name": f"{dg} હવામાન", "item": SITE + f"{d}/"},
@@ -430,7 +438,7 @@ def build(dists):
 <p class="tsub">{E(gu)} તાલુકો, {E(dg)} જિલ્લો · {E(upd)}</p>
 <section class="now" id="now">
  <div class="row"><div><div class="lbl" id="nl">હમણાં · {fetched.strftime('%H')}:00 આસપાસ</div><div class="tt" id="nt">{x['ht'][0]}°</div></div><div id="ni">{icon(ic0, 60, sky0)}</div></div>
- <p id="np">આજે {E(sky0)} આકાશ, {x['mn'][0]}° થી {x['mx'][0]}°, {E(rain0)}, પવન {E(wl0)} {x['w'][0]} કિમી.</p>
+ <p id="np">આજે {E(sky_say(x['c'][0]))}, {x['mn'][0]}° થી {x['mx'][0]}°, {E(rain0)}, પવન {E(wl0)} {x['w'][0]} કિમી.</p>
  <button type="button" class="locb" id="loc"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14201a" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>મારા ગામનું હવામાન</button>
  <p class="locn" id="locn" hidden></p>
 </section>
@@ -458,7 +466,7 @@ def build(dists):
 <p class="src">આગાહી: ECMWF (Open-Meteo મારફતે, CC BY 4.0), {E(gu)} શહેરના સ્થાન માટે; દર 6 કલાકે અપડેટ. ઝાકળ-ધુમ્મસ ભેજ અને પવન પરથી અંદાજ છે. સત્તાવાર ચેતવણી માટે IMD જુઓ.</p>
 <script>
 const H={json.dumps(H)},SPK='{news.SPK}',DAYS={json.dumps(days)};
-const $=i=>document.getElementById(i);
+const $=i=>document.getElementById(i),esc=x=>String(x).replace(/[&<>"]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}})[c]);
 const SKY=c=>c<=1?['સાફ','sun']:c==2?['થોડાં વાદળ','part']:c==3?['વાદળછાયું','cloud']:(c==45||c==48)?['ધુમ્મસ','fog']:c>=95?['વાવાઝોડું','storm']:['વરસાદ','rain'];
 const ICON={json.dumps(ICON)};
 const ic=(k,s,l)=>`<svg role="img" aria-label="${{l}}" width="${{s}}" height="${{s}}" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${{ICON[k]}}</svg>`;
@@ -492,14 +500,18 @@ $('loc').onclick=()=>{{const b=$('loc'),nn=$('locn');if(!navigator.geolocation){
   .then(r=>r.json()).then(j=>{{const d=j.daily,c=j.current,s=SKY(c.weather_code),fd=d.time.map(t=>fogdew(j.hourly,t));
    $('nt').textContent=Math.round(c.temperature_2m)+'°';$('ni').innerHTML=ic(s[1],60,s[0]);$('nl').textContent='📍 તમારું સ્થળ · હમણાં';
    const w=Math.round(d.wind_speed_10m_max[0]),pp=d.precipitation_probability_max[0]||0;
-   $('np').textContent=`${{s[0]}} આકાશ. આજે ${{Math.round(d.temperature_2m_min[0])}}° થી ${{Math.round(d.temperature_2m_max[0])}}°, ${{pp<25?'વરસાદ નહીં':'વરસાદની શક્યતા '+pp+'%'}}, પવન ${{WL(w)[0]}} ${{w}} કિમી.`;
-   $('wk').innerHTML=table(d,fd);$('wkh').textContent='તમારા સ્થળનું આ અઠવાડિયાનું હવામાન';
-   nn.hidden=false;nn.innerHTML='તમારા સ્થળ ('+la+', '+lo+') મુજબ. બુલેટિન {E(gu)} તાલુકા મુજબ છે. <a href="">તાલુકાનું હવામાન ફરી જુઓ</a>';b.hidden=true}})
+   $('np').textContent=`આજે ${{s[0]=='સાફ'?'આકાશ સાફ':s[0]}}, ${{Math.round(d.temperature_2m_min[0])}}° થી ${{Math.round(d.temperature_2m_max[0])}}°, ${{pp<25?'વરસાદ નહીં':'વરસાદની શક્યતા '+pp+'%'}}, પવન ${{WL(w)[0]}} ${{w}} કિમી.`;
+   $('wk').innerHTML=table(d,fd);$('wkh').textContent='તમારા સ્થળનું આ અઠવાડિયાનું હવામાન';b.hidden=true;
+   const done=nm=>{{const p=nm||'તમારું સ્થળ';$('nl').textContent='📍 '+p+' · હમણાં';$('wkh').textContent=(nm?nm+'નું':'તમારા સ્થળનું')+' આ અઠવાડિયાનું હવામાન';
+    nn.hidden=false;nn.innerHTML=(nm?'<b>'+esc(nm)+'</b> ('+la+', '+lo+')':'તમારા સ્થળ ('+la+', '+lo+')')+' મુજબ. બુલેટિન {E(gu)} તાલુકા મુજબ છે. <a href="">તાલુકાનું હવામાન ફરી જુઓ</a>'+(nm?'<br><small>ગામનું નામ: © OpenStreetMap</small>':'')}};
+   done('');fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${{la}}&lon=${{lo}}&zoom=14&accept-language=gu`).then(r=>r.json())
+    .then(g=>{{const a=g.address||{{}};done(a.village||a.hamlet||a.town||a.suburb||a.city_district||a.city||a.county||'')}}).catch(()=>{{}})}})
   .catch(()=>{{b.disabled=false;b.lastChild.textContent='ફરી પ્રયાસ કરો';}})}},
   ()=>{{b.disabled=false;b.lastChild.textContent='મારા ગામનું હવામાન';nn.hidden=false;nn.textContent='સ્થાનની પરવાનગી ન મળી. ફોનના Settingsમાં Location ચાલુ કરો.'}},{{timeout:15000,maximumAge:600000}})}};
 </script>"""
         out = os.path.join(ROOT, d, s)
         os.makedirs(out, exist_ok=True)
-        open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(news.page(title, desc, url, head, body))
+        page = news.page(title, desc, url, head, body).replace('<meta name="theme-color" content="#1b5632">', '<meta name="theme-color" content="#f2c230">', 1)
+        open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page)
         n += 1
     return n
