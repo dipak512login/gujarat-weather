@@ -192,7 +192,6 @@ def strip_tags(s):
 
 
 CSS = """
-header{background:#1e5d8f!important}header a{color:#fff!important}header a.back{background:#dff0ff!important;color:#123a5c!important}
 .locb[hidden]{display:none}
 .bc{font-size:14px;color:#53635a;margin:0}.bc a{color:#1e5d8f}
 h1.th{margin:2px 0 0;font-size:30px;line-height:1.25}.tsub{margin:0 0 10px;color:#53635a;font-size:15px}
@@ -511,7 +510,7 @@ $('loc').onclick=()=>{{const b=$('loc'),nn=$('locn');if(!navigator.geolocation){
 </script>"""
         out = os.path.join(ROOT, d, s)
         os.makedirs(out, exist_ok=True)
-        page = news.page(title, desc, url, head, body).replace('<meta name="theme-color" content="#1b5632">', '<meta name="theme-color" content="#1e5d8f">', 1)
+        page = news.page(title, desc, url, head, body)
         open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page)
         n += 1
     return n

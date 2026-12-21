@@ -6,6 +6,8 @@ Returns the newest published article for the home-page link. Called by make_page
 """
 import glob
 import html
+
+import sitebar
 import json
 import os
 import re
@@ -145,8 +147,8 @@ def page(title, desc, url, head_extra, body):
 {head_extra}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;600;700&display=swap" rel="stylesheet">
-<style>{CSS}</style>{GC}</head><body>
-<header><div class="wrap hdr"><a href="/"><img src="/icons/icon-192.png" alt="">ગુજરાત હવામાન</a><a class="back" href="/" onclick="if(document.referrer.indexOf(location.host)>-1){{history.back();return false}}">← પાછા જાઓ</a></div></header>
+<style>{CSS}{sitebar.CSS}</style>{GC}</head><body>
+{sitebar.html()}
 <main class="wrap">{body}</main></body></html>
 """
 
