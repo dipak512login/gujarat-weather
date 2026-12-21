@@ -510,7 +510,7 @@ function renderHeader(){
  const at=new Date(S.fetched_at),age=(Date.now()-at)/36e5;
  st.textContent=(age>8?t('old'):t('live'))+' · '+t('upd')+' '+at.toLocaleString(loc(),{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});st.className='tag'+(age>8?'':' live');
  const d=S.data[sel],c=d.current||{},a=d.aqi||{};
- $('place').innerHTML=`${esc(nm(sel))}<small class="phs">${L==='gu'?'આજનું હવામાન અને વરસાદની આગાહી ('+D[sel].en+' Havaman)':'weather today and rain forecast (Havaman)'}</small>`;
+ $('place').textContent=nm(sel);
 {const off=!PD||D[sel].slug!==PD;const e=$('dsum');if(e)e.hidden=off}$('nowT').textContent=r0(c.temperature_2m)+'°';
  $('nowIcon').innerHTML=`<use href="#${icon(c.weather_code,c.is_day)}"/>`;
  $('nowTxt').textContent=wtxt(c.weather_code)+' · '+t('feels')+' '+r0(c.apparent_temperature)+'°';

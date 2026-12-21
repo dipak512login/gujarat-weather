@@ -96,7 +96,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{
   </div>
  </div>
  <div class="hero">
-  <div class="now"><svg id="nowIcon"><use href="#i-sun"/></svg><div><h1 id="place">સુરેન્દ્રનગર<small class="phs">આજનું હવામાન અને વરસાદની આગાહી (Surendranagar Havaman)</small></h1><div class="t num" id="nowT">21°</div><p id="nowTxt">વાદળછાયું · અનુભવાતું 20°</p><p id="nowHL" class="num">આજે મહત્તમ 28° · લઘુતમ 16°</p></div></div>
+  <div class="now"><svg id="nowIcon"><use href="#i-sun"/></svg><div><h1 id="place">સુરેન્દ્રનગર</h1><div class="t num" id="nowT">21°</div><p id="nowTxt">વાદળછાયું · અનુભવાતું 20°</p><p id="nowHL" class="num">આજે મહત્તમ 28° · લઘુતમ 16°</p></div></div>
   <div class="stats" id="stats"></div>
  </div>
  <a id="pstrip" href="/panchang/" hidden style="display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:12px 0 2px;padding:9px 14px;border-radius:12px;background:#ffffff14;color:#fff;text-decoration:none;font-size:15px"></a>
@@ -513,7 +513,7 @@ function renderHeader(){
  const at=new Date(S.fetched_at),age=(Date.now()-at)/36e5;
  st.textContent=(age>8?t('old'):t('live'))+' · '+t('upd')+' '+at.toLocaleString(loc(),{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});st.className='tag'+(age>8?'':' live');
  const d=S.data[sel],c=d.current||{},a=d.aqi||{};
- $('place').innerHTML=`${esc(nm(sel))}<small class="phs">${L==='gu'?'આજનું હવામાન અને વરસાદની આગાહી ('+D[sel].en+' Havaman)':'weather today and rain forecast (Havaman)'}</small>`;
+ $('place').textContent=nm(sel);
 {const off=!PD||D[sel].slug!==PD;const e=$('dsum');if(e)e.hidden=off}$('nowT').textContent=r0(c.temperature_2m)+'°';
  $('nowIcon').innerHTML=`<use href="#${icon(c.weather_code,c.is_day)}"/>`;
  $('nowTxt').textContent=wtxt(c.weather_code)+' · '+t('feels')+' '+r0(c.apparent_temperature)+'°';

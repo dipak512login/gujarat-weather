@@ -63,7 +63,7 @@ def main():
             or f'<div class="act"><b>{html.escape(gu)}માં આજે હવામાનની કોઈ ખાસ ચિંતા નથી.</b></div>'
         p = p.replace("<!--ACTS-->", acts, 1)
         d = data.get(slug)
-        p = p.replace('<h1 id="place"></h1>', f'<h1 id="place">{html.escape(gu)}<small class="phs">આજનું હવામાન અને વરસાદની આગાહી ({html.escape(en)} Havaman)</small></h1>', 1)
+        p = p.replace('<h1 id="place"></h1>', f'<h1 id="place">{html.escape(gu)}</h1>', 1)
         if not d:
             return p
         c, dl = d.get("current", {}), d.get("daily", {})
