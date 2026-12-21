@@ -194,7 +194,7 @@ def _build(arts, dists, one, rules, pashu, month, animal):
     dlinks = " · ".join(f'<a href="/pashupalan/{s}/">{html.escape(gu)}</a>' for s, _, gu, *_ in dists)
     upd = datetime.now(IST).strftime("%d-%m-%Y %H:%M")
     body = f"""
-<h1 id="ph"><img src="/icons/buffalo-192.png" alt="" width="44" height="44" style="vertical-align:-10px;margin-right:4px">{html.escape(gu1 + "માં " if one else "")}પશુપાલન અને ડેરી: હવામાન પ્રમાણે સંભાળ</h1>
+<h1 id="ph"><img src="/icons/buffalo-96.png" alt="" width="44" height="44" style="vertical-align:-10px;margin-right:4px">{html.escape(gu1 + "માં " if one else "")}પશુપાલન અને ડેરી: હવામાન પ્રમાણે સંભાળ</h1>
 <p style="margin:4px 0">જિલ્લો પસંદ કરો: આજે ગાય-ભેંસ, વાછરડાં અને બકરાં માટે શું કરવું, તે જુઓ કે 🔊 દબાવીને સાંભળો.</p>
 <div class="ctl"><label for="ds"><b>જિલ્લો:</b></label><select id="ds">{opts}</select></div>
 <nav class="jump"><a href="#live">📅 આજની સલાહ</a><a href="#topics">🧭 વિષયો</a><a href="#season">🌦️ ઋતુ</a><a href="#animals"><img src="/icons/buffalo-96.png" alt="" width="18" height="18" style="vertical-align:-4px;margin-right:2px">પશુ</a><a href="/pashupalan/animal-disease-symptoms/">🚨 લક્ષણો</a><a href="#faq">❓ પ્રશ્નો</a></nav>
@@ -223,7 +223,7 @@ const st={{get:k=>{{try{{return localStorage.getItem(k)}}catch(e){{return null}}
 let slug=(location.pathname.match(/pashupalan[/]([a-z-]+)[/]/)||[])[1]||new URLSearchParams(location.search).get('d')||st.get('gw-d')||'ahmedabad';if(!D.some(d=>d.slug===slug))slug='ahmedabad';$('ds').value=slug;
 const day=()=>S&&new Date().getHours()>=18&&S.data[0].daily.time.length>1?1:0;
 const DL=i=>i===0?'આજે':i===1?'આવતીકાલે':new Date(S.data[0].daily.time[i]+'T12:00').toLocaleDateString('gu-IN',{{weekday:'long'}});
-function head(){{const k=D.findIndex(d=>d.slug===slug);$('ph').innerHTML='<img src="/icons/buffalo-192.png" alt="" width="44" height="44" style="vertical-align:-10px;margin-right:4px">'+D[k].gu+'માં પશુપાલન અને ડેરી: હવામાન પ્રમાણે સંભાળ';document.title=D[k].gu+'માં પશુપાલન: આજનું હવામાન અને સંભાળ | ગુજરાત હવામાન'}}
+function head(){{const k=D.findIndex(d=>d.slug===slug);$('ph').innerHTML='<img src="/icons/buffalo-96.png" alt="" width="44" height="44" style="vertical-align:-10px;margin-right:4px">'+D[k].gu+'માં પશુપાલન અને ડેરી: હવામાન પ્રમાણે સંભાળ';document.title=D[k].gu+'માં પશુપાલન: આજનું હવામાન અને સંભાળ | ગુજરાત હવામાન'}}
 function render(){{if(!S)return;const k=D.findIndex(d=>d.slug===slug),i0=day(),p=pashuDay(k,i0),li=a=>a.map(x=>`<li>${{esc(x)}}</li>`).join('');
  const days=[0,1,2].filter(i=>i<S.data[0].daily.time.length).map(i=>{{const q=pashuDay(k,i);return `<div style="background:${{PCOL[q.lv]}};color:${{ink(PCOL[q.lv])}}"><b style="font-size:14px">${{DL(i)}}</b><div style="font-size:22px">${{q.ico}}</div><div style="font-size:14px">${{pashuShort(q)}}</div></div>`}}).join('');
  const link=location.origin+'/pashupalan/'+slug+'/';

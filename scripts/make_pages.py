@@ -100,7 +100,7 @@ def main():
         this district's newest on a district page."""
         if not items:
             return ""
-        cards = "".join(f'<a class="latest" href="/news/{x["id"]}/"><img src="{html.escape(str(x.get("image", "")))}" alt="" loading="lazy">'
+        cards = "".join(f'<a class="latest" href="/news/{x["id"]}/"><img src="{html.escape(news.thumb(x.get("image", "")))}" width="480" height="270" alt="" loading="lazy" decoding="async">'
                         f'<span><small>📰 {head}</small><b>{html.escape(x["title"])}</b></span></a>' for x in items)
         return ('<h3 style="margin:0 0 4px">📰 તાજા હવામાન સમાચાર</h3>' + cards +
                 '<p style="margin:8px 0 18px"><a href="/news/">બધા લેખ →</a></p>')
@@ -108,7 +108,7 @@ def main():
     WD = ["સોમ", "મંગળ", "બુધ", "ગુરુ", "શુક્ર", "શનિ", "રવિ"]
     MONS = ["જાન્યુ", "ફેબ્રુ", "માર્ચ", "એપ્રિ", "મે", "જૂન", "જુલા", "ઑગ", "સપ્ટે", "ઑક્ટો", "નવે", "ડિસે"]
     tiles = [("/crop-advice/", "🌾", "પાક સલાહ", "પાક પ્રમાણે 3 દિવસની સલાહ", "#fff1c9"),
-             ("/pashupalan/", '<img src="/icons/buffalo-192.png" alt="" width="36" height="36">', "પશુપાલન", "ગાય-ભેંસ અને દૂધ પર અસર", "#e3efc9"),
+             ("/pashupalan/", '<img src="/icons/buffalo-96.png" alt="" width="36" height="36">', "પશુપાલન", "ગાય-ભેંસ અને દૂધ પર અસર", "#e3efc9"),
              ("/panchang/", "📅", "પંચાંગ", "તિથિ અને ચોઘડિયું", "#fbe0ec"),
              ("/news/", "📰", "હવામાન લેખ", "ખેતી અને હવામાન માર્ગદર્શન", "#e0eaf8"),
              ("/government-schemes/", "🏛️", "સરકારી યોજનાઓ", "જાહેરાતો અને યોજનાઓ", "#d9e8f6")]

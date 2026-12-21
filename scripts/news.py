@@ -57,6 +57,27 @@ TOPICS = [  # (address slug, label, pattern in headline + summary)
 SUFFIX = r"(?=માં|માંથી|ના|ની|નો|નું|નાં|થી|ને|[\s,.;:)\-–]|$)"
 
 
+
+def thumb(src):
+    """Small WebP copy of a 1200 px article picture, for the cards in lists (about 25 KB
+    instead of 200 KB). The full PNG stays for the article page and social previews.
+    Without Pillow, or for an outside address, the original is used."""
+    src = str(src or "")
+    if not src.startswith("/news/img/") or not src.endswith(".png"):
+        return src
+    rel = "news/img/t/" + os.path.basename(src)[:-4] + ".webp"
+    out, full = os.path.join(ROOT, rel), os.path.join(ROOT, src.lstrip("/"))
+    try:
+        if not os.path.exists(out) or os.path.getmtime(out) < os.path.getmtime(full):
+            from PIL import Image
+            os.makedirs(os.path.dirname(out), exist_ok=True)
+            im = Image.open(full).convert("RGB")
+            im.thumbnail((480, 270))
+            im.save(out, "WEBP", quality=72, method=4)
+        return "/" + rel
+    except Exception:
+        return src
+
 def tag_article(a, dists):
     head = f"{a['title']} {a.get('description', '')}"
     a["topics"] = [(slug, label) for slug, label, pat in TOPICS if re.search(pat, head)]
@@ -181,7 +202,7 @@ def build(dists):
                 f'<a class="btn wa" href="{html.escape(share_top)}" onclick="try{{goatcounter.count({{path:\'whatsapp-article\',title:\'whatsapp-article\',event:true}})}}catch(e){{}}">{WA}WhatsApp પર મોકલો</a></div>'
                 f'<p class="meta" id="novoice" hidden>આ ફોનમાં ગુજરાતી અવાજ નથી. ફોનના Settings માં “Text-to-speech” શોધો → Speech Services by Google → Install voice data → ગુજરાતી ડાઉનલોડ કરો.</p>'
                 + (f'<p class="tags">{tags}</p>' if tags else '') +
-                f'<figure><img src="{html.escape(str(a.get("image", "")))}" width="1200" height="675" alt="{html.escape(a.get("image_alt", a["title"]))}"></figure>'
+                f'<figure><img src="{html.escape(thumb(a.get("image", "")))}" width="480" height="270" decoding="async" alt="{html.escape(a.get("image_alt", a["title"]))}"></figure>'
                 f'<div class="art">' + markdown.markdown(a["body"], extensions=["sane_lists"]) + '</div>'
                 + (f'<h2>આ લેખમાંના જિલ્લા</h2><p class="tags">{dtags}</p>' if dtags else '') +
                 f'<div class="btns"><a class="btn wa" href="{html.escape(share)}">{WA}WhatsApp પર મોકલો</a><a class="btn home" href="/">જિલ્લાવાર આગાહી જુઓ</a></div>'
@@ -189,7 +210,7 @@ def build(dists):
         os.makedirs(os.path.join(ROOT, "news", a["id"]), exist_ok=True)
         open(os.path.join(ROOT, "news", a["id"], "index.html"), "w", encoding="utf-8").write(page(a["title"] + " | ગુજરાત હવામાન", a.get("description", ""), url, head, body))
 
-    cards = "".join(f'<a class="card" href="/news/{a["id"]}/"><img src="{html.escape(str(a.get("image", "")))}" width="1200" height="675" alt="" loading="lazy">'
+    cards = "".join(f'<a class="card" href="/news/{a["id"]}/"><img src="{html.escape(thumb(a.get("image", "")))}" width="480" height="270" decoding="async" alt="" loading="lazy">'
                     f'<b>{html.escape(a["title"])}</b><small>{when(a["published_at"])}</small></a>' for a in arts) or "<p>હજી કોઈ લેખ પ્રકાશિત થયો નથી.</p>"
     used = [(sl, lb) for sl, lb, _ in TOPICS if any(any(t[0] == sl for t in a["topics"]) for a in arts)]
     chips = ('<p class="tags">' + "".join(f'<a class="tag" href="/news/tag/{sl}/">#{html.escape(lb)}</a>' for sl, lb in used) + '</p>') if used else ""
@@ -205,7 +226,7 @@ def build(dists):
         mine = [a for a in arts if any(t[0] == slug for t in a["topics"])]
         if not mine:
             continue
-        cards_t = "".join(f'<a class="card" href="/news/{a["id"]}/"><img src="{html.escape(str(a.get("image", "")))}" width="1200" height="675" alt="" loading="lazy">'
+        cards_t = "".join(f'<a class="card" href="/news/{a["id"]}/"><img src="{html.escape(thumb(a.get("image", "")))}" width="480" height="270" decoding="async" alt="" loading="lazy">'
                           f'<b>{html.escape(a["title"])}</b><small>{when(a["published_at"])}</small></a>' for a in mine)
         os.makedirs(os.path.join(ROOT, "news", "tag", slug), exist_ok=True)
         open(os.path.join(ROOT, "news", "tag", slug, "index.html"), "w", encoding="utf-8").write(page(
