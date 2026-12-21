@@ -119,7 +119,7 @@ function table(d,fd){const n=7,lo=Math.min(...d.temperature_2m_min.slice(0,n).ma
  return h+'</tbody></table></div>'}
 function fogdew(h,day){let b=0;for(let i=0;i<h.time.length;i++){const t=h.time[i];if(!t.startsWith(day)||+t.slice(11,13)>9)continue;
  const c=h.weather_code[i],rh=h.relative_humidity_2m[i],w=h.wind_speed_10m[i],cc=h.cloud_cover[i];if(rh==null||w==null)continue;
- if(c==45||c==48||(rh>=97&&w<=7))return 2;if(rh>=90&&w<=10&&(cc==null||cc<=40))b=1}return b}
+ if(c==45||c==48||(rh>=96&&w<=8))return 2;if(rh>=88&&w<=10&&(cc==null||cc<=50))b=1}return b}
 $('loc').onclick=()=>{const b=$('loc'),nn=$('locn');if(!navigator.geolocation){nn.hidden=false;nn.textContent='આ ફોનમાં સ્થાન મળી શકતું નથી.';return}
  b.disabled=true;b.lastChild.textContent='સ્થાન શોધાય છે…';
  navigator.geolocation.getCurrentPosition(p=>{const la=p.coords.latitude.toFixed(3),lo=p.coords.longitude.toFixed(3);
