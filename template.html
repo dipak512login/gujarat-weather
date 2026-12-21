@@ -512,7 +512,7 @@ function renderHeader(){
  st.textContent=(age>8?t('old'):t('live'))+' · '+t('upd')+' '+at.toLocaleString(loc(),{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});st.className='tag'+(age>8?'':' live');
  const d=S.data[sel],c=d.current||{},a=d.aqi||{};
  $('place').textContent=nm(sel);
-{const off=!PD||D[sel].slug!==PD;const e=$('dsum');if(e)e.hidden=off}$('nowT').textContent=r0(c.temperature_2m)+'°';
+{const off=!PD||D[sel].slug!==PD;const e=$('dsum');if(e)e.hidden=off;if(PD)document.querySelectorAll('#today .qa,#today .near,#today .pdonly').forEach(x=>x.hidden=off)}$('nowT').textContent=r0(c.temperature_2m)+'°';
  $('nowIcon').innerHTML=`<use href="#${icon(c.weather_code,c.is_day)}"/>`;
  $('nowTxt').textContent=wtxt(c.weather_code)+' · '+t('feels')+' '+r0(c.apparent_temperature)+'°';
  $('nowHL').textContent=t('hl')(r0(g(sel,'temperature_2m_max',0)),r0(g(sel,'temperature_2m_min',0)));
@@ -1389,7 +1389,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-card],[dat
  if(b.dataset.cyb){cyB=b.dataset.cyb;renderCyclones();return}
  if(b.dataset.storm){const s=storms().find(x=>String(x.id)===b.dataset.storm);if(s&&map&&s.lat!=null)map.setView([s.lat,s.lon],5);return}
  if(b.dataset.k!=null){const inMap=!!b.closest('#map');pick(+b.dataset.k);if(inMap&&SND&&hasTTS)playD(+b.dataset.k);if(!inMap)$('top').scrollIntoView({behavior:'smooth'})}});
-$('dSel').addEventListener('change',e=>pick(+e.target.value));
+$('dSel').addEventListener('change',e=>{const k=+e.target.value;if(PD&&D[k].slug!==PD){store.set('gw-d',D[k].slug);location.href='/'+D[k].slug+'/';return}pick(k)});
 document.addEventListener('change',e=>{if(e.target.id==='cySel'){cySel=e.target.value;renderCyclones()}});
 // Share today's bulletin on WhatsApp: the opening of the bulletin plus the link (WhatsApp links have a length limit).
 $('buWa').innerHTML=WA+(L==='gu'?' આ બુલેટિન WhatsApp પર મોકલો':' Share this bulletin on WhatsApp');$('buWa').style.cssText+=';font-size:16px;padding:10px 16px';

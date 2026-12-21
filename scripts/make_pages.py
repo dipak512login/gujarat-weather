@@ -106,8 +106,8 @@ def main():
             return ""
         cards = "".join(f'<a class="latest" href="/news/{x["id"]}/"><img src="{html.escape(news.thumb(x.get("image", "")))}" width="480" height="270" alt="" loading="lazy" decoding="async">'
                         f'<span><small>📰 {head}</small><b>{html.escape(x["title"])}</b></span></a>' for x in items)
-        return ('<h3 style="margin:0 0 4px">📰 તાજા હવામાન સમાચાર</h3>' + cards +
-                '<p style="margin:8px 0 18px"><a href="/news/">બધા લેખ →</a></p>')
+        return ('<div class="pdonly"><h3 style="margin:0 0 4px">📰 તાજા હવામાન સમાચાર</h3>' + cards +
+                '<p style="margin:8px 0 18px"><a href="/news/">બધા લેખ →</a></p></div>')
 
     WD = ["સોમ", "મંગળ", "બુધ", "ગુરુ", "શુક્ર", "શનિ", "રવિ"]
     MONS = ["જાન્યુ", "ફેબ્રુ", "માર્ચ", "એપ્રિ", "મે", "જૂન", "જુલા", "ઑગ", "સપ્ટે", "ઑક્ટો", "નવે", "ડિસે"]
