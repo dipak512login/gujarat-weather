@@ -7,7 +7,7 @@ Writes data/talukas.json, kept small on purpose (it is committed every run):
   t[key]       key "district/slug" (district headquarters: "district/*English name"):
                mx, mn       daily max / min temperature (whole °C)
                pp, ps       daily rain chance (%) and rain amount (mm, one decimal)
-               w, wd        daily highest wind (km/h) and main wind direction (degrees)
+               w            daily highest wind (km/h)
                c            daily weather code
                fd           early-morning dew or fog each day: 0 none, 1 dew, 2 fog
                ht, hc, hw   next 30 hours: temperature, weather code, wind
@@ -29,9 +29,10 @@ from talukas_list import all_rows, key  # noqa: E402
 IST = timezone(timedelta(hours=5, minutes=30))
 OUT = "data/talukas.json"
 DAILY = ["weather_code", "temperature_2m_max", "temperature_2m_min", "precipitation_probability_max",
-         "precipitation_sum", "wind_speed_10m_max", "wind_direction_10m_dominant"]
+         "precipitation_sum", "wind_speed_10m_max"]
 HOURLY = ["temperature_2m", "weather_code", "wind_speed_10m", "relative_humidity_2m", "cloud_cover"]
 BATCH = 90
+PAUSE = 40   # seconds between requests: Open-Meteo's free tier allows 600 location-calls a minute
 
 
 def fresh_enough():
@@ -52,9 +53,9 @@ def fog_dew(h, day):
         code, rh, w, cc = h["weather_code"][i], h["relative_humidity_2m"][i], h["wind_speed_10m"][i], h["cloud_cover"][i]
         if None in (rh, w):
             continue
-        if code in (45, 48) or (rh >= 97 and w <= 7):
+        if code in (45, 48) or (rh >= 96 and w <= 8):
             return 2
-        if rh >= 90 and w <= 10 and (cc is None or cc <= 40):
+        if rh >= 88 and w <= 10 and (cc is None or cc <= 50):
             best = 1
     return best
 
@@ -68,6 +69,7 @@ def main():
         print("talukas: data less than 6 hours old, not fetched")
         return
     geo = json.load(open("data/talukas_geo.json", encoding="utf-8"))
+    time.sleep(PAUSE)   # the district requests just ran: let the per-minute allowance refill
     keys = [key(d, s, en) for d, s, en, *_ in all_rows()]
     keys = list(dict.fromkeys(k for k in keys if k in geo))
     now = datetime.now(IST).strftime("%Y-%m-%dT%H:00")
@@ -77,12 +79,18 @@ def main():
         lat = ",".join(str(geo[k][0]) for k in part)
         lon = ",".join(str(geo[k][1]) for k in part)
         params = dict(latitude=lat, longitude=lon, daily=",".join(DAILY), hourly=",".join(HOURLY), forecast_days=8)
-        try:
-            resp = get(url(FC, models=f"{MAIN},{FALLBACK}", **params))
-            two = True
-        except Exception as exc:
-            print("talukas: ECMWF request failed, best match only:", exc)
-            resp, two = get(url(FC, **params)), False
+        resp, two = None, True
+        for wait in (0, 70, 70):       # a "too many requests" answer clears within a minute
+            time.sleep(wait)
+            try:
+                resp = get(url(FC, models=f"{MAIN},{FALLBACK}", **params), tries=1)
+                break
+            except Exception as exc:
+                print("talukas: request failed:", str(exc)[:120])
+        if resp is None:
+            print("talukas: ECMWF request failed three times, best match only")
+            time.sleep(70)
+            resp, two = get(url(FC, **params), tries=2), False
         resp = resp if isinstance(resp, list) else [resp]
         if len(resp) != len(part):
             raise SystemExit(f"talukas: expected {len(part)} places, got {len(resp)}")
@@ -103,14 +111,13 @@ def main():
                 "pp": [r0(d["precipitation_probability_max"][i]) for i in rng],
                 "ps": [None if d["precipitation_sum"][i] is None else round(d["precipitation_sum"][i], 1) for i in rng],
                 "w": [r0(d["wind_speed_10m_max"][i]) for i in rng],
-                "wd": [r0(d["wind_direction_10m_dominant"][i]) for i in rng],
                 "c": [d["weather_code"][i] for i in rng],
                 "fd": [fog_dew(h, d["time"][i]) for i in rng],
                 "ht": [r0(v) for v in h["temperature_2m"][hs]],
                 "hc": h["weather_code"][hs],
                 "hw": [r0(v) for v in h["wind_speed_10m"][hs]],
             }
-        time.sleep(3)
+        time.sleep(PAUSE)
     save(OUT, {"fetched_at": now_iso(), "source": "ECMWF IFS via Open-Meteo (CC BY 4.0)", "days": days, "h0": now, "t": out})
 
 

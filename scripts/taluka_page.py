@@ -131,19 +131,28 @@ def bulletin(x, gu, days, month):
     t = f"{season}દિવસે {hi_lo}°–{hi_hi}° અને રાત્રે {lo_lo}°–{lo_hi}° તાપમાન રહેશે."
     cold = next((i for i in range(1, n) if mn[i] <= mn[0] - 2), None)
     warm = next((i for i in range(1, n) if mn[i] >= mn[0] + 2), None)
-    coldest = mn.index(min(mn))
-    if cold is not None and (warm is None or cold < warm):
+    coldest = mn.index(lo_lo)
+    tail = f" ({lo_lo}°)" if lo_lo <= 14 and cold is not None else ""
+    if cold is not None and warm is not None:
+        if warm < cold:
+            t += f" {D.frm(warm)} રાતની ઠંડી થોડી ઘટશે, પણ <b>{D.frm(cold)} ફરી વધશે</b>{tail}."
+        else:
+            t += f" <b>{D.frm(cold)} રાતની ઠંડી વધશે</b>{tail}, {D.frm(warm)} ફરી થોડી ઘટશે."
+    elif cold is not None:
         t += f" <b>{D.frm(cold)} રાતની ઠંડી વધશે</b>" + (f", {D.of(coldest)} રાત સૌથી ઠંડી ({lo_lo}°)." if lo_lo <= 14 else ".")
     elif warm is not None:
         t += f" {D.frm(warm)} રાતની ઠંડી થોડી ઘટશે."
+    elif lo_lo <= 12:
+        t += f" {D.of(coldest)} રાત સૌથી ઠંડી, {lo_lo}° આસપાસ."
     hot = next((i for i in range(1, n) if mx[i] >= mx[0] + 2), None)
     cool = next((i for i in range(1, n) if mx[i] <= mx[0] - 2), None)
-    if hot is not None and (cool is None or hot < cool):
+    if hot is not None and cool is not None:
+        t += (f" {D.frm(hot)} દિવસની ગરમી વધશે, {D.frm(cool)} ફરી ઘટશે." if hot < cool
+              else f" {D.frm(cool)} દિવસની ગરમી થોડી ઘટશે, {D.frm(hot)} ફરી વધશે.")
+    elif hot is not None:
         t += f" {D.frm(hot)} દિવસની ગરમી વધશે."
     elif cool is not None:
         t += f" {D.frm(cool)} દિવસની ગરમી થોડી ઘટશે."
-    elif lo_lo <= 12:
-        t += f" {D.of(coldest)} રાત સૌથી ઠંડી, {lo_lo}° આસપાસ."
     if hi_hi >= 40:
         k = mx.index(hi_hi)
         t += f" {D.at(k)} સૌથી વધુ {hi_hi}° ગરમી, બપોરે તડકાથી બચો."
@@ -456,7 +465,7 @@ function table(d,fd){{const n=7,lo=Math.min(...d.temperature_2m_min.slice(0,n).m
  return h+'</tbody></table></div>'}}
 function fogdew(h,day){{let b=0;for(let i=0;i<h.time.length;i++){{const t=h.time[i];if(!t.startsWith(day)||+t.slice(11,13)>9)continue;
  const c=h.weather_code[i],rh=h.relative_humidity_2m[i],w=h.wind_speed_10m[i],cc=h.cloud_cover[i];if(rh==null||w==null)continue;
- if(c==45||c==48||(rh>=97&&w<=7))return 2;if(rh>=90&&w<=10&&(cc==null||cc<=40))b=1}}return b}}
+ if(c==45||c==48||(rh>=96&&w<=8))return 2;if(rh>=88&&w<=10&&(cc==null||cc<=50))b=1}}return b}}
 $('loc').onclick=()=>{{const b=$('loc'),nn=$('locn');if(!navigator.geolocation){{nn.hidden=false;nn.textContent='આ ફોનમાં સ્થાન મળી શકતું નથી.';return}}
  b.disabled=true;b.lastChild.textContent='સ્થાન શોધાય છે…';
  navigator.geolocation.getCurrentPosition(p=>{{const la=p.coords.latitude.toFixed(3),lo=p.coords.longitude.toFixed(3);
