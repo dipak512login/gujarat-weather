@@ -122,9 +122,12 @@ function table(d,fd){const n=7,lo=Math.min(...d.temperature_2m_min.slice(0,n).ma
 function fogdew(h,day){let b=0;for(let i=0;i<h.time.length;i++){const t=h.time[i];if(!t.startsWith(day)||+t.slice(11,13)>9)continue;
  const c=h.weather_code[i],rh=h.relative_humidity_2m[i],w=h.wind_speed_10m[i],cc=h.cloud_cover[i];if(rh==null||w==null)continue;
  if(c==45||c==48||(rh>=96&&w<=8))return 2;if(rh>=88&&w<=10&&(cc==null||cc<=50))b=1}return b}
+function mrg(j){for(const sec of ['daily','hourly','current']){const o=j[sec];if(!o)continue;const n={};
+ for(const k in o){const m=k.match(/^(.*)_(ecmwf_ifs|best_match)$/);if(!m){n[k]=o[k];continue}const b=m[1];if(b in n&&m[2]==='best_match')continue;
+  const a=o[b+'_ecmwf_ifs'],f=o[b+'_best_match'];n[b]=Array.isArray(a)||Array.isArray(f)?(a||f).map((v,i)=>v!=null?v:(f?f[i]:null)):(a!=null?a:f)}j[sec]=n}return j}
 function point(la,lo,known,code){const b=$('loc'),nn=$('locn'),sel=$('vil');
- return fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&timezone=Asia%2FKolkata&forecast_days=7&current=temperature_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&hourly=weather_code,relative_humidity_2m,wind_speed_10m,cloud_cover`)
-  .then(r=>r.json()).then(j=>{const d=j.daily,c=j.current,s=SKY(c.weather_code),fd=d.time.map(t=>fogdew(j.hourly,t));
+ return fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&models=ecmwf_ifs,best_match&timezone=Asia%2FKolkata&forecast_days=7&current=temperature_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&hourly=weather_code,relative_humidity_2m,wind_speed_10m,cloud_cover`)
+  .then(r=>r.json()).then(j=>{j=mrg(j);const d=j.daily,c=j.current,s=SKY(c.weather_code),fd=d.time.map(t=>fogdew(j.hourly,t));
    $('nt').textContent=Math.round(c.temperature_2m)+'°';$('ni').innerHTML=ic(s[1],60,s[0]);
    const w=Math.round(d.wind_speed_10m_max[0]),pp=d.precipitation_probability_max[0]||0;
    $('np').textContent=`આજે ${s[0]=='સાફ'?'આકાશ સાફ':s[0]}, ${Math.round(d.temperature_2m_min[0])}° થી ${Math.round(d.temperature_2m_max[0])}°, ${pp<25?'વરસાદ નહીં':'વરસાદની શક્યતા '+pp+'%'}, પવન ${WL(w)[0]} ${w} કિમી.`;
