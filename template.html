@@ -88,7 +88,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{
   <button id="langBtn" type="button">English</button><button id="installBtn" type="button" hidden>📲 એપ ઇન્સ્ટોલ કરો</button><a id="aboutBtn" href="/about/">ℹ️ વિશે</a>
  </nav></details></div></header>
 <section class="band top" id="top"><div class="wrap">
- <div class="ctrls"><select id="dSel" aria-label="District"></select><div class="seg" role="group" aria-label="Mode"><button type="button" data-mode="all" id="mAll"></button><button type="button" data-mode="farm" id="mFarm"></button></div><span class="tag" id="status"></span></div>
+ <div class="ctrls"><select id="dSel" aria-label="District"></select><div class="seg" role="group" aria-label="Mode"><button type="button" data-mode="all" id="mAll"></button><button type="button" data-mode="farm" id="mFarm"></button></div><a class="pbtn" id="panchTop" href="/panchang/">📅 આજનું પંચાંગ</a><span class="tag" id="status"></span></div>
  <div class="hero">
   <div class="now"><svg id="nowIcon"><use href="#i-sun"/></svg><div><h1 id="place"></h1><div class="t num" id="nowT">—</div><p id="nowTxt"></p><p id="nowHL" class="num"></p><details class="tlkd" id="tlkd"><summary id="tlks"><!--TLKSUM--></summary><div class="tlkg" id="tlkg"><!--TLKLINKS--></div></details></div></div>
   <div class="stats" id="stats"></div>
@@ -233,6 +233,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .secnav a{flex:none;color:#e6f1e9;text-decoration:none;font-size:15px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);white-space:nowrap}
 .secnav a.on{background:#e9b61b;color:#16231b;border-color:#e9b61b}
 .leaflet-container{position:relative;z-index:0;isolation:isolate}
+.pbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;background:#fbe0ec;color:#7a1f4a;font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap}
 .totop{position:fixed;right:14px;bottom:18px;z-index:45;height:46px;padding:0 16px;border-radius:999px;font-weight:700;gap:6px;background:var(--band);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.3)}
 section.band{scroll-margin-top:112px}
 .wabtn{background:#25d366!important;color:#08311a!important;border-color:#1fb457!important;font-weight:700}.gsh{display:inline-flex;align-items:center;gap:4px;margin-left:10px;color:#128c4a;font-size:13px;font-weight:700;text-decoration:none}
@@ -778,7 +779,7 @@ function irrPanel(){const gu=L==='gu',k=sel,i0=sayDay(),n=Math.min(3,S.data[k].d
  <p style="margin:0 0 4px;font-weight:700;font-size:18px">💧 ${esc(p.lab)}</p><p style="margin:0 0 6px;font-size:16px">${esc(p.why)}</p>
  ${p.tips.length?`<ul style="margin:0 0 6px;padding-left:20px;font-size:16px">${p.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
  <p class="mut" style="margin:0;font-size:14px">${gu?'આ સામાન્ય માર્ગદર્શન છે: પાકની અવસ્થા અને ખેતરની જમીન જોઈને પિયતનો નિર્ણય કરો.':'General guide: decide by crop stage and your field soil.'}</p></div>`}
-function renderFarm(){try{renderPstrip();markDist();renderGov()}catch(e){}{const cb=$('cropBtn');if(cb){cb.href='/crop-advice/'+D[sel].slug+'/';cb.textContent=L==='gu'?'🌾 પાક સલાહ':'🌾 Crop advice'}const pb=$('pashuBtn');if(pb){pb.href='/pashupalan/'+D[sel].slug+'/';pb.innerHTML=BUFI(20)+(L==='gu'?'પશુપાલન':'Livestock')}const nb=$('panchBtn');if(nb){nb.href='/panchang/'+D[sel].slug+'/';nb.textContent=L==='gu'?'📅 આજનું પંચાંગ':'📅 Panchang'}}$('fmTitle').textContent=t('fmT')(nm(sel));const b=$('farmBody');
+function renderFarm(){try{renderPstrip();markDist();renderGov()}catch(e){}{const cb=$('cropBtn');if(cb){cb.href='/crop-advice/'+D[sel].slug+'/';cb.textContent=L==='gu'?'🌾 પાક સલાહ':'🌾 Crop advice'}const pb=$('pashuBtn');if(pb){pb.href='/pashupalan/'+D[sel].slug+'/';pb.innerHTML=BUFI(20)+(L==='gu'?'પશુપાલન':'Livestock')}for(const nb of [$('panchBtn'),$('panchTop')]){if(nb){nb.href='/panchang/'+D[sel].slug+'/';nb.textContent=L==='gu'?'📅 આજનું પંચાંગ':'📅 Panchang'}}}$('fmTitle').textContent=t('fmT')(nm(sel));const b=$('farmBody');
  if(MODE!=='farm'){b.innerHTML=`<div class="teaser"><p style="margin:0;max-width:62ch">${esc(t('fmTeaser'))}</p><button type="button" class="chip" data-mode="farm" style="background:var(--band);color:#fff;border-color:var(--band)">${esc(t('fmOpen'))}</button></div>`;return}
  const h=H[D[sel].slug];if(!h||!S){b.innerHTML=`<div class="empty">${esc(t('load'))}</div>`;return}
  const n=Math.min(24,h.time.length),sp=[...Array(n).keys()].map(i=>sprayAt(h,i)),w=bestWindow(h);
@@ -1218,7 +1219,7 @@ addEventListener('scroll',()=>{$('totop').hidden=scrollY<700},{passive:true});
 const TLK=/*TLK*/{};
 function renderTlk(){const e=$('tlkd');if(!e)return;const d=D[sel],T=TLK[d.slug]||[];if(!T.length){e.hidden=true;return}e.hidden=false;
  const sm=$('tlks'),g=$('tlkg'),key=d.slug+L;if(g.dataset.k===key)return;g.dataset.k=key;e.open=false;
- sm.textContent=(L==='en'?'📍 Your taluka weather':'📍 તમારા તાલુકાનું હવામાન')+' ('+T.length+')';
+ sm.textContent=(L==='en'?'📍 Taluka weather':'📍 તાલુકાનું હવામાન')+' ('+T.length+')';
  g.innerHTML=T.map(x=>`<a href="/${d.slug}/${x[0]}/">${esc(L==='en'?x[2]:x[1])}</a>`).join('')}
 function renderAll(){try{renderTlk()}catch(e){}renderHeader();renderGov();renderActions();renderIMD();renderHours();renderWeek();renderExt();renderFarm();renderState();renderTable();renderBulletin();renderAlerts();renderCyclones();renderFoot();renderNav()}
 
