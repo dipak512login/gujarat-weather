@@ -63,7 +63,7 @@ def main():
             or f'<div class="act"><b>{html.escape(gu)}માં આજે હવામાનની કોઈ ખાસ ચિંતા નથી.</b></div>'
         p = p.replace("<!--ACTS-->", acts, 1)
         d = data.get(slug)
-        p = p.replace('<h1 id="place"></h1>', f'<h1 id="place">{html.escape(gu)}</h1>', 1)
+        p = p.replace('<h1 id="place"></h1>', f'<h1 id="place">{html.escape(gu)}<small class="phs">આજનું હવામાન અને વરસાદની આગાહી ({html.escape(en)} Havaman)</small></h1>', 1)
         if not d:
             return p
         c, dl = d.get("current", {}), d.get("daily", {})
@@ -317,7 +317,7 @@ def main():
     for k, (slug, en, gu, lat, lon) in enumerate(dists):
         h = hq.get(slug)
         name = f"{gu} ({h['gu']})" if h else gu
-        title = f"{name} હવામાન આજે, આવતીકાલે અને 15 દિવસ | {en} Weather Today, Tomorrow, 15 Days (Havaman)"
+        title = f"{gu} હવામાન આજે ({en} Havaman): આવતીકાલ, 15 દિવસ અને વરસાદની આગાહી"
         hq_gu = f" ({h['gu']})" if h else ""
         hq_en = f" ({h['en']})" if h else ""
         desc = today_desc(slug, gu, en) or (f"{gu} જિલ્લા{hq_gu}નું આજનું અને 7 દિવસનું હવામાન: વરસાદ, તાપમાન, પવન, ધુમ્મસ, "
