@@ -65,6 +65,13 @@ const CHG=['ઉદ્વેગ','ચલ','લાભ','અમૃત','કાળ',
 const CHD=[0,3,6,2,5,1,4],CHN=[5,1,4,0,3,6,2];// start index by JS weekday (0=Sun): day [ઉદ્વેગ..] and night
 const RAHU=[7,1,6,4,5,3,2];// Rahu kaal: which eighth of the day, by JS weekday
 const istNow=()=>new Date(Date.now()+(330+new Date().getTimezoneOffset())*6e4);
+/* ONE "now" for the top block and the today box: the model's current values, or this hour's forecast when those are more than 75 minutes old */
+function nowC(k){const x=S.data[k],c=x.current||{},h=H[D[k].slug];let cc=Object.assign({},c),tm=(c.time||'').slice(11,16),est=false;
+ const nw=istNow(),cur=c.time?new Date(c.time+':00'):null,age=cur?(nw-cur)/6e4:1e9;
+ if(h&&h.time){const key=ymd(nw)+'T'+String(nw.getHours()).padStart(2,'0')+':00',i=h.time.indexOf(key);
+  if(i>=0){if(age>75){['temperature_2m','apparent_temperature','weather_code','relative_humidity_2m','wind_speed_10m','wind_direction_10m','wind_gusts_10m','visibility','is_day'].forEach(f=>{if(h[f]&&h[f][i]!=null)cc[f]=h[f][i]});tm=key.slice(11,16);est=true}
+   if(h.uv_index)cc.uv_now=h.uv_index[i];if(h.is_day&&cc.is_day==null)cc.is_day=h.is_day[i]}}
+ return{c:cc,tm,est}}
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 function pToday(P){if(!P||!P.days)return null;const t=ymd(istNow());return P.days.find(x=>x.date===t)||null}
 const pT=s=>{const [d,t]=s.split('T'),[h,m]=t.split(':').map(Number);return{d,h,m,min:h*60+m}};
