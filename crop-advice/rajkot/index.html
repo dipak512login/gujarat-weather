@@ -86,8 +86,15 @@ const A={
 
 
 const g=(k,f,i)=>{const v=S.data[k].daily[f];return v&&v[i]!=null?v[i]:null};
+/* ONE rain rule for every card, table, bulletin and voice line:
+   - mm: the day's rain amount; under 0.5 mm counts as 0 (a trace the models do not agree on)
+   - p:  the day's highest rain chance (%)
+   - wet: rain expected = chance 40% or more, or 2.5 mm or more
+   rainN(k,a,n) adds up days a..a+n-1 from the same daily values, so every "next 3 / 7 days" figure matches the day cards. */
+const rainD=(k,i)=>{const p=Math.round(g(k,'precipitation_probability_max',i)||0),raw=g(k,'precipitation_sum',i)||0,mm=raw<0.5?0:Math.round(raw*10)/10;return{p,mm,wet:p>=40||mm>=2.5}};
+const rainN=(k,a,n)=>{let p=0,mm=0;for(let i=a;i<a+n&&S.data[k].daily.time[i]!=null;i++){const r=rainD(k,i);p=Math.max(p,r.p);mm+=r.mm}return{p,mm:Math.round(mm*10)/10}};
 function fogL(k,i){const c=g(k,'weather_code',i),rh=g(k,'relative_humidity_2m_max',i),w=g(k,'wind_speed_10m_max',i);if(c===45||c===48||(rh>=97&&w<8))return 2;if(rh>=90&&w<14)return 1;return 0}
-function advs(k,i){const tn=g(k,'temperature_2m_min',i),tx=g(k,'temperature_2m_max',i),w=g(k,'wind_speed_10m_max',i),rp=g(k,'precipitation_probability_max',i)||0,et=g(k,'et0_fao_evapotranspiration',i),f=fogL(k,i),n=S.data[k].daily.time.length;
+function advs(k,i){const tn=g(k,'temperature_2m_min',i),tx=g(k,'temperature_2m_max',i),w=g(k,'wind_speed_10m_max',i),rp=rainD(k,i).p,et=g(k,'et0_fao_evapotranspiration',i),f=fogL(k,i),n=S.data[k].daily.time.length;
  let wet=0;for(let j=Math.max(0,i-1);j<=Math.min(n-1,i+1);j++)if(fogL(k,j)>=1||g(k,'relative_humidity_2m_max',j)>=90)wet++;
  const r=[];if(tn!=null&&tn<=4)r.push('frost');else if(tn!=null&&tn<=10)r.push('cold');
  if(wet>=2&&f>=1)r.push('disease');else if(f>=1||wet>=2)r.push('damp');
@@ -118,7 +125,7 @@ const DCROPS={'vav-tharad':'jiru rayado erando bajri variyali ghau magfali kapas
 
 function cropRisk(key,k){const D3=[0,1,2].filter(i=>S.data[k].daily.time[i]!=null);
  const rh=Math.max(...D3.map(i=>g(k,'relative_humidity_2m_max',i)||0)),wetDays=D3.filter(i=>fogL(k,i)>=1||(g(k,'relative_humidity_2m_max',i)||0)>=90).length,
-  rp=Math.max(...D3.map(i=>g(k,'precipitation_probability_max',i)||0)),mm=D3.reduce((a,i)=>a+(g(k,'precipitation_sum',i)||0),0),
+  rp=rainN(k,0,3).p,mm=rainN(k,0,3).mm,
   tn=Math.min(...D3.map(i=>g(k,'temperature_2m_min',i))),tx=Math.max(...D3.map(i=>g(k,'temperature_2m_max',i))),wn=Math.max(...D3.map(i=>g(k,'wind_speed_10m_max',i)||0)),
   m=new Date().getMonth()+1,lines=[];let lv=0;const add=(l,t)=>{lv=Math.max(lv,l);lines.push(t)};
  const frost=()=>{if(tn<=4)add(2,`તાપમાન ${Math.round(tn)}° સુધી જઈ શકે: હિમથી પાકને નુકસાનનું જોખમ. સાંજે હળવું પિયત હિમથી રક્ષણ આપે છે.`)};
@@ -189,5 +196,10 @@ $('ds').addEventListener('change',e=>{slug=e.target.value;st.set('gw-d',slug);hi
 const J=p=>fetch(p+'?'+Math.floor(Date.now()/6e5),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status));
 render();
 J('/data/summary.json').then(j=>{S=j;render()}).catch(()=>{$('st').textContent='આગાહી હમણાં લોડ થઈ શકી નથી. થોડી વાર પછી ફરી પ્રયાસ કરો.'});
-J('/data/imd.json').then(j=>{const a=j.documents&&j.documents.agromet;if(a&&a.ok)$('imd').innerHTML=`📄 સત્તાવાર પાક સલાહ: <a href="${esc(a.url)}" target="_blank" rel="noopener">IMD કૃષિ-હવામાન સલાહ બુલેટિન (ગુજરાત)${a.bulletin_no?' · નં. '+esc(a.bulletin_no):''}${a.issued?' · '+esc(a.issued):''} (PDF)</a>`}).catch(()=>{});
+J('/data/imd.json').then(j=>{const a=j.documents&&j.documents.agromet;if(!a||!a.ok)return;
+ // IMD issues the agromet bulletin twice a week: older than 7 days means no new one has been found
+ const m=String(a.issued||'').match(/(\d{1,2})[.\-\/](\d{1,2})[.\-\/](\d{4})/),t=m?Date.UTC(+m[3],+m[2]-1,+m[1]):Date.parse(a.last_modified||''),age=isFinite(t)?(Date.now()-t)/864e5:99,old=age>7;
+ const lab=`IMD કૃષિ-હવામાન સલાહ બુલેટિન (ગુજરાત)${a.bulletin_no?' · નં. '+esc(a.bulletin_no):''}${a.issued?' · તારીખ '+esc(a.issued):''} (PDF)`;
+ $('imd').innerHTML=old?`<span style="display:block;opacity:.7;border-left:4px solid #9aa59f;padding-left:10px">⚠️ <b>જૂનું બુલેટિન:</b> <a href="${esc(a.url)}" target="_blank" rel="noopener">${lab}</a>. IMDનું નવું કૃષિ બુલેટિન મળ્યું નથી, તેથી આ સલાહ હાલના હવામાન માટે ન ગણો.</span>`
+  :`📄 સત્તાવાર પાક સલાહ: <a href="${esc(a.url)}" target="_blank" rel="noopener">${lab}</a>`}).catch(()=>{});
 </script></main></body></html>
