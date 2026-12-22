@@ -148,7 +148,12 @@ $('ds').addEventListener('change',e=>{{slug=e.target.value;st.set('gw-d',slug);h
 const J=p=>fetch(p+'?'+Math.floor(Date.now()/6e5),{{cache:'no-store'}}).then(r=>r.ok?r.json():Promise.reject(r.status));
 render();
 J('/data/summary.json').then(j=>{{S=j;render()}}).catch(()=>{{$('st').textContent='આગાહી હમણાં લોડ થઈ શકી નથી. થોડી વાર પછી ફરી પ્રયાસ કરો.'}});
-J('/data/imd.json').then(j=>{{const a=j.documents&&j.documents.agromet;if(a&&a.ok)$('imd').innerHTML=`📄 સત્તાવાર પાક સલાહ: <a href="${{esc(a.url)}}" target="_blank" rel="noopener">IMD કૃષિ-હવામાન સલાહ બુલેટિન (ગુજરાત)${{a.bulletin_no?' · નં. '+esc(a.bulletin_no):''}}${{a.issued?' · '+esc(a.issued):''}} (PDF)</a>`}}).catch(()=>{{}});
+J('/data/imd.json').then(j=>{{const a=j.documents&&j.documents.agromet;if(!a||!a.ok)return;
+ // IMD issues the agromet bulletin twice a week: older than 7 days means no new one has been found
+ const m=String(a.issued||'').match(/(\\d{{1,2}})[.\\-\\/](\\d{{1,2}})[.\\-\\/](\\d{{4}})/),t=m?Date.UTC(+m[3],+m[2]-1,+m[1]):Date.parse(a.last_modified||''),age=isFinite(t)?(Date.now()-t)/864e5:99,old=age>7;
+ const lab=`IMD કૃષિ-હવામાન સલાહ બુલેટિન (ગુજરાત)${{a.bulletin_no?' · નં. '+esc(a.bulletin_no):''}}${{a.issued?' · તારીખ '+esc(a.issued):''}} (PDF)`;
+ $('imd').innerHTML=old?`<span style="display:block;opacity:.7;border-left:4px solid #9aa59f;padding-left:10px">⚠️ <b>જૂનું બુલેટિન:</b> <a href="${{esc(a.url)}}" target="_blank" rel="noopener">${{lab}}</a>. IMDનું નવું કૃષિ બુલેટિન મળ્યું નથી, તેથી આ સલાહ હાલના હવામાન માટે ન ગણો.</span>`
+  :`📄 સત્તાવાર પાક સલાહ: <a href="${{esc(a.url)}}" target="_blank" rel="noopener">${{lab}}</a>`}}).catch(()=>{{}});
 </script>"""
     out = os.path.join(ROOT, "crop-advice", *([one[0]] if one else []))
     os.makedirs(out, exist_ok=True)
