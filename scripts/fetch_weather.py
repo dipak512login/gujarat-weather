@@ -18,6 +18,8 @@ KEY = os.environ.get("OPENMETEO_API_KEY", "").strip()
 FC = "https://customer-api.open-meteo.com/v1/forecast" if KEY else "https://api.open-meteo.com/v1/forecast"
 AQ = ("https://customer-air-quality-api.open-meteo.com/v1/air-quality" if KEY
       else "https://air-quality-api.open-meteo.com/v1/air-quality")
+ENS = ("https://customer-ensemble-api.open-meteo.com/v1/ensemble" if KEY
+       else "https://ensemble-api.open-meteo.com/v1/ensemble")
 IST = timezone(timedelta(hours=5, minutes=30))
 
 LAT = ",".join(str(d[2]) for d in DISTRICTS)
@@ -116,13 +118,135 @@ def ai_compare():
     return None, None
 
 
+OTHER_MODELS = [("icon", "icon_global"), ("gfs", "gfs_global"), ("ukmo", "ukmo_global_deterministic_10km")]
+WET_MM = 1.0   # a day counts as rainy in a model or ensemble member at 1 mm or more
+
+
+def other_models():
+    """Daily rain and temperature from DWD ICON, NOAA GFS and UK Met Office, to count how many models agree."""
+    names = ",".join(m for _, m in OTHER_MODELS)
+    try:
+        r = check(get(url(FC, models=names, daily="temperature_2m_max,temperature_2m_min,precipitation_sum", forecast_days=7), tries=2), "models")
+    except (Exception, SystemExit) as exc:
+        print("other models failed:", exc)
+        return None
+    out = []
+    for loc in r:
+        d = loc["daily"]
+        out.append({k: {"tmax": d.get(f"temperature_2m_max_{m}"), "tmin": d.get(f"temperature_2m_min_{m}"),
+                        "rain": d.get(f"precipitation_sum_{m}")} for k, m in OTHER_MODELS})
+    return out
+
+
+def pct(v, q):
+    v = sorted(v)
+    if not v:
+        return None
+    i = (len(v) - 1) * q
+    lo = int(i)
+    return round(v[lo] + (v[min(lo + 1, len(v) - 1)] - v[lo]) * (i - lo), 1)
+
+
+def ensemble(old):
+    """ECMWF IFS 0.25 ensemble (51 members), 15 days: per day the share of members with rain and the likely amount.
+    Fetched at most twice a day (it is a heavy request); the last good result is kept otherwise."""
+    prev = (old or {}).get("ens_meta") or {}
+    if prev.get("at"):
+        age = (datetime.now(timezone.utc) - datetime.fromisoformat(prev["at"])).total_seconds() / 3600
+        if age < 11.5 and all((d or {}).get("ens") for d in (old or {}).get("data", [])):
+            print(f"ensemble: kept ({age:.1f} h old)")
+            return [d.get("ens") for d in old["data"]], prev
+    try:
+        r = check(get(url(ENS, models="ecmwf_ifs025", hourly="precipitation", forecast_days=15), tries=2, timeout=120), "ensemble")
+    except (Exception, SystemExit) as exc:
+        print("ensemble failed:", exc)
+        if old and old.get("data"):
+            return [d.get("ens") for d in old["data"]], prev
+        return [None] * len(DISTRICTS), {}
+    out = []
+    for loc in r:
+        h = loc.get("hourly") or {}
+        keys = [k for k in h if k == "precipitation" or k.startswith("precipitation_member")]
+        days = sorted({t[:10] for t in h.get("time", [])})
+        tot = {d: [0.0] * len(keys) for d in days}
+        cnt = {d: 0 for d in days}
+        for j, t in enumerate(h.get("time", [])):
+            d = t[:10]
+            cnt[d] += 1
+            for m, k in enumerate(keys):
+                v = h[k][j]
+                if v is not None:
+                    tot[d][m] += v
+        e = {"time": [], "p": [], "lo": [], "hi": [], "n": len(keys)}
+        for d in days:
+            if cnt[d] < 20:   # a part day at the end of the range
+                continue
+            vals = tot[d]
+            wet = [v for v in vals if v >= WET_MM]
+            e["time"].append(d)
+            e["p"].append(round(100 * len(wet) / len(vals)) if vals else None)
+            e["lo"].append(pct(wet, 0.25) if len(wet) >= 3 else None)
+            e["hi"].append(pct(wet, 0.75) if len(wet) >= 3 else None)
+        out.append(e)
+    print("ensemble:", len(keys), "members,", len(out[0]["time"]) if out else 0, "days")
+    return out, {"at": now_iso(), "model": "ECMWF IFS 0.25 ensemble", "members": len(keys)}
+
+
+def verify_update(out_rows, past):
+    """Daily record of 'what we said' (forecast for tomorrow) against 'what the model analysis shows happened'.
+    The second part comes from the model's own analysis of the day, not from rain gauges."""
+    path = "data/verify.json"
+    try:
+        import json
+        v = json.load(open(path, encoding="utf-8"))
+    except Exception:
+        v = {"note": "forecast for the next day vs ECMWF analysis of that day (model, not rain gauges)", "said": {}, "days": {}}
+    today = datetime.now(IST).strftime("%Y-%m-%d")
+    for i, (slug, *_r) in enumerate(DISTRICTS):
+        d = out_rows[i]["daily"]
+        if len(d.get("time", [])) > 1:
+            tom = d["time"][1]
+            if slug not in v["said"].setdefault(tom, {}):   # first forecast of the day is kept, so it is a real day-ahead forecast
+                v["said"][tom][slug] = {"tmax": d["temperature_2m_max"][1], "tmin": d["temperature_2m_min"][1],
+                                        "rain": d["precipitation_sum"][1], "made": today}
+        p = past[i]["daily"]
+        for j, t in enumerate(p.get("time", [])):
+            if t >= today or t not in v["said"] or slug not in v["said"][t]:
+                continue
+            v["days"].setdefault(t, {})[slug] = {"f": v["said"][t][slug],
+                                                 "o": {"tmax": p["temperature_2m_max"][j], "tmin": p["temperature_2m_min"][j], "rain": p["precipitation_sum"][j]}}
+    keep = sorted(v["days"])[-60:]
+    v["days"] = {k: v["days"][k] for k in keep}
+    cut = (datetime.now(IST) - timedelta(days=62)).strftime("%Y-%m-%d")
+    v["said"] = {k: x for k, x in v["said"].items() if k >= cut}
+    save(path, v)
+    # per district summary of the last 30 days: did 'rain / no rain' come true, and the average temperature error
+    summ = {}
+    for slug, *_r in DISTRICTS:
+        rows = [v["days"][k][slug] for k in sorted(v["days"])[-30:] if slug in v["days"][k]]
+        rows = [r for r in rows if r["f"]["rain"] is not None and r["o"]["rain"] is not None]
+        if not rows:
+            continue
+        hit = sum(1 for r in rows if (r["f"]["rain"] >= WET_MM) == (r["o"]["rain"] >= WET_MM))
+        terr = [abs(r["f"]["tmax"] - r["o"]["tmax"]) for r in rows if r["f"]["tmax"] is not None and r["o"]["tmax"] is not None]
+        summ[slug] = {"days": len(rows), "rain_ok": hit, "tmax_err": round(sum(terr) / len(terr), 1) if terr else None}
+    return summ
+
+
 def main():
+    try:
+        import json
+        old = json.load(open("data/summary.json", encoding="utf-8"))
+    except Exception:
+        old = None
     daily, model = merged("daily", {"daily": DAILY, "current": CURRENT}, daily=",".join(DAILY),
                           current=",".join(CURRENT), forecast_days=7)
     hourly, _ = merged("hourly", {"hourly": HOURLY}, hourly=",".join(HOURLY), forecast_hours=48)
     past, _ = merged("past", {"daily": ["precipitation_sum", "temperature_2m_max", "temperature_2m_min"]},
                      daily="precipitation_sum,temperature_2m_max,temperature_2m_min", past_days=30, forecast_days=1)
     cmp, ai_model = ai_compare()
+    others = other_models()
+    ens, ens_meta = ensemble(old)
     try:  # 16-day outlook (best available model per place); days 8-16 are shown as a rough guide only
         ext = check(get(url(FC, daily="weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum",
                             forecast_days=16)), "ext")
@@ -152,7 +276,8 @@ def main():
             # model values to set beside IMD's measurements: yesterday's max, today's min
             "model_check": {"yday_max": p["temperature_2m_max"][29] if len(p["temperature_2m_max"]) > 29 else None,
                             "today_min": p["temperature_2m_min"][30] if len(p["temperature_2m_min"]) > 30 else None},
-            "cmp": cmp[i] if cmp else None,
+            "cmp": dict(cmp[i] if cmp else {}, **(others[i] if others else {})) or None,
+            "ens": ens[i] if ens else None,
             "ext": (ext[i] or {}).get("daily"),
             "yday": {"max": p["temperature_2m_max"][29] if len(p["temperature_2m_max"]) > 29 else None,
                      "min": p["temperature_2m_min"][29] if len(p["temperature_2m_min"]) > 29 else None,
@@ -167,9 +292,16 @@ def main():
         h["pm2_5"] = [amap.get(t, (None, None))[1] for t in h["time"]]
         save(f"data/d/{slug}.json", {"fetched_at": now_iso(), "district": name, "hourly": h})
 
+    try:
+        vs = verify_update(out, past)
+        for i, (slug, *_r) in enumerate(DISTRICTS):
+            out[i]["verify"] = vs.get(slug)
+    except Exception as exc:
+        print("verify record failed:", type(exc).__name__, exc)
     share = {k: round(v[0] / (v[0] + v[1]), 2) if (v[0] + v[1]) else None for k, v in STATS.items()}
     save("data/summary.json", {"fetched_at": now_iso(),
-                               "source": "ECMWF IFS 9 km via Open-Meteo (CC BY 4.0), gaps filled by Open-Meteo best match; air quality: CAMS",
+                               "source": "ECMWF IFS 9 km via Open-Meteo (CC BY 4.0), gaps filled by Open-Meteo best match; compared with ECMWF AIFS, DWD ICON, NOAA GFS, UKMO and the ECMWF 51-member ensemble; air quality: CAMS",
+                               "ens_meta": ens_meta,
                                "model": model, "ai_model": ai_model, "ecmwf_share": share,
                                "districts": [d[1] for d in DISTRICTS], "data": out})
 
