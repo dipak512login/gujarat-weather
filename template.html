@@ -527,21 +527,29 @@ const rainAt=(k,i)=>{const d=S.data[k].daily;if(i<d.time.length)return Object.as
 function todayLines(k,c,uv,vis,a){const gu=L==='gu',d=S.data[k].daily,R=Math.round,out=[],i0=Math.max(0,d.time.indexOf(ymd(istNow()))),dm=t=>{const z=parseLocal(t);return gu?`${z.getDate()} ${['જાન્યુ','ફેબ્રુ','માર્ચ','એપ્રિલ','મે','જૂન','જુલાઈ','ઑગસ્ટ','સપ્ટે','ઑક્ટો','નવે','ડિસે'][z.getMonth()]}`:z.toLocaleDateString('en-IN',{day:'numeric',month:'short'})};
  // 1 next rain (same rain rule as every card)
  {let n=0,hit=null;for(let i=i0;i<i0+10;i++){const r=rainAt(k,i);if(!r)break;n=i-i0+1;if(r.p>=25||r.mm>=1){hit=Object.assign({i:i-i0},r);break}}
-  if(!hit)out.push([gu?`🌧️ આગામી ${n} દિવસ વરસાદની શક્યતા નથી.`:`🌧️ No rain expected in the next ${n} days.`]);
-  else{const ch=hit.p>=70?(gu?'વધુ':'high'):hit.p>=40?(gu?'મધ્યમ':'medium'):(gu?'ઓછી':'low'),when=hit.i===0?(gu?'આજે':'Today'):hit.i===1?(gu?'કાલે':'Tomorrow'):dm(hit.t),mm=hit.mm>=0.5?(gu?`, આશરે ${r1(hit.mm)} મિમી`:`, about ${r1(hit.mm)} mm`):'',far=hit.i>=7?(gu?' (લાંબો અંદાજ)':' (long-range estimate)'):'';
-   out.push([gu?`🌧️ આગામી વરસાદ: ${when} · શક્યતા ${ch} (${hit.p}%)${mm}${far}.`:`🌧️ Next rain: ${when} · ${ch} chance (${hit.p}%)${mm}${far}.`,hit.p>=70&&hit.i<=1?2:0])}}
- // 2 cold or heat change: winter months compare nights, summer months compare afternoons
+  const P=gu?D[k].gu+'માં':'In '+D[k].en;
+  if(!hit)out.push([gu?`🌧️ ${P} આગામી ${n} દિવસ વરસાદની શક્યતા નથી.`:`🌧️ ${P}, no rain is expected in the next ${n} days.`]);
+  else{const ch=hit.p>=70?(gu?'વધુ':'high'):hit.p>=40?(gu?'મધ્યમ':'medium'):(gu?'ઓછી':'low'),
+    when=hit.i===0?(gu?'આજે':'today'):hit.i===1?(gu?'કાલે':'tomorrow'):(gu?dm(hit.t)+'ના રોજ':'on '+dm(hit.t)),
+    mm=hit.mm>=0.5?(gu?` વરસાદ આશરે ${r1(hit.mm)} મિમી જેટલો પડી શકે.`:` About ${r1(hit.mm)} mm could fall.`):'',
+    far=hit.i>=7?(gu?' આ લાંબા ગાળાનો અંદાજ છે.':' This is a long-range estimate.'):'';
+   out.push([gu?`🌧️ ${P} ${when} વરસાદની ${ch} શક્યતા છે (${hit.p}%).${mm}${far}`:`🌧️ ${P}, there is a ${ch} chance of rain ${when} (${hit.p}%).${mm}${far}`,hit.p>=70&&hit.i<=1?2:0])}}
+ // 2 cold or heat change, in full sentences; names the day from which it changes
  {const m=istNow().getMonth()+1,hot=m>=3&&m<=6,f=hot?'temperature_2m_max':'temperature_2m_min',v0=g(k,f,i0),v1=g(k,f,i0+1);
-  if(v0!=null&&v1!=null){const df=R(v1-v0),idx=[1,2,3].map(i=>g(k,f,i0+i)).filter(v=>v!=null),idx2=[4,5,6].map(i=>g(k,f,i0+i)).filter(v=>v!=null),av=a=>a.reduce((x,y)=>x+y,0)/a.length,tr=idx.length&&idx2.length?av(idx2)-av(idx):0;
-   let t1;if(hot)t1=gu?(df>=2?`કાલે બપોરે ${R(v1)}°, આજ કરતાં ${df}° વધુ ગરમી`:df<=-2?`કાલે બપોરે ${R(v1)}°, આજ કરતાં ${-df}° ઓછી ગરમી`:`કાલે બપોરે પણ આશરે ${R(v1)}°`):(df>=2?`Tomorrow afternoon ${R(v1)}°, ${df}° hotter than today`:df<=-2?`Tomorrow afternoon ${R(v1)}°, ${-df}° cooler than today`:`Tomorrow afternoon about ${R(v1)}° again`);
-   else t1=gu?(df<=-2?`આજે રાત ગઈકાલ કરતાં ${-df}° વધુ ઠંડી (આશરે ${R(v1)}°)`:df>=2?`આજે રાત ગઈકાલ કરતાં ${df}° ઓછી ઠંડી (આશરે ${R(v1)}°)`:`આજે રાત ગઈકાલ જેવી, આશરે ${R(v1)}°`):(df<=-2?`Tonight ${-df}° colder than last night (about ${R(v1)}°)`:df>=2?`Tonight ${df}° milder than last night (about ${R(v1)}°)`:`Tonight like last night, about ${R(v1)}°`);
-   const t2=hot?(tr>=1.5?(gu?'આ અઠવાડિયે ગરમી વધશે':'heat rises this week'):tr<=-1.5?(gu?'આ અઠવાડિયે ગરમી ઘટશે':'heat eases this week'):(gu?'આ અઠવાડિયે ગરમી લગભગ આવી જ':'similar heat all week'))
-     :(tr<=-1.5?(gu?'આ અઠવાડિયે ઠંડી વધશે':'colder later this week'):tr>=1.5?(gu?'આ અઠવાડિયે ઠંડી ઘટશે':'milder later this week'):(gu?'આ અઠવાડિયે ઠંડી લગભગ આવી જ':'similar cold all week'));
-   out.push([`${hot?'🌡️':'🥶'} ${t1} · ${t2}.`])}}
+  if(v0!=null&&v1!=null){const df=R(v1-v0),wk=j=>{const t=d.time[j];return t?(gu?dlab(t,{weekday:'long'}):dlab(t,{weekday:'long'})):''};
+   let ch=null;for(let j=i0+2;j<Math.min(d.time.length,i0+7);j++){const v=g(k,f,j);if(v==null)continue;if(v-v1<=-1.5){ch=[j,-1,v];break}if(v-v1>=1.5){ch=[j,1,v];break}}
+   let a1,a2,a3;
+   if(hot){a1=gu?(df>=2?`કાલે બપોરે ગરમી આજ કરતાં ${df} ડિગ્રી વધુ રહેશે.`:df<=-2?`કાલે બપોરે ગરમી આજ કરતાં ${-df} ડિગ્રી ઓછી રહેશે.`:'કાલે બપોરે ગરમી આજ જેવી જ રહેશે.'):(df>=2?`Tomorrow afternoon will be ${df}° hotter than today.`:df<=-2?`Tomorrow afternoon will be ${-df}° cooler than today.`:'Tomorrow afternoon will be as hot as today.');
+    a2=gu?`બપોરે તાપમાન આશરે ${R(v1)} ડિગ્રી જેટલું રહેશે.`:`About ${R(v1)}° in the afternoon.`;
+    a3=!ch?(gu?'આ અઠવાડિયે ગરમી લગભગ આવી જ રહેશે.':'The heat stays about the same this week.'):ch[1]>0?(gu?`${wk(ch[0])}થી ગરમી વધશે અને બપોરે તાપમાન ${R(ch[2])} ડિગ્રી સુધી જઈ શકે.`:`From ${wk(ch[0])} it gets hotter, up to ${R(ch[2])}°.`):(gu?`${wk(ch[0])}થી ગરમી થોડી ઘટશે.`:`From ${wk(ch[0])} the heat eases a little.`)}
+   else{a1=gu?(df<=-2?`આજે રાત ગઈકાલ કરતાં ${-df} ડિગ્રી વધુ ઠંડી રહેશે.`:df>=2?`આજે રાત ગઈકાલ કરતાં ${df} ડિગ્રી ઓછી ઠંડી રહેશે.`:'આજે રાત ગઈકાલ જેવી જ રહેશે.'):(df<=-2?`Tonight will be ${-df}° colder than last night.`:df>=2?`Tonight will be ${df}° milder than last night.`:'Tonight will be like last night.');
+    a2=gu?`રાત્રે તાપમાન આશરે ${R(v1)} ડિગ્રી જેટલું રહેશે.`:`About ${R(v1)}° at night.`;
+    a3=!ch?(gu?'આ અઠવાડિયે ઠંડી લગભગ આવી જ રહેશે.':'The cold stays about the same this week.'):ch[1]<0?(gu?`${wk(ch[0])}થી ઠંડી વધશે અને રાત્રે તાપમાન ${R(ch[2])} ડિગ્રી સુધી જઈ શકે.`:`From ${wk(ch[0])} it gets colder, down to ${R(ch[2])}° at night.`):(gu?`${wk(ch[0])}થી ઠંડી થોડી ઘટશે.`:`From ${wk(ch[0])} the cold eases a little.`)}
+   out.push([`${hot?'🌡️':'🥶'} ${a1} ${a2} ${a3}`])}}
  // 3 sunrise and sunset (tomorrow's once today's sunset has passed)
  {const now=istNow(),key=ymd(now)+'T'+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),j=d.sunset&&d.sunset[i0]&&key>d.sunset[i0]&&d.sunrise[i0+1]?i0+1:i0,
    tm=t=>{const z=parseLocal(t),h=z.getHours(),mi=String(z.getMinutes()).padStart(2,'0');return `${h%12||12}:${mi}`};
-  if(d.sunrise&&d.sunrise[j])out.push([gu?`🌅 ${j>i0?'કાલે ':''}સૂર્યોદય સવારે ${tm(d.sunrise[j])} · સૂર્યાસ્ત સાંજે ${tm(d.sunset[j])}`:`🌅 ${j>i0?'Tomorrow: ':''}sunrise ${tm(d.sunrise[j])} am · sunset ${tm(d.sunset[j])} pm`])}
+  if(d.sunrise&&d.sunrise[j])out.push([gu?`🌅 ${j>i0?'કાલે':'આજે'} સૂર્યોદય સવારે ${tm(d.sunrise[j])} વાગ્યે અને સૂર્યાસ્ત સાંજે ${tm(d.sunset[j])} વાગ્યે થશે.`:`🌅 ${j>i0?'Tomorrow':'Today'} the sun rises at ${tm(d.sunrise[j])} am and sets at ${tm(d.sunset[j])} pm.`])}
  // 4 tonight: dew, fog or frost (from the hourly forecast, 6 pm to 9 am)
  {const h=H[D[k].slug];let fog=false,dew=false,frost=false;
   if(h&&h.time){const nw=istNow(),t0=ymd(nw),nx=new Date(nw.getTime()+864e5),t1=ymd(nx),from=nw.getHours()>=9?t0+'T18:00':t0+'T00:00',to=nw.getHours()>=9?t1+'T09:00':t0+'T09:00';
@@ -549,9 +557,9 @@ function todayLines(k,c,uv,vis,a){const gu=L==='gu',d=S.data[k].daily,R=Math.rou
     if(h.relative_humidity_2m[j]>=95&&h.temperature_2m[j]-h.dew_point_2m[j]<=1.5)dew=true;if(h.temperature_2m[j]<=4)frost=true})}
   else{const l=fogL(k,1);fog=l===2;dew=l===1}
   const when=istNow().getHours()>=9?(gu?'આજે રાત્રે':'Tonight'):(gu?'આજે સવાર સુધી':'Until this morning');
-  if(frost)out.push([gu?`❄️ ${when} હિમ (ઠાર) પડી શકે — પાક અને પશુઓનું રક્ષણ કરો.`:`❄️ ${when}: frost possible — protect crops and animals.`,3]);
-  if(fog)out.push([gu?`🌫️ ${when} ગાઢ ધુમ્મસની શક્યતા — વાહન ધીમે ચલાવો.`:`🌫️ ${when}: dense fog likely — drive slowly.`,2]);
-  else if(dew)out.push([gu?`💧 ${when} ઝાકળ પડશે — સવારે પાક ભીનો રહેશે.`:`💧 ${when}: dew — crops will be wet in the morning.`])}
+  if(frost)out.push([gu?`❄️ ${when} હિમ (ઠાર) પડી શકે છે. પાક અને પશુઓનું રક્ષણ કરો.`:`❄️ ${when}: frost possible — protect crops and animals.`,3]);
+  if(fog)out.push([gu?`🌫️ ${when} ગાઢ ધુમ્મસ થવાની શક્યતા છે. વાહન ધીમે ચલાવો.`:`🌫️ ${when}: dense fog likely — drive slowly.`,2]);
+  else if(dew)out.push([gu?`💧 ${when} ઝાકળ પડશે, એટલે સવારે પાક ભીનો રહેશે.`:`💧 ${when}: dew — crops will be wet in the morning.`])}
  // only when they matter
  if(vis!=null&&vis<1000&&!out.some(x=>x[0].includes('🌫️')))out.push([gu?`🌫️ હમણાં દૃશ્યતા ફક્ત ${vis<1000?R(vis)+' મીટર':''} — વાહન ધીમે ચલાવો.`:`🌫️ Visibility only ${R(vis)} m now — drive slowly.`,2]);
  if(a&&a.us_aqi>=150)out.push([gu?`😷 હવા પ્રદૂષિત (AQI ${a.us_aqi}) — બાળકો, વૃદ્ધો અને દમના દર્દીઓ બહાર ઓછું રહે.`:`😷 Polluted air (AQI ${a.us_aqi}) — children, elderly and asthma patients should limit time outdoors.`,2]);
