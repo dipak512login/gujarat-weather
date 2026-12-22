@@ -29,6 +29,16 @@ ROOT = os.path.join(os.path.dirname(__file__), "..")
 SITE = "https://gujarathavaman.in/"
 IST = timezone(timedelta(hours=5, minutes=30))
 PUBLISHER = {"@type": "Person", "name": "Bhini ‘Farmer’", "url": SITE + "about/"}
+import math as _m
+
+
+def round(v, n=None):  # noqa: A001  half-up, the same as the page script's Math.round (Python rounds 14.5 to 14)
+    if n is None:
+        return int(_m.floor(v + 0.5))
+    f = 10 ** n
+    return _m.floor(v * f + 0.5) / f
+
+
 DEFAULT = 10  # same default district as the page script
 
 
@@ -41,6 +51,7 @@ def main():
     from crop_guide import G as CROP_GUIDE  # month-by-month crop stages, shared with /crop-advice/
     src = src.replace("/*@GUIDE*/{}", json.dumps(CROP_GUIDE, ensure_ascii=False, separators=(",", ":")), 1)
     dists = re.findall(r"\['([a-z-]+)','([^']+)','([^']+)',([\d.]+),([\d.]+),\d+,\d+\]", src)
+    src = src.replace("/*BUILT*/''", json.dumps(dists[DEFAULT][0]), 1)  # default district the home page is built with
     assert len(dists) >= 33, len(dists)
     wc = dict((int(k), v) for k, v in re.findall(r"(\d+):'([^']*)'", re.search(r"wc:\{([^}]*)\}", src).group(1)))
 
@@ -295,7 +306,7 @@ def main():
         y = ""
         if yd and yd.get("max") is not None and yd.get("min") is not None:
             y = (f'<p class="tmy">🕘 ગઈકાલે {gu}માં: {round(yd["min"])}° થી {round(yd["max"])}°'
-                 + (f', વરસાદ {round(yd["rain"], 1)} મિમી' if (yd.get("rain") or 0) >= 0.5 else ", વરસાદ નહીં") + " <small>(model estimate)</small></p>")
+                 + (f', વરસાદ {round(yd["rain"], 1)} મિમી' if (yd.get("rain") or 0) >= 0.5 else ", વરસાદ નહીં") + " <small>(મોડેલ અંદાજ)</small></p>")
         return (f'<h2>આવતીકાલનું હવામાન <small>({WD[dt.weekday()]} {dt.day} {MONS[dt.month-1]})</small></h2>'
                 f'<p><b>{round(d1["min_c"])}° થી {round(d1["max_c"])}°</b>{" · " + html.escape(sky) if sky else ""} · '
                 f'{"વરસાદની " + str(rp) + "% શક્યતા" if rp >= 15 else "વરસાદની શક્યતા નથી"}'

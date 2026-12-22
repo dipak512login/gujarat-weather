@@ -31,20 +31,31 @@ class Tables(HTMLParser):
         super().__init__()
         self.rows, self.row, self.cell, self.in_cell = [], None, [], False
 
+    # IMD pages often leave out </td> and </tr>, so a new cell or row also closes the previous one.
+    def _cell_end(self):
+        if self.row is not None and self.in_cell:
+            self.row.append(re.sub(r"\s+", " ", "".join(self.cell)).strip())
+            self.in_cell = False
+
+    def _row_end(self):
+        self._cell_end()
+        if self.row is not None and any(self.row):
+            self.rows.append(self.row)
+        self.row = None
+
     def handle_starttag(self, tag, attrs):
         if tag == "tr":
+            self._row_end()
             self.row = []
         elif tag in ("td", "th") and self.row is not None:
+            self._cell_end()
             self.in_cell, self.cell = True, []
 
     def handle_endtag(self, tag):
-        if tag in ("td", "th") and self.row is not None and self.in_cell:
-            self.row.append(re.sub(r"\s+", " ", "".join(self.cell)).strip())
-            self.in_cell = False
-        elif tag == "tr" and self.row is not None:
-            if any(self.row):
-                self.rows.append(self.row)
-            self.row = None
+        if tag in ("td", "th"):
+            self._cell_end()
+        elif tag in ("tr", "table", "tbody"):
+            self._row_end()
 
     def handle_data(self, data):
         if self.in_cell:
@@ -60,6 +71,8 @@ def observed():
     html = get(OBS_URL, raw=True, timeout=60).decode("utf-8", "replace")
     p = Tables()
     p.feed(html)
+    p.close()
+    p._row_end()
     stations = []
     for r in p.rows:
         if len(r) < 7 or not re.fullmatch(r"[A-Z][A-Z .()&-]{2,}", r[0] or ""):
@@ -76,7 +89,10 @@ def observed():
             st["min"] = st["min_dep"] = None   # impossible pair: the row did not parse as expected
     m = re.search(r"(\d{4}-\d{2}-\d{2})", html) or re.search(r"(\d{2}[-/.]\d{2}[-/.]\d{4})", html)
     return {"ok": bool(stations), "url": OBS_URL, "date": m.group(1) if m else None, "stations": stations,
-            "header_sample": [r for r in p.rows if r and "station" in " ".join(r).lower()][:2]}
+            "header_sample": [r for r in p.rows if r and "station" in " ".join(r).lower()][:2],
+            # what the page looked like, so a failed read can be diagnosed from data/imd.json
+            "diag": {"bytes": len(html), "tables": html.lower().count("<table"), "rows": len(p.rows),
+                     "first_rows": p.rows[:3], "title": (re.search(r"<title[^>]*>(.*?)</title>", html, re.S | re.I) or [None, None])[1]}}
 
 
 def pdf_info(url):

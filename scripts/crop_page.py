@@ -127,9 +127,9 @@ function card(c,k){{const r=cropRisk(c[0],k),m=new Date().getMonth()+1,s=stage(c
  return `<div class="cc l${{r.lv}}"><h3>${{esc(c[1])}} <span class="lvb">${{LV[r.lv]}}</span></h3>${{s?`<span class="stg">અવસ્થા: ${{esc(s.s)}}</span>`:''}}
  <h4>🌦️ હવામાનની અસર (આગામી 3 દિવસ)</h4><ul${{ok?' class="ok"':''}}>${{li(r.lines)}}</ul>${{dry}}
  ${{s?`<h4>✅ અત્યારે શું કરવું</h4><ul>${{li(s.do)}}</ul><h4>🔍 ખેતરમાં શું તપાસવું</h4><ul>${{li(s.watch)}}</ul>`:''}}</div>`}}
-function timing(k){{const D3=[0,1,2];const sp=D3.find(i=>(g(k,'precipitation_probability_max',i)||0)<30&&(g(k,'precipitation_sum',i)||0)<1&&(g(k,'wind_speed_10m_max',i)||0)<15&&fogL(k,i)<1);
+function timing(k){{const hr=new Date(Date.now()+(330+new Date().getTimezoneOffset())*6e4).getHours(),D3=[0,1,2];const sp=D3.filter(i=>i>0||hr<17).find(i=>(g(k,'precipitation_probability_max',i)||0)<30&&(g(k,'precipitation_sum',i)||0)<1&&(g(k,'wind_speed_10m_max',i)||0)<15&&fogL(k,i)<1);
  const et=D3.reduce((a,i)=>a+(g(k,'et0_fao_evapotranspiration',i)||0),0),rn=D3.reduce((a,i)=>a+(g(k,'precipitation_sum',i)||0),0),w=Math.max(...D3.map(i=>g(k,'wind_speed_10m_max',i)||0)),tn=Math.min(...D3.map(i=>g(k,'temperature_2m_min',i)));
- const L=[sp!=null?`🧴 દવા કે ખાતરનો છંટકાવ કરવો જ હોય તો ${{DAY(sp)}} અનુકૂળ છે (વરસાદ નહીં, પવન ધીમો). સવારે ઝાકળ ઊડે પછી કે સાંજે છાંટો.`:'🧴 આગામી 3 દિવસ છંટકાવ માટે અનુકૂળ નથી (વરસાદ, પવન કે ભેજ). શક્ય હોય તો મુલતવી રાખો.',
+ const L=[sp!=null?`🧴 ${{sp>0&&hr>=17?'આજે હવે નહીં — ':''}}દવા કે ખાતરનો છંટકાવ કરવો જ હોય તો ${{DAY(sp)}} અનુકૂળ છે (વરસાદ નહીં, પવન ધીમો). ${{sp>0?'સવારે ઝાકળ ઊડે પછી છાંટો.':hr<10?'સવારે ઝાકળ ઊડે પછી કે સાંજે છાંટો.':'આજે સાંજે છાંટો, સવારનો સમય વીતી ગયો છે.'}}`:'🧴 આગામી 3 દિવસ છંટકાવ માટે અનુકૂળ નથી (વરસાદ, પવન કે ભેજ). શક્ય હોય તો મુલતવી રાખો.',
   `💧 આગામી 3 દિવસમાં પાક જમીનમાંથી આશરે ${{Math.round(et)}} મિમી પાણી વાપરશે, જ્યારે વરસાદ આશરે ${{Math.round(rn)}} મિમી. ${{rn>=et?'પિયતની ઉતાવળ નથી.':'પિયતનું આયોજન પાકની અવસ્થા અને જમીનના ભેજ પ્રમાણે કરો.'}}`];
  if(w>=25)L.push(`💨 પવન ${{Math.round(w)}} કિમી/કલાક સુધી: પિયત અને છંટકાવ પવન ઓછો હોય ત્યારે કરો.`);
  if(tn<=6)L.push(`🥶 રાત્રે તાપમાન ${{Math.round(tn)}}° સુધી: હિમ (ઠાર) સામે સાંજે હળવું પિયત રક્ષણ આપે છે.`);
