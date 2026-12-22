@@ -1,7 +1,5 @@
-https://new.jau.in/weather-advisory URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certif
-https://www.jau.in/weather-advisory 9
-https://www.nau.in/weather HTTP 403
+https://www.jau.in/north-saurashtra 80
+https://www.jau.in/south-saurashtra 80
+https://www.sdau.edu.in/ReportWeather 12
 https://www.aau.in/agricultural-meteorology URLError: <urlopen error timed out>
-https://www.sdau.edu.in/ 15
-https://imdagrimet.gov.in/districtAAS.php HTTP 404
-saved data/agromet_probe.json (4 KB)
+saved data/agromet_probe.json (24 KB)
