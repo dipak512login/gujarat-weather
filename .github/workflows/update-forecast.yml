@@ -52,12 +52,6 @@ jobs:
         timeout-minutes: 5
         run: pip install --quiet pypdf && mkdir -p data/logs && python3 scripts/fetch_imd.py > data/logs/fetch_imd.txt 2>&1; rc=$?; tail -c 4000 data/logs/fetch_imd.txt > data/logs/t && mv data/logs/t data/logs/fetch_imd.txt; exit $rc
 
-      - name: IMD district farm advisories (Tuesday and Friday bulletins, checked every 6 hours)
-        if: github.event.schedule != '47 * * * *'
-        continue-on-error: true
-        timeout-minutes: 8
-        run: pip install --quiet pypdf && mkdir -p data/logs && python3 scripts/fetch_agromet.py > data/logs/fetch_agromet.txt 2>&1; rc=$?; tail -c 4000 data/logs/fetch_agromet.txt > data/logs/t && mv data/logs/t data/logs/fetch_agromet.txt; exit $rc
-
       - name: Official alerts (NDMA SACHET + IMD, CAP)
         continue-on-error: true
         timeout-minutes: 5
