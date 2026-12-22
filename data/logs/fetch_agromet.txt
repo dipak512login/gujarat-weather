@@ -1,5 +1,5 @@
-https://www.jau.in/north-saurashtra 80
-https://www.jau.in/south-saurashtra 80
-https://www.sdau.edu.in/ReportWeather 12
-https://www.aau.in/agricultural-meteorology URLError: <urlopen error timed out>
-saved data/agromet_probe.json (24 KB)
+https://www.jau.in/storage/document/dynamic_document//ne_23_12_2026_to_27_12_2026_20261222_2162.pdf 7
+https://www.jau.in/storage/document/dynamic_document//se_23_12_2026_to_27_12_2026_20261222_2164.pdf 21
+http://dcs.sdau.edu.in/data/Weather/PDFuploadGujarati/Mahesana_R_15-12-2026 .pdf 4
+http://dcs.sdau.edu.in/data/Weather/PDFupload/Mahesana_E_15-12-2026 .pdf 3
+saved data/agromet_probe.json (67 KB)
