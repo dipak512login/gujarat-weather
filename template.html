@@ -985,7 +985,9 @@ function agree(k,i){const c=S&&S.data[k].cmp;if(!c)return null;let n=0,y=0;['ifs
 function conf(k,i){const c=S&&S.data[k].cmp;if(!S)return null;let lv=-1;const up=v=>{lv=Math.max(lv,v)};
  const en=ensAt(k,S.data[k].daily.time[i]);if(en){up(en.p<=15||en.p>=80?0:en.p>=30&&en.p<=70?2:1)}
  const a=agree(k,i);if(a){const mi=Math.min(a.y,a.n-a.y);up(mi===0?0:mi===1?1:2)}
- if(c&&c.ai&&c.ai.tmax&&c.ifs&&c.ai.tmax[i]!=null){const d=(x,y)=>x!=null&&y!=null?Math.abs(x-y):0,dt=Math.max(d(c.ifs.tmax[i],c.ai.tmax[i]),d(c.ifs.tmin[i],c.ai.tmin[i]));up(dt<=1.5?0:dt<=3?1:2)}
+ // temperature: with 4+ models the single highest and lowest are left out, so one outlier (e.g. the coarser AI grid on the coast) does not decide
+ if(c){const sp=f=>{const v=['ifs','ai','icon','gfs','ukmo'].map(m=>c[m]&&c[m][f]&&c[m][f][i]).filter(x=>x!=null).sort((x,y)=>x-y);if(v.length<2)return null;const w=v.length>=4?v.slice(1,-1):v;return w[w.length-1]-w[0]};
+  const a1=sp('tmax'),a2=sp('tmin');if(a1!=null||a2!=null){const dt=Math.max(a1??0,a2??0);up(dt<=2?0:dt<=3.5?1:2)}}
  return lv<0?null:lv}
 const confCol=['#2e9e5b','#f2c230','#f08a24'];
 
