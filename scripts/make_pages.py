@@ -137,12 +137,12 @@ def main():
         sky = lambda x: (x.get("sky_gu") or "").strip()
         wet = [x for x in dd[:7] if rp(x) >= 40]
         days = lambda x: f'{WD[datetime.fromisoformat(x["date"]).weekday()]} {datetime.fromisoformat(x["date"]).day} {MONS[datetime.fromisoformat(x["date"]).month-1]}'
-        Q = [(f"આજે {gu}માં વરસાદ પડશે? <small>(Will it rain in {en} today?)</small>", rain_ans(t) + "."),
-             (f"આજે {gu}માં તાપમાન કેટલું રહેશે? <small>({en} temperature today)</small>",
+        Q = [(f"આજે {gu}માં વરસાદ પડશે?", rain_ans(t) + "."),
+             (f"આજે {gu}માં તાપમાન કેટલું રહેશે?",
               f'સવારે આશરે {round(t["min_c"])}° અને બપોરે {round(t["max_c"])}° સુધી' + (f"; {sky(t)}." if sky(t) else ".")),
-             (f"આવતીકાલે {gu}નું હવામાન કેવું રહેશે? <small>({en} weather tomorrow)</small>",
+             (f"આવતીકાલે {gu}નું હવામાન કેવું રહેશે?",
               (f"{sky(tm)}; " if sky(tm) else "") + f'તાપમાન {round(tm["min_c"])}° થી {round(tm["max_c"])}°, વરસાદની શક્યતા {rp(tm)}%.'),
-             (f"આ અઠવાડિયે {gu}માં વરસાદ આવશે? <small>({en} rain this week)</small>",
+             (f"આ અઠવાડિયે {gu}માં વરસાદ આવશે?",
               ("હા, " + ", ".join(days(x) + f" ({rp(x)}%)" for x in wet) + " વરસાદની શક્યતા છે.") if wet else "ના, આગામી 7 દિવસમાં વરસાદની મોટી શક્યતા નથી.")]
         try:
             kx = [d[0] for d in dists].index(slug)
@@ -153,7 +153,7 @@ def main():
             pr = xx.get("precipitation_probability_max") or [0] * 16
             wet15 = [i for i in range(7, 15) if (pr[i] or 0) >= 40]
             lo, hi = round(min(xx["temperature_2m_min"][:15])), round(max(xx["temperature_2m_max"][:15]))
-            Q.append((f"આગામી 15 દિવસ {gu}નું હવામાન કેવું રહેશે? <small>({en} weather next 15 days)</small>",
+            Q.append((f"આગામી 15 દિવસ {gu}નું હવામાન કેવું રહેશે?",
                       f"આગામી 15 દિવસમાં તાપમાન આશરે {lo}° થી {hi}° વચ્ચે રહેવાનો અંદાજ છે. "
                       + (("બીજા અઠવાડિયે " + ", ".join(f"{datetime.fromisoformat(xx['time'][i]).day} {MONS[datetime.fromisoformat(xx['time'][i]).month-1]}" for i in wet15[:3]) + " આસપાસ વરસાદની શક્યતા દેખાય છે.") if wet15 else "બીજા અઠવાડિયે વરસાદના ખાસ સંકેત નથી.")
                       + " 7 દિવસ પછીનો અંદાજ ઓછો ચોક્કસ હોય છે."))
@@ -161,7 +161,7 @@ def main():
                "mainEntity": [{"@type": "Question", "name": re.sub(r"<[^>]+>", "", q).strip(),
                                "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in Q]}
         return (ld(faq) + '<div class="qa"><h2 style="font-size:22px;margin:0">' + html.escape(gu) + ' હવામાન: પ્રશ્ન અને જવાબ</h2>'
-                + "".join(f"<h3>{q}</h3><p>{html.escape(a)}</p>" for q, a in Q)
+                + "".join(f"<details><summary><h3 style=\"display:inline;font-size:inherit;margin:0\">{q}</h3></summary><p>{html.escape(a)}</p></details>" for q, a in Q)
                 + f'<p class="en" lang="en">{html.escape(en)} weather today (Havaman): {round(t["min_c"])}°C to {round(t["max_c"])}°C, '
                   f'rain chance {rp(t)}%. 7-day forecast and farmer advice in Gujarati, updated every 3 hours.</p></div>')
 
@@ -296,7 +296,7 @@ def main():
         if yd and yd.get("max") is not None and yd.get("min") is not None:
             y = (f'<p class="tmy">🕘 ગઈકાલે {gu}માં: {round(yd["min"])}° થી {round(yd["max"])}°'
                  + (f', વરસાદ {round(yd["rain"], 1)} મિમી' if (yd.get("rain") or 0) >= 0.5 else ", વરસાદ નહીં") + " <small>(model estimate)</small></p>")
-        return (f'<h2>આવતીકાલનું હવામાન <small>({WD[dt.weekday()]} {dt.day} {MONS[dt.month-1]} · {html.escape(gu)} weather tomorrow)</small></h2>'
+        return (f'<h2>આવતીકાલનું હવામાન <small>({WD[dt.weekday()]} {dt.day} {MONS[dt.month-1]})</small></h2>'
                 f'<p><b>{round(d1["min_c"])}° થી {round(d1["max_c"])}°</b>{" · " + html.escape(sky) if sky else ""} · '
                 f'{"વરસાદની " + str(rp) + "% શક્યતા" if rp >= 15 else "વરસાદની શક્યતા નથી"}'
                 f'{" · પવન " + str(round(d1.get("wind_max_kmh") or 0)) + " km/h" if d1.get("wind_max_kmh") is not None else ""}</p>{y}')
