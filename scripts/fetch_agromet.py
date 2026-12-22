@@ -84,7 +84,38 @@ def parse(t):
     return out
 
 
+PROBE = ["https://new.jau.in/weather-advisory", "https://www.jau.in/weather-advisory", "https://www.nau.in/weather",
+         "https://www.aau.in/agricultural-meteorology", "https://www.sdau.edu.in/", "https://imdagrimet.gov.in/districtAAS.php"]
+
+
+def probe():
+    """One-off look at the universities' bulletin pages: status, and every PDF link with the text around it."""
+    from html import unescape
+    res = {}
+    for u in PROBE:
+        try:
+            req = urllib.request.Request(u, headers=UA)
+            with urllib.request.urlopen(req, timeout=40) as r:
+                h = r.read(1500000).decode("utf-8", "replace")
+            links = []
+            for m in re.finditer(r'<a\b[^>]*href=["\']([^"\']+)["\'][^>]*>(.*?)</a>', h, re.S | re.I):
+                href, txt = m.group(1), re.sub(r"<[^>]+>|\s+", " ", unescape(m.group(2))).strip()
+                if re.search(r"\.pdf|bulletin|advis|weather|agromet|હવામાન|સલાહ|બુલેટ", href + " " + txt, re.I):
+                    links.append([txt[:120], urllib.parse.urljoin(u, href)])
+            res[u] = {"ok": True, "bytes": len(h), "links": links[:80]}
+        except urllib.error.HTTPError as e:
+            res[u] = {"ok": False, "error": f"HTTP {e.code}"}
+        except Exception as e:
+            res[u] = {"ok": False, "error": f"{type(e).__name__}: {str(e)[:100]}"}
+        print(u, res[u].get("error") or len(res[u]["links"]))
+        time.sleep(2)
+    return res
+
+
 def main():
+    if "--imd" not in sys.argv:   # IMD answers 403 to these files (Dec 2026); look at the universities' pages instead
+        save("data/agromet_probe.json", {"checked_at": now_iso(), "pages": probe()})
+        return
     old = {}
     try:
         old = json.load(open(OUT, encoding="utf-8"))
