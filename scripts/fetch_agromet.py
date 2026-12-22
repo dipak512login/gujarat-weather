@@ -113,8 +113,25 @@ def probe():
 
 
 def main():
-    if "--imd" not in sys.argv:   # IMD answers 403 to these files (Dec 2026); look at the universities' pages instead
-        save("data/agromet_probe.json", {"checked_at": now_iso(), "pages": probe()})
+    if "--imd" not in sys.argv:   # IMD answers 403 to these files (Dec 2026); look at the universities' bulletins instead
+        D = "https://www.jau.in/storage/document/dynamic_document//"
+        urls = [D + "ne_23_12_2026_to_27_12_2026_20261222_2162.pdf", D + "se_23_12_2026_to_27_12_2026_20261222_2164.pdf",
+                "http://dcs.sdau.edu.in/data/Weather/PDFuploadGujarati/Mahesana_R_15-12-2026 .pdf",
+                "http://dcs.sdau.edu.in/data/Weather/PDFupload/Mahesana_E_15-12-2026 .pdf"]
+        res = {}
+        for u in urls:
+            try:
+                req = urllib.request.Request(urllib.parse.quote(u, safe=":/"), headers=UA)
+                with urllib.request.urlopen(req, timeout=90) as r:
+                    body = r.read()
+                from pypdf import PdfReader
+                rd = PdfReader(io.BytesIO(body))
+                res[u] = {"pages": len(rd.pages), "bytes": len(body), "text": "\n=====PAGE=====\n".join((p.extract_text() or "") for p in rd.pages)[:30000]}
+            except Exception as e:
+                res[u] = {"error": f"{type(e).__name__}: {str(e)[:120]}"}
+            print(u, res[u].get("error") or res[u]["pages"])
+            time.sleep(2)
+        save("data/agromet_probe.json", {"checked_at": now_iso(), "pdfs": res})
         return
     old = {}
     try:
