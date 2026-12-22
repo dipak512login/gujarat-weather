@@ -1,54 +1,7 @@
-ahmedabad: Ahmedabad HTTP 403
-amreli: Amreli HTTP 403
-anand: Anand HTTP 403
-aravalli: Aravalli HTTP 403
-aravalli: Arvalli HTTP 404
-banaskantha: Banaskantha HTTP 404
-banaskantha: Banas Kantha HTTP 403
-banaskantha: Banaskanth HTTP 404
-bharuch: Bharuch HTTP 403
-bhavnagar: Bhavnagar HTTP 403
-botad: Botad HTTP 403
-chhota-udaipur: Chhota Udaipur HTTP 403
-chhota-udaipur: Chhotaudepur HTTP 404
-chhota-udaipur: Chhota Udepur HTTP 404
-chhota-udaipur: Chhotaudaipur HTTP 404
-dahod: Dahod ok 2026-09-09..2026-09-13
-dang: Dang HTTP 404
-dang: The Dangs HTTP 404
-dang: Dangs HTTP 403
-devbhoomi-dwarka: Devbhumi Dwarka HTTP 404
-devbhoomi-dwarka: Devbhoomi Dwarka HTTP 403
-devbhoomi-dwarka: Dwarka HTTP 404
-gandhinagar: Gandhinagar HTTP 403
-gir-somnath: Gir Somnath HTTP 403
-gir-somnath: Gir-Somnath HTTP 404
-jamnagar: Jamnagar HTTP 403
-junagadh: Junagadh HTTP 403
-kheda: Kheda HTTP 403
-kutch: Kutch HTTP 404
-kutch: Kachchh HTTP 403
-mahisagar: Mahisagar HTTP 403
-mehsana: Mehsana HTTP 404
-mehsana: Mahesana HTTP 403
-morbi: Morbi HTTP 403
-morbi: Morvi HTTP 404
-narmada: Narmada HTTP 403
-navsari: Navsari HTTP 403
-panchmahal: Panchmahal HTTP 404
-panchmahal: Panch Mahals not a PDF (89 bytes)
-panchmahal: Panchmahals HTTP 404
-patan: Patan HTTP 403
-porbandar: Porbandar HTTP 403
-rajkot: Rajkot HTTP 403
-sabarkantha: Sabarkantha HTTP 404
-sabarkantha: Sabar Kantha HTTP 403
-surat: Surat HTTP 403
-surendranagar: Surendranagar HTTP 403
-tapi: Tapi HTTP 403
-vadodara: Vadodara HTTP 403
-valsad: Valsad HTTP 403
-vav-tharad: Vav-Tharad HTTP 404
-vav-tharad: Vav Tharad HTTP 404
-vav-tharad: Vav_Tharad HTTP 404
-saved data/agromet.json (7 KB)
+https://new.jau.in/weather-advisory URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certif
+https://www.jau.in/weather-advisory 9
+https://www.nau.in/weather HTTP 403
+https://www.aau.in/agricultural-meteorology URLError: <urlopen error timed out>
+https://www.sdau.edu.in/ 15
+https://imdagrimet.gov.in/districtAAS.php HTTP 404
+saved data/agromet_probe.json (4 KB)
