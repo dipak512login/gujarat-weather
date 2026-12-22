@@ -267,7 +267,7 @@ def main():
                 code = max(set(codes), key=codes.count) if codes else 0
                 lab = ("" if day_i == 0 else "કાલે ") + name
                 rows.append(f'<tr><td>{lab} <small>({tm[idx[0]][11:16]}–{tm[idx[-1]][11:16]})</small></td><td>{WSKY2(code)}</td>'
-                            f'<td class="num">{round(min(temps))}°–{round(max(temps))}°</td><td class="num">☂ {rain}%</td></tr>')
+                            f'<td class="num">{(str(round(min(temps))) + "°") if round(min(temps)) == round(max(temps)) else (str(round(min(temps))) + "°–" + str(round(max(temps))) + "°")}</td><td class="num">☂ {rain}%</td></tr>')
         if rows:
             out.append('<table class="dparts"><tr><th>સમય</th><th>આકાશ</th><th>તાપમાન</th><th>વરસાદ</th></tr>' + "".join(rows) + "</table>")
         lo, hi = round(t0["min_c"]), round(t0["max_c"])
