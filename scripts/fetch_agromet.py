@@ -84,8 +84,8 @@ def parse(t):
     return out
 
 
-PROBE = ["https://new.jau.in/weather-advisory", "https://www.jau.in/weather-advisory", "https://www.nau.in/weather",
-         "https://www.aau.in/agricultural-meteorology", "https://www.sdau.edu.in/", "https://imdagrimet.gov.in/districtAAS.php"]
+PROBE = ["https://www.jau.in/north-saurashtra", "https://www.jau.in/south-saurashtra", "https://www.sdau.edu.in/ReportWeather",
+         "https://www.aau.in/agricultural-meteorology"]
 
 
 def probe():
@@ -95,7 +95,7 @@ def probe():
     for u in PROBE:
         try:
             req = urllib.request.Request(u, headers=UA)
-            with urllib.request.urlopen(req, timeout=40) as r:
+            with urllib.request.urlopen(req, timeout=90) as r:
                 h = r.read(1500000).decode("utf-8", "replace")
             links = []
             for m in re.finditer(r'<a\b[^>]*href=["\']([^"\']+)["\'][^>]*>(.*?)</a>', h, re.S | re.I):
