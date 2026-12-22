@@ -107,9 +107,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{
 .act .k{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--mut);display:block;margin-bottom:4px}
 </style>
 <section class="band" id="today"><div class="wrap">
- <!--LATEST-->
- <h2 id="actTitle">{{D}}માં આજે શું ધ્યાન રાખવું</h2><p class="sub" id="actSub">આગામી 24 કલાકની આગાહી પરથી સરળ સલાહ.</p><!--SUM--><div class="dnow" id="dnow"><!--DNOW--></div><div class="tmrw" id="tmrw"><!--TMRW--></div>
- <div class="acts" id="acts"><!--ACTS--></div>
+ <!--SUM--><div class="dnow" id="dnow"><!--DNOW--></div><div class="tmrw" id="tmrw"><!--TMRW--></div>
  <!--QA-->
  <!--NEAR-->
 </div></section>
@@ -184,6 +182,8 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 <section class="band" id="bulletin"><div class="wrap">
  <div class="bbar"><div><h2 id="buTitle">હવામાન બુલેટિન</h2><p class="sub" id="buSub" style="margin-bottom:0">આગાહીના આંકડા પરથી આપોઆપ લખાયેલું છે.</p></div><span style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="buCopy" hidden></button><button type="button" id="buWa" class="wabtn" style="display:inline-flex;align-items:center;gap:6px"></button></span></div>
  <div class="bul" id="bul" style="margin-top:14px"></div>
+ <div class="acts" id="acts" style="margin-top:18px"><!--ACTS--></div>
+ <div style="margin-top:18px"><!--LATEST--></div>
 </div></section>
 
 <section class="band alt" id="govSec" hidden><div class="wrap">
@@ -510,7 +510,7 @@ function renderHeader(){
  st.textContent=(age>8?t('old'):t('live'))+' · '+t('upd')+' '+at.toLocaleString(loc(),{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});st.className='tag'+(age>8?'':' live');
  const d=S.data[sel],c=d.current||{},a=d.aqi||{};
  $('place').textContent=nm(sel);
-{const off=!PD||D[sel].slug!==PD;const e=$('dsum');if(e)e.hidden=off;if(PD)document.querySelectorAll('#today .qa,#today .near,#today .pdonly').forEach(x=>x.hidden=off)}$('nowT').textContent=r0(c.temperature_2m)+'°';
+{const off=!PD||D[sel].slug!==PD;const e=$('dsum');if(e)e.hidden=off;if(PD)document.querySelectorAll('#today .qa,#today .near,.pdonly').forEach(x=>x.hidden=off)}$('nowT').textContent=r0(c.temperature_2m)+'°';
  $('nowIcon').innerHTML=`<use href="#${icon(c.weather_code,c.is_day)}"/>`;
  $('nowTxt').textContent=wtxt(c.weather_code)+' · '+t('feels')+' '+r0(c.apparent_temperature)+'°';
  $('nowHL').textContent=t('hl')(r0(g(sel,'temperature_2m_max',0)),r0(g(sel,'temperature_2m_min',0)));
@@ -520,7 +520,7 @@ function renderHeader(){
   [s.aqi,a.us_aqi!=null?a.us_aqi:'—',a.us_aqi!=null?T[L].aqiC[aqiLv(a.us_aqi)]:'',a.us_aqi!=null?aqiSev(a.us_aqi):null],[s.vis,vis==null?'—':vis>=1000?r1(vis/1000)+' km':r0(vis)+' m','',vis!=null&&vis<1000?2:null]];
  $('stats').innerHTML=items.map(x=>`<div class="st${x[3]!=null?' sev'+x[3]:''}"><span>${esc(x[0])}</span><b class="num">${esc(x[1])}</b>${x[2]?`<small>${esc(x[2])}</small>`:''}</div>`).join('');
 }
-function renderActions(){$('actTitle').textContent=t('actT')(nm(sel));$('actSub').textContent=t('actS');
+function renderActions(){
  const a=actions();$('acts').innerHTML=a.length?a.map(x=>`<div class="act sev${x.sev}"><span class="aico" aria-hidden="true">${(a=>a.startsWith('T:')?THERMO(TCOL[a.slice(2)],38):a)(AICO[x.key]||'ℹ️')}</span><span class="k">${esc(T[L].lv[x.sev])}</span><b>${esc(x.title)}</b><p>${esc(x.text)}</p></div>`).join(''):`<div class="empty">${esc(t('load'))}</div>`}
 
 function drawHours(){const s=$('hrSvg'),h=H[D[sel].slug];if(!h){s.innerHTML='';return}
@@ -539,7 +539,7 @@ function drawHours(){const s=$('hrSvg'),h=H[D[sel].slug];if(!h){s.innerHTML='';r
 const DIR8G=['ઉત્તર','ઈશાન','પૂર્વ','અગ્નિ','દક્ષિણ','નૈઋત્ય','પશ્ચિમ','વાયવ્ય'];
 const skyG=c=>c==null?'':c<=1?'આકાશ સાફ':c===2?'આંશિક વાદળછાયું':c===3?'વાદળછાયું':(c===45||c===48)?'ધુમ્મસ':(c>=51&&c<=57)?'ઝરમર':c>=95?'વાવાઝોડું અને વરસાદ':'વરસાદ';
 function renderNow(){const box=$('dnow'),tb=$('tmrw');if(!box||!S)return;const k=sel,x=S.data[k],c=x.current||{},h=H[D[k].slug],d=x.daily,gu=D[k].gu,R=Math.round;
- let o=`<h2>${esc(gu)}માં આજનું હવામાન: હમણાં અને દિવસ દરમિયાન</h2>`;
+ let o=`<h2>${esc(gu)}નું આજનું હવામાન</h2>`;
  let cc=c,ctm=(c.time||'').slice(11,16),est='';
  {const nw=istNow(),cur=c.time?new Date(c.time+':00'):null,age=cur?(nw-cur)/6e4:1e9;
   if(age>75&&h&&h.time){const key=ymd(nw)+'T'+String(nw.getHours()).padStart(2,'0')+':00',i=h.time.indexOf(key);

@@ -105,8 +105,8 @@ def main():
         if not items:
             return ""
         cards = "".join(f'<a class="latest" href="/news/{x["id"]}/"><img src="{html.escape(news.thumb(x.get("image", "")))}" width="480" height="270" alt="" loading="lazy" decoding="async">'
-                        f'<span><small>📰 {head}</small><b>{html.escape(x["title"])}</b></span></a>' for x in items)
-        return ('<div class="pdonly"><h3 style="margin:0 0 4px">📰 તાજા હવામાન સમાચાર</h3>' + cards +
+                        f'<span><b>{html.escape(x["title"])}</b></span></a>' for x in items)
+        return (f'<div class="pdonly"><h3 style="margin:0 0 4px">📰 {head}</h3>' + cards +
                 '<p style="margin:8px 0 18px"><a href="/news/">બધા લેખ →</a></p></div>')
 
     WD = ["સોમ", "મંગળ", "બુધ", "ગુરુ", "શુક્ર", "શનિ", "રવિ"]
@@ -279,7 +279,7 @@ def main():
             tip += " વહેલી સવારે ઝાંખપ/ધુમ્મસ; વાહન ધીમે ચલાવો."
         tip = tip.strip() or "આજે હવામાન બહારનાં કામ માટે સામાન્ય અને અનુકૂળ છે."
         out.append(f'<p><b>બહાર જતાં પહેલાં:</b> {tip}</p>')
-        return f'<h2>{html.escape(gu)}માં આજનું હવામાન: હમણાં અને દિવસ દરમિયાન</h2>{"".join(out)}'
+        return f'<h2>{html.escape(gu)}નું આજનું હવામાન</h2>{"".join(out)}'
 
     def tmrw_html(slug, gu, k):
         """Tomorrow (and yesterday's actual weather) near the top: what people search as 'weather tomorrow'."""
@@ -378,7 +378,7 @@ def main():
         return "".join(out)
 
     # Home page
-    home = hero(src, DEFAULT).replace("<!--WEEK-->", week(dists[DEFAULT][0]), 1).replace("<!--EXT-->", ext_html(DEFAULT), 1).replace("<!--DNOW-->", now_html(dists[DEFAULT][0], dists[DEFAULT][2], DEFAULT), 1).replace("<!--TMRW-->", tmrw_html(dists[DEFAULT][0], dists[DEFAULT][2], DEFAULT), 1).replace("<!--JSONLD-->", ld(website), 1).replace("<!--LATEST-->", latest_box(arts[:1], "તાજો લેખ"), 1).replace("<!--QA-->", "", 1).replace("<!--NEAR-->", "", 1).replace("<!--SUM-->", "", 1)
+    home = hero(src, DEFAULT).replace("<!--WEEK-->", week(dists[DEFAULT][0]), 1).replace("<!--EXT-->", ext_html(DEFAULT), 1).replace("<!--DNOW-->", now_html(dists[DEFAULT][0], dists[DEFAULT][2], DEFAULT), 1).replace("<!--TMRW-->", tmrw_html(dists[DEFAULT][0], dists[DEFAULT][2], DEFAULT), 1).replace("<!--JSONLD-->", ld(website), 1).replace("<!--LATEST-->", latest_box(arts[:1], "તાજા હવામાન સમાચાર"), 1).replace("<!--QA-->", "", 1).replace("<!--NEAR-->", "", 1).replace("<!--SUM-->", "", 1)
     open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(home)
 
     hq = json.load(open(os.path.join(ROOT, "scripts", "hq.json"), encoding="utf-8"))
@@ -416,7 +416,7 @@ def main():
         p = p.replace("<!--JSONLD-->", ld(page) + "\n" + ld(crumbs), 1)
         p = hero(p, k).replace("<!--WEEK-->", week(slug), 1).replace("<!--QA-->", qa(slug, gu, en), 1).replace("<!--NEAR-->", near(slug, gu), 1).replace("<!--SUM-->", summary(slug, gu, (h or {}).get("gu", "")), 1).replace("<!--DNOW-->", now_html(slug, gu, k), 1).replace("<!--TMRW-->", tmrw_html(slug, gu, k), 1).replace("<!--EXT-->", ext_html(k), 1)
         mine = [x for x in arts if any(d[0] == slug for d in x.get("districts", []))][:3]
-        p = p.replace("<!--LATEST-->", latest_box(mine, f"{gu}ના તાજા લેખ") if mine else latest_box(arts[:1], "તાજો લેખ"), 1)
+        p = p.replace("<!--LATEST-->", latest_box(mine, f"{gu}ના તાજા લેખ") if mine else latest_box(arts[:1], "તાજા હવામાન સમાચાર"), 1)
         os.makedirs(os.path.join(ROOT, slug), exist_ok=True)
         open(os.path.join(ROOT, slug, "index.html"), "w", encoding="utf-8").write(p)
 
