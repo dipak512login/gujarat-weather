@@ -1,4 +1,7 @@
+  attempt 1 failed for https://api.open-meteo.com/v1/forecast?latitude=-11.4,-12.6,-13.7,-14.7,-15.6,-16.3,-17.0&: HTTP Error 429: Too Many Requests
+  attempt 2 failed for https://api.open-meteo.com/v1/forecast?latitude=-11.4,-12.6,-13.7,-14.7,-15.6,-16.3,-17.0&: HTTP Error 429: Too Many Requests
   attempt 1 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=832528: HTTP Error 404: Not Found
   attempt 2 failed for https://www.gdacs.org/gdacsapi/api/export/getlocations?id=832528: HTTP Error 404: Not Found
+rain along track failed: HTTP Error 429: Too Many Requests
 locations failed: HTTP Error 404: Not Found
 saved data/cyclones.json (18 KB)
