@@ -116,6 +116,10 @@ const g=(k,f,i)=>{const v=S.data[k].daily[f];return v&&v[i]!=null?v[i]:null};
 const ensAt=(k,t)=>{const e=S&&S.data[k].ens;if(!e||!e.time)return null;const j=e.time.indexOf(t);return j<0||e.p[j]==null?null:{p:e.p[j],lo:e.lo[j],hi:e.hi[j],n:e.n}};
 const rainD=(k,i)=>{const en=ensAt(k,S.data[k].daily.time[i]),p=en?en.p:Math.round(g(k,'precipitation_probability_max',i)||0),raw=g(k,'precipitation_sum',i)||0,mm=raw<0.5?0:Math.round(raw*10)/10;return{p,mm,wet:p>=40||mm>=2.5}};
 const rainN=(k,a,n)=>{let p=0,mm=0;for(let i=a;i<a+n&&S.data[k].daily.time[i]!=null;i++){const r=rainD(k,i);p=Math.max(p,r.p);mm+=r.mm}return{p,mm:Math.round(mm*10)/10}};
+/* daily sky in words: Open-Meteo's daily code is the cloudiest moment of the day, so for dry days the words come from the day's
+   average cloud cover instead (fog, drizzle, rain and storm codes stay as they are) */
+const skyOf=(c,m)=>c==null||c>=45||m==null?c:m<15?0:m<40?1:m<70?2:3;
+const dCode=(k,i)=>{const d=S.data[k].daily;return skyOf(d.weather_code[i],d.cloud_cover_mean&&d.cloud_cover_mean[i])};
 function fogL(k,i){const c=g(k,'weather_code',i),rh=g(k,'relative_humidity_2m_max',i),w=g(k,'wind_speed_10m_max',i);if(c===45||c===48||(rh>=97&&w<8))return 2;if(rh>=90&&w<14)return 1;return 0}
 function advs(k,i){const tn=g(k,'temperature_2m_min',i),tx=g(k,'temperature_2m_max',i),w=g(k,'wind_speed_10m_max',i),rp=rainD(k,i).p,et=g(k,'et0_fao_evapotranspiration',i),f=fogL(k,i),n=S.data[k].daily.time.length;
  let wet=0;for(let j=Math.max(0,i-1);j<=Math.min(n-1,i+1);j++)if(fogL(k,j)>=1||g(k,'relative_humidity_2m_max',j)>=90)wet++;
