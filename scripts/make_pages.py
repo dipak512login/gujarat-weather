@@ -209,6 +209,9 @@ def main():
         x = (SUMMARY["data"][k] if k < len(SUMMARY["data"]) else {}) or {}
         return x.get("ext"), x.get("yday")
 
+    def sky_of(c, m):   # same rule as the page: dry days take their words from the day's average cloud cover
+        return c if c is None or c >= 45 or m is None else 0 if m < 15 else 1 if m < 40 else 2 if m < 70 else 3
+
     WSKY = lambda c: ("આકાશ સાફ" if (c or 0) <= 1 else "થોડાં વાદળ" if c == 2 else "વાદળછાયું" if c == 3 else
                       "ધુમ્મસ" if c in (45, 48) else "વાવાઝોડું" if (c or 0) >= 95 else "વરસાદ")
 
@@ -221,9 +224,10 @@ def main():
         out.append('<div class="sep">આગળના 8 દિવસ: ફક્ત અંદાજ (ઓછી ચોકસાઈ)</div>')
         for i, tm in list(enumerate(x["time"][:15]))[7:]:
             d = datetime.fromisoformat(tm)
-            pr = (x.get("precipitation_probability_max") or [None] * 16)[i]
+            en = (SUMMARY["data"][k] or {}).get("ens") or {}
+            pr = en["p"][en["time"].index(tm)] if tm in (en.get("time") or []) else (x.get("precipitation_probability_max") or [None] * 16)[i]
             out.append(f'<div class="r{" far" if i >= 7 else ""}"><b>{WD[d.weekday()]} {d.day} {MONS[d.month-1]}</b><span></span>'
-                       f'<span class="num"><b>{round(x["temperature_2m_max"][i])}°</b> / {round(x["temperature_2m_min"][i])}° · {WSKY(x["weather_code"][i])}</span>'
+                       f'<span class="num"><b>{round(x["temperature_2m_max"][i])}°</b> / {round(x["temperature_2m_min"][i])}° · {WSKY(sky_of(x["weather_code"][i], (x.get("cloud_cover_mean") or [None] * 16)[i]))}</span>'
                        f'<span class="rn num">☂ {"—" if pr is None else str(pr) + "%"}</span></div>')
         return "".join(out)
 

@@ -8,7 +8,7 @@ const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'template.html'), 'utf8');
 const blocks = [...html.matchAll(/\/\/@rules\{([\s\S]*?)\/\/@rules\}/g)].map(m => m[1]).join('\n');
 const S = JSON.parse(fs.readFileSync(path.join(root, 'data', 'summary.json'), 'utf8'));
-const { D, A, advs, lvl } = new Function('S', blocks + '\nreturn {D,A,advs,lvl};')(S);
+const { D, A, advs, lvl, rainD, dCode } = new Function('S', blocks + '\nreturn {D,A,advs,lvl,rainD,dCode};')(S);
 const wcs = [...html.matchAll(/wc:\{([^}]*)\}/g)].slice(0, 2).map(m => Object.fromEntries([...m[1].matchAll(/(\d+):'([^']*)'/g)].map(x => [+x[1], x[2]])));
 const [WCgu, WCen] = wcs;
 const HQ = JSON.parse(fs.readFileSync(path.join(root, 'scripts', 'hq.json'), 'utf8'));
@@ -21,7 +21,7 @@ const aqiCat = v => v == null ? null : v <= 50 ? 0 : v <= 100 ? 1 : v <= 150 ? 2
 const r1 = v => v == null ? null : Math.round(v * 10) / 10;
 const META = {
   source: 'gujarathavaman.in',
-  attribution: 'Data: gujarathavaman.in · Forecast: Open-Meteo.com (CC BY 4.0, mainly ECMWF IFS) · Air quality: CAMS via Open-Meteo',
+  attribution: 'Data: gujarathavaman.in · Forecast: Open-Meteo.com (CC BY 4.0, mainly ECMWF IFS; rain chance from the ECMWF 51-run ensemble) · Air quality: CAMS via Open-Meteo',
   terms: 'Free for non-commercial use with the attribution above. See ' + SITE + 'about/#data',
   contact: 'gujarathavaman.in@gmail.com',
   updated_at: S.fetched_at,
@@ -41,15 +41,15 @@ function district(k, full) {
     now: { time: c.time, temp_c: r1(c.temperature_2m), feels_like_c: r1(c.apparent_temperature), humidity_pct: c.relative_humidity_2m,
       wind_kmh: r1(c.wind_speed_10m), gust_kmh: r1(c.wind_gusts_10m), visibility_m: c.visibility, weather_code: c.weather_code,
       sky_gu: WCgu[c.weather_code] || null, sky_en: WCen[c.weather_code] || null },
-    today: { date: dl.time[0], min_c: r1(dl.temperature_2m_min[0]), max_c: r1(dl.temperature_2m_max[0]), rain_chance_pct: dl.precipitation_probability_max[0],
-      rain_mm: r1(dl.precipitation_sum[0]), wind_max_kmh: r1(dl.wind_speed_10m_max[0]), uv_max: r1(dl.uv_index_max[0]) },
+    today: { date: dl.time[0], min_c: r1(dl.temperature_2m_min[0]), max_c: r1(dl.temperature_2m_max[0]), rain_chance_pct: rainD(k, 0).p,
+      rain_mm: rainD(k, 0).mm, wind_max_kmh: r1(dl.wind_speed_10m_max[0]), uv_max: r1(dl.uv_index_max[0]) },
     air: { time: q.time, us_aqi: q.us_aqi ?? null, pm2_5: q.pm2_5 ?? null, pm10: q.pm10 ?? null, category_gu: ac == null ? null : AQ.gu[ac], category_en: ac == null ? null : AQ.en[ac] },
     alert: { level: lv, level_gu: LV.gu[lv], level_en: LV.en[lv], items: alerts(k, 0) }
   };
   if (full) o.daily = dl.time.map((t, i) => ({ date: t, min_c: r1(dl.temperature_2m_min[i]), max_c: r1(dl.temperature_2m_max[i]),
-    rain_chance_pct: dl.precipitation_probability_max[i], rain_mm: r1(dl.precipitation_sum[i]), wind_max_kmh: r1(dl.wind_speed_10m_max[i]),
-    gust_max_kmh: r1(dl.wind_gusts_10m_max[i]), humidity_max_pct: dl.relative_humidity_2m_max[i], weather_code: dl.weather_code[i],
-    sky_gu: WCgu[dl.weather_code[i]] || null, sky_en: WCen[dl.weather_code[i]] || null,
+    rain_chance_pct: rainD(k, i).p, rain_mm: rainD(k, i).mm, wind_max_kmh: r1(dl.wind_speed_10m_max[i]),
+    gust_max_kmh: r1(dl.wind_gusts_10m_max[i]), humidity_max_pct: dl.relative_humidity_2m_max[i], weather_code: dCode(k, i),
+    sky_gu: WCgu[dCode(k, i)] || null, sky_en: WCen[dCode(k, i)] || null,
     level: lvl(k, i), level_gu: LV.gu[lvl(k, i)], alerts: alerts(k, i).map(a => a.key) }));
   return o;
 }

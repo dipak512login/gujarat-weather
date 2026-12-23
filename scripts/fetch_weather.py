@@ -25,7 +25,7 @@ IST = timezone(timedelta(hours=5, minutes=30))
 LAT = ",".join(str(d[2]) for d in DISTRICTS)
 LON = ",".join(str(d[3]) for d in DISTRICTS)
 
-DAILY = ["weather_code", "temperature_2m_max", "temperature_2m_min", "apparent_temperature_max",
+DAILY = ["weather_code", "cloud_cover_mean", "temperature_2m_max", "temperature_2m_min", "apparent_temperature_max",
          "apparent_temperature_min", "relative_humidity_2m_max", "relative_humidity_2m_min",
          "dew_point_2m_mean", "wind_speed_10m_max", "wind_gusts_10m_max", "wind_direction_10m_dominant",
          "precipitation_probability_max", "precipitation_sum", "uv_index_max",
@@ -248,7 +248,7 @@ def main():
     others = other_models()
     ens, ens_meta = ensemble(old)
     try:  # 16-day outlook (best available model per place); days 8-16 are shown as a rough guide only
-        ext = check(get(url(FC, daily="weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum",
+        ext = check(get(url(FC, daily="weather_code,cloud_cover_mean,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum",
                             forecast_days=16)), "ext")
     except (Exception, SystemExit) as exc:  # optional
         print("16-day outlook unavailable:", exc)
