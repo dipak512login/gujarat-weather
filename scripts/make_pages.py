@@ -400,7 +400,7 @@ def main():
     for k, (slug, en, gu, lat, lon) in enumerate(dists):
         h = hq.get(slug)
         name = f"{gu} ({h['gu']})" if h else gu
-        title = f"{gu} હવામાન આજે ({en} Havaman): આવતીકાલ, 15 દિવસ અને વરસાદની આગાહી"
+        title = f"{gu} હવામાન આજે ({en} Weather Today): આવતીકાલ, 15 દિવસ અને વરસાદની આગાહી"
         hq_gu = f" ({h['gu']})" if h else ""
         hq_en = f" ({h['en']})" if h else ""
         desc = today_desc(slug, gu, en) or (f"{gu} જિલ્લા{hq_gu}નું આજનું અને 7 દિવસનું હવામાન: વરસાદ, તાપમાન, પવન, ધુમ્મસ, "

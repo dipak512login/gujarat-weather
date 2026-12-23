@@ -412,7 +412,7 @@ def build(dists):
         sky0, ic0 = sky(x["c"][0])
         wl0 = wind_level(x["w"][0])[0]
         rain0 = "વરસાદ નહીં" if (x["pp"][0] or 0) < 25 else f"વરસાદની શક્યતા {x['pp'][0]}%"
-        title = f"{gname} હવામાન આજે ({en}{' Taluka' if as_dist else ''}{' ' + dist_en if same else ''} Havaman): આવતીકાલ અને 7 દિવસની આગાહી"
+        title = f"{gname} હવામાન આજે ({en}{' Taluka' if as_dist else ''}{' ' + dist_en if same else ''} Weather Today): આવતીકાલ અને 7 દિવસની આગાહી"
         desc = (f"{gu} તાલુકો, {dg} જિલ્લો: આજે {gdate(days[0])} તાપમાન {x['mn'][0]}°–{x['mx'][0]}°, {rain0}, પવન {wl0} {x['w'][0]} કિમી. "
                 f"આવતીકાલ અને આગામી 7 દિવસનું હવામાન, ઝાકળ-ધુમ્મસ અને સરળ હવામાન બુલેટિન.")
         paras = bulletin(x, gu, days, month)
