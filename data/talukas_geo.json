@@ -1,8 +1,4 @@
 {
-"ahmedabad/*Ahmedabad City": [
-23.0258,
-72.5873
-],
 "ahmedabad/bavla": [
 22.8284,
 72.3636
@@ -38,10 +34,6 @@
 "ahmedabad/viramgam": [
 23.1256,
 72.0501
-],
-"amreli/*Amreli": [
-21.5998,
-71.2117
 ],
 "amreli/babra": [
 21.8458,
@@ -83,10 +75,6 @@
 21.3373,
 71.3035
 ],
-"anand/*Anand": [
-22.5525,
-72.9552
-],
 "anand/anklav": [
 22.3774,
 73.0007
@@ -115,10 +103,6 @@
 22.6988,
 73.1156
 ],
-"aravalli/*Modasa": [
-23.4625,
-73.2986
-],
 "aravalli/bayad": [
 23.2234,
 73.2149
@@ -146,10 +130,6 @@
 "aravalli/shamlaji": [
 23.6881,
 73.3875
-],
-"banaskantha/*Palanpur": [
-24.1713,
-72.4383
 ],
 "banaskantha/amirgadh": [
 24.4072,
@@ -187,10 +167,6 @@
 24.0788,
 72.4895
 ],
-"bharuch/*Bharuch": [
-21.6948,
-72.9805
-],
 "bharuch/amod": [
 21.9932,
 72.8705
@@ -222,10 +198,6 @@
 "bharuch/valia": [
 21.5708,
 73.1602
-],
-"bhavnagar/*Bhavnagar": [
-21.7629,
-72.1533
 ],
 "bhavnagar/gariadhar": [
 21.5389,
@@ -263,10 +235,6 @@
 21.8887,
 71.8794
 ],
-"botad/*Botad": [
-22.1692,
-71.6667
-],
 "botad/barwala": [
 22.15,
 71.9
@@ -278,10 +246,6 @@
 "botad/ranpur": [
 22.3516,
 71.7118
-],
-"chhota-udaipur/*Chhota Udaipur": [
-22.304,
-74.0158
 ],
 "chhota-udaipur/bodeli": [
 22.2731,
@@ -306,10 +270,6 @@
 "chhota-udaipur/sankheda": [
 22.1702,
 73.5782
-],
-"dahod/*Dahod": [
-22.8328,
-74.2599
 ],
 "dahod/devgadh-baria": [
 22.7052,
@@ -351,10 +311,6 @@
 23.1499,
 74.0271
 ],
-"dang/*Ahwa": [
-20.7572,
-73.6863
-],
 "dang/subir": [
 20.9305,
 73.7753
@@ -362,10 +318,6 @@
 "dang/waghai": [
 20.7705,
 73.5007
-],
-"devbhoomi-dwarka/*Khambhalia": [
-22.2068,
-69.6503
 ],
 "devbhoomi-dwarka/bhanvad": [
 21.9305,
@@ -379,10 +331,6 @@
 22.2394,
 68.9678
 ],
-"gandhinagar/*Gandhinagar": [
-23.2167,
-72.6833
-],
 "gandhinagar/dehgam": [
 23.169,
 72.8216
@@ -394,10 +342,6 @@
 "gandhinagar/mansa": [
 23.4256,
 72.6574
-],
-"gir-somnath/*Veraval": [
-20.9077,
-70.3679
 ],
 "gir-somnath/gir-gadhada": [
 20.9231,
@@ -419,10 +363,6 @@
 20.8232,
 71.0379
 ],
-"jamnagar/*Jamnagar": [
-22.4729,
-70.0667
-],
 "jamnagar/dhrol": [
 22.567,
 70.4177
@@ -442,14 +382,6 @@
 "jamnagar/lalpur": [
 22.1907,
 69.9635
-],
-"junagadh/*Junagadh City": [
-21.5197,
-70.4598
-],
-"junagadh/*Junagadh Rural": [
-21.5197,
-70.4598
 ],
 "junagadh/bhesan": [
 21.5521,
@@ -482,10 +414,6 @@
 "junagadh/visavadar": [
 21.3395,
 70.7497
-],
-"kheda/*Nadiad": [
-22.6939,
-72.8616
 ],
 "kheda/fagvel": [
 22.9328,
@@ -527,10 +455,6 @@
 22.6608,
 72.7552
 ],
-"kutch/*Bhuj": [
-23.254,
-69.6693
-],
 "kutch/abdasa": [
 23.2606,
 68.8265
@@ -567,10 +491,6 @@
 23.5727,
 70.6472
 ],
-"mahisagar/*Lunawada": [
-23.1284,
-73.6104
-],
 "mahisagar/balasinor": [
 22.9568,
 73.335
@@ -598,10 +518,6 @@
 "mahisagar/virpur": [
 23.1892,
 73.4799
-],
-"mehsana/*Mehsana": [
-23.5986,
-72.3847
 ],
 "mehsana/becharaji": [
 23.4994,
@@ -639,10 +555,6 @@
 23.6986,
 72.5521
 ],
-"morbi/*Morbi": [
-22.8173,
-70.8377
-],
 "morbi/halvad": [
 23.0152,
 71.1803
@@ -658,10 +570,6 @@
 "morbi/wankaner": [
 22.612,
 70.9438
-],
-"narmada/*Nandod (Rajpipla)": [
-21.8667,
-73.5
 ],
 "narmada/chikda": [
 21.517,
@@ -683,10 +591,6 @@
 21.9522,
 73.5905
 ],
-"navsari/*Navsari": [
-20.9424,
-72.9247
-],
 "navsari/chikhli": [
 20.7575,
 73.0627
@@ -706,10 +610,6 @@
 "navsari/vansda": [
 20.7582,
 73.3639
-],
-"panchmahal/*Godhra": [
-22.7755,
-73.6149
 ],
 "panchmahal/ghoghamba": [
 22.5708,
@@ -734,10 +634,6 @@
 "panchmahal/shehera": [
 22.9508,
 73.6312
-],
-"patan/*Patan": [
-23.8507,
-72.1296
 ],
 "patan/chanasma": [
 23.7147,
@@ -771,10 +667,6 @@
 23.9178,
 72.3721
 ],
-"porbandar/*Porbandar": [
-21.6422,
-69.6093
-],
 "porbandar/kutiyana": [
 21.6241,
 69.9849
@@ -782,10 +674,6 @@
 "porbandar/ranavav": [
 21.6873,
 69.7448
-],
-"rajkot/*Rajkot": [
-22.2916,
-70.7932
 ],
 "rajkot/dhoraji": [
 21.7336,
@@ -827,10 +715,6 @@
 22.21,
 71.38
 ],
-"sabarkantha/*Himatnagar": [
-23.5989,
-72.966
-],
 "sabarkantha/idar": [
 23.8414,
 73.0007
@@ -858,10 +742,6 @@
 "sabarkantha/vijaynagar": [
 23.9975,
 73.2855
-],
-"surat/*Surat City": [
-21.1959,
-72.8302
 ],
 "surat/ambika": [
 20.91409,
@@ -907,10 +787,6 @@
 21.45,
 73.5
 ],
-"surendranagar/*Wadhwan": [
-22.7271,
-71.6486
-],
 "surendranagar/chotila": [
 22.4235,
 71.1964
@@ -947,10 +823,6 @@
 22.5742,
 71.1994
 ],
-"tapi/*Vyara": [
-21.1108,
-73.3936
-],
 "tapi/dolvan": [
 20.8952,
 73.3325
@@ -978,10 +850,6 @@
 "tapi/valod": [
 21.0491,
 73.2636
-],
-"vadodara/*Vadodara": [
-22.2994,
-73.2081
 ],
 "vadodara/dabhoi": [
 22.1833,
@@ -1011,10 +879,6 @@
 22.3051,
 73.4002
 ],
-"valsad/*Valsad": [
-20.6101,
-72.9343
-],
 "valsad/dharampur": [
 20.5369,
 73.1737
@@ -1038,10 +902,6 @@
 "valsad/vapi": [
 20.3717,
 72.9049
-],
-"vav-tharad/*Tharad": [
-24.396,
-71.6258
 ],
 "vav-tharad/bhabhar": [
 24.0717,
@@ -1070,5 +930,145 @@
 "vav-tharad/vav": [
 24.3646,
 71.512
+],
+"ahmedabad/ahmedabad-city": [
+23.0258,
+72.5873
+],
+"amreli/amreli": [
+21.5998,
+71.2117
+],
+"anand/anand": [
+22.5525,
+72.9552
+],
+"aravalli/modasa": [
+23.4625,
+73.2986
+],
+"banaskantha/palanpur": [
+24.1713,
+72.4383
+],
+"bharuch/bharuch": [
+21.6948,
+72.9805
+],
+"bhavnagar/bhavnagar": [
+21.7629,
+72.1533
+],
+"botad/botad": [
+22.1692,
+71.6667
+],
+"chhota-udaipur/chhota-udaipur": [
+22.304,
+74.0158
+],
+"dahod/dahod": [
+22.8328,
+74.2599
+],
+"dang/ahwa": [
+20.7572,
+73.6863
+],
+"devbhoomi-dwarka/khambhalia": [
+22.2068,
+69.6503
+],
+"gandhinagar/gandhinagar": [
+23.2167,
+72.6833
+],
+"gir-somnath/veraval": [
+20.9077,
+70.3679
+],
+"jamnagar/jamnagar": [
+22.4729,
+70.0667
+],
+"junagadh/junagadh-city": [
+21.5197,
+70.4598
+],
+"junagadh/junagadh-rural": [
+21.5197,
+70.4598
+],
+"kheda/nadiad": [
+22.6939,
+72.8616
+],
+"kutch/bhuj": [
+23.254,
+69.6693
+],
+"mahisagar/lunawada": [
+23.1284,
+73.6104
+],
+"mehsana/mehsana": [
+23.5986,
+72.3847
+],
+"morbi/morbi": [
+22.8173,
+70.8377
+],
+"narmada/nandod": [
+21.8667,
+73.5
+],
+"navsari/navsari": [
+20.9424,
+72.9247
+],
+"panchmahal/godhra": [
+22.7755,
+73.6149
+],
+"patan/patan": [
+23.8507,
+72.1296
+],
+"porbandar/porbandar": [
+21.6422,
+69.6093
+],
+"rajkot/rajkot": [
+22.2916,
+70.7932
+],
+"sabarkantha/himatnagar": [
+23.5989,
+72.966
+],
+"surat/surat-city": [
+21.1959,
+72.8302
+],
+"surendranagar/wadhwan": [
+22.7271,
+71.6486
+],
+"tapi/vyara": [
+21.1108,
+73.3936
+],
+"vadodara/vadodara": [
+22.2994,
+73.2081
+],
+"valsad/valsad": [
+20.6101,
+72.9343
+],
+"vav-tharad/tharad": [
+24.396,
+71.6258
 ]
 }

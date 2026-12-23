@@ -404,11 +404,15 @@ def build(dists):
         dg = GU.get(d, d)
         same = en_count.get(en, 0) > 1
         gname = f"{gu} ({dg})" if same else gu
+        dist_en = dists[[z[0] for z in dists].index(d)][1]
+        as_dist = gu == dg or en.lower() == dist_en.lower()   # e.g. Jamnagar taluka in Jamnagar district: say "taluka" so it differs from the district page
+        if as_dist:
+            gname = f"{gu} તાલુકા"
         url = SITE + f"{d}/{s}/"
         sky0, ic0 = sky(x["c"][0])
         wl0 = wind_level(x["w"][0])[0]
         rain0 = "વરસાદ નહીં" if (x["pp"][0] or 0) < 25 else f"વરસાદની શક્યતા {x['pp'][0]}%"
-        title = f"{gname} હવામાન આજે ({en}{' ' + dists[[z[0] for z in dists].index(d)][1] if same else ''} Havaman): આવતીકાલ અને 7 દિવસની આગાહી"
+        title = f"{gname} હવામાન આજે ({en}{' Taluka' if as_dist else ''}{' ' + dist_en if same else ''} Havaman): આવતીકાલ અને 7 દિવસની આગાહી"
         desc = (f"{gu} તાલુકો, {dg} જિલ્લો: આજે {gdate(days[0])} તાપમાન {x['mn'][0]}°–{x['mx'][0]}°, {rain0}, પવન {wl0} {x['w'][0]} કિમી. "
                 f"આવતીકાલ અને આગામી 7 દિવસનું હવામાન, ઝાકળ-ધુમ્મસ અને સરળ હવામાન બુલેટિન.")
         paras = bulletin(x, gu, days, month)
@@ -447,7 +451,7 @@ def build(dists):
                 + "</select></label>")
         body = f"""
 <nav class="bc" aria-label="Breadcrumb"><a href="/">ગુજરાત</a> › <a href="/{d}/">{E(dg)}</a> › {E(gu)}</nav>
-<h1 class="th">{E(gu)} હવામાન</h1>
+<h1 class="th">{E(gu + (" તાલુકા" if as_dist else ""))} હવામાન</h1>
 <p class="tsub">{E(gu)} તાલુકો, {E(dg)} જિલ્લો · {E(upd)}</p>
 <section class="now" id="now">
  <div class="row"><div><div class="lbl" id="nl">હમણાં · {fetched.strftime('%H')}:00 આસપાસ</div><div class="tt" id="nt">{x['ht'][0]}°</div></div><div id="ni">{icon(ic0, 60, sky0)}</div></div>

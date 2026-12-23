@@ -2,9 +2,8 @@
 17 new talukas notified on 25 Sep 2025, in force from 2 Oct 2025).
 
 Each row: (slug, English name, Gujarati name, headquarters town used for its location).
-A row whose slug is "*" is the district headquarters taluka: the district page already
-gives its weather, so it gets no page of its own; it is still shown on maps and in
-"nearby talukas", linking to the district page.
+Every taluka has its own page, the district headquarters taluka included (until Dec 2026 it had
+slug "*" and was sent to the district page).
 
 Locations (latitude, longitude of the headquarters town) are in data/talukas_geo.json,
 made once by scripts/geocode_talukas.py and checked by hand.
@@ -12,7 +11,7 @@ made once by scripts/geocode_talukas.py and checked by hand.
 
 TALUKAS = {
     "ahmedabad": [
-        ("*", "Ahmedabad City", "અમદાવાદ શહેર", "Ahmedabad"),
+        ("ahmedabad-city", "Ahmedabad City", "અમદાવાદ શહેર", "Ahmedabad"),
         ("bavla", "Bavla", "બાવળા", "Bavla"),
         ("daskroi", "Daskroi", "દસ્ક્રોઈ", "Bareja"),
         ("detroj-rampura", "Detroj-Rampura", "દેત્રોજ-રામપુરા", "Detroj"),
@@ -24,7 +23,7 @@ TALUKAS = {
         ("viramgam", "Viramgam", "વિરમગામ", "Viramgam"),
     ],
     "amreli": [
-        ("*", "Amreli", "અમરેલી", "Amreli"),
+        ("amreli", "Amreli", "અમરેલી", "Amreli"),
         ("babra", "Babra", "બાબરા", "Babra"),
         ("bagasara", "Bagasara", "બગસરા", "Bagasara"),
         ("dhari", "Dhari", "ધારી", "Dhari"),
@@ -37,7 +36,7 @@ TALUKAS = {
         ("savarkundla", "Savarkundla", "સાવરકુંડલા", "Savarkundla"),
     ],
     "anand": [
-        ("*", "Anand", "આણંદ", "Anand"),
+        ("anand", "Anand", "આણંદ", "Anand"),
         ("anklav", "Anklav", "આંકલાવ", "Anklav"),
         ("borsad", "Borsad", "બોરસદ", "Borsad"),
         ("khambhat", "Khambhat", "ખંભાત", "Khambhat"),
@@ -47,7 +46,7 @@ TALUKAS = {
         ("umreth", "Umreth", "ઉમરેઠ", "Umreth"),
     ],
     "aravalli": [
-        ("*", "Modasa", "મોડાસા", "Modasa"),
+        ("modasa", "Modasa", "મોડાસા", "Modasa"),
         ("bayad", "Bayad", "બાયડ", "Bayad"),
         ("bhiloda", "Bhiloda", "ભિલોડા", "Bhiloda"),
         ("dhansura", "Dhansura", "ધનસુરા", "Dhansura"),
@@ -57,7 +56,7 @@ TALUKAS = {
         ("sathamba", "Sathamba", "સાઠંબા", "Sathamba"),
     ],
     "banaskantha": [
-        ("*", "Palanpur", "પાલનપુર", "Palanpur"),
+        ("palanpur", "Palanpur", "પાલનપુર", "Palanpur"),
         ("amirgadh", "Amirgadh", "અમીરગઢ", "Amirgadh"),
         ("dhanera", "Dhanera", "ધાનેરા", "Dhanera"),
         ("deesa", "Deesa", "ડીસા", "Deesa"),
@@ -69,7 +68,7 @@ TALUKAS = {
         ("ogad", "Ogad", "ઓગડ", "Thara"),
     ],
     "bharuch": [
-        ("*", "Bharuch", "ભરૂચ", "Bharuch"),
+        ("bharuch", "Bharuch", "ભરૂચ", "Bharuch"),
         ("amod", "Amod", "આમોદ", "Amod"),
         ("ankleshwar", "Ankleshwar", "અંકલેશ્વર", "Ankleshwar"),
         ("hansot", "Hansot", "હાંસોટ", "Hansot"),
@@ -80,7 +79,7 @@ TALUKAS = {
         ("valia", "Valia", "વાલિયા", "Valia"),
     ],
     "bhavnagar": [
-        ("*", "Bhavnagar", "ભાવનગર", "Bhavnagar"),
+        ("bhavnagar", "Bhavnagar", "ભાવનગર", "Bhavnagar"),
         ("gariadhar", "Gariadhar", "ગારિયાધાર", "Gariadhar"),
         ("ghogha", "Ghogha", "ઘોઘા", "Ghogha"),
         ("jesar", "Jesar", "જેસર", "Jesar"),
@@ -92,13 +91,13 @@ TALUKAS = {
         ("vallabhipur", "Vallabhipur", "વલ્લભીપુર", "Vallabhipur"),
     ],
     "botad": [
-        ("*", "Botad", "બોટાદ", "Botad"),
+        ("botad", "Botad", "બોટાદ", "Botad"),
         ("barwala", "Barwala", "બરવાળા", "Barwala"),
         ("gadhada", "Gadhada", "ગઢડા", "Gadhada"),
         ("ranpur", "Ranpur", "રાણપુર", "Ranpur"),
     ],
     "chhota-udaipur": [
-        ("*", "Chhota Udaipur", "છોટા ઉદેપુર", "Chhota Udaipur"),
+        ("chhota-udaipur", "Chhota Udaipur", "છોટા ઉદેપુર", "Chhota Udaipur"),
         ("bodeli", "Bodeli", "બોડેલી", "Bodeli"),
         ("jetpur-pavi", "Jetpur Pavi", "જેતપુર પાવી", "Jetpur Pavi"),
         ("kavant", "Kavant", "કવાંટ", "Kavant"),
@@ -107,7 +106,7 @@ TALUKAS = {
         ("kadwal", "Kadwal", "કદવાલ", "Kadwal"),
     ],
     "dahod": [
-        ("*", "Dahod", "દાહોદ", "Dahod"),
+        ("dahod", "Dahod", "દાહોદ", "Dahod"),
         ("devgadh-baria", "Devgadh Baria", "દેવગઢ બારિયા", "Devgadh Baria"),
         ("dhanpur", "Dhanpur", "ધાનપુર", "Dhanpur"),
         ("fatepura", "Fatepura", "ફતેપુરા", "Fatepura"),
@@ -120,24 +119,24 @@ TALUKAS = {
         ("govind-guru-limdi", "Govind Guru Limdi", "ગોવિંદ ગુરુ લીમડી", "Limdi"),
     ],
     "dang": [
-        ("*", "Ahwa", "આહવા", "Ahwa"),
+        ("ahwa", "Ahwa", "આહવા", "Ahwa"),
         ("subir", "Subir", "સુબિર", "Subir"),
         ("waghai", "Waghai", "વઘઈ", "Waghai"),
     ],
     "devbhoomi-dwarka": [
-        ("*", "Khambhalia", "ખંભાળિયા", "Khambhalia"),
+        ("khambhalia", "Khambhalia", "ખંભાળિયા", "Khambhalia"),
         ("bhanvad", "Bhanvad", "ભાણવડ", "Bhanvad"),
         ("kalyanpur", "Kalyanpur", "કલ્યાણપુર", "Kalyanpur"),
         ("okhamandal", "Okhamandal (Dwarka)", "ઓખામંડળ (દ્વારકા)", "Dwarka"),
     ],
     "gandhinagar": [
-        ("*", "Gandhinagar", "ગાંધીનગર", "Gandhinagar"),
+        ("gandhinagar", "Gandhinagar", "ગાંધીનગર", "Gandhinagar"),
         ("dehgam", "Dehgam", "દહેગામ", "Dehgam"),
         ("kalol", "Kalol", "કલોલ", "Kalol"),
         ("mansa", "Mansa", "માણસા", "Mansa"),
     ],
     "gir-somnath": [
-        ("*", "Veraval", "વેરાવળ", "Veraval"),
+        ("veraval", "Veraval", "વેરાવળ", "Veraval"),
         ("gir-gadhada", "Gir Gadhada", "ગીર ગઢડા", "Gir Gadhada"),
         ("kodinar", "Kodinar", "કોડીનાર", "Kodinar"),
         ("sutrapada", "Sutrapada", "સુત્રાપાડા", "Sutrapada"),
@@ -145,7 +144,7 @@ TALUKAS = {
         ("una", "Una", "ઉના", "Una"),
     ],
     "jamnagar": [
-        ("*", "Jamnagar", "જામનગર", "Jamnagar"),
+        ("jamnagar", "Jamnagar", "જામનગર", "Jamnagar"),
         ("dhrol", "Dhrol", "ધ્રોલ", "Dhrol"),
         ("jamjodhpur", "Jamjodhpur", "જામજોધપુર", "Jamjodhpur"),
         ("jodiya", "Jodiya", "જોડિયા", "Jodiya"),
@@ -153,8 +152,8 @@ TALUKAS = {
         ("lalpur", "Lalpur", "લાલપુર", "Lalpur"),
     ],
     "junagadh": [
-        ("*", "Junagadh City", "જૂનાગઢ શહેર", "Junagadh"),
-        ("*", "Junagadh Rural", "જૂનાગઢ ગ્રામ્ય", "Junagadh"),
+        ("junagadh-city", "Junagadh City", "જૂનાગઢ શહેર", "Junagadh"),
+        ("junagadh-rural", "Junagadh Rural", "જૂનાગઢ ગ્રામ્ય", "Junagadh"),
         ("bhesan", "Bhesan", "ભેસાણ", "Bhesan"),
         ("keshod", "Keshod", "કેશોદ", "Keshod"),
         ("malia-hatina", "Malia Hatina", "માળિયા હાટીના", "Malia Hatina"),
@@ -165,7 +164,7 @@ TALUKAS = {
         ("visavadar", "Visavadar", "વિસાવદર", "Visavadar"),
     ],
     "kheda": [
-        ("*", "Nadiad", "નડિયાદ", "Nadiad"),
+        ("nadiad", "Nadiad", "નડિયાદ", "Nadiad"),
         ("kheda", "Kheda", "ખેડા", "Kheda"),
         ("galteshwar", "Galteshwar", "ગળતેશ્વર", "Sevalia"),
         ("kapadvanj", "Kapadvanj", "કપડવંજ", "Kapadvanj"),
@@ -178,7 +177,7 @@ TALUKAS = {
         ("fagvel", "Fagvel", "ફાગવેલ", "Fagvel"),
     ],
     "kutch": [
-        ("*", "Bhuj", "ભુજ", "Bhuj"),
+        ("bhuj", "Bhuj", "ભુજ", "Bhuj"),
         ("abdasa", "Abdasa", "અબડાસા", "Naliya"),
         ("anjar", "Anjar", "અંજાર", "Anjar"),
         ("bhachau", "Bhachau", "ભચાઉ", "Bhachau"),
@@ -190,7 +189,7 @@ TALUKAS = {
         ("rapar", "Rapar", "રાપર", "Rapar"),
     ],
     "mahisagar": [
-        ("*", "Lunawada", "લુણાવાડા", "Lunawada"),
+        ("lunawada", "Lunawada", "લુણાવાડા", "Lunawada"),
         ("balasinor", "Balasinor", "બાલાસિનોર", "Balasinor"),
         ("kadana", "Kadana", "કડાણા", "Diwada"),
         ("khanpur", "Khanpur", "ખાનપુર", "Bakor"),
@@ -200,7 +199,7 @@ TALUKAS = {
         ("godhar", "Godhar", "ગોધર", "Godhar"),
     ],
     "mehsana": [
-        ("*", "Mehsana", "મહેસાણા", "Mehsana"),
+        ("mehsana", "Mehsana", "મહેસાણા", "Mehsana"),
         ("becharaji", "Becharaji", "બેચરાજી", "Becharaji"),
         ("jotana", "Jotana", "જોટાણા", "Jotana"),
         ("kadi", "Kadi", "કડી", "Kadi"),
@@ -212,14 +211,14 @@ TALUKAS = {
         ("visnagar", "Visnagar", "વિસનગર", "Visnagar"),
     ],
     "morbi": [
-        ("*", "Morbi", "મોરબી", "Morbi"),
+        ("morbi", "Morbi", "મોરબી", "Morbi"),
         ("halvad", "Halvad", "હળવદ", "Halvad"),
         ("maliya", "Maliya", "માળિયા (મિયાણા)", "Maliya"),
         ("tankara", "Tankara", "ટંકારા", "Tankara"),
         ("wankaner", "Wankaner", "વાંકાનેર", "Wankaner"),
     ],
     "narmada": [
-        ("*", "Nandod (Rajpipla)", "નાંદોદ (રાજપીપળા)", "Rajpipla"),
+        ("nandod", "Nandod (Rajpipla)", "નાંદોદ (રાજપીપળા)", "Rajpipla"),
         ("dediapada", "Dediapada", "ડેડિયાપાડા", "Dediapada"),
         ("garudeshwar", "Garudeshwar", "ગરુડેશ્વર", "Garudeshwar"),
         ("sagbara", "Sagbara", "સાગબારા", "Sagbara"),
@@ -227,7 +226,7 @@ TALUKAS = {
         ("chikda", "Chikda", "ચીકદા", "Chikda"),
     ],
     "navsari": [
-        ("*", "Navsari", "નવસારી", "Navsari"),
+        ("navsari", "Navsari", "નવસારી", "Navsari"),
         ("vansda", "Vansda", "વાંસદા", "Vansda"),
         ("chikhli", "Chikhli", "ચીખલી", "Chikhli"),
         ("gandevi", "Gandevi", "ગણદેવી", "Gandevi"),
@@ -235,7 +234,7 @@ TALUKAS = {
         ("khergam", "Khergam", "ખેરગામ", "Khergam"),
     ],
     "panchmahal": [
-        ("*", "Godhra", "ગોધરા", "Godhra"),
+        ("godhra", "Godhra", "ગોધરા", "Godhra"),
         ("ghoghamba", "Ghoghamba", "ઘોઘંબા", "Ghoghamba"),
         ("halol", "Halol", "હાલોલ", "Halol"),
         ("jambughoda", "Jambughoda", "જાંબુઘોડા", "Jambughoda"),
@@ -244,7 +243,7 @@ TALUKAS = {
         ("shehera", "Shehera", "શહેરા", "Shehera"),
     ],
     "patan": [
-        ("*", "Patan", "પાટણ", "Patan"),
+        ("patan", "Patan", "પાટણ", "Patan"),
         ("chanasma", "Chanasma", "ચાણસ્મા", "Chanasma"),
         ("harij", "Harij", "હારીજ", "Harij"),
         ("radhanpur", "Radhanpur", "રાધનપુર", "Radhanpur"),
@@ -255,12 +254,12 @@ TALUKAS = {
         ("sidhpur", "Sidhpur", "સિદ્ધપુર", "Sidhpur"),
     ],
     "porbandar": [
-        ("*", "Porbandar", "પોરબંદર", "Porbandar"),
+        ("porbandar", "Porbandar", "પોરબંદર", "Porbandar"),
         ("kutiyana", "Kutiyana", "કુતિયાણા", "Kutiyana"),
         ("ranavav", "Ranavav", "રાણાવાવ", "Ranavav"),
     ],
     "rajkot": [
-        ("*", "Rajkot", "રાજકોટ", "Rajkot"),
+        ("rajkot", "Rajkot", "રાજકોટ", "Rajkot"),
         ("dhoraji", "Dhoraji", "ધોરાજી", "Dhoraji"),
         ("gondal", "Gondal", "ગોંડલ", "Gondal"),
         ("jamkandorna", "Jamkandorna", "જામકંડોરણા", "Jamkandorna"),
@@ -273,7 +272,7 @@ TALUKAS = {
         ("vinchhiya", "Vinchhiya", "વીંછિયા", "Vinchhiya"),
     ],
     "sabarkantha": [
-        ("*", "Himatnagar", "હિંમતનગર", "Himatnagar"),
+        ("himatnagar", "Himatnagar", "હિંમતનગર", "Himatnagar"),
         ("idar", "Idar", "ઈડર", "Idar"),
         ("khedbrahma", "Khedbrahma", "ખેડબ્રહ્મા", "Khedbrahma"),
         ("poshina", "Poshina", "પોશીના", "Poshina"),
@@ -283,7 +282,7 @@ TALUKAS = {
         ("vijaynagar", "Vijaynagar", "વિજયનગર", "Vijaynagar"),
     ],
     "surat": [
-        ("*", "Surat City", "સુરત શહેર", "Surat"),
+        ("surat-city", "Surat City", "સુરત શહેર", "Surat"),
         ("bardoli", "Bardoli", "બારડોલી", "Bardoli"),
         ("choryasi", "Choryasi", "ચોર્યાસી", "Sachin"),
         ("kamrej", "Kamrej", "કામરેજ", "Kamrej"),
@@ -297,7 +296,7 @@ TALUKAS = {
         ("ambika", "Ambika", "અંબિકા", "Ambika"),
     ],
     "surendranagar": [
-        ("*", "Wadhwan", "વઢવાણ", "Surendranagar"),
+        ("wadhwan", "Wadhwan", "વઢવાણ", "Surendranagar"),
         ("chotila", "Chotila", "ચોટીલા", "Chotila"),
         ("chuda", "Chuda", "ચુડા", "Chuda"),
         ("dasada", "Dasada (Patdi)", "દસાડા (પાટડી)", "Patdi"),
@@ -309,7 +308,7 @@ TALUKAS = {
         ("thangadh", "Thangadh", "થાનગઢ", "Thangadh"),
     ],
     "tapi": [
-        ("*", "Vyara", "વ્યારા", "Vyara"),
+        ("vyara", "Vyara", "વ્યારા", "Vyara"),
         ("nizar", "Nizar", "નિઝર", "Nizar"),
         ("songadh", "Songadh", "સોનગઢ", "Songadh"),
         ("uchhal", "Uchhal", "ઉચ્છલ", "Uchhal"),
@@ -319,7 +318,7 @@ TALUKAS = {
         ("ukai", "Ukai", "ઉકાઈ", "Ukai"),
     ],
     "vadodara": [
-        ("*", "Vadodara", "વડોદરા", "Vadodara"),
+        ("vadodara", "Vadodara", "વડોદરા", "Vadodara"),
         ("dabhoi", "Dabhoi", "ડભોઈ", "Dabhoi"),
         ("desar", "Desar", "ડેસર", "Desar"),
         ("karjan", "Karjan", "કરજણ", "Karjan"),
@@ -329,7 +328,7 @@ TALUKAS = {
         ("waghodia", "Waghodia", "વાઘોડિયા", "Waghodia"),
     ],
     "valsad": [
-        ("*", "Valsad", "વલસાડ", "Valsad"),
+        ("valsad", "Valsad", "વલસાડ", "Valsad"),
         ("dharampur", "Dharampur", "ધરમપુર", "Dharampur"),
         ("kaprada", "Kaprada", "કપરાડા", "Kaprada"),
         ("pardi", "Pardi", "પારડી", "Pardi"),
@@ -338,7 +337,7 @@ TALUKAS = {
         ("nana-pondha", "Nana Pondha", "નાના પોંઢા", "Nanapondha"),
     ],
     "vav-tharad": [
-        ("*", "Tharad", "થરાદ", "Tharad"),
+        ("tharad", "Tharad", "થરાદ", "Tharad"),
         ("bhabhar", "Bhabhar", "ભાભર", "Bhabhar"),
         ("deodar", "Deodar", "દિયોદર", "Deodar"),
         ("dharnidhar", "Dharnidhar", "ધરણીધર", "Dhima"),

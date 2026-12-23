@@ -17,7 +17,10 @@ from talukas_list import TALUKAS, key
 
 ALIAS = {"Bansda": "vansda", "Chikada": "chikda", "Chorasi": "choryasi", "Gir Gadhda": "gir-gadhada", "Kothmba": "kothamba",
          "Nanapodha": "nana-pondha", "Uchchhal": "uchhal", "Vinchchiya": "vinchhiya", "Kalol Gandhinagar": "kalol",
-         "Raah": "rah", "Anklesvar": "ankleshwar", "Devgadbaria": "devgadh-baria", "Saraswati": "sarasvati", "Shankheshvar": "shankheshwar", "Vaghodia": "waghodia", "Kadval": "kadwal", "Govindguru Limdi": "govind-guru-limdi", "Dharnidhar": "dharnidhar"}
+         "Raah": "rah", "Anklesvar": "ankleshwar", "Devgadbaria": "devgadh-baria", "Saraswati": "sarasvati", "Shankheshvar": "shankheshwar", "Vaghodia": "waghodia", "Kadval": "kadwal", "Govindguru Limdi": "govind-guru-limdi", "Dharnidhar": "dharnidhar",
+         # district headquarters talukas (own pages since Dec 2026); city wards stay out
+         "Junagadh": "junagadh-rural", "Anand Rural": "anand", "Jamnagar Rural": "jamnagar", "Vadodara Rural": "vadodara",
+         "Patan-Veraval": "veraval", "Morvi": "morbi", "Dohad": "dahod", "Nandod": "nandod", "Mahesana": "mehsana"}
 DIST = {"banaskantha": "banaskantha", "kachchh": "kutch", "panchmahals": "panchmahal", "dohad": "dahod", "mahesana": "mehsana",
         "thedangs": "dang", "dang": "dang", "dangs": "dang", "devbhumidwarka": "devbhoomi-dwarka", "chhotaudepur": "chhota-udaipur", "arvalli": "aravalli",
         "sabarkantha": "sabarkantha", "vavtharad": "vav-tharad"}
