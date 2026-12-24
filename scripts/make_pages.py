@@ -32,6 +32,15 @@ PUBLISHER = {"@type": "Person", "name": "Bhini ‘Farmer’", "url": SITE + "abo
 import math as _m
 
 
+def rng12(a, b):
+    """12-hour range like the page: 3–4 PM, 11 AM–1 PM."""
+    def c(t):
+        h = int(t[11:13])
+        return h % 12 or 12, ('AM' if h < 12 else 'PM')
+    (h1, p1), (h2, p2) = c(a), c(b)
+    return f"{h1}–{h2} {p2}" if p1 == p2 else f"{h1} {p1}–{h2} {p2}"
+
+
 def round(v, n=None):  # noqa: A001  half-up, the same as the page script's Math.round (Python rounds 14.5 to 14)
     if n is None:
         return int(_m.floor(v + 0.5))
@@ -246,9 +255,10 @@ def main():
             return ""
         out = []
         if cur.get("temperature_2m") is not None:
-            hm_ = cur.get("time", "T--:--")[11:16]
+            _t = cur.get("time", "")
+            hm_ = (f"{int(_t[11:13]) % 12 or 12}:{_t[14:16]} {'AM' if int(_t[11:13]) < 12 else 'PM'}" if len(_t) >= 16 else "")
             d8 = DIR8[round((cur.get("wind_direction_10m") or 0) / 45) % 8]
-            out.append(f'<p><b>હમણાં ({hm_} વાગ્યે):</b> {round(cur["temperature_2m"])}°, અનુભવાતું {round(cur.get("apparent_temperature", cur["temperature_2m"]))}°, '
+            out.append(f'<p><b>હમણાં ({hm_}):</b> {round(cur["temperature_2m"])}°, અનુભવાતું {round(cur.get("apparent_temperature", cur["temperature_2m"]))}°, '
                        f'{WSKY2(cur.get("weather_code"))}, ભેજ {cur.get("relative_humidity_2m", "—")}%, પવન {round(cur.get("wind_speed_10m") or 0)} km/h ({d8} દિશાથી).</p>')
         parts = [("સવાર", 6, 11), ("બપોર", 12, 16), ("સાંજ", 17, 20), ("રાત", 21, 23)]
         rows = []
@@ -270,7 +280,7 @@ def main():
                     continue
                 code = max(set(codes), key=codes.count) if codes else 0
                 lab = ("" if day_i == 0 else "કાલે ") + name
-                rows.append(f'<tr><td>{lab} <small>({tm[idx[0]][11:16]}–{tm[idx[-1]][11:16]})</small></td><td>{WSKY2(code)}</td>'
+                rows.append(f'<tr><td>{lab} <small>({rng12(tm[idx[0]], tm[idx[-1]])})</small></td><td>{WSKY2(code)}</td>'
                             f'<td class="num">{(str(round(min(temps))) + "°") if round(min(temps)) == round(max(temps)) else (str(round(min(temps))) + "°–" + str(round(max(temps))) + "°")}</td><td class="num">☂ {rain}%</td></tr>')
         if rows:
             out.append('<table class="dparts"><tr><th>સમય</th><th>આકાશ</th><th>તાપમાન</th><th>વરસાદ</th></tr>' + "".join(rows) + "</table>")

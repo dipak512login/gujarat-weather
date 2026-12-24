@@ -426,6 +426,10 @@ const PL=(k=sel,lg=L)=>lg==='gu'?D[k].gu+'માં':'in '+D[k].en;
 const hrOf=t=>+String(t).slice(11,13),h12=h=>h%12||12;
 const POD=h=>h<4?'મોડી રાત્રે':h<12?'સવારે':h<16?'બપોરે':h<20?'સાંજે':'રાત્રે';
 const enH=h=>`${h12(h)} ${h<12?'AM':'PM'}`;
+/* 12-hour clock: "2026-12-24T15:00" -> 3:00 PM; ranges like 3–4 PM or 11 AM–1 PM */
+const c12=t=>{const h=+t.slice(11,13),m=t.slice(14,16);return{h:h%12||12,m,ap:h<12?'AM':'PM'}};
+const tm12=t=>{const x=c12(t);return `${x.h}:${x.m} ${x.ap}`};
+const rng12=(a,b)=>{const x=c12(a),y=c12(b);return x.ap===y.ap?`${x.h}–${y.h} ${y.ap}`:`${x.h} ${x.ap}–${y.h} ${y.ap}`};
 const atT=(t,lg=L)=>{const h=hrOf(t);return lg==='gu'?`${POD(h)} ${h12(h)} વાગ્યે`:enH(h)};
 // a = first hour, b = last hour of the spell (the spell ends one hour after b)
 const rngT=(a,b,lg=L)=>{const x=hrOf(a),y=(hrOf(b)+1)%24;if(a===b)return lg==='gu'?`${POD(x)} ${h12(x)} વાગ્યાની આસપાસ`:`around ${enH(x)}`;
@@ -622,14 +626,14 @@ const skyG=c=>c==null?'':c<=1?'આકાશ સાફ':c===2?'આંશિક �
 function renderNow(){const box=$('dnow'),tb=$('tmrw');if(!box||!S)return;const k=sel,x=S.data[k],c=x.current||{},h=H[D[k].slug],d=x.daily,gu=D[k].gu,R=Math.round;
  let o=`<h2>${esc(gu)}નું આજનું હવામાન</h2>`;
  const N0=nowC(k),cc=N0.c,ctm=N0.tm,est=N0.est?' આસપાસ, આગાહી મુજબ':'';
- if(cc.temperature_2m!=null)o+=`<p><b>હમણાં (${esc(ctm)} વાગ્યે${est}):</b> ${R(cc.temperature_2m)}°, અનુભવાતું ${R(cc.apparent_temperature??cc.temperature_2m)}°, ${skyG(cc.weather_code)}, ભેજ ${cc.relative_humidity_2m??'—'}%, પવન ${R(cc.wind_speed_10m||0)} km/h (${DIR8G[R((cc.wind_direction_10m||0)/45)%8]} દિશાથી).</p>`;
+ if(cc.temperature_2m!=null)o+=`<p><b>હમણાં (${esc(ctm?tm12('0000-00-00T'+ctm):'')}${est}):</b> ${R(cc.temperature_2m)}°, અનુભવાતું ${R(cc.apparent_temperature??cc.temperature_2m)}°, ${skyG(cc.weather_code)}, ભેજ ${cc.relative_humidity_2m??'—'}%, પવન ${R(cc.wind_speed_10m||0)} km/h (${DIR8G[R((cc.wind_direction_10m||0)/45)%8]} દિશાથી).</p>`;
  if(h&&h.time){const now=istNow(),hh=now.getHours(),today=ymd(now),P=[['સવાર',6,11],['બપોર',12,16],['સાંજ',17,20],['રાત',21,23]],rows=[];
   const days=[...new Set(h.time.map(t=>t.slice(0,10)))];
   for(const dy of days.slice(0,2)){for(const [nm_,a,b] of P){if(rows.length>=4)break;if(dy===today&&b<hh)continue;
    const ix=h.time.map((t,i)=>[t,i]).filter(([t])=>t.slice(0,10)===dy&&+t.slice(11,13)>=Math.max(a,dy===today?hh:0)&&+t.slice(11,13)<=b).map(z=>z[1]);if(!ix.length)continue;
    const T=ix.map(i=>h.temperature_2m[i]).filter(v=>v!=null),C=ix.map(i=>h.weather_code[i]),rp=Math.max(0,...ix.map(i=>h.precipitation_probability[i]||0));
    const mc=C.sort((p,q)=>C.filter(v=>v===q).length-C.filter(v=>v===p).length)[0];
-   rows.push(`<tr><td>${dy===today?'':'કાલે '}${nm_} <small>(${h.time[ix[0]].slice(11,16)}–${h.time[ix[ix.length-1]].slice(11,16)})</small></td><td>${skyG(mc)}</td><td class="num">${R(Math.min(...T))===R(Math.max(...T))?R(Math.min(...T))+'°':R(Math.min(...T))+'°–'+R(Math.max(...T))+'°'}</td><td class="num">☂ ${rp}%</td></tr>`)}}
+   rows.push(`<tr><td>${dy===today?'':'કાલે '}${nm_} <small>(${rng12(h.time[ix[0]],h.time[ix[ix.length-1]])})</small></td><td>${skyG(mc)}</td><td class="num">${R(Math.min(...T))===R(Math.max(...T))?R(Math.min(...T))+'°':R(Math.min(...T))+'°–'+R(Math.max(...T))+'°'}</td><td class="num">☂ ${rp}%</td></tr>`)}}
   if(rows.length)o+=`<table class="dparts"><tr><th>સમય</th><th>આકાશ</th><th>તાપમાન</th><th>વરસાદ</th></tr>${rows.join('')}</table>`}
  const lo=R(d.temperature_2m_min[0]),hi=R(d.temperature_2m_max[0]),rp=d.precipitation_probability_max[0]||0,w=d.wind_speed_10m_max[0]||0,aq=x.aqi&&x.aqi.us_aqi;
  let tip=rp>=50?'છત્રી કે રેઇનકોટ સાથે રાખો.':rp>=25?'બહાર નીકળતા પહેલાં આકાશ જોઈ લો; છત્રી સાથે રાખવી સારી.':'';

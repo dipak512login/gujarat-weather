@@ -378,7 +378,7 @@ def build(dists):
     days = T["days"]
     fetched = datetime.fromisoformat(T["fetched_at"]).astimezone(IST)
     month = datetime.fromisoformat(days[0]).month
-    upd = f"{gdate(days[0])}, {fetched.strftime('%H:%M')} વાગ્યે અપડેટ"
+    upd = f"{gdate(days[0])}, {fetched.strftime('%I:%M %p').lstrip('0')} વાગ્યે અપડેટ"
     rows = list(all_rows())
     en_count = {}
     for d, s, en, *_ in rows:
