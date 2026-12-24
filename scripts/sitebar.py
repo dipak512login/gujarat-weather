@@ -18,7 +18,7 @@ CSS = (
     ".sb-list img{width:22px!important;height:22px!important;border-radius:0}"
     ".sb-list hr{border:0;border-top:1px solid #e3e9e5;margin:4px 6px}"
     ".sb-back{max-width:1240px;margin:0 auto;padding:0 max(4vw,12px) 6px;box-sizing:border-box}.sb-back[hidden]{display:none}"
-    ".sb-back a{display:inline-flex!important;align-items:center;gap:6px;min-height:34px;padding:0 14px;border-radius:999px;background:#ffffff22;color:#fff!important;"
+    ".sb-back a{display:inline-flex!important;align-items:center;gap:6px;min-height:34px;padding:0 14px;border-radius:999px;background:#e9b61b;color:#16231b!important;"
     "text-decoration:none;font-weight:700;font-size:15px!important;line-height:1}"
 )
 
