@@ -1,4 +1,4 @@
-ensemble: 51 members, 15 days
+ensemble: kept (2.9 h old)
 saved data/d/vav-tharad.json (6 KB)
 saved data/d/banaskantha.json (6 KB)
 saved data/d/kutch.json (6 KB)
@@ -33,5 +33,5 @@ saved data/d/tapi.json (6 KB)
 saved data/d/navsari.json (6 KB)
 saved data/d/dang.json (6 KB)
 saved data/d/valsad.json (6 KB)
-saved data/verify.json (14 KB)
-saved data/summary.json (122 KB)
+saved data/verify.json (16 KB)
+saved data/summary.json (123 KB)
