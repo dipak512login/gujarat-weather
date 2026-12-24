@@ -17,6 +17,9 @@ CSS = (
     ".sb-list a:hover,.sb-list button:hover{background:#eef4ef!important}.sb-list [hidden]{display:none!important}"
     ".sb-list img{width:22px!important;height:22px!important;border-radius:0}"
     ".sb-list hr{border:0;border-top:1px solid #e3e9e5;margin:4px 6px}"
+    ".sb-back{max-width:1240px;margin:0 auto;padding:0 max(4vw,12px) 6px;box-sizing:border-box}.sb-back[hidden]{display:none}"
+    ".sb-back a{display:inline-flex!important;align-items:center;gap:6px;min-height:34px;padding:0 14px;border-radius:999px;background:#ffffff22;color:#fff!important;"
+    "text-decoration:none;font-weight:700;font-size:15px!important;line-height:1}"
 )
 
 ITEMS = ('<a href="/crop-advice/">🌾 પાક સલાહ</a>'
@@ -30,7 +33,17 @@ CLOSE_JS = ("<script>document.addEventListener('click',e=>{document.querySelecto
             "document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('details.sb-menu[open]').forEach(d=>{d.open=false;d.querySelector('summary').focus()})})</script>")
 
 
+# "← પાછા જાઓ" row under the header on every page except the home page and the 34 district pages.
+# It goes back in history when the visitor came from this site, otherwise one level up (/crop-advice/rajkot/ -> /crop-advice/).
+DISTRICT_SLUGS = "vav-tharad,banaskantha,kutch,patan,mehsana,gandhinagar,sabarkantha,aravalli,morbi,surendranagar,ahmedabad,kheda,mahisagar,panchmahal,dahod,devbhoomi-dwarka,jamnagar,rajkot,botad,anand,vadodara,chhota-udaipur,porbandar,junagadh,amreli,bhavnagar,bharuch,narmada,gir-somnath,surat,tapi,navsari,dang,valsad"
+BACK = ('<div class="sb-back" id="sbBack" hidden><a href="/" id="sbBackA">← પાછા જાઓ</a></div>'
+        "<script>(function(){var p=location.pathname,m=p.match(/^\\/([a-z-]+)\\/$/),b=document.getElementById('sbBack');"
+        "if(p==='/'||p==='/index.html'||(m&&('," + DISTRICT_SLUGS + ",').indexOf(','+m[1]+',')>=0))return;"
+        "var up=p.replace(/[^\\/]+\\/?$/,'')||'/',a=document.getElementById('sbBackA');a.href=up;b.hidden=false;"
+        "a.addEventListener('click',function(e){try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(x){}})})()</script>")
+
+
 def html():
     return ('<header class="sitebar"><div class="sb"><a class="sb-home" href="/"><img src="/icons/icon-192.png" alt="" width="32" height="32">ગુજરાત હવામાન</a>'
-            f'<details class="sb-menu"><summary aria-label="મેનુ">☰ મેનુ</summary><nav class="sb-list" aria-label="મેનુ">{ITEMS}</nav></details></div></header>'
+            f'<details class="sb-menu"><summary aria-label="મેનુ">☰ મેનુ</summary><nav class="sb-list" aria-label="મેનુ">{ITEMS}</nav></details></div>{BACK}</header>'
             + CLOSE_JS)
