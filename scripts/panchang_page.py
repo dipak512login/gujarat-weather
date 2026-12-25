@@ -19,6 +19,9 @@ GMON = ["જાન્યુઆરી", "ફેબ્રુઆરી", "માર
 RAIN_NAK = ["રોહિણી", "મૃગશીર્ષ", "આર્દ્રા", "પુનર્વસુ", "પુષ્ય", "આશ્લેષા", "મઘા", "પૂર્વા ફાલ્ગુની", "ઉત્તરા ફાલ્ગુની", "હસ્ત", "ચિત્રા", "સ્વાતિ"]
 
 FAQ = [
+    ("પંચક શું છે?", "ચંદ્ર ધનિષ્ઠા નક્ષત્રના બીજા અડધા ભાગથી રેવતી નક્ષત્રના અંત સુધી (કુંભ અને મીન રાશિમાં) હોય તે આશરે પાંચ દિવસને પંચક કહે છે. પરંપરા મુજબ આ સમયમાં કેટલાંક કામ ટાળવામાં આવે છે."),
+    ("કમુરતાં ક્યારે હોય છે?", "સૂર્ય ધન રાશિમાં હોય (આશરે 16 ડિસેમ્બરથી ઉત્તરાયણ 14 જાન્યુઆરી સુધી) અને મીન રાશિમાં હોય (આશરે 15 માર્ચથી 14 એપ્રિલ સુધી) ત્યારે કમુરતાં ગણાય છે. પરંપરા મુજબ આ સમયમાં લગ્ન જેવાં શુભ કાર્યો થતાં નથી."),
+    ("હોળાષ્ટક શું છે?", "ફાગણ સુદ આઠમથી હોળી (ફાગણ પૂનમ) સુધીના આઠ દિવસને હોળાષ્ટક કહે છે. પરંપરા મુજબ આ દિવસોમાં શુભ કાર્યો ટાળવામાં આવે છે."),
     ("ચોઘડિયું એટલે શું?", "સૂર્યોદયથી સૂર્યાસ્ત સુધીના દિવસને અને સૂર્યાસ્તથી બીજા સૂર્યોદય સુધીની રાતને આઠ-આઠ સરખા ભાગમાં વહેંચવામાં આવે છે. દરેક ભાગને ચોઘડિયું કહે છે. પરંપરામાં અમૃત, શુભ અને લાભ સારાં, ચલ સામાન્ય, અને ઉદ્વેગ, રોગ અને કાળ ટાળવા જેવાં ગણાય છે."),
     ("રાહુ કાળ શું છે?", "પરંપરા મુજબ દિવસના આઠ ભાગમાંથી એક ભાગને રાહુ કાળ ગણવામાં આવે છે, અને તે વારે વારે બદલાય છે. ઘણા લોકો આ સમયમાં નવું કામ શરૂ કરવાનું ટાળે છે."),
     ("ચોઘડિયાનો સમય દરેક જિલ્લામાં કેમ અલગ છે?", "ચોઘડિયું સૂર્યોદય અને સૂર્યાસ્ત પરથી ગણાય છે. કચ્છમાં સૂર્ય ડાંગ કે દાહોદ કરતાં થોડો મોડો ઊગે છે, એટલે સમય થોડી મિનિટ બદલાય છે. ઉપર જિલ્લો પસંદ કરો."),
@@ -27,7 +30,8 @@ FAQ = [
     ("આ પંચાંગ કેવી રીતે ગણાય છે?", "તિથિ, નક્ષત્ર અને યોગ સૂર્ય-ચંદ્રની ખગોળીય સ્થિતિ પરથી (લાહિરી અયનાંશ) અમદાવાદના સૂર્યોદય મુજબ ગણાય છે. સ્થાનિક છાપેલા પંચાંગ સાથે થોડી મિનિટનો ફરક હોઈ શકે. તહેવાર અને મુહૂર્ત માટે તમારા પંચાંગ કે ગોર મહારાજની સલાહ લો."),
 ]
 
-CSS = """
+CSS = """.mk{margin:12px 0 4px;padding:10px 12px;border-radius:12px;background:#fff6dc;border:1px solid #f1d58a}.mk p{margin:4px 0;font-size:16px;line-height:1.5}.fz{color:#a33a5b;font-size:14px}
+
 .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 8px}
 .ctl select{font:inherit;font-size:18px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#fff}
 .pc{background:linear-gradient(135deg,#fff8e6,#fdecc8);border:2px solid #e9b61b;border-radius:18px;padding:16px 18px;margin:10px 0}
@@ -137,6 +141,7 @@ def _page(dists, one, S, k=None):
 <section class="sec" id="chs" style="--c:#e3f3e7"><h2>🕰️ આજનાં ચોઘડિયાં</h2><div class="in">{ch_html}</div></section>
 <section class="sec" id="rain" style="--c:#dbe9f7"><h2>🌧️ સૂર્ય નક્ષત્ર અને વરસાદી નક્ષત્ર</h2><div class="in"></div></section>
 <section class="sec" id="wk" style="--c:#fff1c9"><h2>📆 આગામી 7 દિવસ</h2><div class="in"></div></section>
+<section class="sec" id="fest" style="--c:#fde4ec"><h2>🎉 આગામી તહેવાર અને મોટી તિથિઓ</h2><div class="in"></div></section>
 <section class="sec" style="--c:#eef1ef"><h2>❓ વારંવાર પૂછાતા પ્રશ્નો</h2><div class="in">{faq}</div></section>
 <details class="sec" style="--c:#eef1ef;padding:0"><summary style="padding:12px 16px;font-weight:700;font-size:18px;cursor:pointer;background:#eef1ef">📍 બધા જિલ્લાનાં આજનાં ચોઘડિયાં</summary><p style="padding:8px 16px;line-height:2;margin:0">{" · ".join(f'<a href="/panchang/{d[0]}/">{e(d[2])}</a>' for d in dists)}</p></details>
 <p class="note">🙏 આ માહિતી પરંપરાગત પંચાંગ મુજબ છે; તિથિ-નક્ષત્ર ખગોળીય ગણતરી (લાહિરી અયનાંશ) પરથી, અમદાવાદના સૂર્યોદય મુજબ. ચોઘડિયું અને રાહુ કાળ પસંદ કરેલા જિલ્લાના સૂર્યોદય-સૂર્યાસ્ત પરથી. સ્થાનિક છાપેલા પંચાંગ સાથે થોડી મિનિટનો ફરક હોઈ શકે; તહેવાર અને મુહૂર્ત માટે તમારું પંચાંગ જુઓ. હવામાનની આગાહી વૈજ્ઞાનિક મોડેલ પરથી છે, પંચાંગ પરથી નહીં.</p>
@@ -167,6 +172,7 @@ function render(){{const x=pToday(P);if(!x)return;const T=times(),now=istNow(),n
  <div><b>ચંદ્ર રાશિ</b><span>${{esc(x.moon_rashi)}}</span></div>
  <div><b>🌅 સૂર્યોદય / 🌇 સૂર્યાસ્ત</b><span>${{sr}} / ${{ss||'—'}}</span><small>${{esc(dn)}}</small></div>
  <div><b>⛔ રાહુ કાળ</b><span>${{rk||'—'}}</span></div></div>
+ ${{(()=>{{const m=pMarks(P,x);return m.length?`<div class="mk">${{m.map(z=>`<p>${{z[0]}} ${{esc(z[2])}}</p>`).join('')}}</div>`:''}})()}}
  <button type="button" class="sbtn spk-a" id="say">${{SPK}} સાંભળો</button><a class="sbtn" style="background:#25d366;color:#08311a" href="https://wa.me/?text=${{encodeURIComponent('📅 આજનું પંચાંગ: '+x.vaar+', '+pLine(x)+' · નક્ષત્ર '+x.nak+'\\n'+location.origin+'/panchang/')}}" target="_blank" rel="noopener">{news.WA.replace(chr(34)+"22"+chr(34), chr(34)+"20"+chr(34))} WhatsApp પર મોકલો</a>`;
  $('say').onclick=e=>speak(said,e.target);
  const ci=$('chs').querySelector('.in');
@@ -182,7 +188,9 @@ function render(){{const x=pToday(P);if(!x)return;const T=times(),now=istNow(),n
  <p style="margin:0 0 6px">${{rn?'🌧️ પરંપરામાં આ <b>વરસાદી નક્ષત્ર</b> ગણાય છે.':'વરસાદી નક્ષત્રો (રોહિણીથી સ્વાતિ) આશરે મે મહિનાના અંતથી નવેમ્બરની શરૂઆત સુધી રહે છે.'}}</p>
  <p class="note">વરસાદ પડશે કે નહીં તે માટે વૈજ્ઞાનિક આગાહી જુઓ: <a href="/${{slug}}/">${{esc(dn)}}નું 7 દિવસનું હવામાન →</a></p>`;
  const i0=P.days.indexOf(x);
- $('wk').querySelector('.in').innerHTML=`<table class="wk"><tr><th>તારીખ</th><th>તિથિ</th><th>નક્ષત્ર</th></tr>${{P.days.slice(i0,i0+7).map(y=>`<tr><td>${{gd(y.date)}}<br><small>${{esc(y.vaar)}}</small></td><td>${{esc(y.paksha+' '+y.tithi)}}</td><td>${{esc(y.nak)}}</td></tr>`).join('')}}</table>`}}
+ $('wk').querySelector('.in').innerHTML=`<table class="wk"><tr><th>તારીખ</th><th>તિથિ</th><th>નક્ષત્ર</th></tr>${{P.days.slice(i0,i0+7).map(y=>`<tr><td>${{gd(y.date)}}<br><small>${{esc(y.vaar)}}</small></td><td>${{esc(y.paksha+' '+y.tithi)}}${{y.special&&y.special.length?`<br><b class="fz">🎉 ${{esc(y.special.join(', '))}}</b>`:''}}</td><td>${{esc(y.nak)}}</td></tr>`).join('')}}</table>`;
+ const fe=(P.events||[]).filter(e=>e.date>x.date).slice(0,14),nx=pNext(P,x);
+ $('fest').querySelector('.in').innerHTML=(nx.length?`<div class="mk">${{nx.map(z=>`<p>${{esc(z)}}</p>`).join('')}}</div>`:'')+`<table class="wk"><tr><th>તારીખ</th><th>તહેવાર / તિથિ</th></tr>${{fe.map(e=>{{const dd=new Date(e.date+'T12:00:00');return `<tr><td>${{gd(e.date)}}<br><small>${{['રવિવાર','સોમવાર','મંગળવાર','બુધવાર','ગુરુવાર','શુક્રવાર','શનિવાર'][dd.getDay()]}}</small></td><td><b>${{esc(e.names.join(', '))}}</b></td></tr>`}}).join('')}}</table><p class="note">તારીખો અમદાવાદના સૂર્યોદય-સૂર્યાસ્ત મુજબ ગણેલી છે. કેટલાક તહેવાર સ્થાનિક પંચાંગ પ્રમાણે એક દિવસ આગળ-પાછળ હોઈ શકે; મુહૂર્ત માટે તમારા પંચાંગ કે ગોર મહારાજની સલાહ લો.</p>`}}
 document.addEventListener('click',ev=>{{const b=ev.target.closest('[data-tab]');if(b){{tab=b.dataset.tab;render()}}}});
 $('ds').addEventListener('change',ev=>{{slug=ev.target.value;st.set('gw-d',slug);history.replaceState(null,'','/panchang/'+slug+'/');const dn=D.find(d=>d.slug===slug).gu;$('ph').textContent='📅 '+dn+': આજનું પંચાંગ અને ચોઘડિયાં';document.title=dn+'નાં આજનાં ચોઘડિયાં અને પંચાંગ | ગુજરાત હવામાન';render()}});
 const J=p=>fetch(p+'?'+Math.floor(Date.now()/6e5),{{cache:'no-store'}}).then(r=>r.json());

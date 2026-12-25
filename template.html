@@ -836,6 +836,25 @@ const pT=s=>{const [d,t]=s.split('T'),[h,m]=t.split(':').map(Number);return{d,h,
 function gTime(s,base){const x=pT(s),h=x.h,p=h<4?'રાત્રે':h<12?'સવારે':h<16?'બપોરે':h<19?'સાંજે':'રાત્રે',h12=((h+11)%12)+1;
  return `${base&&x.d>base?'આવતીકાલે ':''}${p} ${h12}:${String(x.m).padStart(2,'0')}`}
 function pLine(x){return `${x.month}${x.adhik?' (અધિક)':''} ${x.paksha} ${x.tithi}`}
+/* today's special marks from data/panchang.json: festival or big tithi, Panchak, Kamurta, Holashtak.
+   Each: [icon, short text for the home card, full sentence for the panchang page] */
+const GM=['જાન્યુ','ફેબ્રુ','માર્ચ','એપ્રિલ','મે','જૂન','જુલાઈ','ઑગસ્ટ','સપ્ટે','ઑક્ટો','નવે','ડિસે'],pd2=s=>{const [y,m,d]=s.slice(0,10).split('-').map(Number);return d+' '+GM[m-1]};
+function pMarks(P,x){const out=[],now=istNow(),nowS=ymd(now)+'T'+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),t=x.date;
+ if(x.special&&x.special.length)out.push(['🎉',x.special.join(', '),`આજે ${x.special.join(', ')}.`]);
+ const pk=(P.panchak||[]).find(p=>p[1]&&p[1]>nowS&&p[0]<=t+'T23:59');
+ if(pk){if(pk[0]<=nowS)out.push(['⚠️','પંચક ચાલુ',`પંચક ચાલુ છે, ${pd2(pk[1])} ${gTime(pk[1])} સુધી. પરંપરા મુજબ આ સમયમાં કેટલાંક કામ (જેમ કે લાકડું ભેગું કરવું, ખાટલો ભરવો, દક્ષિણ દિશાની યાત્રા) ટાળવામાં આવે છે.`]);
+  else out.push(['⚠️','આજે પંચક શરૂ',`આજે ${gTime(pk[0])}થી પંચક શરૂ થાય છે, ${pd2(pk[1])} ${gTime(pk[1])} સુધી.`])}
+ const km=(P.kamurta||[]).find(k=>k[0]<=t&&(!k[1]||t<k[1]));
+ if(km)out.push(['🚫','કમુરતાં',`કમુરતાં ચાલુ છે (સૂર્ય ${km[2]} રાશિમાં): ${pd2(km[0])} થી ${km[1]?pd2(km[1]):''}${km[2]==='ધન'?' (ઉત્તરાયણ)':''} સુધી. પરંપરા મુજબ આ સમયમાં લગ્ન, ગૃહપ્રવેશ જેવાં શુભ કાર્યો ટાળવામાં આવે છે.`]);
+ const ho=(P.holashtak||[]).find(h=>h[0]<=t&&t<=h[1]);
+ if(ho)out.push(['🔥','હોળાષ્ટક',`હોળાષ્ટક ચાલુ છે: ${pd2(ho[0])} થી હોળી (${pd2(ho[1])}) સુધી. પરંપરા મુજબ આ આઠ દિવસમાં શુભ કાર્યો ટાળવામાં આવે છે.`]);
+ return out}
+/* coming up: next Panchak, Kamurta and Holashtak that have not started yet */
+function pNext(P,x){const t=x.date,o=[],pk=(P.panchak||[]).find(p=>p[0].slice(0,10)>t),km=(P.kamurta||[]).find(k=>k[0]>t),ho=(P.holashtak||[]).find(h=>h[0]>t);
+ if(pk)o.push(`⚠️ આગામી પંચક: ${pd2(pk[0])} ${gTime(pk[0])} થી ${pd2(pk[1])} ${gTime(pk[1])} સુધી`);
+ if(km)o.push(`🚫 આગામી કમુરતાં: ${pd2(km[0])} થી ${km[1]?pd2(km[1]):''} સુધી`);
+ if(ho)o.push(`🔥 હોળાષ્ટક: ${pd2(ho[0])} થી હોળી (${pd2(ho[1])}) સુધી`);
+ return o}
 function chogs(sr,ss,nsr,wd){const seg=(a,b,st,stp)=>{const L=(b-a)/8;return [...Array(8).keys()].map(i=>{const n=CHG[(st+stp*i+70)%7];return{n,a:a+L*i,b:a+L*(i+1),q:CHQ[n]}})};
  return{day:seg(sr,ss,CHD[wd],1),night:seg(ss,nsr,CHN[wd],-2)}}
 function rahu(sr,ss,wd){const L=(ss-sr)/8;return[sr+L*RAHU[wd],sr+L*(RAHU[wd]+1)]}
@@ -1470,7 +1489,7 @@ let P=null;
 function renderPstrip(){const a=$('pstrip'),x=pToday(P);if(!a||!x)return;a.href='/panchang/'+D[sel].slug+'/';let ch='';
  if(S){const d=S.data[sel].daily,now=istNow(),nm=now.getHours()*60+now.getMinutes(),sr=isoMin(d.sunrise[0]),ss=isoMin(d.sunset[0]),nsr=d.sunrise[1]?isoMin(d.sunrise[1])+1440:sr+1440;
   const cur=curChog({sr,ss,nsr},now.getDay(),nm);if(cur)ch=` · ચોઘડિયું: <b>${cur.n}</b> (${mm2(cur.b)} સુધી)`}
- a.innerHTML=`<span>📅 <b>${esc(x.vaar)}</b> · ${esc(pLine(x))} · નક્ષત્ર: ${esc(x.nak)}${ch}</span><span style="margin-left:auto;font-weight:700;color:#ffe08a">પંચાંગ →</span>`;a.hidden=false}
+ const mk=pMarks(P,x).map(m=>m[0]+' '+m[1]).join(' · ');a.innerHTML=`<span>📅 <b>${esc(x.vaar)}</b> · ${esc(pLine(x))} · નક્ષત્ર: ${esc(x.nak)}${ch}${mk?`<br><b style="color:#ffe08a">${esc(mk)}</b>`:''}</span><span style="margin-left:auto;font-weight:700;color:#ffe08a">પંચાંગ →</span>`;a.hidden=false}
 J('data/panchang.json').then(j=>{P=j;renderPstrip()}).catch(()=>{});
 setInterval(()=>{try{renderPstrip()}catch(e){}},60000);
 loadDistrict();
