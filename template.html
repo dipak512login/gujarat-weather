@@ -208,7 +208,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 </style>
 <section class="band" id="dtable"><div class="wrap">
  <h2 id="dtTitle">જિલ્લાવાર રંગીન કોષ્ટક</h2><p class="sub" id="dtSub">પવન, ધુમ્મસ, વરસાદ, તાપમાન અને વધુ: દરેક ખાનાનો રંગ તેનું સ્તર બતાવે છે. મથાળા પર ટૅપ કરી ક્રમ બદલો.</p>
- <details class="fold"><summary id="dtFold">📊 બધા જિલ્લાનું વિગતવાર હવામાન જુઓ</summary>
+ <details class="fold" open><summary id="dtFold">📊 બધા જિલ્લાનું વિગતવાર હવામાન જુઓ</summary>
  <div class="chips" id="dtDay"></div>
  <div class="scroll" style="margin-top:12px"><table class="dt" id="dt"><thead></thead><tbody></tbody></table></div>
  <div class="legend" id="dtLeg"></div></details>
@@ -1046,13 +1046,13 @@ function drawGuj(){const box=$('map');if(!GEO||!S){box.innerHTML=`<div class="em
   const el=`<path d="${d}" fill="${bg}" data-k="${k}" class="${k===sel?'on':''}"><title>${esc(nm(k))}: ${v==null?'—':esc(M.txt(v))} · ${esc(T[L].lv[lv??0])}</title></path>`;
   if(k===sel){const sd=mix(bg,'#000000',.45);top=[6,5,4,3,2,1].map(dy=>`<path d="${d}" class="side" fill="${sd}" transform="translate(0,${dy})"/>`).join('')+el+`<path d="${d}" class="selin"/>`}else paths+=el;
   const nd=NUDGE[g.slug]||[0,0],[lx,ly]=P(g.label[0]+nd[0],g.label[1]+nd[1]),tiny=g.area<0.26,fc=ink(bg),st=fc==='#ffffff'?'rgba(0,0,0,.35)':'rgba(255,255,255,.75)';
-  const nameSize=small?(tiny?9:10.5):(tiny?11:13),valSize=small?11:14;
+  const nameSize=small?9:11,valSize=small?11:14;
   const wd=met==='wind'?(S.data[k].daily.wind_direction_10m_dominant||[])[day]??null:null;
   const val=v==null?'—':M.txt(v),numV=met!=='alert'&&val!=='',T_=(y,fs,fw,tx)=>`<text x="${lx.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="${fs}" font-weight="${fw}" fill="${fc}" stroke="${st}" stroke-width="2.6">${esc(tx)}</text>`;
   const lb=!small?T_(ly-2,nameSize,600,nm(k))+(numV||lv>0?T_(ly+valSize,valSize,700,numV?val:T[L].lvS[lv]):'')
-   :!numV?T_(ly+3,tiny?8.5:10,600,nm(k))
+   :!numV?T_(ly+3,8.5,600,nm(k))
    :tiny?T_(ly-2,8,600,nm(k))+T_(ly+8,10,700,val)
-   :T_(ly-1,9.5,600,nm(k))+T_(ly+10,11,700,val);const arw=wd==null?'':(()=>{const ay=small?(tiny?ly+4:ly+6):ly+valSize-4,ax=lx+(small?(tiny?15:17):22);return `<g transform="translate(${ax.toFixed(1)},${ay.toFixed(1)}) rotate(${(wd+180)%360})"><path d="M0,-7 L4.5,4 L0,1.5 L-4.5,4Z" fill="${fc}" stroke="${st}" stroke-width="1.2"/></g>`})();
+   :T_(ly-2,8,600,nm(k))+T_(ly+9,11,700,val);const arw=wd==null?'':(()=>{const ay=small?(tiny?ly+4:ly+6):ly+valSize-4,ax=lx+(small?(tiny?15:17):22);return `<g transform="translate(${ax.toFixed(1)},${ay.toFixed(1)}) rotate(${(wd+180)%360})"><path d="M0,-7 L4.5,4 L0,1.5 L-4.5,4Z" fill="${fc}" stroke="${st}" stroke-width="1.2"/></g>`})();
   const ic=mapIco(met,k,day,lv),isz=small?13:17,iy=ly-(small?(tiny?13:14):18),ico=!ic?'':ic.startsWith('T:')?THERMO(TCOL[ic.slice(2)],isz,[(lx-isz/2).toFixed(1),(iy-isz+2).toFixed(1)]):`<text x="${lx.toFixed(1)}" y="${iy.toFixed(1)}" text-anchor="middle" font-size="${small?12:16}" class="mico">${ic}</text>`;
   if(k===sel)topL=lb+arw+ico;else labels+=lb+arw+ico});
  const sea=(lo,la,tx,fs)=>{const [x,y]=P(lo,la);return`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="${fs}" font-style="italic" class="sea">${esc(tx)}</text>`};
