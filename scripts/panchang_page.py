@@ -141,8 +141,8 @@ def _page(dists, one, S, k=None):
  <p class="big">{e(line)}</p>
  <p class="vs">વિક્રમ સંવત {x['samvat']} · નક્ષત્ર {e(x['nak'])}</p>
 </div>
-<section class="sec" id="tls" style="--c:#efe7fb"><h2>⏰ આજના શુભ-અશુભ સમય</h2><div class="in"></div></section>
 <section class="sec" id="chs" style="--c:#e3f3e7"><h2>🕰️ આજનાં ચોઘડિયાં</h2><div class="in">{ch_html}</div></section>
+<section class="sec" id="tls" style="--c:#efe7fb"><h2>⏰ આજના શુભ-અશુભ સમય</h2><div class="in"></div></section>
 <section class="sec" id="rain" style="--c:#dbe9f7"><h2>🌧️ સૂર્ય નક્ષત્ર અને વરસાદી નક્ષત્ર</h2><div class="in"></div></section>
 <section class="sec" id="wk" style="--c:#fff1c9"><h2>📆 આગામી 7 દિવસ</h2><div class="in"></div></section>
 <section class="sec" id="fest" style="--c:#fde4ec"><h2>🎉 આગામી તહેવાર અને મોટી તિથિઓ</h2><div class="in"></div></section>
