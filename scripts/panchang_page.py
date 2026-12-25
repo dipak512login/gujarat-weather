@@ -37,7 +37,7 @@ CSS = """.mk{margin:12px 0 4px;padding:10px 12px;border-radius:12px;background:#
 .pc{background:linear-gradient(135deg,#fff8e6,#fdecc8);border:2px solid #e9b61b;border-radius:18px;padding:16px 18px;margin:10px 0}
 .pc .dt{font-size:16px;color:#5b4a1a;margin:0}.pc .big{font-size:26px;font-weight:700;margin:4px 0 2px;color:#3a2a00}.pc .vs{font-size:16px;margin:0 0 10px;color:#5b4a1a}
 .pg{display:grid;gap:8px;grid-template-columns:repeat(2,1fr)}@media(min-width:700px){.pg{grid-template-columns:repeat(3,1fr)}}
-.pg div{background:#fff;border-radius:12px;padding:9px 12px}.pg b{display:block;font-size:13px;color:#6b5a2a;font-weight:600}.pg span{font-size:18px;font-weight:700}.pg small{display:block;font-size:13px;color:#5b6a60}
+.pg>div{background:#fff;border-radius:14px;padding:10px 12px;border-left:5px solid var(--a,#e9b61b);box-shadow:0 1px 3px #0001}.pg .wide{grid-column:1/-1}.t1{--a:#e9b61b}.t2{--a:#7c5cd6}.t3{--a:#2e9e5b}.t4{--a:#0f6aa8}.t5{--a:#e2608f}.t6{--a:#f08a24}.t7{--a:#5b7bb5}.t8{--a:#8a6d3b}.pg .sm{font-size:16px;line-height:1.35}.ak{font-style:normal;font-size:14px;font-weight:700;background:#fde4ec;color:#9c2a55;border-radius:8px;padding:2px 8px;margin-left:6px}.tag{display:inline-block;margin-top:4px;font-style:normal;font-size:12px;font-weight:700;background:#fff1c9;color:#7a5600;border-radius:6px;padding:1px 7px}.hcs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}.hc{font-size:14px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid #ecd9a0;color:#5b4a1a}.tl{position:relative;margin:6px 2px 30px}.tlb{position:relative;height:30px;border-radius:10px;background:linear-gradient(90deg,#fff3c4,#ffe08a 50%,#ffd0a0);overflow:visible}.tlb i{position:absolute;top:4px;bottom:4px;border-radius:6px;opacity:.92}.nw{position:absolute;top:-6px;bottom:-6px;width:3px;background:#16231b;border-radius:2px;transform:translateX(-1px)}.nw span{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:700;background:#16231b;color:#fff;padding:1px 6px;border-radius:6px;white-space:nowrap}.tlt{position:relative;height:18px}.tlt u{position:absolute;top:4px;transform:translateX(-50%);font-size:11px;color:#5b6a60;text-decoration:none}.tlt u:first-child{transform:none}.tlt u:last-child{transform:translateX(-100%)}.tll{list-style:none;margin:0;padding:0;display:grid;gap:6px}.tll li{display:grid;grid-template-columns:14px 1fr auto;gap:2px 10px;align-items:center;padding:8px 10px;border-radius:12px;background:#f7f8f7}.tll li.on{background:#fff6dc;outline:2px solid #e9b61b}.tll .dot{width:14px;height:14px;border-radius:4px;grid-row:span 2}.tll b{font-size:16px}.tll span:not(.dot){font-weight:700;font-size:16px;text-align:right}.tll small{grid-column:2/4;font-size:13px;color:#5b6a60}.pps{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.pp{font-size:14px;font-weight:600;padding:5px 11px;border-radius:999px;color:#2b2b2b}.evl{list-style:none;margin:0;padding:0;display:grid;gap:8px}.evl li{display:flex;gap:12px;align-items:center;padding:8px;border-radius:14px;background:#fff7fa;border:1px solid #f6d7e3}.ed{flex:0 0 56px;text-align:center;background:#fff;border-radius:12px;padding:4px 0;border:1px solid #f1c6d6}.ed b{display:block;font-size:22px;line-height:1.1;color:#9c2a55}.ed small{display:block;font-size:11px;color:#6b5a60}.en p{margin:2px 0;font-size:16px;font-weight:600}.pg b{display:block;font-size:13px;color:#6b5a2a;font-weight:600}.pg span{font-size:18px;font-weight:700}.pg small{display:block;font-size:13px;color:#5b6a60}
 .sbtn{display:inline-flex;align-items:center;gap:6px;margin:10px 8px 0 0;padding:8px 14px;border-radius:999px;background:#1b5632;color:#fff;border:0;font:inherit;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none}
 .sec{border-radius:16px;margin:18px 0;overflow:hidden;border:1px solid var(--line);background:#fff}
 .sec>h2{margin:0;padding:12px 16px;font-size:20px;background:var(--c,#e8f1ea)}.sec>.in{padding:12px 16px}
@@ -95,6 +95,9 @@ def build(dists):
         _page(dists, one, S, i)
 
 
+PJS = open(os.path.join(os.path.dirname(__file__), 'panchang_page.js'), encoding='utf-8').read()
+
+
 def _page(dists, one, S, k=None):
     p = json.load(open(os.path.join(ROOT, "data", "panchang.json"), encoding="utf-8"))
     today = datetime.now(IST).date().isoformat()
@@ -138,6 +141,7 @@ def _page(dists, one, S, k=None):
  <p class="big">{e(line)}</p>
  <p class="vs">વિક્રમ સંવત {x['samvat']} · નક્ષત્ર {e(x['nak'])}</p>
 </div>
+<section class="sec" id="tls" style="--c:#efe7fb"><h2>⏰ આજના શુભ-અશુભ સમય</h2><div class="in"></div></section>
 <section class="sec" id="chs" style="--c:#e3f3e7"><h2>🕰️ આજનાં ચોઘડિયાં</h2><div class="in">{ch_html}</div></section>
 <section class="sec" id="rain" style="--c:#dbe9f7"><h2>🌧️ સૂર્ય નક્ષત્ર અને વરસાદી નક્ષત્ર</h2><div class="in"></div></section>
 <section class="sec" id="wk" style="--c:#fff1c9"><h2>📆 આગામી 7 દિવસ</h2><div class="in"></div></section>
@@ -151,6 +155,7 @@ const D={json.dumps([{"slug": s, "gu": gu} for s, _, gu, *_ in dists], ensure_as
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}})[c]);
 const st={{get:k=>{{try{{return localStorage.getItem(k)}}catch(e){{return null}}}},set:(k,v)=>{{try{{localStorage.setItem(k,v)}}catch(e){{}}}}}};
 const SPK='{news.SPK}';
+{PJS}
 const RAIN={json.dumps(RAIN_NAK, ensure_ascii=False)},GMON={json.dumps(GMON, ensure_ascii=False)};
 const gd=s=>{{const [y,m,d]=s.split('-').map(Number);return d+' '+GMON[m-1]}};
 let P=null,S=null,tab='day',slug=(location.pathname.match(/panchang[/]([a-z-]+)[/]/)||[])[1]||new URLSearchParams(location.search).get('d')||st.get('gw-d')||'ahmedabad';if(!D.some(d=>d.slug===slug))slug='ahmedabad';$('ds').value=slug;
@@ -165,16 +170,10 @@ function render(){{const x=pToday(P);if(!x)return;const T=times(),now=istNow(),n
  const sr=T?mm2(T.sr):pT(x.sunrise).h+':'+String(pT(x.sunrise).m).padStart(2,'0'),ss=T?mm2(T.ss):'';
  let rk='';if(T){{const r=rahu(T.sr,T.ss,wd);rk=`${{mm2(r[0])}} થી ${{mm2(r[1])}}`}}
  const said=`આજે ${{gd(x.date)}}, ${{x.vaar}}. વિક્રમ સંવત ${{x.samvat}}, ${{pLine(x)}}. ${{x.tithi}} તિથિ ${{gTime(x.tithi_end,x.date)}} સુધી, પછી ${{x.next_tithi}}. નક્ષત્ર ${{x.nak}}, ${{gTime(x.nak_end,x.date)}} સુધી. યોગ ${{x.yoga}}. ચંદ્ર ${{x.moon_rashi}} રાશિમાં.${{T?` ${{dn}}માં સૂર્યોદય સવારે ${{sr}} અને સૂર્યાસ્ત સાંજે ${{ss}}. રાહુ કાળ ${{rk}}.`:''}}`;
- $('pc').innerHTML=`<p class="dt">${{esc(gd(x.date))}} ${{x.date.slice(0,4)}}, <b>${{esc(x.vaar)}}</b></p><p class="big">${{esc(pLine(x))}}</p><p class="vs">વિક્રમ સંવત ${{x.samvat}}</p>
- <div class="pg"><div><b>તિથિ</b><span>${{esc(x.tithi)}}</span><small>${{esc(gTime(x.tithi_end,x.date))}} સુધી, પછી ${{esc(x.next_tithi)}}</small></div>
- <div><b>નક્ષત્ર</b><span>${{esc(x.nak)}}</span><small>${{esc(gTime(x.nak_end,x.date))}} સુધી, પછી ${{esc(x.next_nak)}}</small></div>
- <div><b>યોગ</b><span>${{esc(x.yoga)}}</span><small>${{esc(gTime(x.yoga_end,x.date))}} સુધી</small></div>
- <div><b>ચંદ્ર રાશિ</b><span>${{esc(x.moon_rashi)}}</span></div>
- <div><b>🌅 સૂર્યોદય / 🌇 સૂર્યાસ્ત</b><span>${{sr}} / ${{ss||'—'}}</span><small>${{esc(dn)}}</small></div>
- <div><b>⛔ રાહુ કાળ</b><span>${{rk||'—'}}</span></div></div>
- ${{(()=>{{const m=pMarks(P,x);return m.length?`<div class="mk">${{m.map(z=>`<p>${{z[0]}} ${{esc(z[2])}}</p>`).join('')}}</div>`:''}})()}}
+ $('pc').innerHTML=heroHTML(x,T,wd,nm,dn,sr,ss)+`${{(()=>{{const m=pMarks(P,x);return m.length?`<div class="mk">${{m.map(z=>`<p>${{z[0]}} ${{esc(z[2])}}</p>`).join('')}}</div>`:''}})()}}
  <button type="button" class="sbtn spk-a" id="say">${{SPK}} સાંભળો</button><a class="sbtn" style="background:#25d366;color:#08311a" href="https://wa.me/?text=${{encodeURIComponent('📅 આજનું પંચાંગ: '+x.vaar+', '+pLine(x)+' · નક્ષત્ર '+x.nak+'\\n'+location.origin+'/panchang/')}}" target="_blank" rel="noopener">{news.WA.replace(chr(34)+"22"+chr(34), chr(34)+"20"+chr(34))} WhatsApp પર મોકલો</a>`;
  $('say').onclick=e=>speak(said,e.target);
+ $('tls').querySelector('.in').innerHTML=timelineHTML(x,T,wd,nm);
  const ci=$('chs').querySelector('.in');
  if(T){{const list=tab==='day'?chogs(T.sr,T.ss,T.nsr,wd).day:nightList(T,wd,nm),m2=nm;
   const cur=curChog(T,wd,nm);
@@ -189,8 +188,7 @@ function render(){{const x=pToday(P);if(!x)return;const T=times(),now=istNow(),n
  <p class="note">વરસાદ પડશે કે નહીં તે માટે વૈજ્ઞાનિક આગાહી જુઓ: <a href="/${{slug}}/">${{esc(dn)}}નું 7 દિવસનું હવામાન →</a></p>`;
  const i0=P.days.indexOf(x);
  $('wk').querySelector('.in').innerHTML=`<table class="wk"><tr><th>તારીખ</th><th>તિથિ</th><th>નક્ષત્ર</th></tr>${{P.days.slice(i0,i0+7).map(y=>`<tr><td>${{gd(y.date)}}<br><small>${{esc(y.vaar)}}</small></td><td>${{esc(y.paksha+' '+y.tithi)}}${{y.special&&y.special.length?`<br><b class="fz">🎉 ${{esc(y.special.join(', '))}}</b>`:''}}</td><td>${{esc(y.nak)}}</td></tr>`).join('')}}</table>`;
- const fe=(P.events||[]).filter(e=>e.date>x.date).slice(0,14),nx=pNext(P,x);
- $('fest').querySelector('.in').innerHTML=(nx.length?`<div class="mk">${{nx.map(z=>`<p>${{esc(z)}}</p>`).join('')}}</div>`:'')+`<table class="wk"><tr><th>તારીખ</th><th>તહેવાર / તિથિ</th></tr>${{fe.map(e=>{{const dd=new Date(e.date+'T12:00:00');return `<tr><td>${{gd(e.date)}}<br><small>${{['રવિવાર','સોમવાર','મંગળવાર','બુધવાર','ગુરુવાર','શુક્રવાર','શનિવાર'][dd.getDay()]}}</small></td><td><b>${{esc(e.names.join(', '))}}</b></td></tr>`}}).join('')}}</table><p class="note">તારીખો અમદાવાદના સૂર્યોદય-સૂર્યાસ્ત મુજબ ગણેલી છે. કેટલાક તહેવાર સ્થાનિક પંચાંગ પ્રમાણે એક દિવસ આગળ-પાછળ હોઈ શકે; મુહૂર્ત માટે તમારા પંચાંગ કે ગોર મહારાજની સલાહ લો.</p>`}}
+ $('fest').querySelector('.in').innerHTML=festHTML(x)}}
 document.addEventListener('click',ev=>{{const b=ev.target.closest('[data-tab]');if(b){{tab=b.dataset.tab;render()}}}});
 $('ds').addEventListener('change',ev=>{{slug=ev.target.value;st.set('gw-d',slug);history.replaceState(null,'','/panchang/'+slug+'/');const dn=D.find(d=>d.slug===slug).gu;$('ph').textContent='📅 '+dn+': આજનું પંચાંગ અને ચોઘડિયાં';document.title=dn+'નાં આજનાં ચોઘડિયાં અને પંચાંગ | ગુજરાત હવામાન';render()}});
 const J=p=>fetch(p+'?'+Math.floor(Date.now()/6e5),{{cache:'no-store'}}).then(r=>r.json());
