@@ -1,3 +1,5 @@
   attempt 1 failed for https://mausam.imd.gov.in/imd_latest/contents/Todaysweather_mc.php?id=9: <urlopen error timed out>
   attempt 2 failed for https://mausam.imd.gov.in/imd_latest/contents/Todaysweather_mc.php?id=9: <urlopen error timed out>
   attempt 3 failed for https://mausam.imd.gov.in/imd_latest/contents/Todaysweather_mc.php?id=9: <urlopen error timed out>
+/home/runner/work/gujarat-weather/gujarat-weather/scripts/fetch_imd.py:148: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  today = (_dt.datetime.utcnow() + _dt.timedelta(hours=5, minutes=30)).date().isoformat()
