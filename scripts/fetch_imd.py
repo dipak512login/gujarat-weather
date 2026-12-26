@@ -12,6 +12,9 @@ import re
 import urllib.request
 from html.parser import HTMLParser
 
+import json
+import datetime as _dt
+
 from common import UA, get, now_iso, save
 
 OBS_URL = "https://mausam.imd.gov.in/imd_latest/contents/Todaysweather_mc.php?id=9"
@@ -132,6 +135,32 @@ def main():
         out["observed"] = observed()
     except Exception as exc:
         out["observed"] = {"ok": False, "url": OBS_URL, "error": type(exc).__name__}
+    # IMD's own table sometimes carries an impossible figure (e.g. 23 Dec: Ahmedabad low 3.6° beside a high of 28.5°):
+    # leave out values that cannot be right instead of showing them
+    for st in out["observed"].get("stations") or []:
+        mx, mn = st.get("max"), st.get("min")
+        if mx is not None and not (10 <= mx <= 49):
+            st["max"] = st["max_dep"] = None
+        if mn is not None and (not (1 <= mn <= 35) or (st.get("max") is not None and st["max"] - mn > 22)):
+            st["min"] = st["min_dep"] = None
+    # IMD report dated in the future (bad parse or clock): not usable
+    o = out["observed"]
+    today = (_dt.datetime.utcnow() + _dt.timedelta(hours=5, minutes=30)).date().isoformat()
+    if o.get("date") and o["date"] > today:
+        out["observed"] = {"ok": False, "url": OBS_URL, "error": "future date " + o["date"]}
+        o = out["observed"]
+    # keep the last report that was read well, so the site can show it, labelled old
+    try:
+        prev = json.load(open("data/imd.json", encoding="utf-8"))
+    except Exception:
+        prev = {}
+    good = lambda x: bool(x and x.get("ok") and x.get("stations"))
+    if good(o):
+        out["last_ok"] = o
+    elif good(prev.get("last_ok")):
+        out["last_ok"] = prev["last_ok"]
+    elif good(prev.get("observed")):
+        out["last_ok"] = prev["observed"]
     out["documents"] = {}
     for key, url in DOCS:
         try:
