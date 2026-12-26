@@ -329,7 +329,7 @@ const T={gu:{
  cyPick:'સિસ્ટમ પસંદ કરો',cyIndia:'ભારત પ્રાથમિકતા',cyNowW:'હાલનો પવન',cyGust:'પવનના આંચકા',cyMove:'ગતિ અને દિશા',cyPeak:'આગાહીમાં મહત્તમ પવન',cyPress:'કેન્દ્રનું દબાણ',cySrc:'સ્રોત',
  cyWhere:'ક્યાં જઈ રહ્યું છે',cyImpact:'અસર: પવન, વરસાદ, વિસ્તાર',cyFcT:'માર્ગ અને આગાહી',cyCols:['સમય','સ્થાન','પવન km/h','પવનના આંચકા','શ્રેણી (અંદાજ)','વરસાદ mm*'],cyNoFc:'આ સિસ્ટમની આગાહીનો માર્ગ ઉપલબ્ધ નથી.',
  cyImgRain:'અત્યાર સુધીનો વરસાદ',cyImgRainF:'માર્ગ અને વરસાદનો નકશો',cyImgCloud:'માર્ગ, તારીખો અને પવનના વિસ્તાર',cyOff:'સત્તાવાર ચેતવણી',cyNote:'* વરસાદ: તે દિવસે તે સ્થળનો Open-Meteo મોડેલ અંદાજ, માત્ર સૂચક. શ્રેણી પવનની ઝડપ પરથી અંદાજિત છે; સત્તાવાર વર્ગીકરણ ચેતવણી કેન્દ્રનું માન્ય ગણવું.',cyFc:'આગાહી',wwSevere:'ગંભીર + અતિ ગંભીર',wwNone:'આ પસંદગી માટે હાલ કોઈ ચેતવણી નથી.',
- imdT:'IMD સત્તાવાર: આજનું અવલોકન',imdS:'હવામાન વિભાગ (IMD), અમદાવાદ કેન્દ્રે સ્ટેશનો પર ખરેખર માપેલું તાપમાન અને વરસાદ: ટૂંકો સાર.',
+ imdT:'IMD સત્તાવાર: આજનું અવલોકન',imdS:'હવામાન વિભાગ (IMD)ની ગુજરાત માટેની ચેતવણી, અને સ્ટેશનો પર ખરેખર માપેલું તાપમાન-વરસાદ: ટૂંકો સાર.',
  imdCols:['સ્ટેશન','મહત્તમ (ગઈકાલે)','સામાન્યથી ફેર','લઘુતમ (આજે)','સામાન્યથી ફેર','ભેજ 08:30','ભેજ 17:30','વરસાદ','મોડેલ મહત્તમ','ફેર','મોડેલ લઘુતમ','ફેર'],
  imdNote:'લાલ = સામાન્યથી ગરમ, વાદળી = સામાન્યથી ઠંડું. "ફેર" = મોડેલ − IMD માપ (લીલો: 1.5° સુધી, પીળો: 3° સુધી, નારંગી: વધુ). સરખામણી ફક્ત જ્યાં સ્ટેશન જિલ્લા મથકે છે.',imdErr:'IMD નો આજનો અહેવાલ હમણાં વાંચી શકાયો નથી. સીધું જુઓ:',
  conf:['ભરોસો ઊંચો','ભરોસો મધ્યમ','ભરોસો ઓછો'],confT:'આગાહીનો ભરોસો',confH:'ECMWFના 51 રન અને પાંચ મોડેલ (ECMWF, AI, ICON, GFS, UKMO) કેટલાં સહમત છે',
@@ -982,10 +982,10 @@ function imdbPart(tx){const t=String(tx||'').trim();if(!t)return null;const m=IM
  const area=coast?(north?['ઉત્તર ગુજરાત કિનારે','off the North Gujarat coast']:['ગુજરાત કિનારે','off the Gujarat coast']):sk&&!gr?['સૌરાષ્ટ્ર-કચ્છમાં','in Saurashtra & Kutch']:gr&&!sk?['ગુજરાત રીજનમાં','in Gujarat Region']:['ગુજરાતમાં','in Gujarat'];
  const has=k=>{const s=D[k].slug;return coast?(north?NCOAST.has(s):COAST.has(s)):sk&&!gr?SKD.has(s):gr&&!sk?!SKD.has(s):true};
  return {key:(m?m[2]:t)+'|'+area[1]+'|'+q[1],m,fish,q,area,has,raw:t}}
-function imdbInfo(){const b=IMDB;if(!b||!b.ok||!b.issue_date)return null;const td=ymd(istNow()),age=Math.round((new Date(td+'T12:00:00')-new Date(b.issue_date+'T12:00:00'))/864e5);if(age<0||age>3)return null;
+function imdbInfo(){const b=IMDB;if(!b||!b.ok||!b.issue_date)return null;const td=ymd(istNow()),age=Math.round((new Date(td+'T12:00:00')-new Date(b.issue_date+'T12:00:00'))/864e5);if(age<0||age>1)return null;
  const ws=[];(b.warnings||[]).forEach(w=>{if(!w||!w.date||w.date<td||!w.warning)return;String(w.warning).split(/;\s*/).forEach(x=>{const p=imdbPart(x);if(p)ws.push(Object.assign({date:w.date},p))})});
  const gr=[];ws.forEach(w=>{const o=gr.find(x=>x.key===w.key);if(o){if(!o.dates.includes(w.date))o.dates.push(w.date)}else gr.push(Object.assign({dates:[w.date]},w))});
- return {b,age,old:age>=2||b.status==='stale',gr,td,today:(b.warnings||[]).find(w=>w&&w.date===td)}}
+ return {b,age,old:false,gr,td,today:(b.warnings||[]).find(w=>w&&w.date===td)}}
 function imdbDates(ds,gu){const MS=gu?['જાન્યુ','ફેબ્રુ','માર્ચ','એપ્રિલ','મે','જૂન','જુલાઈ','ઑગસ્ટ','સપ્ટે','ઑક્ટો','નવે','ડિસે']:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],P=s=>{const z=new Date(s+'T12:00:00');return [z.getDate(),z.getMonth(),z.getTime()]};
  const a=ds.slice().sort().map(P),runs=[];a.forEach(x=>{const r=runs[runs.length-1];if(r&&x[2]-r[r.length-1][2]<=864e5*1.1)r.push(x);else runs.push([x])});
  return runs.map(r=>{const f=r[0],l=r[r.length-1];return r.length===1?`${f[0]} ${MS[f[1]]}`:f[1]===l[1]?`${f[0]}–${l[0]} ${MS[f[1]]}`:`${f[0]} ${MS[f[1]]}–${l[0]} ${MS[l[1]]}`}).join(', ')}
@@ -999,7 +999,7 @@ function imdbSys(I,gu){const b=I.b;if(gu&&b.why_gu)return '🧭 '+b.why_gu;const
  (b.systems||[]).forEach(s=>{const m=SYSG.find(r=>r[0].test(s.name||''));const n=gu?(s.name_gu||(m&&m[1])):(m?m[2]:s.name);if(!n||seen.has(n))return;seen.add(n);
   const dm=/fresh/i.test(s.name||'')&&/(\d{1,2})\s*(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/i.exec(s.detail||'');
   const wh=gu&&s.where_gu?` (${s.where_gu})`:'';
-  ns.push(n+wh+(dm?(gu?` (${dm[1]} ${['જાન્યુ','ફેબ્રુ','માર્ચ','એપ્રિલ','મે','જૂન','જુલાઈ','ઑગસ્ટ','સપ્ટે','ઑક્ટો','નવે','ડિસે'][['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(dm[2].toLowerCase())]} આસપાસ)`:` (around ${dm[1]} ${dm[2]})`):''))});
+  ns.push(n+wh+(dm&&!wh?(gu?` (${dm[1]} ${['જાન્યુ','ફેબ્રુ','માર્ચ','એપ્રિલ','મે','જૂન','જુલાઈ','ઑગસ્ટ','સપ્ટે','ઑક્ટો','નવે','ડિસે'][['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(dm[2].toLowerCase())]} આસપાસ)`:` (around ${dm[1]} ${dm[2]})`):''))});
  return ns.length?(gu?`🧭 IMD મુજબ હાલની હવામાન પ્રણાલીઓ: ${ns.join(', ')}.`:`🧭 Weather systems named by IMD: ${ns.join(', ')}.`):''}
 /* lines for one district (top box and district card) */
 function imdbFor(k,gu=L==='gu'){const I=imdbInfo();if(!I)return [];return I.gr.filter(w=>w.has(k)).map(w=>({text:imdbLine(w,gu),src:imdbSrc(I,gu),today:w.dates.includes(I.td)}))}
@@ -1034,9 +1034,9 @@ function imdbBox(gu){const I=imdbInfo();if(!I)return '';const ls=I.gr.map(w=>imd
  return items.join('')}
 function renderIMD(){const gu=L==='gu';$('imdTitle').textContent=t('imdT');$('imdSub').textContent=t('imdS');const box=$('imdSum');
  const ib=imdbBox(gu);if(!IMD){box.innerHTML=ib+`<li>${esc(t('load'))}</li>`;return}
- let o=IMD.observed||{},old=false;const lo=IMD.last_ok;if((!o.ok||!(o.stations||[]).length)&&lo&&lo.ok&&(lo.stations||[]).length&&lo.date&&(Date.now()-new Date(lo.date+'T08:30:00+05:30'))/864e5<7){o=lo;old=true}const src=`<a href="${esc(o.url||IMDL.now[0])}" target="_blank" rel="noopener">mausam.imd.gov.in</a>`;
+ let o=IMD.observed||{},old=false;const lo=IMD.last_ok;const src=`<a href="${esc(o.url||IMDL.now[0])}" target="_blank" rel="noopener">mausam.imd.gov.in</a>`;
  $('imdDate').textContent=(o.date?(old?(gu?'⚠️ જૂનો અહેવાલ · ':'⚠️ Old report · '):'')+(gu?'IMDના અહેવાલની તારીખ: ':'IMD report date: ')+dlab(o.date,{day:'numeric',month:'long'})+' · ':'')+t('alChecked')+': '+new Date(IMD.checked_at).toLocaleString(loc(),{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
- if(!o.ok||!(o.stations||[]).length){box.innerHTML=ib+`<li>${esc(t('imdErr'))}</li>`;$('imdNote').innerHTML=(gu?'સ્ત્રોત: ':'Source: ')+src;return}
+ if(!o.ok||!(o.stations||[]).length){box.innerHTML=ib?ib.replace(/<li class="ibh"><b>📍[^]*?<\/li>$/,''):`<li>${esc(t('imdErr'))}</li>`;$('imdDate').textContent=ib?'':$('imdDate').textContent;$('imdNote').innerHTML=(gu?'સ્ત્રોત: ':'Source: ')+src;return}
  const st=o.stations,hot=st.filter(s=>s.max!=null).sort((a,b)=>b.max-a.max)[0],cold=st.filter(s=>s.min!=null).sort((a,b)=>a.min-b.min)[0],
   wet=st.filter(s=>s.rain&&/\d/.test(s.rain)&&parseFloat(s.rain)>0),
   dep=v=>v==null?'':gu?` (સામાન્ય કરતાં ${Math.abs(v)}° ${v>0?'વધુ':'ઓછું'})`:` (${Math.abs(v)}° ${v>0?'above':'below'} normal)`,
