@@ -1,0 +1,416 @@
+{
+"source": "CGWB, National Compilation on Dynamic Ground Water Resources of India 2024 (Annexure IV A: categorization of assessment units; quality problems in assessment units), Gujarat",
+"note": "Assessment units are the 252 talukas before the Oct 2025 taluka changes. Ahmedabad City & Daskroi is one unit (OE); Ahmedabad Urban separate (semi-critical). Banaskantha talukas now in Vav-Tharad matched by name. All other assessed talukas are Safe.",
+"stage_state": 54.21,
+"counts": {
+"safe": 184,
+"semi": 24,
+"crit": 10,
+"oe": 22,
+"saline": 12
+},
+"fluoride_units": 69,
+"cat": {
+"ahmedabad/bavla": {
+"c": "semi",
+"u": "Bavla"
+},
+"ahmedabad/ahmedabad-city": {
+"c": "semi",
+"u": "Ahmedabad Urban"
+},
+"amreli/rajula": {
+"c": "semi",
+"u": "Rajula"
+},
+"botad/gadhada": {
+"c": "semi",
+"u": "Gadhada"
+},
+"devbhoomi-dwarka/khambhalia": {
+"c": "semi",
+"u": "Khambhalia"
+},
+"devbhoomi-dwarka/bhanvad": {
+"c": "semi",
+"u": "Bhanvad"
+},
+"gandhinagar/kalol": {
+"c": "semi",
+"u": "Kalol"
+},
+"gandhinagar/mansa": {
+"c": "semi",
+"u": "Mansa"
+},
+"jamnagar/dhrol": {
+"c": "semi",
+"u": "Dhrol"
+},
+"mehsana/unjha": {
+"c": "semi",
+"u": "Unjha"
+},
+"mehsana/kadi": {
+"c": "semi",
+"u": "Kadi"
+},
+"mehsana/visnagar": {
+"c": "semi",
+"u": "Visnagar"
+},
+"mahisagar/virpur": {
+"c": "semi",
+"u": "Virpur"
+},
+"narmada/nandod": {
+"c": "semi",
+"u": "Nandod"
+},
+"rajkot/dhoraji": {
+"c": "semi",
+"u": "Dhoraji"
+},
+"rajkot/upleta": {
+"c": "semi",
+"u": "Upleta"
+},
+"rajkot/paddhari": {
+"c": "semi",
+"u": "Paddhari"
+},
+"rajkot/jetpur": {
+"c": "semi",
+"u": "Jetpur"
+},
+"rajkot/vinchhiya": {
+"c": "semi",
+"u": "Vinchchiya"
+},
+"rajkot/jasdan": {
+"c": "semi",
+"u": "Jasdan"
+},
+"sabarkantha/himatnagar": {
+"c": "semi",
+"u": "Himatnagar"
+},
+"surat/palsana": {
+"c": "semi",
+"u": "Palsana"
+},
+"surendranagar/chuda": {
+"c": "semi",
+"u": "Chuda"
+},
+"vadodara/desar": {
+"c": "semi",
+"u": "Desar"
+},
+"ahmedabad/mandal": {
+"c": "crit",
+"u": "Mandal"
+},
+"banaskantha/palanpur": {
+"c": "crit",
+"u": "Palanpur"
+},
+"banaskantha/vadgam": {
+"c": "crit",
+"u": "Vadgam"
+},
+"kutch/mandvi": {
+"c": "crit",
+"u": "Mandvi"
+},
+"kutch/bhachau": {
+"c": "crit",
+"u": "Bhachau"
+},
+"mehsana/mehsana": {
+"c": "crit",
+"u": "Mahesana"
+},
+"mehsana/becharaji": {
+"c": "crit",
+"u": "Becharaji"
+},
+"patan/patan": {
+"c": "crit",
+"u": "Patan"
+},
+"vadodara/padra": {
+"c": "crit",
+"u": "Padra"
+},
+"vadodara/sinor": {
+"c": "crit",
+"u": "Sinor"
+},
+"ahmedabad/daskroi": {
+"c": "oe",
+"u": "Ahmedabad City & Daskroi"
+},
+"banaskantha/dantiwada": {
+"c": "oe",
+"u": "Dantiwada"
+},
+"banaskantha/dhanera": {
+"c": "oe",
+"u": "Dhanera"
+},
+"banaskantha/kankrej": {
+"c": "oe",
+"u": "Kankrej"
+},
+"vav-tharad/lakhani": {
+"c": "oe",
+"u": "Lakhani"
+},
+"vav-tharad/deodar": {
+"c": "oe",
+"u": "Deodar"
+},
+"banaskantha/deesa": {
+"c": "oe",
+"u": "Deesa"
+},
+"vav-tharad/tharad": {
+"c": "oe",
+"u": "Tharad"
+},
+"gandhinagar/gandhinagar": {
+"c": "oe",
+"u": "Gandhinagar"
+},
+"gandhinagar/dehgam": {
+"c": "oe",
+"u": "Dehgam"
+},
+"kutch/bhuj": {
+"c": "oe",
+"u": "Bhuj"
+},
+"mehsana/vadnagar": {
+"c": "oe",
+"u": "Vadnagar"
+},
+"mehsana/kheralu": {
+"c": "oe",
+"u": "Kheralu"
+},
+"mehsana/vijapur": {
+"c": "oe",
+"u": "Vijapur"
+},
+"mehsana/jotana": {
+"c": "oe",
+"u": "Jotana"
+},
+"mehsana/satlasana": {
+"c": "oe",
+"u": "Satlasana"
+},
+"patan/sarasvati": {
+"c": "oe",
+"u": "Sarsvati"
+},
+"patan/sidhpur": {
+"c": "oe",
+"u": "Sidhpur"
+},
+"patan/chanasma": {
+"c": "oe",
+"u": "Chanasma"
+},
+"sabarkantha/prantij": {
+"c": "oe",
+"u": "Prantij"
+},
+"surat/surat-city": {
+"c": "oe",
+"u": "Surat Urban"
+},
+"vadodara/vadodara": {
+"c": "oe",
+"u": "Vadodara"
+},
+"ahmedabad/dhandhuka": {
+"c": "saline",
+"u": "Dhandhuka"
+},
+"ahmedabad/dholera": {
+"c": "saline",
+"u": "Dholera"
+},
+"vav-tharad/bhabhar": {
+"c": "saline",
+"u": "Bhabhar"
+},
+"vav-tharad/suigam": {
+"c": "saline",
+"u": "Suigam"
+},
+"vav-tharad/vav": {
+"c": "saline",
+"u": "Vav"
+},
+"kutch/gandhidham": {
+"c": "saline",
+"u": "Gandhidham"
+},
+"morbi/maliya": {
+"c": "saline",
+"u": "Maliya"
+},
+"patan/harij": {
+"c": "saline",
+"u": "Harij"
+},
+"patan/sami": {
+"c": "saline",
+"u": "Sami"
+},
+"patan/santalpur": {
+"c": "saline",
+"u": "Santalpur"
+},
+"patan/radhanpur": {
+"c": "saline",
+"u": "Radhanpur"
+},
+"patan/shankheshwar": {
+"c": "saline",
+"u": "Sankheswar"
+}
+},
+"fluoride": [
+"ahmedabad/bavla",
+"ahmedabad/dholka",
+"ahmedabad/sanand",
+"amreli/dhari",
+"amreli/rajula",
+"aravalli/bayad",
+"aravalli/bhiloda",
+"aravalli/dhansura",
+"aravalli/malpur",
+"aravalli/meghraj",
+"aravalli/modasa",
+"banaskantha/amirgadh",
+"banaskantha/danta",
+"banaskantha/dantiwada",
+"banaskantha/deesa",
+"banaskantha/dhanera",
+"banaskantha/kankrej",
+"banaskantha/palanpur",
+"banaskantha/vadgam",
+"bhavnagar/mahuva",
+"bhavnagar/talaja",
+"bhavnagar/vallabhipur",
+"botad/barwala",
+"botad/ranpur",
+"devbhoomi-dwarka/kalyanpur",
+"devbhoomi-dwarka/okhamandal",
+"gandhinagar/mansa",
+"gir-somnath/kodinar",
+"kheda/kathlal",
+"kutch/abdasa",
+"kutch/mundra",
+"kutch/nakhatrana",
+"mahisagar/santrampur",
+"mahisagar/virpur",
+"mehsana/becharaji",
+"mehsana/kadi",
+"mehsana/kheralu",
+"mehsana/mehsana",
+"mehsana/satlasana",
+"mehsana/unjha",
+"mehsana/vadnagar",
+"mehsana/vijapur",
+"mehsana/visnagar",
+"morbi/tankara",
+"navsari/gandevi",
+"patan/chanasma",
+"patan/harij",
+"patan/patan",
+"patan/radhanpur",
+"patan/sami",
+"patan/shankheshwar",
+"rajkot/gondal",
+"sabarkantha/himatnagar",
+"sabarkantha/idar",
+"sabarkantha/khedbrahma",
+"sabarkantha/talod",
+"sabarkantha/vadali",
+"surat/mandvi",
+"surat/palsana",
+"surendranagar/chuda",
+"surendranagar/dasada",
+"surendranagar/lakhtar",
+"surendranagar/limbdi",
+"surendranagar/muli",
+"vav-tharad/bhabhar",
+"vav-tharad/deodar",
+"vav-tharad/lakhani",
+"vav-tharad/tharad",
+"vav-tharad/vav"
+],
+"new": {
+"mahisagar/godhar": [
+"mahisagar/santrampur",
+"panchmahal/shehera"
+],
+"mahisagar/kothamba": [
+"mahisagar/lunawada"
+],
+"narmada/chikda": [
+"narmada/dediapada"
+],
+"valsad/nana-pondha": [
+"valsad/vapi",
+"valsad/kaprada",
+"valsad/pardi"
+],
+"vav-tharad/rah": [
+"vav-tharad/tharad"
+],
+"vav-tharad/dharnidhar": [
+"vav-tharad/vav"
+],
+"banaskantha/ogad": [
+"banaskantha/kankrej"
+],
+"banaskantha/hadad": [
+"banaskantha/danta"
+],
+"dahod/sukhsar": [
+"dahod/fatepura"
+],
+"kheda/fagvel": [
+"kheda/kapadvanj",
+"kheda/kathlal"
+],
+"aravalli/shamlaji": [
+"aravalli/bhiloda"
+],
+"aravalli/sathamba": [
+"aravalli/bayad"
+],
+"tapi/ukai": [
+"tapi/songadh"
+],
+"surat/areth": [
+"surat/mandvi"
+],
+"surat/ambika": [
+"surat/mahuva"
+],
+"dahod/govind-guru-limdi": [
+"dahod/jhalod"
+],
+"chhota-udaipur/kadwal": [
+"chhota-udaipur/jetpur-pavi"
+]
+},
+"new_note": "17 talukas created 2 Oct 2025 were part of these older talukas in the 2024 assessment (Gujarat govt notification of 24-25 Sep 2025)."
+}

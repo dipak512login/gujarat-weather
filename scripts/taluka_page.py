@@ -14,6 +14,7 @@ import os
 from datetime import datetime, timedelta, timezone
 
 import news
+import groundwater
 from talukas_list import TALUKAS, all_rows, key as key_of
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
@@ -477,6 +478,7 @@ def build(dists):
  <a href="/panchang/{d}/" style="background:#f9d3e3">આજનું પંચાંગ અને ચોઘડિયાં <span style="color:#8a1f50">›</span></a>
  <a href="/{d}/" style="background:#d4e3f7">આખા {E(dg)} જિલ્લાનું હવામાન <span style="color:#1d3f73">›</span></a>
 </nav>
+{groundwater.line(d, s)}
 <h2 class="s">નજીકના તાલુકાનું હવામાન</h2>
 <p class="leg">{E(dg)} જિલ્લાના તાલુકા અને આજનું મહત્તમ તાપમાન. નામ પર ટેપ કરો.</p>
 {mp}

@@ -6,7 +6,9 @@ import html
 import json
 import os
 
+import groundwater
 import news
+from talukas_list import TALUKAS
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 SITE = "https://gujarathavaman.in/"
@@ -27,7 +29,26 @@ FAQ = [
 ]
 
 
-def build():
+def taluka_lists(dists):
+    out = []
+    for d, _, dgu, *_ in dists:
+        cells = []
+        for slug, en, gu, _ in TALUKAS.get(d, []):
+            st = groundwater.status(d, slug)
+            if not st:
+                continue
+            if "new" in st:
+                c, lab = "new", "નવો (2025)"
+            else:
+                c, lab = st["c"], groundwater.LBL[st["c"]]
+            col = groundwater.COL.get(c, "#eef1ef")
+            cells.append(f'<a href="/{d}/{slug}/" style="background:{col}"><b>{e(gu)}</b><small>{e(lab)}</small></a>')
+        bad = sum(1 for x in cells if "સલામત" not in x and "નવો" not in x)
+        out.append(f'<details class="gwd"><summary>{e(dgu)} <span>{bad} તાલુકા સલામત નથી</span></summary><div class="gwl">{"".join(cells)}</div></details>')
+    return "".join(out)
+
+
+def build(dists):
     calc = """<div class="cal"><h2>🧮 બોરનો કુલ ખર્ચ ગણો</h2><p class="nt">તમારા ડ્રિલરે આપેલા ભાવ લખો; અમે કોઈ ભાવ ધારતા નથી. ગણતરી ફોનમાં જ થાય છે.</p>
 <label for="bd">બોરની ઊંડાઈ (ફૂટ)</label><input id="bd" type="number" inputmode="decimal" placeholder="જેમ કે 400">
 <label for="br">ડ્રિલિંગ ભાવ ₹ પ્રતિ ફૂટ</label><input id="br" type="number" inputmode="decimal" placeholder="ડ્રિલરનો ભાવ">
@@ -53,7 +74,7 @@ $('bo').innerHTML=t?`ડ્રિલિંગ ₹${f(d)} + કેસિંગ �
 .cal{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:14px 0;background:#fff}.cal h2{font-size:20px;margin:0 0 8px}
 .cal label{display:block;font-size:15px;font-weight:700;margin:8px 0 3px}.cal input{font:inherit;font-size:18px;padding:9px 11px;border:2px solid #cfd8d2;border-radius:10px;width:100%;box-sizing:border-box}
 .out{background:#eef7f0;border-radius:12px;padding:10px 12px;margin:10px 0 2px;font-size:18px;line-height:1.7}.out b{font-size:21px}.nt{font-size:14px;color:#5b6a60}
-.fq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}.fq summary{font-weight:700;cursor:pointer}"""
+.gwd{border:1px solid var(--line);border-radius:12px;margin:6px 0;background:#fff}.gwd>summary{cursor:pointer;padding:10px 12px;font-weight:700;display:flex;gap:8px}.gwd>summary span{margin-left:auto;font-size:13px;font-weight:600;color:#5b6a60}.gwl{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;padding:8px}.gwl a{display:flex;flex-direction:column;padding:8px 10px;border-radius:10px;text-decoration:none;color:#16231b;font-size:15px}.gwl small{font-size:12px}.fq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}.fq summary{font-weight:700;cursor:pointer}"""
     body = f"""<p class="crumb"><a href="/">ગુજરાત હવામાન</a> › બોરવેલ માર્ગદર્શિકા</p>
 <h1>💧 બોરવેલ માર્ગદર્શિકા: બોર કરાવતાં પહેલાં, ખર્ચ, રિચાર્જ અને સલામતી</h1>
 <div class="bx"><p>બોર એક મોટો ખર્ચ છે અને દરેક બોરમાં પાણી મળે તેવું નથી. અહીં સરકારી સ્ત્રોત (CGWB, સુપ્રીમ કોર્ટ, CGWA) પરથી મુખ્ય માહિતી સાદી ભાષામાં (છેલ્લે ચકાસ્યું: {CHECKED}).</p></div>
@@ -61,8 +82,8 @@ $('bo').innerHTML=t?`ડ્રિલિંગ ₹${f(d)} + કેસિંગ �
 <div class="card" id="sthiti"><h2>📊 ગુજરાતમાં ભૂગર્ભજળ: 252 તાલુકાની સ્થિતિ (2024)</h2>
 <div class="gws"><div class="s0"><b>184</b>સલામત</div><div class="s1"><b>24</b>અર્ધ-જોખમી</div><div class="s2"><b>10</b>જોખમી</div><div class="s3"><b>22</b>અતિ-શોષિત</div><div class="s4"><b>12</b>ખારું પાણી</div></div>
 <p>રાજ્યમાં દર વર્ષે ભરાતા (ખેંચી શકાય તેવા) ભૂગર્ભજળમાંથી સરેરાશ 54% ખેંચાય છે. પણ 22 તાલુકામાં ખેંચાણ ભરાણ કરતાં વધુ છે (અતિ-શોષિત): ત્યાં પાણીનું તળ નીચે જાય છે. સરકારી અહેવાલ મુજબ અતિ-શોષિત તાલુકા મોટા ભાગે ઉત્તર ગુજરાત અને કચ્છમાં છે.</p>
-<p>✅ <b>તમારો તાલુકો જુઓ:</b> <a href="{INGRES}" target="_blank" rel="noopener">INGRES (ભારત સરકાર)</a> પર ગુજરાત → જિલ્લો → તાલુકો પસંદ કરો.</p>
-<p class="nt">સ્ત્રોત: કેન્દ્રીય ભૂગર્ભજળ બોર્ડ (CGWB), Dynamic Ground Water Resources of Gujarat 2024. શ્રેણી: સલામત = 70% સુધી, અર્ધ-જોખમી = 70–90%, જોખમી = 90–100%, અતિ-શોષિત = 100%થી વધુ ખેંચાણ.</p></div>
+<h3>📍 તમારા તાલુકાની સ્થિતિ</h3><p class="nt">જિલ્લો ખોલો: દરેક તાલુકાની 2024ની શ્રેણી. તાલુકા પર દબાવો તો તેનું હવામાન અને ભૂગર્ભજળની વિગત ખુલશે. 2025માં બનેલા નવા તાલુકા માટે તેના પાનામાં મૂળ તાલુકાની સ્થિતિ બતાવી છે. વધુ વિગત: <a href="{INGRES}" target="_blank" rel="noopener">INGRES (ભારત સરકાર)</a>.</p>{taluka_lists(dists)}
+<p class="nt">સ્ત્રોત: કેન્દ્રીય ભૂગર્ભજળ બોર્ડ (CGWB), National Compilation on Dynamic Ground Water Resources of India 2024 (ગુજરાતનાં પરિશિષ્ટ). શ્રેણી: સલામત = 70% સુધી, અર્ધ-જોખમી = 70–90%, જોખમી = 90–100%, અતિ-શોષિત = 100%થી વધુ ખેંચાણ.</p></div>
 <div class="card" id="pahela"><h2>🔍 બોર કરાવતાં પહેલાં આટલું કરો</h2><ol>
 <li><b>તાલુકાની સ્થિતિ જુઓ:</b> અતિ-શોષિત કે જોખમી તાલુકામાં નવો બોર કરાવતાં પહેલાં ખાસ વિચારો; શક્ય હોય તો જૂના બોર કે કૂવાનું રિચાર્જ પહેલાં કરો.</li>
 <li><b>આસપાસના બોરની માહિતી લો:</b> પડોશીના બોર કેટલા ફૂટે સફળ થયા, કેટલું પાણી આપે છે, કેટલા નિષ્ફળ ગયા.</li>

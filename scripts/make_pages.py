@@ -133,7 +133,7 @@ def main():
     panchang_page.build(dists)
     tomorrow_page.build(dists)
     trust_pages.build()
-    mandi_urls = mandi_page.build(dists) + tools_pages.build() + subsidy_page.build() + calendar_page.build(dists) + bagayat_page.build(dists) + borewell_page.build()
+    mandi_urls = mandi_page.build(dists) + tools_pages.build() + subsidy_page.build() + calendar_page.build(dists) + bagayat_page.build(dists) + borewell_page.build(dists)
     monsoon_page.build()
     print("taluka pages:", taluka_page.build(dists))
     news.redirect("yojana", "government-schemes")
