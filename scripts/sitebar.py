@@ -54,8 +54,8 @@ FOOT_CSS = (
     ".sf{background:#163f27;color:#e8f1ea;margin-top:28px;padding:22px max(4vw,14px) 26px;font-size:16px;line-height:1.55}"
     ".sf .in{max-width:1240px;margin:0 auto}.sf .br{display:flex;gap:12px;align-items:center}.sf .br img{width:52px;height:52px;border-radius:12px;background:#fff}"
     ".sf .br b{font-size:22px;color:#fff}.sf .tg{margin:8px 0 14px;color:#cfe0d4}"
-    ".sf .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px}.sf h3{color:#f2c230;font-size:17px;margin:10px 0 6px}"
-    ".sf ul{list-style:none;padding:0;margin:0}.sf li{margin:0 0 8px}.sf a{color:#fff;text-decoration:none}.sf a:hover{text-decoration:underline}"
+    ".sf .cols{display:block}.sf h3{color:#f2c230;font-size:17px;margin:10px 0 6px}"
+    ".sf ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}.sf li{margin:0}.sf li a{display:inline-block;padding:6px 12px;border:1px solid #ffffff38;border-radius:999px;background:#ffffff12;font-size:15px}.sf a{color:#fff;text-decoration:none}.sf a:hover{text-decoration:underline}"
     ".sf .bt{border-top:1px solid #ffffff2e;margin-top:14px;padding-top:12px;font-size:14px;color:#cfe0d4}.sf .bt a{color:#f2c230;font-weight:700}"
     ".sf .fx{display:inline-block;margin-top:8px;background:#e9b61b;color:#16231b!important;font-weight:700;border-radius:999px;padding:7px 14px}"
 )
