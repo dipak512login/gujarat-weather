@@ -69,7 +69,7 @@ const str=a=>a>=2?'ખૂબ મજબૂત અલ નીનો':a>=1.5?'મજ
 const W=E.weeks||[];
 if(W.length>=2){const [d1,a1]=W[W.length-1],[,a0]=W[W.length-2],df=Math.round((a1-a0)*10)/10,pr=E.prev_record;
  const tr=df>=0.2?'ગયા અઠવાડિયા કરતાં વધ્યો':df<=-0.2?'ગયા અઠવાડિયા કરતાં ઘટ્યો':'ગયા અઠવાડિયા જેટલો જ';
- const rec=pr&&a1>pr[1]?` ${(E.first_week||'1990').slice(0,4)}થી NOAAના આ સાપ્તાહિક આંકડામાં આટલો ઊંચો આંક ક્યારેય નથી નોંધાયો (આ પહેલાંનો સૌથી ઊંચો: ${pr[1]>0?'+':''}${pr[1]}°, ${gd(pr[0])} ${pr[0].slice(0,4)}).`:'';
+ const pk0=W.reduce((m,x)=>Math.max(m,x[1]),-9),rec=pr&&a1>pr[1]&&a1>=pk0?` ${(E.first_week||'1990').slice(0,4)}થી NOAAના આ સાપ્તાહિક આંકડામાં આટલો ઊંચો આંક ક્યારેય નથી નોંધાયો (આ પહેલાંનો સૌથી ઊંચો: ${pr[1]>0?'+':''}${pr[1]}°, ${gd(pr[0])} ${pr[0].slice(0,4)}).`:'';
  const peak=W.reduce((b,x)=>x[1]>b[1]?x:b,W[0]),fall=Math.round((peak[1]-a1)*10)/10;
  const after=fall>=0.5?` ટોચ (${gd(peak[0])}: +${peak[1]}°) પછી તે ${fall}° નીચે આવ્યો છે, એટલે ઓસરવાનું શરૂ થયું હોય એવું લાગે છે.`:'';
  $('wkv').textContent=(a1>0?'+':'')+a1+'°';
