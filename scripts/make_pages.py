@@ -40,6 +40,8 @@ def rng12(a, b):
         h = int(t[11:13])
         return h % 12 or 12, ('AM' if h < 12 else 'PM')
     (h1, p1), (h2, p2) = c(a), c(b)
+    if (h1, p1) == (h2, p2):
+        return f"{h1} {p1}"
     return f"{h1}–{h2} {p2}" if p1 == p2 else f"{h1} {p1}–{h2} {p2}"
 
 
