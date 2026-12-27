@@ -61,6 +61,11 @@ jobs:
         timeout-minutes: 3
         run: mkdir -p data/logs && python3 scripts/fetch_mandi.py > data/logs/fetch_mandi.txt 2>&1; rc=$?; tail -c 3000 data/logs/fetch_mandi.txt > data/logs/t && mv data/logs/t data/logs/fetch_mandi.txt; exit $rc
 
+      - name: Khedut Samachar edition (via gujarat-mandi-bhav)
+        continue-on-error: true
+        timeout-minutes: 3
+        run: mkdir -p data/logs && python3 scripts/fetch_khedut_news.py > data/logs/fetch_khedut_news.txt 2>&1; rc=$?; tail -c 3000 data/logs/fetch_khedut_news.txt > data/logs/t && mv data/logs/t data/logs/fetch_khedut_news.txt; exit $rc
+
       - name: Official alerts (NDMA SACHET + IMD, CAP)
         continue-on-error: true
         timeout-minutes: 5
