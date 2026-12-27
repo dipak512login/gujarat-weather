@@ -24,7 +24,7 @@ CSS = (
 
 ITEMS = ('<a href="/crop-advice/">🌾 પાક સલાહ</a>'
          '<a href="/pashupalan/"><img src="/icons/buffalo-96.png" alt="" width="22" height="22">પશુપાલન</a>'
-         '<a href="/panchang/">📅 આજનું પંચાંગ</a><a href="/aavtikal-nu-havaman/">📋 આવતીકાલનું હવામાન</a><a href="/chomasu-2027/">🌧️ ચોમાસું 2027</a>'
+         '<a href="/panchang/">📅 આજનું પંચાંગ</a><a href="/bajar-bhav/">📈 આજના બજાર ભાવ</a><a href="/aavtikal-nu-havaman/">📋 આવતીકાલનું હવામાન</a><a href="/chomasu-2027/">🌧️ ચોમાસું 2027</a>'
          '<a href="/government-schemes/">🏛️ સરકારી યોજનાઓ</a>'
          '<a href="/news/">📰 હવામાન લેખ</a><hr>'
          '<a href="/about/">ℹ️ વિશે</a>')
@@ -64,7 +64,7 @@ FOOTER = (
     '<div class="br"><img src="/icons/icon-192.png" alt="" width="52" height="52"><b>ગુજરાત હવામાન</b></div>'
     '<p class="tg">ગુજરાતના ખેડૂતો માટે મફત હવામાન, પાક સલાહ અને પંચાંગ: સાદી ભાષામાં, દરરોજ. જાહેરાત નહીં.</p>'
     '<div class="cols"><div><h3>મુખ્ય સેવાઓ</h3><ul>'
-    '<li><a href="/">આજનું હવામાન</a></li><li><a href="/aavtikal-nu-havaman/">આવતીકાલનું હવામાન</a></li>'
+    '<li><a href="/">આજનું હવામાન</a></li><li><a href="/aavtikal-nu-havaman/">આવતીકાલનું હવામાન</a></li><li><a href="/bajar-bhav/">આજના બજાર ભાવ</a></li>'
     '<li><a href="/chomasu-2027/">ચોમાસું 2027</a></li><li><a href="/crop-advice/">પાક સલાહ</a></li>'
     '<li><a href="/pashupalan/">પશુપાલન</a></li><li><a href="/panchang/">આજનું પંચાંગ</a></li>'
     '<li><a href="/government-schemes/">સરકારી યોજનાઓ</a></li><li><a href="/news/">હવામાન લેખ</a></li></ul></div>'

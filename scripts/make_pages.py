@@ -25,6 +25,7 @@ import panchang_page
 import tomorrow_page
 import sitebar
 import trust_pages
+import mandi_page
 import monsoon_page
 import taluka_page
 import news
@@ -64,6 +65,7 @@ def ld(obj):
 def main():
     src = open(os.path.join(ROOT, "template.html"), encoding="utf-8").read()
     src = src.replace("<!--SITEFOOT-->", sitebar.FOOTER, 1).replace("/*SITEFOOTCSS*/", sitebar.FOOT_CSS, 1)
+    src = src.replace("/*MANDIY*/{}", json.dumps(mandi_page.yards_by_district(), ensure_ascii=False), 1)
     from crop_guide import G as CROP_GUIDE  # month-by-month crop stages, shared with /crop-advice/
     src = src.replace("/*@GUIDE*/{}", json.dumps(CROP_GUIDE, ensure_ascii=False, separators=(",", ":")), 1)
     dists = re.findall(r"\['([a-z-]+)','([^']+)','([^']+)',([\d.]+),([\d.]+),\d+,\d+\]", src)
@@ -126,6 +128,7 @@ def main():
     panchang_page.build(dists)
     tomorrow_page.build(dists)
     trust_pages.build()
+    mandi_urls = mandi_page.build(dists)
     monsoon_page.build()
     print("taluka pages:", taluka_page.build(dists))
     news.redirect("yojana", "government-schemes")
@@ -488,6 +491,7 @@ def main():
         + f"  <url><loc>{SITE}strot-ane-paddhati/</loc><changefreq>monthly</changefreq></url>\n"
         + f"  <url><loc>{SITE}asvikaran/</loc><changefreq>monthly</changefreq></url>\n"
         + f"  <url><loc>{SITE}sudhara-ane-fariyad/</loc><changefreq>monthly</changefreq></url>\n"
+        + "".join(f"  <url><loc>{SITE}{u}/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n" for u in mandi_urls)
         + f"  <url><loc>{SITE}chomasu-2027/</loc><lastmod>{mod[:10]}</lastmod><changefreq>weekly</changefreq></url>\n"
         + f"  <url><loc>{SITE}aavtikal-nu-havaman/</loc><lastmod>{mod}</lastmod><changefreq>hourly</changefreq></url>\n"
         + f"  <url><loc>{SITE}panchang/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n"
