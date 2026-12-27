@@ -325,6 +325,7 @@ def build_yojana(arts):
     except Exception:  # noqa: BLE001
         names = {}
     body += open_schemes(names=names)
+    body += '<a class="card" href="/khedut-subsidy/"><b>💰 ખેડૂત સબસિડી 2026-27: ટ્રેક્ટર, ડ્રોન, સ્માર્ટફોન, ગોડાઉન સહાય અને ખાતર બુકિંગ ›</b></a>'
     json.dump({"items": load_schemes()}, open(os.path.join(ROOT, "data", "schemes.json"), "w", encoding="utf-8"), ensure_ascii=False)
     if special:
         body += "<h2>અમારા ખાસ લેખ</h2>" + "".join(
