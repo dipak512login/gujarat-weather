@@ -11,6 +11,7 @@ import os
 import re
 
 import news
+import mandi_page
 from crop_guide import G
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
@@ -36,7 +37,7 @@ CSS = """
 .lvb{font-size:14px;padding:2px 10px;border-radius:999px;background:#d7ecd9;white-space:nowrap}.l1 .lvb{background:#f8e3a6}.l2 .lvb{background:#f6c3b0}
 details{margin:16px 0}summary{cursor:pointer;font-weight:700;font-size:18px}
 .btns a{display:inline-block;margin:4px 8px 4px 0;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:16px}
-.btns a{display:inline-flex;align-items:center;gap:6px}.wa{background:#25d366!important;color:#08311a!important;border-color:#1fb457!important;font-weight:700}
+.mnd{background:#fff8e1;border-radius:10px;padding:7px 10px;margin:8px 0;font-size:15px;line-height:1.6}.mnd a{font-weight:700}.btns a{display:inline-flex;align-items:center;gap:6px}.wa{background:#25d366!important;color:#08311a!important;border-color:#1fb457!important;font-weight:700}
 .stg{display:inline-block;font-size:15px;background:#eef4ef;border-radius:8px;padding:2px 10px;margin:6px 0 2px}
 .cc h4{margin:10px 0 0;font-size:16px;color:#1b5632}.cc .ok{color:var(--mut)}.cc .dry{margin:8px 0 0;font-size:15px}
 .tm{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 14px}.tm h2{margin:0 0 4px;font-size:20px}.tm ul{margin:0;padding-left:20px;font-size:16px}
@@ -93,6 +94,7 @@ def _build(arts, dists, one):
     head = (f'<meta property="og:type" content="website"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">'
             f'<meta property="og:image" content="{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><style>{CSS}</style>')
     gjs = json.dumps(G, ensure_ascii=False)
+    mcjs = json.dumps(mandi_page.crop_links(), ensure_ascii=False)
     body = f"""
 <h1>🌾 {(one[2] + "ના પાક માટે હવામાન સલાહ") if one else "હવામાન મુજબ પાક વિશે સલાહ"}</h1>
 <p>તમારો જિલ્લો પસંદ કરો: આગામી 3 દિવસનું હવામાન તમારા જિલ્લાના મુખ્ય પાક પર શું અસર કરી શકે, તે અહીં એક સાથે દેખાશે. દરેક પાક માટે: અત્યારની અવસ્થા, હવામાનની અસર, અત્યારે શું કરવું અને ખેતરમાં શું તપાસવું. હવામાનની સલાહ રોજ આગાહી પ્રમાણે બદલાય છે.</p>
@@ -110,6 +112,7 @@ def _build(arts, dists, one):
 <div class="rgs">{dl}</div>
 <script>
 let S=null;const H={{}};
+const MC={mcjs};
 {rules}
 {crops}
 {risk}
@@ -118,12 +121,16 @@ const st={{get:k=>{{try{{return localStorage.getItem(k)}}catch(e){{return null}}
 const LV=['જોખમ ઓછું','જોખમ મધ્યમ','જોખમ વધુ'];
 let slug=(location.pathname.match(/crop-advice[/]([a-z-]+)[/]/)||[])[1]||new URLSearchParams(location.search).get('d')||st.get('gw-d')||'ahmedabad';if(!D.some(d=>d.slug===slug))slug='ahmedabad';$('ds').value=slug;
 const GD={gjs},DAY=i=>i===0?'આજે':i===1?'આવતીકાલે':new Date(S.data[0].daily.time[i]+'T12:00').toLocaleDateString('gu-IN',{{weekday:'long'}});
+const MON=['જાન્યુ.','ફેબ્રુ.','માર્ચ','એપ્રિલ','મે','જૂન','જુલાઈ','ઑગ.','સપ્ટે.','ઑક્ટો.','નવે.','ડિસે.'],DT=x=>+x.slice(8)+' '+MON[+x.slice(5,7)-1];
+function mandiLine(c){{const m=MC[c[0]];if(!m)return '';const here=m.d[slug]||[],u=m.u||'/bajar-bhav/',nm=esc(m.g||c[1]);
+ if(!here.length)return `<p class="mnd"><a href="${{u}}">📈 ${{nm}}ના બજાર ભાવ: ગુજરાતનાં યાર્ડમાં જુઓ ›</a></p>`;
+ return `<p class="mnd">📈 <b>વેચાણ ભાવ</b> (20 કિલો, મોડલ): ${{here.map(y=>`${{esc(y[0])}} ₹${{Number(y[1]).toLocaleString('en-IN')}} <small>(${{DT(y[2])}})</small>`).join(' · ')}} <a href="${{u}}">બધા યાર્ડ ›</a></p>`}}
 function stage(c,m){{return (GD[c[0]]||[]).find(x=>x.m.includes(m))}}
 function dryDays(k){{return [0,1,2].filter(i=>(g(k,'precipitation_probability_max',i)||0)<25&&(g(k,'precipitation_sum',i)||0)<1).length}}
 function card(c,k){{const r=cropRisk(c[0],k),m=new Date().getMonth()+1,s=stage(c,m),ok=r.lv===0&&r.lines.length===1;
  const li=a=>a.map(x=>`<li>${{esc(x)}}</li>`).join('');
  let dry='';if(s&&s.h){{const n=dryDays(k);dry=`<p class="dry">${{n===3?'☀️ કાપણી અને સૂકવણી માટે આગામી 3 દિવસ કોરા રહેવાની શક્યતા.':n===0?'🌧️ આગામી 3 દિવસ વરસાદની શક્યતા: કાપણી કે સૂકવણી મુલતવી રાખો, પાક ઢાંકી રાખો.':'⛅ આગામી 3 દિવસમાંથી '+n+' દિવસ કોરા: કાપણીનું આયોજન આગાહી જોઈને કરો.'}}</p>`}}
- return `<div class="cc l${{r.lv}}"><h3>${{esc(c[1])}} <span class="lvb">${{LV[r.lv]}}</span></h3>${{s?`<span class="stg">અવસ્થા: ${{esc(s.s)}}</span>`:''}}
+ return `<div class="cc l${{r.lv}}"><h3>${{esc(c[1])}} <span class="lvb">${{LV[r.lv]}}</span></h3>${{s?`<span class="stg">અવસ્થા: ${{esc(s.s)}}</span>`:''}}${{mandiLine(c)}}
  <h4>🌦️ હવામાનની અસર (આગામી 3 દિવસ)</h4><ul${{ok?' class="ok"':''}}>${{li(r.lines)}}</ul>${{dry}}
  ${{s?`<h4>✅ અત્યારે શું કરવું</h4><ul>${{li(s.do)}}</ul><h4>🔍 ખેતરમાં શું તપાસવું</h4><ul>${{li(s.watch)}}</ul>`:''}}</div>`}}
 function timing(k){{const hr=new Date(Date.now()+(330+new Date().getTimezoneOffset())*6e4).getHours(),D3=[0,1,2];const sp=D3.find(i=>sprayDay(k,i));

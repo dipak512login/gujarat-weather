@@ -247,3 +247,34 @@ def yards_by_district():
     for m in ms:
         out.setdefault(m["district"], []).append([m["id"], m["gu"]])
     return out
+
+
+# crop-advice crop id -> mandi crop id (variety ids like wheat-lokwan count as wheat)
+ADV = {"jiru": "cumin", "ghau": "wheat", "rayado": "mustard", "chana": "bengal-gram", "batata": "potato", "keri": "mango",
+       "kapas": "cotton", "magfali": "groundnut", "erando": "castor", "bajri": "bajra", "tal": "sesame", "variyali": "fennel",
+       "dhana": "coriander-seed", "dungli": "onion", "kel": "banana", "tuver": "red-gram", "makai": "maize", "jowar": "jowar",
+       "jaguvar": "jowar", "mag": "green-gram", "adad": "black-gram", "isabgol": "isabgol", "lasan": "garlic", "tameta": "tomato"}
+
+
+def crop_links():
+    """For the crop-advice cards: {adv id: {"u": crop price page or "", "d": {district: [[yard, modal, date], ...]}}}."""
+    try:
+        ms = json.load(open(os.path.join(ROOT, "data", "mandi.json"), encoding="utf-8"))["markets"]
+    except Exception:  # noqa: BLE001
+        return {}
+    count = {}
+    for m in ms:
+        for c in m["crops"]:
+            count[c["id"]] = count.get(c["id"], 0) + 1
+    out = {}
+    for adv, mid in ADV.items():
+        d, gname = {}, ""
+        for m in ms:
+            rows = [c for c in m["crops"] if c["id"] == mid or c["id"].startswith(mid + "-")]
+            if rows:
+                c = next((r for r in rows if r["id"] == mid), rows[0])
+                gname = gname or c["gu"]
+                d.setdefault(m["district"], []).append([m["gu"], c["mo"], m["date"]])
+        if d:
+            out[adv] = {"u": f"/{BASE}/{mid}/" if count.get(mid, 0) >= 2 else "", "g": gname, "d": d}
+    return out
