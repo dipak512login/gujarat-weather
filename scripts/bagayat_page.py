@@ -109,6 +109,7 @@ fetch('/data/summary.json?'+Math.floor(Date.now()/6e5),{{cache:'no-store'}}).the
 <div class="toc"><a href="#keri">આંબાવાડિયા એલર્ટ</a><a href="#bhav">આજના ભાવ</a><a href="#salah">પાક સલાહ</a><a href="#yojana">બાગાયત યોજના</a></div>
 <div class="ma" id="keri"><h2>🥭 આંબાવાડિયા એલર્ટ: આગામી 3 દિવસ</h2><div id="ma"><p>આગાહી લોડ થાય છે…</p></div>
 <p class="meta">આંબાવાળા જિલ્લા: {mlinks}. મોર, નાની કેરી અને ઉતારા પર માવઠું, ભેજ, ઠંડી અને પવનનું જોખમ. દવા કે માત્રા માટે KVK કે બાગાયત અધિકારીની સલાહ લો.</p></div>
+<p><a class="toc-a" href="/kesar-keri/" style="display:inline-flex;background:#f07c1b;color:#fff;border-radius:999px;padding:9px 15px;font-weight:700;text-decoration:none">🥭 કેસર કેરી: તાલાલા ભાવ અને સિઝન ›</a> <a href="/kesar-keri/ambani-sambhal/" style="display:inline-flex;background:#fff;color:#1b5632;border:2px solid #1b5632;border-radius:999px;padding:7px 14px;font-weight:700;text-decoration:none">🌳 આંબાની મહિનાવાર સંભાળ ›</a></p>
 <h2 id="bhav">📈 આજના ફળ, શાકભાજી અને મસાલા ભાવ (20 કિલો, મોડલ)</h2>{_prices()}
 <p><a href="/bajar-bhav/">બધા યાર્ડના બધા ભાવ ›</a></p>
 <h2 id="salah">🌱 બાગાયતી પાક માટે હવામાન સલાહ</h2><ul class="lst">{adv}</ul>
