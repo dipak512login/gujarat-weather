@@ -57,7 +57,7 @@ def sheet(extra_last=""):
     return "".join(out)
 
 
-QUICK = ('<nav class="sb-q" aria-label="ઝડપી લિંક">' + _t("/bajar-bhav/", "📈", "બજારભાવ") + _t("/panchang/", "📅", "પંચાંગ")
+QUICK = ('<nav class="sb-q" aria-label="ઝડપી લિંક">' + _t("/aavtikal-nu-havaman/", "📋", "આવતીકાલ") + _t("/vavetar-calendar/", "🗓️", "વાવેતર")
          + _t("/chomasu-2027/", "🌧️", "ચોમાસું 2027") + "</nav>")
 
 
