@@ -1,0 +1,19 @@
+# One-off check: can the site's job read these news sources? (removed after the test)
+name: Probe news sources
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Try each source
+        run: |
+          set +e
+          UA="gujarathavaman.in news reader (+https://gujarathavaman.in/about/)"
+          for h in ikhedut.gujarat.gov.in doh.gujarat.gov.in gurabini.gujarat.gov.in gaic.gujarat.gov.in doah.gujarat.gov.in goau.gujarat.gov.in krushipragati.co.in www.jau.in www.aau.in www.sdau.edu.in www.nau.in icar.org.in mkisan.gov.in www.manage.gov.in dof.gov.in cotcorp.org.in www.nafed-india.com www.nddb.coop nhb.gov.in apeda.gov.in www.indianspices.com epubs.icar.org.in desagri.gov.in ppqs.gov.in; do
+            rb=$(curl -s -m 15 -A "$UA" -o /tmp/r.txt -w "%{http_code}" "https://$h/robots.txt")
+            code=$(curl -sL -m 20 -A "$UA" -o /tmp/p.txt -w "%{http_code} %{size_download}" "https://$h/"; echo " c=$?")
+            dis=$(grep -iE '^disallow:\s*/\s*$' /tmp/r.txt | head -1)
+            echo "RES $h | robots $rb ${dis:+BLOCKS-ALL} | page $code | $(grep -o '<title>[^<]*' /tmp/p.txt | head -1 | cut -c8-70)"
+          done
