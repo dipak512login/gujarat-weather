@@ -129,6 +129,29 @@ def aws_test():
         return {"ok": False, "error": f"{type(exc).__name__}: {str(exc)[:120]}"}
 
 
+SHARED_OBS = "https://raw.githubusercontent.com/dipak512login/gujarat-mandi-bhav/main/data/imd/observed.json"
+
+
+def shared_observed():
+    """The same IMD Ahmedabad page, as read and kept by the shared repo; turned into this file's station format."""
+    try:
+        req = urllib.request.Request(SHARED_OBS, headers=UA)
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            j = json.loads(resp.read().decode("utf-8"))
+        sts = []
+        for s in j.get("stations") or []:
+            r = s.get("rain_mm")
+            md = str(s.get("max_date") or "")
+            sts.append({"station": s.get("station"), "max": s.get("max"), "max_date": (md[8:10] + "/" + md[5:7]) if len(md) == 10 else md,
+                        "max_dep": s.get("max_dep"), "min": s.get("min"), "min_dep": s.get("min_dep"),
+                        "rh0830": s.get("rh0830"), "rh1730": s.get("rh1730"),
+                        "rain": "NIL" if r == 0 else ("" if r is None else str(r))})
+        return {"ok": bool(sts and j.get("report_date")), "url": j.get("source_url") or OBS_URL, "date": j.get("report_date"),
+                "stations": sts, "via": "github.com/dipak512login/gujarat-mandi-bhav"}
+    except Exception as exc:
+        return {"ok": False, "error": type(exc).__name__}
+
+
 def main():
     out = {"checked_at": now_iso(), "source": "India Meteorological Department, Met Centre Ahmedabad"}
     try:
@@ -155,7 +178,10 @@ def main():
     except Exception:
         prev = {}
     good = lambda x: bool(x and x.get("ok") and x.get("stations"))
-    if good(o):
+    # our own read failed: use the reading kept in dipak512login/gujarat-mandi-bhav (data/imd/observed.json), if newer
+    sh = shared_observed()
+    if good(sh) and not good(o) and sh["date"] <= today:
+        o = out["observed"] = sh
         out["last_ok"] = o
     elif good(prev.get("last_ok")):
         out["last_ok"] = prev["last_ok"]

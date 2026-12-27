@@ -160,6 +160,20 @@ def page(title, desc, url, head_extra, body):
 """
 
 
+def snap(a, pub, newest):
+    """A note on every daily or weekly article: the time its figures are from, and where the live forecast is.
+    A newer article is linked; after 6 hours the note says the forecast may have changed (checked in the reader's browser)."""
+    if not re.search(r"(daily|weekly)$", a["id"]):
+        return ""
+    nw = (f'<br>🆕 નવો લેખ: <a href="/news/{newest["id"]}/">{html.escape(newest["title"])}</a>' if newest else "")
+    return (f'<div class="snap" data-pub="{pub}" style="background:#fff8e1;border:2px solid #e9b61b;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:16px;line-height:1.5">'
+            f'🕗 આ લેખ <b>{when(pub)}</b>ની આગાહી અને IMDના તે સમયના અહેવાલ પર આધારિત છે.'
+            f'<span class="snapold" hidden> ત્યાર પછી આગાહી બદલાઈ હોઈ શકે.</span>'
+            f' તાજી માહિતી: <a href="/">જિલ્લાવાર આગાહી</a> · <a href="/aavtikal-nu-havaman/">આવતીકાલનું હવામાન</a>{nw}</div>'
+            '<script>(function(){var b=document.querySelector(".snap");if(!b)return;var t=Date.parse(b.dataset.pub);'
+            'if(t&&Date.now()-t>6*36e5){b.querySelector(".snapold").hidden=false;b.style.borderColor="#e08a1e"}})()</script>')
+
+
 def build(dists):
     arts = []
     for f in sorted(glob.glob(os.path.join(ROOT, "content", "articles", "*.md"))):
@@ -184,7 +198,7 @@ def build(dists):
             __import__("shutil").rmtree(d)
     links = "".join(f'<li><a href="/{s}/">{html.escape(gu)}</a></li>' for s, _, gu, *_ in dists)
 
-    for a in arts:
+    for ai, a in enumerate(arts):
         url = f"{SITE}news/{a['id']}/"
         img = SITE + str(a.get("image", "/icons/share-1200x630.png")).lstrip("/")
         pub = datetime.fromisoformat(str(a["published_at"])).astimezone(IST).isoformat(timespec="seconds")
@@ -212,6 +226,7 @@ def build(dists):
                 f'<p class="meta" id="novoice" hidden>આ ફોનમાં ગુજરાતી અવાજ નથી. ફોનના Settings માં “Text-to-speech” શોધો → Speech Services by Google → Install voice data → ગુજરાતી ડાઉનલોડ કરો.</p>'
                 + (f'<p class="tags">{tags}</p>' if tags else '') +
                 f'<figure><img src="{html.escape(thumb(a.get("image", "")))}" width="480" height="270" decoding="async" alt="{html.escape(a.get("image_alt", a["title"]))}"></figure>'
+                + snap(a, pub, arts[0] if ai > 0 else None) +
                 f'<div class="art">' + markdown.markdown(a["body"], extensions=["sane_lists"]) + '</div>'
                 + (f'<h2>આ લેખમાંના જિલ્લા</h2><p class="tags">{dtags}</p>' if dtags else '') +
                 f'<div class="btns"><a class="btn wa" href="{html.escape(share)}">{WA}WhatsApp પર મોકલો</a><a class="btn home" href="/">જિલ્લાવાર આગાહી જુઓ</a></div>'

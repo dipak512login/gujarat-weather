@@ -52,5 +52,5 @@ function festHTML(x){const n=nowISO(),t=x.date,per=[];
  const W=['રવિ','સોમ','મંગળ','બુધ','ગુરુ','શુક્ર','શનિ'];
  return (per.length?`<div class="pps">${per.join('')}</div>`:'')+`<ul class="evl">${fe.map(e=>{const d=new Date(e.date+'T12:00:00'),[y,m,dd]=e.date.split('-').map(Number);
   return `<li><div class="ed"><b>${dd}</b><small>${GM[m-1]}</small><small>${W[d.getDay()]}</small></div><div class="en">${e.names.map(z=>`<p>${EVI(z)} ${esc(z)}</p>`).join('')}</div></li>`}).join('')}</ul>
- <p class="note">તારીખો અમદાવાદના સૂર્યોદય-સૂર્યાસ્ત મુજબ ગણેલી છે. કેટલાક તહેવાર સ્થાનિક પંચાંગ પ્રમાણે એક દિવસ આગળ-પાછળ હોઈ શકે; મુહૂર્ત માટે તમારા પંચાંગ કે ગોર મહારાજની સલાહ લો.</p>`}
+ <p class="note">તહેવારની તારીખો આખા ગુજરાત માટે એક જ (અમદાવાદના સૂર્યોદય મુજબ) ગણેલી છે. કેટલાક તહેવાર સ્થાનિક પંચાંગ પ્રમાણે એક દિવસ આગળ-પાછળ હોઈ શકે; મુહૂર્ત માટે તમારા પંચાંગ કે ગોર મહારાજની સલાહ લો.</p>`}
 const addDays=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return ymd(d)};

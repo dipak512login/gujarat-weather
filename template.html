@@ -337,7 +337,7 @@ const T={gu:{
  bu1:'આજનું હવામાન',bu2:'શહેરો',bu3:'ખેડૂતો માટે',
  brand:'ગુજરાત હવામાન',live:'લાઇવ',old:'જૂનો ડેટા',load:'લોડ થાય છે…',upd:'છેલ્લું અપડેટ',all:'સામાન્ય',farm:'ખેડૂત',other:'English',
  feels:'અનુભવાતું',hl:(h,l)=>`આજે મહત્તમ ${h}° · લઘુતમ ${l}°`,
- st:{hum:'ભેજ',wind:'પવન',rain:'વરસાદ શક્યતા',uv:'UV',aqi:'હવાની ગુણવત્તા',vis:'દૃશ્યતા'},
+ st:{hum:'ભેજ',wind:'પવન',rain:'આજે વરસાદ શક્યતા',uv:'UV',aqi:'હવાની ગુણવત્તા',vis:'દૃશ્યતા'},
  actT:d=>`${d}માં આજે શું ધ્યાન રાખવું`,actS:'આગામી 24 કલાકની આગાહી પરથી સરળ સલાહ.',
  hrT:d=>`${d}નું કલાકવાર હવામાન: આગામી 24 કલાક`,hrS:'તાપમાન (રેખા) અને વરસાદની શક્યતા (સ્તંભ).',temp:'તાપમાન',rainp:'વરસાદ શક્યતા',
  wkT:d=>`${d}નું 15 દિવસનું હવામાન`,wkT7:d=>`${d}નું આગામી 7 દિવસનું હવામાન`,exT:d=>`${d}નું 15 દિવસનું હવામાન`,exS:'પહેલા 7 દિવસ ભરોસાપાત્ર; પછીના દિવસો ફક્ત અંદાજ, ઓછી ચોકસાઈ.',exF:'આગળના 8 દિવસ: ફક્ત અંદાજ (ઓછી ચોકસાઈ)',wkS15:'પહેલા 7 દિવસ વિગતવાર; પછીના 8 દિવસ ફક્ત અંદાજ.',wkS:'દિવસનું મહત્તમ અને લઘુતમ તાપમાન, વરસાદ અને UV.',today:'આજે',
@@ -377,7 +377,7 @@ const T={gu:{
  bu1:'Today\'s weather',bu2:'Cities',bu3:'For farmers',
  brand:'Gujarat Weather',live:'Live',old:'Old data',load:'Loading…',upd:'Last updated',all:'Everyday',farm:'Farmer',other:'ગુજરાતી',
  feels:'Feels like',hl:(h,l)=>`Today high ${h}° · low ${l}°`,
- st:{hum:'Humidity',wind:'Wind',rain:'Rain chance',uv:'UV',aqi:'Air quality',vis:'Visibility'},
+ st:{hum:'Humidity',wind:'Wind',rain:'Rain chance today',uv:'UV',aqi:'Air quality',vis:'Visibility'},
  actT:d=>`What to watch today in ${d}`,actS:'Plain advice from the next 24 hours of forecast.',
  hrT:d=>`${d} hourly weather: next 24 hours`,hrS:'Temperature (line) and chance of rain (bars).',temp:'Temperature',rainp:'Rain chance',
  wkT:d=>`${d} weather: next 15 days`,wkT7:d=>`${d} weather: 7-day forecast`,exT:d=>`${d} weather: next 15 days`,exS:'First 7 days are reliable; later days are a rough guide only.',exF:'Next 8 days: rough guide only',wkS15:'First 7 days in detail; the next 8 days are a rough guide.',wkS:'Daily high and low, rain and UV.',today:'Today',
@@ -676,7 +676,9 @@ function renderNow(){const box=$('dnow'),tb=$('tmrw');if(!box||!S)return;const k
 function renderHours(){try{renderNow()}catch(e){}$('hrTitle').textContent=t('hrT')(nm(sel));$('hrSub').textContent=t('hrS');
  $('hrLeg').innerHTML=`<span><i style="background:#e07a1f"></i>${esc(t('temp'))}</span><span><i style="background:#2f7fd1;opacity:.5"></i>${esc(t('rainp'))}</span>`;
  const h=hView(H[D[sel].slug]);drawHours();if(!h){$('hours').innerHTML=`<div class="empty">${esc(t('load'))}</div>`;return}
- $('hours').innerHTML=h.time.slice(0,24).map((tm,i)=>`<div class="hr"><span class="mut">${esc(i===0?t('now'):hm(tm))}</span><svg><use href="#${icon(h.weather_code[i],h.is_day[i])}"/></svg><b class="num">${r0(h.temperature_2m[i])}°</b><span class="r num">${r0(h.precipitation_probability[i]||0)}%</span><br><span class="mut num" style="font-size:12px">${r0(h.wind_speed_10m[i])} km/h</span></div>`).join('')}
+ /* the "now" cell shows the same reading as the top card (nowC), so the two never differ */
+ const cN=S?nowC(sel).c:null,v0=(f,i)=>i===0&&cN&&cN[f]!=null?cN[f]:h[f][i];
+ $('hours').innerHTML=h.time.slice(0,24).map((tm,i)=>`<div class="hr"><span class="mut">${esc(i===0?t('now'):hm(tm))}</span><svg><use href="#${icon(v0('weather_code',i),v0('is_day',i))}"/></svg><b class="num">${r0(v0('temperature_2m',i))}°</b><span class="r num">${r0(h.precipitation_probability[i]||0)}%</span><br><span class="mut num" style="font-size:12px">${r0(v0('wind_speed_10m',i))} km/h</span></div>`).join('')}
 function renderExt(){const box=$('ext');if(!box||!S)return;const x=S.data[sel].ext;$('exTitle').hidden=$('exSub').hidden=true;
  const ok=x&&x.time&&x.time.length>=15;$('wkTitle').textContent=t(ok?'wkT':'wkT7')(nm(sel));if(ok)$('wkSub').textContent=t('wkS15');
  if(!ok){box.hidden=true;return}box.hidden=false;
@@ -1084,14 +1086,18 @@ const stN=s=>L==='gu'?(STG[(s.station||'').toUpperCase()]||s.station):s.station;
 function imdbBox(gu){const I=imdbInfo();if(!I)return '';const dl=w=>{if(w.sub==='all')return '';if(w.sub==='coast'&&!w.north&&!/south\s*gujarat/i.test(w.raw))return '';const n=D.map((x,k)=>w.has(k)?(gu?x.gu:x.en):null).filter(Boolean);return gu?` જિલ્લા: ${n.join(', ')}.`:` Districts: ${n.join(', ')}.`},ls=I.gr.map(w=>imdbLine(w,gu)+dl(w)),sy=imdbSys(I,gu);
  const items=[`<li class="ibh"><b>📢 ${esc(gu?'IMD બુલેટિન (આગાહી અને ચેતવણી)':'IMD bulletin (forecast and warnings)')}</b> <small class="isrc">${esc(imdbSrc(I,gu))}</small></li>`,
   ...(ls.length?ls:[gu?'✅ આગામી દિવસો માટે IMDએ ગુજરાત માટે કોઈ ચેતવણી આપી નથી.':'✅ IMD has named no warning for Gujarat for the coming days.']).map(x=>`<li class="ibw">${esc(x)}</li>`),
-  ...(gu&&I.b.temperature_gu?[`<li>🌡️ ${esc(I.b.temperature_gu)}</li>`]:[]),...(sy?[`<li>${esc(sy)}</li>`]:[]),
-  `<li class="ibh"><b>📍 ${esc(gu?'IMD સ્ટેશનના માપેલા આંકડા':'IMD station measurements')}</b></li>`];
+  ...(gu&&I.b.temperature_gu?[`<li>🌡️ ${esc(I.b.temperature_gu)}</li>`]:[]),...(sy?[`<li>${esc(sy)}</li>`]:[])];
  return items.join('')}
+/* one line on what NDMA SACHET has for Gujarat right now, so the source named on the page is always visible */
+function sachetLi(gu){if(!AL||!AL.ok)return '';const n=(AL.alerts||[]).length,tm=new Date(AL.checked_at).toLocaleString(gu?'gu-IN':'en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit'});
+ const a=`<a href="https://sachet.ndma.gov.in/" target="_blank" rel="noopener">sachet.ndma.gov.in</a>`;
+ return `<li>🚨 ${gu?`NDMA SACHET: ${n?`ગુજરાત માટે ${n} ચાલુ ચેતવણી (નીચે “સત્તાવાર ચેતવણીઓ” જુઓ)`:'હાલ ગુજરાતના કોઈ જિલ્લા માટે ચાલુ ચેતવણી નથી'}. ચકાસ્યું: ${tm} · `:`NDMA SACHET: ${n?`${n} active alert(s) for Gujarat (see “Official alerts” below)`:'no active alert for any Gujarat district right now'}. Checked: ${tm} · `}${a}</li>`}
 function renderIMD(){const gu=L==='gu';$('imdTitle').textContent=t('imdT');$('imdSub').textContent=t('imdS');const box=$('imdSum');
- const ib=imdbBox(gu);if(!IMD){box.innerHTML=ib+`<li>${esc(t('load'))}</li>`;return}
- let o=IMD.observed||{},old=false;const lo=IMD.last_ok;const src=`<a href="${esc(o.url||IMDL.now[0])}" target="_blank" rel="noopener">mausam.imd.gov.in</a>`;
+ const ib=imdbBox(gu)+sachetLi(gu);if(!IMD){box.innerHTML=ib+`<li>${esc(t('load'))}</li>`;return}
+ let o=IMD.observed||{};const lo=IMD.last_ok;if(!(o.ok&&(o.stations||[]).length)&&lo&&lo.ok&&(lo.stations||[]).length)o=lo;
+ const tIST=new Date(Date.now()+19800000).toISOString().slice(0,10),old=!!(o.date&&o.date<tIST);const src=`<a href="${esc(o.url||IMDL.now[0])}" target="_blank" rel="noopener">mausam.imd.gov.in</a>`;
  $('imdDate').textContent=(o.date?(old?(gu?'⚠️ જૂનો અહેવાલ · ':'⚠️ Old report · '):'')+(gu?'IMDના અહેવાલની તારીખ: ':'IMD report date: ')+dlab(o.date,{day:'numeric',month:'long'})+' · ':'')+t('alChecked')+': '+new Date(IMD.checked_at).toLocaleString(loc(),{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
- if(!o.ok||!(o.stations||[]).length){box.innerHTML=ib?ib.replace(/<li class="ibh"><b>📍[^]*?<\/li>$/,''):`<li>${esc(t('imdErr'))}</li>`;$('imdDate').textContent=ib?'':$('imdDate').textContent;$('imdNote').innerHTML=(gu?'સ્ત્રોત: ':'Source: ')+src;return}
+ if(!o.ok||!(o.stations||[]).length){box.innerHTML=ib||`<li>${esc(t('imdErr'))}</li>`;$('imdDate').textContent=ib?'':$('imdDate').textContent;$('imdNote').innerHTML=(gu?'સ્ત્રોત: ':'Source: ')+src;return}
  const st=o.stations,hot=st.filter(s=>s.max!=null).sort((a,b)=>b.max-a.max)[0],cold=st.filter(s=>s.min!=null).sort((a,b)=>a.min-b.min)[0],
   wet=st.filter(s=>s.rain&&/\d/.test(s.rain)&&parseFloat(s.rain)>0),
   dep=v=>v==null?'':gu?` (સામાન્ય કરતાં ${Math.abs(v)}° ${v>0?'વધુ':'ઓછું'})`:` (${Math.abs(v)}° ${v>0?'above':'below'} normal)`,
@@ -1111,8 +1117,9 @@ function renderIMD(){const gu=L==='gu';$('imdTitle').textContent=t('imdT');$('im
   :(gu?'📊 બધાં સ્ટેશન પર તાપમાન લગભગ સામાન્ય છે.':'📊 Temperatures are close to normal at all stations.');
  const mine=st.find(s=>ST2D[(s.station||'').toUpperCase()]===D[sel].slug);
  const L5=mine?(gu?`📍 ${stN(mine)}: ${yW} મહત્તમ ${mine.max??'—'}°, ${mW} લઘુતમ ${mine.min??'—'}°${mine.rh0830!=null?`, સવારે ભેજ ${mine.rh0830}%`:''}.`:`📍 ${stN(mine)}: yesterday's high ${mine.max??'—'}°, this morning's low ${mine.min??'—'}°${mine.rh0830!=null?`, morning humidity ${mine.rh0830}%`:''}.`):'';
- box.innerHTML=ib+[L00,L0,L1,L2,L3,L4,one?'':L5].filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('');
- $('imdNote').innerHTML=(gu?`IMD ના ${st.length} સ્ટેશનનું સવારે 8:30 નું માપ. સ્ત્રોત: `:`Measured at ${st.length} IMD stations at 08:30. Source: `)+src}
+ const H=`<li class="ibh"><b>📍 ${esc(gu?'IMD સ્ટેશનના માપેલા આંકડા':'IMD station measurements')}</b> <small class="isrc">${esc((old?(gu?'⚠️ જૂનો અહેવાલ: ':'⚠️ Old report: '):'')+dR+(gu?', સવારે 8:30':', 08:30'))}</small></li>`;
+ box.innerHTML=ib+H+[L00,L0,L1,L2,L3,L4,one?'':L5].filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('');
+ $('imdNote').innerHTML=(gu?`IMD ના ${st.length} સ્ટેશનનું સવારે 8:30 નું માપ. સ્ત્રોત: `:(st.length===1?`Measured at 1 IMD station at 08:30. Source: `:`Measured at ${st.length} IMD stations at 08:30. Source: `))+src}
 
 // ---- Forecast confidence: ECMWF standard model vs ECMWF AI model ---------------------------
 /* how many models say rain (1 mm+) on day i: ECMWF, ECMWF AI, ICON, GFS, UKMO */
@@ -1588,7 +1595,7 @@ if(hasTTS){speechSynthesis.getVoices();speechSynthesis.addEventListener?.('voice
 
 // ---- Data -------------------------------------------------------------------------------
 const J=p=>fetch(p+'?'+Math.floor(Date.now()/6e5),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status));
-function loadDistrict(){const s=D[sel].slug;if(H[s])return;J('data/d/'+s+'.json').then(j=>{H[s]=j.hourly;if(D[sel].slug===s){try{renderHeader()}catch(e){}renderActions();renderHours();renderFarm()}}).catch(()=>{})}
+function loadDistrict(){const s=D[sel].slug;if(H[s])return;J('data/d/'+s+'.json').then(j=>{H[s]=j.hourly;if(D[sel].slug===s){try{renderHeader()}catch(e){}renderActions();renderHours();renderFarm();/* the district's own hourly spray rule can change its verdict: redraw every count that uses it */try{renderState();renderTable();renderBulletin()}catch(e){}}}).catch(()=>{})}
 renderAll();
 J('data/summary.json').then(j=>{if(Array.isArray(j.data)&&j.data.length===D.length){S=j;renderAll()}document.documentElement.classList.remove('swap')}).catch(()=>{document.documentElement.classList.remove('swap');$('status').textContent='—'});
 let P=null;
@@ -1599,7 +1606,7 @@ function renderPstrip(){const a=$('pstrip'),x=pToday(P);if(!a||!x)return;a.href=
 J('data/panchang.json').then(j=>{P=j;renderPstrip()}).catch(()=>{});
 setInterval(()=>{try{renderPstrip()}catch(e){}},60000);
 loadDistrict();
-J('data/alerts.json').then(j=>{AL=j;renderAlerts();if(S)try{renderAll()}catch(e){}}).catch(()=>{AL={ok:false,checked_at:new Date().toISOString()};renderAlerts()});
+J('data/alerts.json').then(j=>{AL=j;renderAlerts();try{renderIMD()}catch(e){}if(S)try{renderAll()}catch(e){}}).catch(()=>{AL={ok:false,checked_at:new Date().toISOString()};renderAlerts()});
 J('data/schemes.json').then(j=>{SCH=j;renderGov()}).catch(()=>{});
 J('data/spray.json').then(j=>{SPRAY=j;if(S)try{renderAll()}catch(e){}}).catch(()=>{});
 J('data/imd_bulletin.json').then(j=>{IMDB=j;try{renderIMD()}catch(e){}if(S)renderAll()}).catch(()=>{});

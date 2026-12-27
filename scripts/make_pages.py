@@ -128,6 +128,14 @@ def main():
 
     arts = news.build(dists)
     news.build_yojana(arts)
+    # GitHub Pages serves /404.html for any missing address: a Gujarati page with the main links, not GitHub's
+    nf = news.page("પાનું મળ્યું નથી | ગુજરાત હવામાન", "આ સરનામે કોઈ પાનું નથી.", news.SITE + "404.html",
+                   '<meta name="robots" content="noindex">',
+                   '<h1>😕 આ પાનું મળ્યું નથી</h1><p>સરનામું બદલાયું હોય કે ખોટું લખાયું હોય. નીચેથી જે જોઈએ તે પસંદ કરો.</p>'
+                   '<div class="btns"><a class="btn home" href="/">આજનું હવામાન</a> <a class="btn home" href="/aavtikal-nu-havaman/">આવતીકાલનું હવામાન</a> '
+                   '<a class="btn home" href="/bajar-bhav/">બજારભાવ</a> <a class="btn home" href="/khedut-subsidy/">ખેડૂત સબસિડી</a></div>'
+                   '<h2>જિલ્લાનું હવામાન</h2><ul class="dl">' + "".join(f'<li><a href="/{d[0]}/">{d[2]}</a></li>' for d in dists) + '</ul>')
+    open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8").write(nf)
     crop_page.build(arts, dists)
     pashu_page.build(arts, dists)
     try:

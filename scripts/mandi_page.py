@@ -110,7 +110,8 @@ def write(path, title, desc, hd, body):
 def row(c, m, hist, extra=""):
     last, week = change(hist, m["id"], c["id"], m["date"])
     wk = f' <span class="ch {"up" if week[0] > 0 else "dn" if week[0] < 0 else "eq"}">અઠવાડિયે {"▲" if week[0] > 0 else "▼" if week[0] < 0 else "="} {rs(abs(week[0]))}</span>' if week else ""
-    var = f'<small>{e(c["variety"])}</small>' if c.get("variety") and c["variety"].lower() not in ("other", "local", c["gu"].lower()) else ""
+    vn = var_name(c.get("variety"))
+    var = f'<small>{e(vn)}</small>' if vn and vn.lower() not in ("other", "local", c["gu"].lower()) else ""
     return (f'<div class="pr" data-c="{e(c["id"])} {e(c["gu"])}"{extra}><div class="n">{e(c["gu"])}{var}</div>'
             f'<div class="v">{rs(c["mo"])}<small>{rs(c["lo"])}–{rs(c["hi"])}</small>{arrow(last)}{wk}</div></div>')
 
@@ -122,13 +123,31 @@ def share_text(m):
     return "https://wa.me/?text=" + urllib.parse.quote("\n".join(lines))
 
 
+REF = {"main": None}  # the date most yards reported; set in build()
+
+
 def stale(m, today):
-    return (datetime.fromisoformat(today) - datetime.fromisoformat(m["date"])).days >= 3
+    """Older than the date most yards reported, or 3+ days old: shown as "છેલ્લો ભાવ" with its date."""
+    return ((REF["main"] and m["date"] < REF["main"])
+            or (datetime.fromisoformat(today) - datetime.fromisoformat(m["date"])).days >= 3)
 
 
 def badge(m, today):
+    few = (f' <span class="dt old">ફક્ત {len(m["crops"])} પાકનો ભાવ મળ્યો</span>' if len(m.get("crops") or []) <= 2 else "")
     return (f'<span class="dt old">છેલ્લો ભાવ · {e(dl(m["date"]))}</span>' if stale(m, today)
-            else f'<span class="dt">{e(dl(m["date"], True))}ના ભાવ</span>')
+            else f'<span class="dt">{e(dl(m["date"], True))}ના ભાવ</span>') + few
+
+
+# Agmarknet variety names as sent, cleaned for display (spelling, and names that only repeat the crop)
+VAR_FIX = {"cucumbar": "Cucumber", "soyabeen": "", "guaar": "", "bhindi": "", "methi": "", "coriander": "", "methiseeds": "",
+           "green chilly": "", "green ginger": "", "sapota": "", "banana - ripe": "Ripe", "jowar ( white)": "White", "jowar (yellow)": "Yellow",
+           "desi(whole)": "Desi (Whole)", "shanker 6 (b) 30mm fine": "Shankar-6 (B) 30mm Fine", "coriander seed": "", "cowpea (veg)": "",
+           "a-1, green": "A-1 Green", "white (whole)": "White (Whole)", "deshi": "Desi", "deshi red": "Desi Red"}
+
+
+def var_name(v):
+    k = (v or "").strip().lower()
+    return VAR_FIX.get(k, (v or "").strip())
 
 
 def build(dists):
@@ -144,6 +163,7 @@ def build(dists):
     dgu = {s: gu for s, en, gu, *_ in dists}
     dates = [m["date"] for m in ms]
     main_date = max(set(dates), key=dates.count)
+    REF["main"] = main_date
     urls = [BASE]
 
     # ---------- main page ----------

@@ -148,7 +148,7 @@ def _page(dists, one, S, k=None):
 <section class="sec" id="fest" style="--c:#fde4ec"><h2>🎉 આગામી તહેવાર અને મોટી તિથિઓ</h2><div class="in"></div></section>
 <section class="sec" style="--c:#eef1ef"><h2>❓ વારંવાર પૂછાતા પ્રશ્નો</h2><div class="in">{faq}</div></section>
 <details class="sec" style="--c:#eef1ef;padding:0"><summary style="padding:12px 16px;font-weight:700;font-size:18px;cursor:pointer;background:#eef1ef">📍 બધા જિલ્લાનાં આજનાં ચોઘડિયાં</summary><p style="padding:8px 16px;line-height:2;margin:0">{" · ".join(f'<a href="/panchang/{d[0]}/">{e(d[2])}</a>' for d in dists)}</p></details>
-<p class="note">🙏 આ માહિતી પરંપરાગત પંચાંગ મુજબ છે; તિથિ-નક્ષત્ર ખગોળીય ગણતરી (લાહિરી અયનાંશ) પરથી, અમદાવાદના સૂર્યોદય મુજબ. ચોઘડિયું અને રાહુ કાળ પસંદ કરેલા જિલ્લાના સૂર્યોદય-સૂર્યાસ્ત પરથી. સ્થાનિક છાપેલા પંચાંગ સાથે થોડી મિનિટનો ફરક હોઈ શકે; તહેવાર અને મુહૂર્ત માટે તમારું પંચાંગ જુઓ. હવામાનની આગાહી વૈજ્ઞાનિક મોડેલ પરથી છે, પંચાંગ પરથી નહીં.</p>
+<p class="note">🙏 આ માહિતી પરંપરાગત પંચાંગ મુજબ છે; તિથિ-નક્ષત્ર ખગોળીય ગણતરી (લાહિરી અયનાંશ) પરથી, આખા ગુજરાત માટે એક જ (અમદાવાદના સૂર્યોદય સમયે), જેમ છાપેલાં પંચાંગમાં હોય છે. ચોઘડિયું, રાહુ કાળ અને સૂર્યોદય-સૂર્યાસ્તનો સમય <b id="dsN">પસંદ કરેલા જિલ્લા</b>ના સૂર્યોદય-સૂર્યાસ્ત પરથી. સ્થાનિક છાપેલા પંચાંગ સાથે થોડી મિનિટનો ફરક હોઈ શકે; તહેવાર અને મુહૂર્ત માટે તમારું પંચાંગ જુઓ. હવામાનની આગાહી વૈજ્ઞાનિક મોડેલ પરથી છે, પંચાંગ પરથી નહીં.</p>
 <script>
 const D={json.dumps([{"slug": s, "gu": gu} for s, _, gu, *_ in dists], ensure_ascii=False)};
 {panch}
@@ -166,7 +166,7 @@ function speak(text,btn){{if(!('speechSynthesis' in window))return;const v=speec
  u.onend=u.onerror=()=>{{btn.dataset.on='';btn.innerHTML=SPK+' સાંભળો';btn.classList.add('spk-a')}};speechSynthesis.speak(u)}}
 function times(){{const k=D.findIndex(d=>d.slug===slug);if(!S||k<0)return null;const d=S.data[k].daily,t=ymd(istNow()),i=Math.max(0,d.time.indexOf(t));
  return{{sr:isoMin(d.sunrise[i]),ss:isoMin(d.sunset[i]),nsr:d.sunrise[i+1]?isoMin(d.sunrise[i+1])+1440:isoMin(d.sunrise[i])+1440}}}}
-function render(){{const x=pToday(P);if(!x)return;const T=times(),now=istNow(),nm=now.getHours()*60+now.getMinutes(),wd=now.getDay(),dn=D.find(d=>d.slug===slug).gu;
+function render(){{const x=pToday(P);if(!x)return;const T=times(),now=istNow(),nm=now.getHours()*60+now.getMinutes(),wd=now.getDay(),dn=D.find(d=>d.slug===slug).gu;if($('dsN'))$('dsN').textContent=dn;
  const sr=T?mm2(T.sr):pT(x.sunrise).h+':'+String(pT(x.sunrise).m).padStart(2,'0'),ss=T?mm2(T.ss):'';
  let rk='';if(T){{const r=rahu(T.sr,T.ss,wd);rk=`${{mm2(r[0])}} થી ${{mm2(r[1])}}`}}
  const said=`આજે ${{gd(x.date)}}, ${{x.vaar}}. વિક્રમ સંવત ${{x.samvat}}, ${{pLine(x)}}. ${{x.tithi}} તિથિ ${{gTime(x.tithi_end,x.date)}} સુધી, પછી ${{x.next_tithi}}. નક્ષત્ર ${{x.nak}}, ${{gTime(x.nak_end,x.date)}} સુધી. યોગ ${{x.yoga}}. ચંદ્ર ${{x.moon_rashi}} રાશિમાં.${{T?` ${{dn}}માં સૂર્યોદય સવારે ${{sr}} અને સૂર્યાસ્ત સાંજે ${{ss}}. રાહુ કાળ ${{rk}}.`:''}}`;
