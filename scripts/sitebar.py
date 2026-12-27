@@ -24,7 +24,7 @@ CSS = (
 
 ITEMS = ('<a href="/crop-advice/">🌾 પાક સલાહ</a>'
          '<a href="/pashupalan/"><img src="/icons/buffalo-96.png" alt="" width="22" height="22">પશુપાલન</a>'
-         '<a href="/panchang/">📅 આજનું પંચાંગ</a>'
+         '<a href="/panchang/">📅 આજનું પંચાંગ</a><a href="/aavtikal-nu-havaman/">📋 આવતીકાલનું હવામાન</a><a href="/chomasu-2027/">🌧️ ચોમાસું 2027</a>'
          '<a href="/government-schemes/">🏛️ સરકારી યોજનાઓ</a>'
          '<a href="/news/">📰 હવામાન લેખ</a><hr>'
          '<a href="/about/">ℹ️ વિશે</a>')

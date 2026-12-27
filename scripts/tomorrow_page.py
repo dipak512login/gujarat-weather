@@ -70,7 +70,7 @@ def build(dists):
              "મોટા ભાગના જિલ્લામાં તાપમાન આજ જેવું જ રહેશે.")
     summ = (f"{rain_line} સૌથી વધુ ઠંડી {cold['gu']}માં ({cold['lo']}°) અને સૌથી વધુ ગરમી {hot['gu']}માં ({hot['hi']}°) રહેશે. {trend}"
             + (f" {_list(windy)}માં પવન જોરદાર રહેશે." if windy else ""))
-    title = f"આવતીકાલનું હવામાન ગુજરાત ({dshort}): જિલ્લાવાર તાપમાન અને વરસાદ | Gujarat Weather Tomorrow"
+    title = f"આવતીકાલનું હવામાન ({dshort}): ગુજરાતના બધા જિલ્લા | Gujarat Weather Tomorrow"
     desc = (f"આવતીકાલે {dlabel}: {rain_line} સૌથી ઠંડું {cold['gu']} {cold['lo']}°, સૌથી ગરમ {hot['gu']} {hot['hi']}°. "
             "બધા 34 જિલ્લાનું આવતીકાલનું લઘુતમ-મહત્તમ તાપમાન, વરસાદ, પવન અને આકાશ.")
     url = SITE + SLUG + "/"

@@ -143,9 +143,9 @@ def build():
     e = html.escape
     wk_date = (E.get("weeks") or [[None]])[-1][0]
     last = max([d for d in (M["analysis_date"], wk_date) if d])
-    title = "ચોમાસું 2027: અલ નીનો, લા નીનાની અસર અને ગુજરાતમાં વરસાદના સંકેત (Monsoon 2027 Forecast)"
-    desc = ("ચોમાસું 2027 કેવું રહેશે? રેકોર્ડ અલ નીનો, આવનારી લા નીના, હિંદ મહાસાગર (IOD) અને ભૂતકાળનાં વર્ષો પરથી સરળ ગુજરાતીમાં સંકેત. "
-            f"દર અઠવાડિયે NOAAના નવા આંકડા, દર મહિને વિશ્લેષણ. છેલ્લે અપડેટ: {gdate(last)}.")
+    title = "ચોમાસું 2027: ગુજરાતમાં ચોમાસું કેવું રહેશે અને વરસાદના સંકેતો (Monsoon 2027)"
+    desc = ("ગુજરાતમાં 2027નું ચોમાસું કેવું રહેશે? અલ નીનો, લા નીના, IOD અને ભૂતકાળનાં વર્ષો પરથી વરસાદના સંકેતો, સરળ ગુજરાતીમાં. "
+            f"દર અઠવાડિયે નવા આંકડા. અપડેટ: {gdate(last)}.")
     url = SITE + SLUG + "/"
     faq = M.get("faq") or []
     ld = [{"@context": "https://schema.org", "@type": "Article", "headline": title, "inLanguage": "gu", "description": desc,
@@ -182,7 +182,7 @@ def build():
     data = json.dumps({"weeks": (E.get("weeks") or [])[-12:], "ref": E.get("ref") or {}, "prev_record": E.get("prev_record"),
                        "first_week": E.get("first_week")}, ensure_ascii=False, separators=(",", ":"))
     body = f"""
-<h1>🌧️ ચોમાસું 2027: અલ નીનો, લા નીના અને ગુજરાતમાં વરસાદના સંકેત</h1>
+<h1>🌧️ ચોમાસું 2027: ગુજરાતમાં ચોમાસું કેવું રહેશે અને વરસાદના સંકેતો</h1>
 <div class="al"><p><b>⚠️ આ આગાહી નથી, લાંબા ગાળાનો સંકેત છે.</b> ચોમાસાની સત્તાવાર આગાહી IMD એપ્રિલ 2027માં આપશે. અહીં બતાવેલા સંકેત દર અઠવાડિયે બદલાઈ શકે છે.</p>
 <p class="up">અલ નીનો આંકડા: {e(gdate(wk_date)) if wk_date else '—'} · વિશ્લેષણ: {e(gdate(M['analysis_date']))} · આગામી મોટું અપડેટ: {e(gdate(M['next_big_update']))}</p></div>
 
