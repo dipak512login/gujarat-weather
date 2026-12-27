@@ -1,4 +1,2 @@
-  attempt 1 failed for https://raw.githubusercontent.com/dipak512login/gujarat-mandi-bhav/main/data/latest.json: HTTP Error 503: Backend.max_conn reached
-  attempt 2 failed for https://raw.githubusercontent.com/dipak512login/gujarat-mandi-bhav/main/data/latest.json: HTTP Error 503: Backend.max_conn reached
-  attempt 3 failed for https://raw.githubusercontent.com/dipak512login/gujarat-mandi-bhav/main/data/latest.json: HTTP Error 503: Backend.max_conn reached
-could not use the mandi feed: HTTPError HTTP Error 503: Backend.max_conn reached
+saved data/mandi.json (18 KB)
+saved data/mandi_hist.json (6 KB)
