@@ -39,6 +39,9 @@ def check(ed):
         return [], ["not schema 2"]
     good, bad = [], []
     for a in ed["articles"]:
+        if a.get("withdrawn") and re.fullmatch(r"[a-z0-9-]{6,90}", str(a.get("id", ""))):
+            good.append({"id": a["id"], "withdrawn": True, "published": a.get("published") or ed.get("published_at") or "2000-01-01"})
+            continue
         miss = [k for k in NEED if not a.get(k)]
         if miss:
             bad.append(f"{a.get('id')}: missing {','.join(miss)}")
@@ -75,7 +78,7 @@ def main():
         with urllib.request.urlopen(req, timeout=30) as r:
             ed = json.loads(r.read().decode("utf-8"))
         arts, bad = check(ed)
-        if not arts:
+        if not [a for a in arts if not a.get("withdrawn")] and not [a for a in arts if a.get("withdrawn")]:
             raise ValueError("no usable article: " + "; ".join(bad)[:300])
         ed["articles"] = arts
         out = {"ok": True, "checked_at": now.isoformat(timespec="seconds"), "skipped": bad, "edition": ed}
@@ -88,6 +91,14 @@ def main():
     arc = load(ARC, {"articles": {}})
     for a in (out.get("edition") or {}).get("articles") or []:
         old = arc["articles"].get(a["id"])
+        if a.get("withdrawn"):  # taken down by the editor: its page goes on the next build
+            arc["articles"].pop(a["id"], None)
+            arc.setdefault("withdrawn", [])
+            if a["id"] not in arc["withdrawn"]:
+                arc["withdrawn"].append(a["id"])
+            continue
+        if a["id"] in arc.get("withdrawn", []):
+            arc["withdrawn"].remove(a["id"])
         if not old or (a.get("updated") or a["published"]) >= (old.get("updated") or old["published"]):
             arc["articles"][a["id"]] = dict(a, edition_status=out["edition"].get("status"))
     cut = (now - timedelta(days=KEEP_DAYS)).isoformat()

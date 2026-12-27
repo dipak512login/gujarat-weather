@@ -239,7 +239,7 @@ def build(dists):
     except Exception:  # noqa: BLE001
         arc = {}
     ed = st.get("edition") or None
-    cur = {a["id"]: a for a in (ed or {}).get("articles") or []}
+    cur = {a["id"]: a for a in (ed or {}).get("articles") or [] if not a.get("withdrawn")}
     allart = dict(arc)
     allart.update(cur)
     now = datetime.now(IST)
