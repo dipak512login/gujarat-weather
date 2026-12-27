@@ -26,6 +26,7 @@ import tomorrow_page
 import sitebar
 import trust_pages
 import mandi_page
+import tools_pages
 import monsoon_page
 import taluka_page
 import news
@@ -128,7 +129,7 @@ def main():
     panchang_page.build(dists)
     tomorrow_page.build(dists)
     trust_pages.build()
-    mandi_urls = mandi_page.build(dists)
+    mandi_urls = mandi_page.build(dists) + tools_pages.build()
     monsoon_page.build()
     print("taluka pages:", taluka_page.build(dists))
     news.redirect("yojana", "government-schemes")
