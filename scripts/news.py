@@ -137,6 +137,13 @@ def when(iso):
     return f"{t.day} {MON[t.month-1]} {t.year}, {pod} {h}:{t.minute:02d}"
 
 
+def og(title, desc, img="https://gujarathavaman.in/icons/share-1200x630.png"):
+    """Open Graph tags for WhatsApp/Facebook previews."""
+    return (f'<meta property="og:type" content="website"><meta property="og:title" content="{html.escape(title)}">'
+            f'<meta property="og:description" content="{html.escape(desc)}"><meta property="og:image" content="{img}">'
+            '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">')
+
+
 def page(title, desc, url, head_extra, body):
     return f"""<!DOCTYPE html>
 <html lang="gu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">

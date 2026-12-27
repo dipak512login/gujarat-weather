@@ -88,6 +88,10 @@ def lines():
     return out
 
 
+T = "પાક વાવેતર કેલેન્ડર ગુજરાત: જિલ્લા પ્રમાણે વાવણીનો સમય"
+DSC = "ગુજરાતના દરેક જિલ્લા માટે કપાસ, મગફળી, ઘઉં, જીરું, ચણા, બાજરી, એરંડા અને વધુ પાકનો વાવણીનો સામાન્ય સમય, પિયત અને બિનપિયત. સ્ત્રોત: ICAR જિલ્લા યોજના."
+
+
 def build(dists):
     cal = load()
     if not cal:
@@ -142,7 +146,5 @@ sel.addEventListener('change',()=>{show();history.replaceState(null,'','#d-'+sel
 <script>{js}</script>"""
     os.makedirs(os.path.join(ROOT, SLUG), exist_ok=True)
     open(os.path.join(ROOT, SLUG, "index.html"), "w", encoding="utf-8").write(news.page(
-        "ગુજરાત પાક વાવેતર કેલેન્ડર: જિલ્લા પ્રમાણે કપાસ, મગફળી, ઘઉં, જીરું વાવણીનો સમય | Crop Sowing Calendar",
-        "ગુજરાતના દરેક જિલ્લા માટે કપાસ, મગફળી, ઘઉં, જીરું, ચણા, બાજરી, એરંડા અને વધુ પાકનો વાવણીનો સામાન્ય સમય, પિયત અને બિનપિયત. સ્ત્રોત: ICAR જિલ્લા યોજના.",
-        URL, f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script><style>{css}</style>', body))
+        T, DSC, URL, news.og(T, DSC) + f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script><style>{css}</style>', body))
     return [SLUG]
