@@ -9,6 +9,7 @@ jobs:
     steps:
       - name: Try each source
         run: |
+          set +e
           UA="gujarathavaman.in news reader (+https://gujarathavaman.in/about/)"
           for u in \
             "https://ddnews.gov.in/rss-feeds/" \
@@ -23,7 +24,7 @@ jobs:
             "https://www.downtoearth.org.in/agriculture" ; do
             host=$(echo "$u" | awk -F/ '{print $3}')
             rb=$(curl -s -m 20 -A "$UA" -o /tmp/r.txt -w "%{http_code}" "https://$host/robots.txt"); 
-            code=$(curl -sL -m 30 -A "$UA" -o /tmp/p.txt -w "%{http_code} %{content_type} %{size_download}" "$u")
+            code=$(curl -sL -m 30 -A "$UA" -o /tmp/p.txt -w "%{http_code} %{content_type} %{size_download}" "$u"; echo " curl=$?")
             echo "=== $u"; echo "robots $rb: $(grep -iE '^(user-agent|disallow)' /tmp/r.txt | head -6 | tr '\n' ' ')"
             echo "page $code"; grep -o '<title>[^<]*</title>' /tmp/p.txt | head -6 | tr '\n' ' '; echo
           done
