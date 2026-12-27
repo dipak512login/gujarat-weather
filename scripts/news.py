@@ -357,19 +357,7 @@ def build_yojana(arts):
     if special:
         body += "<h2>અમારા ખાસ લેખ</h2>" + "".join(
             f'<a class="card" href="/news/{a["id"]}/"><b>{html.escape(a["title"])}</b><small>{when(a["published_at"])}</small></a>' for a in special)
-    body += "<h2>તાજી જાહેરાતો</h2>"
-    if items:
-        body += '<ul style="list-style:none;padding:0">' + "".join(
-            f'<li style="padding:12px 0;border-top:1px solid var(--line)"><a href="{html.escape(x["link"])}" target="_blank" rel="noopener" '
-            f'style="font-weight:600;text-decoration:none;color:inherit">{html.escape(x["title"])}</a><br>'
-            f'<small style="color:var(--mut)">{when(x["date"])} · આકાશવાણી'
-            f' <a href="https://wa.me/?text={urllib.parse.quote(x["title"] + chr(10) + x["link"] + chr(10) + chr(10) + "વધુ યોજનાઓ: " + SITE + "government-schemes/")}" '
-            f'style="color:#128c4a;font-weight:700;margin-left:8px;text-decoration:none;display:inline-flex;align-items:center;gap:4px">{WA.replace(chr(34)+"22"+chr(34), chr(34)+"16"+chr(34))}WhatsApp પર મોકલો</a></small></li>' for x in items) + "</ul>"
-    else:
-        body += "<p>હાલમાં કોઈ જાહેરાત ઉપલબ્ધ નથી.</p>"
-    body += ('<p class="meta" style="margin-top:24px">સ્ત્રોત: આકાશવાણી (ઓલ ઇન્ડિયા રેડિયો) ગુજરાતી સમાચાર, newsonair.gov.in. '
-             'અમે ફક્ત સમાચારનું શીર્ષક, તારીખ અને લિંક બતાવીએ છીએ; આખી વિગત મૂળ સમાચારમાં વાંચો.</p>'
-             '<div class="btns"><a class="btn home" href="/">હવામાન જુઓ</a></div>')
+    body += ('<div class="btns" style="margin-top:24px"><a class="btn home" href="/">હવામાન જુઓ</a></div>')
     os.makedirs(os.path.join(ROOT, "government-schemes"), exist_ok=True)
     open(os.path.join(ROOT, "government-schemes", "index.html"), "w", encoding="utf-8").write(page(
         "ખેડૂતો માટે સરકારી યોજનાઓ, સહાય અને જાહેરાતો | ગુજરાત હવામાન",

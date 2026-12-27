@@ -84,7 +84,7 @@ function imdPara() {
     (wet.length ? `વરસાદ ${join(wet.map(s => `${sn(s)} (${s.rain} મિમી)`))}માં નોંધાયો હતો.` : 'છેલ્લા 24 કલાકમાં કોઈ પણ સ્ટેશન પર વરસાદ નોંધાયો નથી.');
 }
 // Government announcements for farmers (headline + link only, from Akashvani Gujarati)
-let GOV = []; try { GOV = JSON.parse(fs.readFileSync(path.join(root, 'data', 'gov.json'), 'utf8')).items || []; } catch (e) {}
+let GOV = []; // Akashvani items removed from articles (27 Dec 2026)
 function govSection(days) {
   const since = Date.now() - days * 86400e3, it = GOV.filter(x => Date.parse(x.date) >= since).slice(0, 6);
   if (!it.length) return '';
