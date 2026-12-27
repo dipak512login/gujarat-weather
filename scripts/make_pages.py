@@ -22,6 +22,7 @@ import crop_page
 import pashu_page
 import panchang
 import panchang_page
+import tomorrow_page
 import taluka_page
 import news
 
@@ -117,6 +118,7 @@ def main():
     except Exception as ex:  # keep the old panchang.json rather than fail the whole build
         print('panchang:', ex)
     panchang_page.build(dists)
+    tomorrow_page.build(dists)
     print("taluka pages:", taluka_page.build(dists))
     news.redirect("yojana", "government-schemes")
     def latest_box(items, head):
@@ -307,33 +309,42 @@ def main():
         return f'<h2>{html.escape(gu)}નું આજનું હવામાન</h2>{"".join(out)}'
 
     def tmrw_html(slug, gu, k):
-        """Tomorrow (and yesterday's actual weather) near the top: what people search as 'weather tomorrow'."""
+        """Tomorrow near the top: what people search as 'આવતીકાલનું હવામાન'. The page script redraws it
+        with the same numbers (plus spray time and confidence) once the forecast loads."""
         try:
             dd = json.load(open(os.path.join(ROOT, "api", "v1", slug + ".json"), encoding="utf-8"))["district"]["daily"]
-            d1 = dd[1]
+            d0, d1 = dd[0], dd[1]
         except Exception:  # noqa: BLE001
             return ""
         _, yd = ext_of(k)
         dt = datetime.fromisoformat(d1["date"])
         rp = d1.get("rain_chance_pct") or 0
         sky = (d1.get("sky_gu") or "").strip()
+        lo, hi, w = round(d1["min_c"]), round(d1["max_c"]), round(d1.get("wind_max_kmh") or 0)
+        dm, dx = round(d1["min_c"] - d0["min_c"]), round(d1["max_c"] - d0["max_c"])
+        chg = (f"આવતીકાલે સવારે ઠંડી આજ કરતાં {-dm}° વધુ રહેશે." if dm <= -2 else f"આવતીકાલે સવારે ઠંડી આજ કરતાં {dm}° ઓછી રહેશે." if dm >= 2
+               else f"બપોરે ગરમી આજ કરતાં {dx}° વધુ રહેશે." if dx >= 2 else f"બપોરે તાપમાન આજ કરતાં {-dx}° ઓછું રહેશે." if dx <= -2
+               else "તાપમાન લગભગ આજ જેવું જ રહેશે.")
+        chg += (" વરસાદની શક્યતા વધારે છે." if rp >= 60 else " વરસાદ પડી શકે." if rp >= 30 else " છૂટોછવાયો હળવો વરસાદ શક્ય." if rp >= 15 else " દિવસ સૂકો રહેશે.")
+        if w >= 30:
+            chg += " પવન જોરદાર રહેશે."
+        tile = lambda l, v: f"<div><small>{l}</small><b>{v}</b></div>"
         y = ""
         if yd and yd.get("max") is not None and yd.get("min") is not None:
             y = (f'<p class="tmy">🕘 ગઈકાલે {gu}માં: {round(yd["min"])}° થી {round(yd["max"])}°'
                  + (f', વરસાદ {round(yd["rain"], 1)} મિમી' if (yd.get("rain") or 0) >= 0.5 else ", વરસાદ નહીં") + " <small>(મોડેલ અંદાજ)</small></p>")
-        return (f'<h2>આવતીકાલનું હવામાન <small>({WD[dt.weekday()]} {dt.day} {MONS[dt.month-1]})</small></h2>'
-                f'<p><b>{round(d1["min_c"])}° થી {round(d1["max_c"])}°</b>{" · " + html.escape(sky) if sky else ""} · '
-                f'{"વરસાદની " + str(rp) + "% શક્યતા" if rp >= 15 else "વરસાદની શક્યતા નથી"}'
-                f'{" · પવન " + str(round(d1.get("wind_max_kmh") or 0)) + " km/h" if d1.get("wind_max_kmh") is not None else ""}</p>{y}')
+        return (f'<h2>આવતીકાલનું {html.escape(gu)}નું હવામાન <small>({WD[dt.weekday()]} {dt.day} {MONS[dt.month-1]})</small></h2>'
+                f'<div class="tmg">{tile("લઘુતમ / મહત્તમ", f"{lo}° / {hi}°")}{tile("વરસાદ", f"{rp}%" if rp >= 15 else "નહીં")}'
+                f'{tile("પવન (મહત્તમ)", f"{w} km/h")}{tile("આકાશ", html.escape(sky or "—"))}</div>'
+                f'<p>{html.escape(chg)}</p>{y}<p class="tml"><a href="/aavtikal-nu-havaman/">📋 બધા જિલ્લાનું આવતીકાલનું હવામાન →</a></p>')
 
     GMON = ["જાન્યુ.", "ફેબ્રુ.", "માર્ચ", "એપ્રિલ", "મે", "જૂન", "જુલાઈ", "ઑગસ્ટ", "સપ્ટે.", "ઑક્ટો.", "નવે.", "ડિસે."]
 
     def today_desc(slug, gu, en):
-        """Search-result description with today's numbers (Google shows this instead of a random sentence).
-        Rebuilt with every data update, so it is current whenever Google reads the page."""
+        """Search-result description with today's and tomorrow's numbers, rebuilt with every data update."""
         try:
             dd = json.load(open(os.path.join(ROOT, "api", "v1", slug + ".json"), encoding="utf-8"))["district"]
-            t, d0 = dd["today"], dd["daily"][0]
+            t, d0, d1 = dd["today"], dd["daily"][0], dd["daily"][1]
             lo, hi = round(t["min_c"]), round(t["max_c"])
         except Exception:  # noqa: BLE001
             return ""
@@ -342,11 +353,23 @@ def main():
                           ("વાદળછાયું", "cloudy") if wc == 3 else ("ધુમ્મસ", "fog") if wc in (45, 48) else
                           ("વાવાઝોડું અને વરસાદ", "thunderstorm") if wc >= 95 else ("વરસાદ", "rain")))
         rp = t.get("rain_chance_pct") or 0
-        rain_gu, rain_en = (("વરસાદની શક્યતા નથી", "no rain") if rp < 15 else (f"વરસાદની {rp}% શક્યતા", f"{rp}% chance of rain"))
+        rain_gu, rain_en = (("વરસાદ નહીં", "no rain") if rp < 15 else (f"વરસાદ {rp}%", f"{rp}% chance of rain"))
+        r1 = d1.get("rain_chance_pct") or 0
         w = round(t.get("wind_max_kmh") or 0)
         y, m, d = t["date"].split("-")
-        return (f"{gu} હવામાન આજે ({int(d)} {GMON[int(m) - 1]}): {lo}° થી {hi}°, {sky_gu}, {rain_gu}, પવન {w} km/h. "
-                f"{en} weather today: {hi}°/{lo}°, {sky_en}, {rain_en}. 7 દિવસની આગાહી અને ખેડૂત સલાહ.")
+        return (f"{gu}નું હવામાન આજે ({int(d)} {GMON[int(m) - 1]}): {lo}° થી {hi}°, {sky_gu}, {rain_gu}, પવન {w} km/h. "
+                f"આવતીકાલે: {round(d1['min_c'])}° થી {round(d1['max_c'])}°, {'વરસાદ નહીં' if r1 < 15 else f'વરસાદ {r1}%'}. "
+                f"{en} weather today {hi}°/{lo}°, {rain_en}. 15 દિવસની આગાહી અને ખેડૂત સલાહ.")
+
+    def today_title(slug, gu, en):
+        """Title with today's answer: Google shows it, and people click a result that already answers them."""
+        try:
+            t = json.load(open(os.path.join(ROOT, "api", "v1", slug + ".json"), encoding="utf-8"))["district"]["today"]
+            rp = t.get("rain_chance_pct") or 0
+            return (f"{gu}નું હવામાન આજે અને આવતીકાલે ({en} Weather Today): {round(t['max_c'])}°/{round(t['min_c'])}°, "
+                    + ("વરસાદ નહીં" if rp < 15 else f"વરસાદ {rp}%"))
+        except Exception:  # noqa: BLE001
+            return ""
 
     def summary(slug, gu, hq):
         """3–4 sentences about this district only, written from its own forecast."""
@@ -410,7 +433,7 @@ def main():
     for k, (slug, en, gu, lat, lon) in enumerate(dists):
         h = hq.get(slug)
         name = f"{gu} ({h['gu']})" if h else gu
-        title = f"{gu} હવામાન આજે ({en} Weather Today): આવતીકાલ, 15 દિવસ અને વરસાદની આગાહી"
+        title = today_title(slug, gu, en) or f"{gu}નું હવામાન આજે અને આવતીકાલે ({en} Weather Today): 15 દિવસ અને વરસાદની આગાહી"
         hq_gu = f" ({h['gu']})" if h else ""
         hq_en = f" ({h['en']})" if h else ""
         desc = today_desc(slug, gu, en) or (f"{gu} જિલ્લા{hq_gu}નું આજનું અને 7 દિવસનું હવામાન: વરસાદ, તાપમાન, પવન, ધુમ્મસ, "
@@ -454,6 +477,7 @@ def main():
         + f"  <url><loc>{SITE}crop-advice/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n"
         + "".join(f"  <url><loc>{SITE}crop-advice/{d[0]}/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n" for d in dists)
         + f"  <url><loc>{SITE}pashupalan/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n"
+        + f"  <url><loc>{SITE}aavtikal-nu-havaman/</loc><lastmod>{mod}</lastmod><changefreq>hourly</changefreq></url>\n"
         + f"  <url><loc>{SITE}panchang/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n"
         + "".join(f"  <url><loc>{SITE}panchang/{d[0]}/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n" for d in dists)
         + "".join(f"  <url><loc>{SITE}pashupalan/{t}/</loc><lastmod>{pashu_page.changed_on(f'pashupalan/{t}/') or mod[:10]}</lastmod><changefreq>monthly</changefreq></url>\n" for t in [x["slug"] for x in pashu_page.TOPICS])

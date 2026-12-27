@@ -412,9 +412,11 @@ def build(dists):
         sky0, ic0 = sky(x["c"][0])
         wl0 = wind_level(x["w"][0])[0]
         rain0 = "વરસાદ નહીં" if (x["pp"][0] or 0) < 25 else f"વરસાદની શક્યતા {x['pp'][0]}%"
-        title = f"{gname} હવામાન આજે ({en}{' Taluka' if as_dist else ''}{' ' + dist_en if same else ''} Weather Today): આવતીકાલ અને 7 દિવસની આગાહી"
+        rain_s = "વરસાદ નહીં" if (x["pp"][0] or 0) < 25 else f"વરસાદ {x['pp'][0]}%"
+        title = f"{gname}નું હવામાન આજે અને આવતીકાલે ({en}{' Taluka' if as_dist else ''}{' ' + dist_en if same else ''} Weather Today): {x['mx'][0]}°/{x['mn'][0]}°, {rain_s}"
+        rain1 = "વરસાદ નહીં" if (x["pp"][1] or 0) < 25 else f"વરસાદ {x['pp'][1]}%"
         desc = (f"{gu} તાલુકો, {dg} જિલ્લો: આજે {gdate(days[0])} તાપમાન {x['mn'][0]}°–{x['mx'][0]}°, {rain0}, પવન {wl0} {x['w'][0]} કિમી. "
-                f"આવતીકાલ અને આગામી 7 દિવસનું હવામાન, ઝાકળ-ધુમ્મસ અને સરળ હવામાન બુલેટિન.")
+                f"આવતીકાલે: {x['mn'][1]}°–{x['mx'][1]}°, {rain1}. 7 દિવસનું હવામાન, ઝાકળ-ધુમ્મસ અને સરળ બુલેટિન.")
         paras = bulletin(x, gu, days, month)
         said = f"{gu}નું આ અઠવાડિયાનું હવામાન. " + " ".join(strip_tags(p) for p in paras)
         wa = f"🌦️ {gname}: આ અઠવાડિયાનું હવામાન\n\n" + "\n".join(strip_tags(p) for p in paras) + f"\n\nવધુ વિગત: {url}"

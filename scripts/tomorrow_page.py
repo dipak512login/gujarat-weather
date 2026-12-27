@@ -1,0 +1,118 @@
+"""Build /aavtikal-nu-havaman/: tomorrow's weather for all 34 districts on one page
+("આવતીકાલનું હવામાન" is one of the most searched weather phrases in Gujarati).
+
+Numbers come from api/v1/<district>.json, the same files the district pages and the public API use,
+so this page never disagrees with them. Rebuilt with every forecast update.
+"""
+import html
+import json
+import os
+from datetime import datetime, timedelta, timezone
+
+import news
+
+ROOT = os.path.join(os.path.dirname(__file__), "..")
+SITE = "https://gujarathavaman.in/"
+IST = timezone(timedelta(hours=5, minutes=30))
+WD = ["સોમવાર", "મંગળવાર", "બુધવાર", "ગુરુવાર", "શુક્રવાર", "શનિવાર", "રવિવાર"]
+GMON = ["જાન્યુઆરી", "ફેબ્રુઆરી", "માર્ચ", "એપ્રિલ", "મે", "જૂન", "જુલાઈ", "ઑગસ્ટ", "સપ્ટેમ્બર", "ઑક્ટોબર", "નવેમ્બર", "ડિસેમ્બર"]
+SLUG = "aavtikal-nu-havaman"
+
+
+def _r(v):  # half-up, same as the page script
+    return int(v + 0.5) if v >= 0 else -int(-v + 0.5)
+
+
+def _list(names):
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " અને " + names[-1]
+
+
+CSS = """.tw{background:linear-gradient(135deg,#fff8e6,#fdecc8);border:2px solid #e9b61b;border-radius:18px;padding:14px 16px;margin:10px 0}
+.tw p{margin:6px 0;font-size:17px;line-height:1.55}.tw .dt{font-size:15px;color:#5b4a1a;margin:0}
+.hl{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0}
+.hl div{background:#fff;border-radius:12px;padding:10px 12px;border-left:5px solid var(--a,#e9b61b)}.hl small{display:block;font-size:13px;color:#5b6a60}.hl b{font-size:18px}
+table.tt{width:100%;border-collapse:collapse;font-size:16px;margin:8px 0}table.tt th,table.tt td{padding:8px 6px;border-bottom:1px solid var(--line,#dfe6e1);text-align:left;vertical-align:top}
+table.tt th{font-size:14px;color:#5b6a60}table.tt td:nth-child(2),table.tt td:nth-child(5){white-space:nowrap}table.tt td:nth-child(4),table.tt td:nth-child(5){font-size:14px}table.tt th,table.tt td{padding:8px 4px}table.tt td a{font-weight:700}.wet{color:#0f5aa8;font-weight:700}
+details.q{border-bottom:1px solid var(--line,#dfe6e1);padding:8px 0}details.q summary{cursor:pointer;font-weight:700;font-size:17px}
+.st{background:#fdeceb;border-radius:10px;padding:8px 12px;font-size:15px}.note{font-size:14px;color:#5b6a60}"""
+
+
+def build(dists):
+    rows = []
+    for slug, en, gu, *_ in dists:
+        try:
+            d = json.load(open(os.path.join(ROOT, "api", "v1", slug + ".json"), encoding="utf-8"))["district"]["daily"]
+            d0, d1 = d[0], d[1]
+        except Exception:  # noqa: BLE001
+            continue
+        rows.append({"slug": slug, "en": en, "gu": gu, "date": d1["date"], "lo": _r(d1["min_c"]), "hi": _r(d1["max_c"]),
+                     "p": d1.get("rain_chance_pct") or 0, "mm": d1.get("rain_mm") or 0, "w": _r(d1.get("wind_max_kmh") or 0),
+                     "sky": (d1.get("sky_gu") or "").strip(), "dm": _r(d1["min_c"] - d0["min_c"])})
+    if len(rows) < 20:
+        return
+    date = max(set(r["date"] for r in rows), key=[r["date"] for r in rows].count)
+    rows = [r for r in rows if r["date"] == date]
+    dt = datetime.fromisoformat(date)
+    dlabel = f"{WD[dt.weekday()]}, {dt.day} {GMON[dt.month - 1]} {dt.year}"
+    dshort = f"{dt.day} {GMON[dt.month - 1]}"
+    cold = min(rows, key=lambda r: r["lo"])
+    hot = max(rows, key=lambda r: r["hi"])
+    wet = [r["gu"] for r in sorted(rows, key=lambda r: -r["p"]) if r["p"] >= 15]
+    windy = [r["gu"] for r in rows if r["w"] >= 30]
+    colder = sum(1 for r in rows if r["dm"] <= -2)
+    warmer = sum(1 for r in rows if r["dm"] >= 2)
+    e = html.escape
+
+    rain_line = (f"{_list(wet[:6])}{' સહિત ' + str(len(wet)) + ' જિલ્લામાં' if len(wet) > 6 else 'માં'} વરસાદની શક્યતા છે."
+                 if wet else "આવતીકાલે ગુજરાતના કોઈ જિલ્લામાં વરસાદની શક્યતા નથી.")
+    trend = ("મોટા ભાગના જિલ્લામાં સવારની ઠંડી આજ કરતાં વધશે." if colder >= len(rows) / 2 else
+             "મોટા ભાગના જિલ્લામાં સવારની ઠંડી આજ કરતાં ઘટશે." if warmer >= len(rows) / 2 else
+             "મોટા ભાગના જિલ્લામાં તાપમાન આજ જેવું જ રહેશે.")
+    summ = (f"{rain_line} સૌથી વધુ ઠંડી {cold['gu']}માં ({cold['lo']}°) અને સૌથી વધુ ગરમી {hot['gu']}માં ({hot['hi']}°) રહેશે. {trend}"
+            + (f" {_list(windy)}માં પવન જોરદાર રહેશે." if windy else ""))
+    title = f"આવતીકાલનું હવામાન ગુજરાત ({dshort}): જિલ્લાવાર તાપમાન અને વરસાદ | Gujarat Weather Tomorrow"
+    desc = (f"આવતીકાલે {dlabel}: {rain_line} સૌથી ઠંડું {cold['gu']} {cold['lo']}°, સૌથી ગરમ {hot['gu']} {hot['hi']}°. "
+            "બધા 34 જિલ્લાનું આવતીકાલનું લઘુતમ-મહત્તમ તાપમાન, વરસાદ, પવન અને આકાશ.")
+    url = SITE + SLUG + "/"
+    faq = [("આવતીકાલે ગુજરાતમાં વરસાદ પડશે?", rain_line),
+           ("આવતીકાલે સૌથી વધુ ઠંડી ક્યાં રહેશે?", f"{cold['gu']}માં લઘુતમ તાપમાન આશરે {cold['lo']}° રહેવાની ધારણા છે."),
+           ("આવતીકાલે સૌથી વધુ ગરમી ક્યાં રહેશે?", f"{hot['gu']}માં મહત્તમ તાપમાન આશરે {hot['hi']}° રહેવાની ધારણા છે."),
+           ("આ આગાહી ક્યાંથી આવે છે?", "યુરોપના ECMWF મોડેલ (9 કિમી) પરથી, સાથે GFS, ICON, UKMO અને ECMWF AI મોડેલ અને 51 શક્યતાઓની સરખામણી. "
+            "દર 3 કલાકે અપડેટ. સત્તાવાર ચેતવણી માટે IMD જુઓ.")]
+    ld = [{"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": url, "inLanguage": "gu", "description": desc,
+           "dateModified": datetime.now(IST).isoformat(timespec="minutes"),
+           "isPartOf": {"@type": "WebSite", "name": "ગુજરાત હવામાન", "url": SITE}},
+          {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+              {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
+          {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+              {"@type": "ListItem", "position": 1, "name": "ગુજરાત હવામાન", "item": SITE},
+              {"@type": "ListItem", "position": 2, "name": "આવતીકાલનું હવામાન", "item": url}]}]
+    head = (f'<meta property="og:type" content="website"><meta property="og:title" content="{e(title)}">'
+            f'<meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{SITE}icons/share-1200x630.png">'
+            + "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
+            + f"<style>{CSS}</style>")
+    trs = "".join(
+        f'<tr><td><a href="/{r["slug"]}/">{e(r["gu"])}</a></td><td>{r["lo"]}° / {r["hi"]}°</td>'
+        f'<td class="{"wet" if r["p"] >= 15 else ""}">{str(r["p"]) + "%" if r["p"] >= 15 else "નહીં"}</td>'
+        f'<td>{e(r["sky"] or "—")}</td><td>{r["w"]} km/h</td></tr>' for r in rows)
+    faq_html = "".join(f'<details class="q"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq)
+    body = f"""
+<h1>📅 આવતીકાલનું ગુજરાતનું હવામાન</h1>
+<p id="stale" class="st" hidden>આ આંકડા {e(dlabel)}ના છે. નવી આગાહી થોડી વારમાં અહીં આવશે.</p>
+<div class="tw"><p class="dt">{e(dlabel)}</p><p>{e(summ)}</p></div>
+<div class="hl">
+ <div style="--a:#2f7fd1"><small>સૌથી વધુ ઠંડી</small><b>{e(cold['gu'])} {cold['lo']}°</b></div>
+ <div style="--a:#e2603a"><small>સૌથી વધુ ગરમી</small><b>{e(hot['gu'])} {hot['hi']}°</b></div>
+ <div style="--a:#0f5aa8"><small>વરસાદવાળા જિલ્લા</small><b>{len(wet)} / {len(rows)}</b></div>
+ <div style="--a:#2e9e5b"><small>જોરદાર પવન</small><b>{len(windy)} જિલ્લા</b></div>
+</div>
+<h2>જિલ્લાવાર આવતીકાલનું હવામાન</h2>
+<p class="note">જિલ્લાના નામ પર દબાવો: તાલુકાવાર, કલાકવાર અને 15 દિવસનું હવામાન.</p>
+<table class="tt"><thead><tr><th>જિલ્લો</th><th>લઘુતમ / મહત્તમ</th><th>વરસાદ</th><th>આકાશ</th><th>પવન</th></tr></thead><tbody>{trs}</tbody></table>
+<h2>સામાન્ય પ્રશ્નો</h2>{faq_html}
+<p class="note">સ્ત્રોત: ECMWF IFS 9 કિમી અને બીજાં 4 મોડેલ, Open-Meteo દ્વારા. આગાહી છે, ખાતરી નથી. સત્તાવાર ચેતવણી માટે <a href="https://mausam.imd.gov.in/" rel="noopener">IMD</a>.</p>
+<script>(function(){{try{{const n=new Date(Date.now()+(330+new Date().getTimezoneOffset())*6e4),t=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');if(t>='{date}')document.getElementById('stale').hidden=false}}catch(e){{}}}})()</script>
+"""
+    out = os.path.join(ROOT, SLUG)
+    os.makedirs(out, exist_ok=True)
+    open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(news.page(title, desc, url, head, body))
