@@ -23,6 +23,7 @@ import pashu_page
 import panchang
 import panchang_page
 import tomorrow_page
+import monsoon_page
 import taluka_page
 import news
 
@@ -119,6 +120,7 @@ def main():
         print('panchang:', ex)
     panchang_page.build(dists)
     tomorrow_page.build(dists)
+    monsoon_page.build()
     print("taluka pages:", taluka_page.build(dists))
     news.redirect("yojana", "government-schemes")
     def latest_box(items, head):
@@ -477,6 +479,7 @@ def main():
         + f"  <url><loc>{SITE}crop-advice/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n"
         + "".join(f"  <url><loc>{SITE}crop-advice/{d[0]}/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n" for d in dists)
         + f"  <url><loc>{SITE}pashupalan/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n"
+        + f"  <url><loc>{SITE}chomasu-2027/</loc><lastmod>{mod[:10]}</lastmod><changefreq>weekly</changefreq></url>\n"
         + f"  <url><loc>{SITE}aavtikal-nu-havaman/</loc><lastmod>{mod}</lastmod><changefreq>hourly</changefreq></url>\n"
         + f"  <url><loc>{SITE}panchang/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n"
         + "".join(f"  <url><loc>{SITE}panchang/{d[0]}/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n" for d in dists)
