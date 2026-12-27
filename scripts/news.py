@@ -147,9 +147,9 @@ def page(title, desc, url, head_extra, body):
 {head_extra}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;600;700&display=swap" rel="stylesheet">
-<style>{CSS}{sitebar.CSS}</style>{GC}</head><body>
+<style>{CSS}{sitebar.CSS}{sitebar.FOOT_CSS}</style>{GC}</head><body>
 {sitebar.html()}
-<main class="wrap">{body}</main></body></html>
+<main class="wrap">{body}</main>{sitebar.FOOTER}</body></html>
 """
 
 

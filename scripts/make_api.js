@@ -8,7 +8,19 @@ const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'template.html'), 'utf8');
 const blocks = [...html.matchAll(/\/\/@rules\{([\s\S]*?)\/\/@rules\}/g)].map(m => m[1]).join('\n');
 const S = JSON.parse(fs.readFileSync(path.join(root, 'data', 'summary.json'), 'utf8'));
-const { D, A, advs, lvl, rainD, dCode } = new Function('S', blocks + '\nreturn {D,A,advs,lvl,rainD,dCode};')(S);
+const SPRAY = { d: {} };
+const { D, A, advs, lvl, rainD, dCode, sprayAt } = new Function('S', 'SPRAY', blocks + '\nreturn {D,A,advs,lvl,rainD,dCode,sprayAt};')(S, SPRAY);
+// The hour-by-hour spray rule for every district (6 AM to 6 PM), so the map, the table and every page agree
+// with the district page without loading all 34 hourly files: data/spray.json
+for (const d of D) {
+  try {
+    const h = JSON.parse(fs.readFileSync(path.join(root, 'data', 'd', d.slug + '.json'), 'utf8')).hourly, o = {};
+    h.time.forEach((t, j) => { const hr = +t.slice(11, 13); if (hr < 6 || hr > 18) return; const day = t.slice(0, 10); o[day] = o[day] || '.'.repeat(13); const v = sprayAt(h, j); o[day] = o[day].slice(0, hr - 6) + v + o[day].slice(hr - 5); });
+    SPRAY.d[d.slug] = o;
+  } catch (e) { /* no hourly file: the daily rule stands in */ }
+}
+SPRAY.updated_at = S.fetched_at;
+fs.writeFileSync(path.join(root, 'data', 'spray.json'), JSON.stringify(SPRAY));
 const wcs = [...html.matchAll(/wc:\{([^}]*)\}/g)].slice(0, 2).map(m => Object.fromEntries([...m[1].matchAll(/(\d+):'([^']*)'/g)].map(x => [+x[1], x[2]])));
 const [WCgu, WCen] = wcs;
 const HQ = JSON.parse(fs.readFileSync(path.join(root, 'scripts', 'hq.json'), 'utf8'));

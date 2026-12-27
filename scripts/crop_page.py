@@ -109,7 +109,7 @@ def _build(arts, dists, one):
 <p class="crumb">વિસ્તાર ખોલો અને તમારો જિલ્લો દબાવો. દરેક જિલ્લામાં તે જિલ્લાના મુખ્ય પાક પહેલાં બતાવીએ છીએ. યાદી અંદાજિત છે; તમારો પાક ન દેખાય તો "બીજા પાક" ખોલો.</p>
 <div class="rgs">{dl}</div>
 <script>
-let S=null;
+let S=null;const H={{}};
 {rules}
 {crops}
 {risk}
@@ -126,9 +126,9 @@ function card(c,k){{const r=cropRisk(c[0],k),m=new Date().getMonth()+1,s=stage(c
  return `<div class="cc l${{r.lv}}"><h3>${{esc(c[1])}} <span class="lvb">${{LV[r.lv]}}</span></h3>${{s?`<span class="stg">અવસ્થા: ${{esc(s.s)}}</span>`:''}}
  <h4>🌦️ હવામાનની અસર (આગામી 3 દિવસ)</h4><ul${{ok?' class="ok"':''}}>${{li(r.lines)}}</ul>${{dry}}
  ${{s?`<h4>✅ અત્યારે શું કરવું</h4><ul>${{li(s.do)}}</ul><h4>🔍 ખેતરમાં શું તપાસવું</h4><ul>${{li(s.watch)}}</ul>`:''}}</div>`}}
-function timing(k){{const hr=new Date(Date.now()+(330+new Date().getTimezoneOffset())*6e4).getHours(),D3=[0,1,2];const sp=D3.filter(i=>i>0||hr<17).find(i=>(g(k,'precipitation_probability_max',i)||0)<30&&(g(k,'precipitation_sum',i)||0)<1&&(g(k,'wind_speed_10m_max',i)||0)<15&&fogL(k,i)<1);
+function timing(k){{const hr=new Date(Date.now()+(330+new Date().getTimezoneOffset())*6e4).getHours(),D3=[0,1,2];const sp=D3.find(i=>sprayDay(k,i));
  const et=D3.reduce((a,i)=>a+(g(k,'et0_fao_evapotranspiration',i)||0),0),rn=D3.reduce((a,i)=>a+(g(k,'precipitation_sum',i)||0),0),w=Math.max(...D3.map(i=>g(k,'wind_speed_10m_max',i)||0)),tn=Math.min(...D3.map(i=>g(k,'temperature_2m_min',i)));
- const L=[sp!=null?`🧴 ${{sp>0&&hr>=17?'આજે હવે નહીં — ':''}}દવા કે ખાતરનો છંટકાવ કરવો જ હોય તો ${{DAY(sp)}} અનુકૂળ છે (વરસાદ નહીં, પવન ધીમો). ${{sp>0?'સવારે ઝાકળ ઊડે પછી છાંટો.':hr<10?'સવારે ઝાકળ ઊડે પછી કે સાંજે છાંટો.':'આજે સાંજે છાંટો, સવારનો સમય વીતી ગયો છે.'}}`:'🧴 આગામી 3 દિવસ છંટકાવ માટે અનુકૂળ નથી (વરસાદ, પવન કે ભેજ). શક્ય હોય તો મુલતવી રાખો.',
+ const L=[sp!=null?`🧴 ${{sp>0?'આજે નહીં — ':''}}દવા કે ખાતરનો છંટકાવ કરવો જ હોય તો ${{DAY(sp)}} અનુકૂળ છે (વરસાદ નહીં, પવન ધીમો). ${{sp>0?'સવારે ઝાકળ ઊડે પછી છાંટો.':hr<10?'સવારે ઝાકળ ઊડે પછી કે સાંજે છાંટો.':'આજે સાંજે છાંટો, સવારનો સમય વીતી ગયો છે.'}}`:'🧴 આગામી 3 દિવસ છંટકાવ માટે અનુકૂળ નથી (વરસાદ, પવન કે ભેજ). શક્ય હોય તો મુલતવી રાખો.',
   `💧 આગામી 3 દિવસમાં પાક જમીનમાંથી આશરે ${{Math.round(et)}} મિમી પાણી વાપરશે, જ્યારે વરસાદ આશરે ${{Math.round(rn)}} મિમી. ${{rn>=et?'પિયતની ઉતાવળ નથી.':'પિયતનું આયોજન પાકની અવસ્થા અને જમીનના ભેજ પ્રમાણે કરો.'}}`];
  if(w>=25)L.push(`💨 પવન ${{Math.round(w)}} કિમી/કલાક સુધી: પિયત અને છંટકાવ પવન ઓછો હોય ત્યારે કરો.`);
  if(tn<=6)L.push(`🥶 રાત્રે તાપમાન ${{Math.round(tn)}}° સુધી: હિમ (ઠાર) સામે સાંજે હળવું પિયત રક્ષણ આપે છે.`);
@@ -143,10 +143,10 @@ function render(){{const k=D.findIndex(d=>d.slug===slug),d=D[k],m=new Date().get
  $('st').textContent=`${{d.gu}} · આ ઋતુના મુખ્ય પાક · અવસ્થા સામાન્ય સમયે વાવેલા પાક પ્રમાણે`;
  $('main').innerHTML=mine.map(c=>card(c,k)).join('');
  $('moreBox').hidden=!rest.length;$('more').innerHTML=rest.map(c=>card(c,k)).join('')}}
-$('ds').addEventListener('change',e=>{{slug=e.target.value;st.set('gw-d',slug);history.replaceState(null,'','/crop-advice/'+slug+'/');document.querySelector('h1').textContent='🌾 '+D.find(x=>x.slug===slug).gu+'ના પાક માટે હવામાન સલાહ';render()}});
+$('ds').addEventListener('change',e=>{{slug=e.target.value;st.set('gw-d',slug);history.replaceState(null,'','/crop-advice/'+slug+'/');document.querySelector('h1').textContent='🌾 '+D.find(x=>x.slug===slug).gu+'ના પાક માટે હવામાન સલાહ';render();if(!H[slug])J('/data/d/'+slug+'.json').then(x=>{{H[slug]=x.hourly;render()}}).catch(()=>{{}})}});
 const J=p=>fetch(p+'?'+Math.floor(Date.now()/6e5),{{cache:'no-store'}}).then(r=>r.ok?r.json():Promise.reject(r.status));
 render();
-J('/data/summary.json').then(j=>{{S=j;render()}}).catch(()=>{{$('st').textContent='આગાહી હમણાં લોડ થઈ શકી નથી. થોડી વાર પછી ફરી પ્રયાસ કરો.'}});
+J('/data/summary.json').then(j=>{{S=j;render();J('/data/d/'+slug+'.json').then(x=>{{H[slug]=x.hourly;render()}}).catch(()=>{{}})}}).catch(()=>{{$('st').textContent='આગાહી હમણાં લોડ થઈ શકી નથી. થોડી વાર પછી ફરી પ્રયાસ કરો.'}});
 </script>"""
     out = os.path.join(ROOT, "crop-advice", *([one[0]] if one else []))
     os.makedirs(out, exist_ok=True)
