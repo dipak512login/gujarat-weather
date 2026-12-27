@@ -209,11 +209,16 @@ def build(dists):
               "author": [{"@type": "Person", "name": editor, "url": SITE + "about/"}], "publisher": ORG,
               "mainEntityOfPage": {"@type": "WebPage", "@id": url},
               "keywords": [t[1] for t in a["topics"]] + [d[1] for d in a["districts"]][:20]}
+        crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "ગુજરાત હવામાન", "item": SITE},
+            {"@type": "ListItem", "position": 2, "name": "લેખ", "item": SITE + "news/"},
+            {"@type": "ListItem", "position": 3, "name": a["title"][:110], "item": url}]}
         share = "https://wa.me/?text=" + __import__("urllib.parse").parse.quote(f"{a['title']}\n{url}")
         head = (f'<meta property="og:type" content="article"><meta property="og:title" content="{html.escape(a["title"])}">'
                 f'<meta property="og:description" content="{html.escape(a.get("description", ""))}"><meta property="og:image" content="{img}">'
                 f'<meta property="article:published_time" content="{pub}">'
-                f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>')
+                f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
+                f'<script type="application/ld+json">{json.dumps(crumbs, ensure_ascii=False)}</script>')
         share_top = "https://wa.me/?text=" + __import__("urllib.parse").parse.quote(f"*{a['title']}*\n\n{a.get('description', '')}\n\n🔊 સાંભળો અને વાંચો: {url}")
         tags = "".join(f'<a class="tag" href="/news/tag/{t}/">#{html.escape(l)}</a>' for t, l in a["topics"])
         dtags = "".join(f'<a class="tag d" href="/{d}/">{html.escape(g)}</a>' for d, g in a["districts"])

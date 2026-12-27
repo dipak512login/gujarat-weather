@@ -1,6 +1,6 @@
 // Gujarat Havaman service worker: makes the site installable and shows the last
 // forecast when the network is weak or offline. Fresh data always comes first.
-const V = 'gh-v4';
+const V = 'gh-v5';
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/geo/gujarat-districts.json'];
 
 self.addEventListener('install', e => {
@@ -22,6 +22,14 @@ self.addEventListener('fetch', e => {
         const copy = res.clone(); caches.open(V).then(c => c.put(r, copy)); return res;
       })));
     }
+    return;
+  }
+  // The page script has its content hash in its name (/js/app-<hash>.js): it never changes, so cache first.
+  if (/^\/js\/app-[0-9a-f]+\.js$/.test(u.pathname)) {
+    e.respondWith(caches.match(r).then(hit => hit || fetch(r).then(res => {
+      if (res.ok) { const copy = res.clone(); caches.open(V).then(c => c.put(r, copy)); }
+      return res;
+    })));
     return;
   }
   // Our own pages and data: network first, saved copy when offline.

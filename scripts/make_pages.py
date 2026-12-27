@@ -12,6 +12,7 @@ into the HTML (the page's script then keeps them live), plus structured data
 Runs in the workflow after every forecast update; run it locally after editing
 template.html.
 """
+import glob
 import html
 import json
 import os
@@ -69,6 +70,28 @@ def ld(obj):
 
 def main():
     src = open(os.path.join(ROOT, "template.html"), encoding="utf-8").read()
+
+    # The page script (about 220 KB) is the same on the home page and all district pages: serve it once as
+    # /js/app-<hash>.js, so a phone downloads it once and not again on every district page. The name changes
+    # with the content, so a new build is never served from an old copy.
+    js_done = {}
+
+    def ext_js(page):
+        m = re.search(r"<script>(\n\{\n// ---- Districts.*?)</script>", page, re.S)
+        if not m:
+            return page
+        code = m.group(1)
+        name = js_done.get(code)
+        if not name:
+            import hashlib
+            name = "app-" + hashlib.sha1(code.encode("utf-8")).hexdigest()[:10] + ".js"
+            os.makedirs(os.path.join(ROOT, "js"), exist_ok=True)
+            for old in glob.glob(os.path.join(ROOT, "js", "app-*.js")):
+                if os.path.basename(old) != name and os.path.basename(old) not in js_done.values():
+                    os.remove(old)
+            open(os.path.join(ROOT, "js", name), "w", encoding="utf-8").write(code)
+            js_done[code] = name
+        return page[:m.start()] + f'<script src="/js/{name}"></script>' + page[m.end():]
     bb = sitebar.bottom('<button id="langBtn" type="button">' + sitebar.ic("english") + 'English</button><button id="installBtn" type="button" hidden>' + sitebar.ic("app") + 'એપ</button>')
     for href, idn in (("/crop-advice/", "cropBtn"), ("/pashupalan/", "pashuBtn"), ("/panchang/", "panchBtn"), ("/government-schemes/", "yojBtn"), ("/news/", "newsBtn"), ("/about/", "aboutBtn")):
         bb = bb.replace(f'<a href="{href}"><img', f'<a id="{idn}" href="{href}"><img', 1)
@@ -455,7 +478,7 @@ def main():
 
     # Home page
     home = hero(src, DEFAULT).replace("<!--WEEK-->", week(dists[DEFAULT][0]), 1).replace("<!--EXT-->", ext_html(DEFAULT), 1).replace("<!--DNOW-->", now_html(dists[DEFAULT][0], dists[DEFAULT][2], DEFAULT), 1).replace("<!--TMRW-->", tmrw_html(dists[DEFAULT][0], dists[DEFAULT][2], DEFAULT), 1).replace("<!--JSONLD-->", ld(website), 1).replace("<!--LATEST-->", latest_box(arts[:1], "તાજા હવામાન સમાચાર"), 1).replace("<!--QA-->", "", 1).replace("<!--NEAR-->", "", 1).replace("<!--SUM-->", "", 1)
-    open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(home)
+    open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(ext_js(home))
 
     hq = json.load(open(os.path.join(ROOT, "scripts", "hq.json"), encoding="utf-8"))
     for k, (slug, en, gu, lat, lon) in enumerate(dists):
@@ -494,7 +517,7 @@ def main():
         mine = [x for x in arts if any(d[0] == slug for d in x.get("districts", []))][:3]
         p = p.replace("<!--LATEST-->", latest_box(mine, f"{gu}ના તાજા લેખ") if mine else latest_box(arts[:1], "તાજા હવામાન સમાચાર"), 1)
         os.makedirs(os.path.join(ROOT, slug), exist_ok=True)
-        open(os.path.join(ROOT, slug, "index.html"), "w", encoding="utf-8").write(p)
+        open(os.path.join(ROOT, slug, "index.html"), "w", encoding="utf-8").write(ext_js(p))
 
     day = updated.date().isoformat()
     urls = [SITE] + [f"{SITE}{s}/" for s, *_ in dists]
