@@ -27,23 +27,27 @@ CSS = (
     ".gwsheet h4{margin:8px 2px 6px;font-size:15px;color:#1b5632}.gwsheet .gwgr{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}"
     ".gwsheet .gwgr a,.gwsheet .gwgr button{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:74px;padding:6px 2px;border-radius:14px;"
     "background:#eef4ef!important;border:0;color:#16231b!important;text-decoration:none;font:inherit;font-size:12.5px!important;font-weight:700;line-height:1.15;text-align:center;cursor:pointer}"
-    ".gwsheet .gwgr i{font-style:normal;font-size:25px;line-height:1}.gwsheet .gwgr img{width:26px!important;height:26px!important}.gwsheet [hidden],.gwsheet .gwgr [hidden]{display:none!important}"
+    ".gwsheet .gwgr i{font-style:normal;font-size:25px;line-height:1}.gwsheet .gwgr img.mi{width:34px!important;height:34px!important}.gwnav img.mi{width:28px!important;height:28px!important}.sb-q img.mi{width:24px!important;height:24px!important}.gwsheet [hidden],.gwsheet .gwgr [hidden]{display:none!important}"
     ".gwmenu[open]>summary{color:#1b5632!important}.gwmenu[open]:before{content:'';position:fixed;left:0;right:0;top:0;bottom:calc(64px + env(safe-area-inset-bottom));background:rgba(0,0,0,.38);z-index:68}"
     ".gwmenu.only-farm .g-w,.gwmenu.only-farm .g-m,.gwmenu.only-yoj .g-w,.gwmenu.only-yoj .g-f{display:none}"
     ".totop{bottom:84px!important}"
 )
 
 
-def _t(href, ic, label, extra=""):
-    return f'<a href="{href}"{extra}><i>{ic}</i>{label}</a>'
+def ic(key, size=30):
+    return f'<img class="mi" src="/icons/m/{key}.webp" alt="" width="{size}" height="{size}" decoding="async">'
+
+
+def _t(href, key, label, extra="", size=30):
+    return f'<a href="{href}"{extra}>{ic(key, size)}{label}</a>'
 
 
 GROUPS = [
-    ("g-w", "🌦️ હવામાન", [("/", "☀️", "આજનું હવામાન"), ("/aavtikal-nu-havaman/", "📋", "આવતીકાલ"), ("/chomasu-2027/", "🌧️", "ચોમાસું 2027"), ("/news/", "📰", "હવામાન લેખ")]),
-    ("g-f", "🌾 ખેતી", [("/crop-advice/", "🌾", "પાક સલાહ"), ("/vavetar-calendar/", "🗓️", "વાવેતર કેલેન્ડર"), ("/bagayat/", "🥭", "બાગાયત"),
-                       ("/pashupalan/", '<img src="/icons/buffalo-96.png" alt="" width="26" height="26">', "પશુપાલન"), ("/borewell/", "💧", "બોરવેલ"),
-                       ("/panchang/", "📅", "પંચાંગ"), ("/sadhan/", "🧮", "સાધનો"), ("/helpline/", "📞", "હેલ્પલાઇન")]),
-    ("g-m", "💰 બજાર અને યોજના", [("/bajar-bhav/", "📈", "બજારભાવ"), ("/khedut-subsidy/", "💰", "સબસિડી"), ("/government-schemes/", "🏛️", "સરકારી યોજના"), ("/about/", "ℹ️", "વિશે")]),
+    ("g-w", "🌦️ હવામાન", [("/", "today", "આજનું હવામાન"), ("/aavtikal-nu-havaman/", "tomorrow", "આવતીકાલ"), ("/chomasu-2027/", "monsoon", "ચોમાસું 2027"), ("/news/", "articles", "હવામાન લેખ")]),
+    ("g-f", "🌾 ખેતી", [("/crop-advice/", "crop", "પાક સલાહ"), ("/vavetar-calendar/", "sowing", "વાવેતર કેલેન્ડર"), ("/bagayat/", "bagayat", "બાગાયત"),
+                       ("/pashupalan/", "pashu", "પશુપાલન"), ("/borewell/", "borewell", "બોરવેલ"),
+                       ("/panchang/", "panchang", "પંચાંગ"), ("/sadhan/", "sadhan", "સાધનો"), ("/helpline/", "helpline", "હેલ્પલાઇન")]),
+    ("g-m", "💰 બજાર અને યોજના", [("/bajar-bhav/", "bhav", "બજારભાવ"), ("/khedut-subsidy/", "subsidy", "સબસિડી"), ("/government-schemes/", "yojana", "સરકારી યોજના"), ("/about/", "about", "વિશે")]),
 ]
 
 
@@ -57,17 +61,17 @@ def sheet(extra_last=""):
     return "".join(out)
 
 
-QUICK = ('<nav class="sb-q" aria-label="ઝડપી લિંક">' + _t("/aavtikal-nu-havaman/", "📋", "આવતીકાલ<br>હવામાન") + _t("/vavetar-calendar/", "🗓️", "વાવેતર")
-         + _t("/chomasu-2027/", "🌧️", "ચોમાસું 2027") + "</nav>")
+QUICK = ('<nav class="sb-q" aria-label="ઝડપી લિંક">' + _t("/aavtikal-nu-havaman/", "tomorrow", "આવતીકાલ<br>હવામાન", size=24) + _t("/vavetar-calendar/", "sowing", "વાવેતર")
+         + _t("/chomasu-2027/", "monsoon", "ચોમાસું 2027") + "</nav>")
 
 
 def bottom(extra_last=""):
     return ('<nav class="gwnav" aria-label="મુખ્ય મેનુ"><div class="gwbar">'
-            '<a href="/" data-t="w"><i>🌦️</i>હવામાન</a>'
-            '<button type="button" data-g="only-farm"><i>🌾</i>ખેતી</button>'
-            '<a href="/bajar-bhav/" data-t="m"><i>📈</i>બજારભાવ</a>'
-            '<button type="button" data-g="only-yoj"><i>💰</i>યોજના</button>'
-            '<details class="gwmenu" id="sbMenu"><summary aria-label="બધી સેવાઓ"><i>▦</i><span id="menuT">બધું</span></summary>'
+            '<a href="/" data-t="w">' + ic("today", 26) + 'હવામાન</a>'
+            '<button type="button" data-g="only-farm">' + ic("crop", 26) + 'ખેતી</button>'
+            '<a href="/bajar-bhav/" data-t="m">' + ic("bhav", 26) + 'બજારભાવ</a>'
+            '<button type="button" data-g="only-yoj">' + ic("subsidy", 26) + 'યોજના</button>'
+            '<details class="gwmenu" id="sbMenu"><summary aria-label="બધી સેવાઓ">' + ic("all", 26) + '<span id="menuT">બધું</span></summary>'
             f'<div class="gwsheet"><div class="gwin">{sheet(extra_last)}</div></div></details>'
             '</div></nav>')
 
