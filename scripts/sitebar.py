@@ -27,7 +27,7 @@ CSS = (
     ".gwsheet h4{margin:8px 2px 6px;font-size:15px;color:#1b5632}.gwsheet .gwgr{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}"
     ".gwsheet .gwgr a,.gwsheet .gwgr button{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:74px;padding:6px 2px;border-radius:14px;"
     "background:#eef4ef!important;border:0;color:#16231b!important;text-decoration:none;font:inherit;font-size:12.5px!important;font-weight:700;line-height:1.15;text-align:center;cursor:pointer}"
-    ".gwsheet .gwgr i{font-style:normal;font-size:25px;line-height:1}.gwsheet .gwgr img.mi{width:34px!important;height:34px!important}.gwnav img.mi{width:28px!important;height:28px!important}.sb-q img.mi{width:24px!important;height:24px!important}.gwsheet [hidden],.gwsheet .gwgr [hidden]{display:none!important}"
+    ".gwsheet .gwgr i{font-style:normal;font-size:25px;line-height:1}.gwsheet .gwgr img.gwi{width:34px!important;height:34px!important}.gwnav img.gwi{width:28px!important;height:28px!important}.sb-q img.gwi{width:24px!important;height:24px!important}.gwsheet [hidden],.gwsheet .gwgr [hidden]{display:none!important}"
     ".gwmenu[open]>summary{color:#1b5632!important}.gwmenu[open]:before{content:'';position:fixed;left:0;right:0;top:0;bottom:calc(64px + env(safe-area-inset-bottom));background:rgba(0,0,0,.38);z-index:68}"
     ".gwmenu.only-farm .g-w,.gwmenu.only-farm .g-m,.gwmenu.only-yoj .g-w,.gwmenu.only-yoj .g-f{display:none}"
     ".totop{bottom:84px!important}"
@@ -35,7 +35,7 @@ CSS = (
 
 
 def ic(key, size=30):
-    return f'<img class="mi" src="/icons/m/{key}.webp" alt="" width="{size}" height="{size}" decoding="async">'
+    return f'<img class="gwi" src="/icons/m/{key}.webp" alt="" width="{size}" height="{size}" decoding="async">'
 
 
 def _t(href, key, label, extra="", size=30):
