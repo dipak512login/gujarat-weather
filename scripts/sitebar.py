@@ -4,30 +4,84 @@ because its menu items are updated by the page's script (district links, English
 
 CSS = (
     ".sitebar{position:sticky;top:0;z-index:60;background:#163f27;color:#fff;box-shadow:0 1px 6px rgba(0,0,0,.25)}"
-    ".sb{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px max(4vw,12px);min-height:54px;box-sizing:border-box}"
-    ".sb-home{display:inline-flex!important;align-items:center;gap:9px;color:#fff!important;text-decoration:none;font-weight:700;font-size:19px!important;line-height:1.2}"
-    ".sb-home img{width:32px!important;height:32px!important;border-radius:8px}"
-    ".sb-menu{position:relative}"
-    ".sb-menu>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 15px;border-radius:999px;background:#ffffff22;color:#fff;font-weight:700;font-size:16px;line-height:1}"
-    ".sb-menu>summary::-webkit-details-marker{display:none}.sb-menu[open]>summary{background:#fff;color:#163f27}"
-    ".sb-list{position:absolute;right:0;top:calc(100% + 8px);background:#fff;border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.28);"
-    "min-width:230px;padding:6px;display:flex;flex-direction:column;z-index:61}"
-    ".sb-list a,.sb-list button{display:flex!important;align-items:center;gap:8px;text-align:left;padding:11px 12px!important;border-radius:10px;color:#14201a!important;"
-    "text-decoration:none;font:inherit;font-size:17px!important;font-weight:600;background:none!important;border:0;cursor:pointer;min-height:44px;width:100%;box-sizing:border-box}"
-    ".sb-list a:hover,.sb-list button:hover{background:#eef4ef!important}.sb-list [hidden]{display:none!important}"
-    ".sb-list img{width:22px!important;height:22px!important;border-radius:0}"
-    ".sb-list hr{border:0;border-top:1px solid #e3e9e5;margin:4px 6px}"
-    ".sb-back{max-width:1240px;margin:0 auto;padding:0 max(4vw,12px) 6px;box-sizing:border-box}.sb-back[hidden]{display:none}"
+    ".sb{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px max(3vw,10px);min-height:54px;box-sizing:border-box}"
+    ".sb-home{display:inline-flex!important;align-items:center;gap:8px;color:#fff!important;text-decoration:none;font-weight:700;font-size:18px!important;line-height:1.15;min-width:0}"
+    ".sb-home img{width:32px!important;height:32px!important;border-radius:8px;flex:none}"
+    ".sb-q{display:flex;gap:6px;flex:none}.sb-q a{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:50px;padding:4px 6px;border-radius:12px;"
+    "background:#ffffff1f;color:#fff!important;text-decoration:none;font-size:11.5px!important;font-weight:700;line-height:1.1;white-space:nowrap}.sb-q a i{font-style:normal;font-size:19px;line-height:1}"
+    "@media(max-width:400px){.sb-home{font-size:15px!important}.sb-home img{width:28px!important;height:28px!important}.sb-q a{min-width:44px;padding:4px 4px;font-size:10.5px!important}}"
+    ".sb-back{max-width:1240px;margin:0 auto;padding:0 max(3vw,10px) 6px;box-sizing:border-box}.sb-back[hidden]{display:none}"
     ".sb-back a{display:inline-flex!important;align-items:center;gap:6px;min-height:34px;padding:0 14px;border-radius:999px;background:#e9b61b;color:#16231b!important;"
     "text-decoration:none;font-weight:700;font-size:15px!important;line-height:1}"
+    # bottom bar + tile sheet
+    "body{padding-bottom:74px!important}"
+    ".gwnav{position:fixed;left:0;right:0;bottom:0;z-index:70;background:#fff;box-shadow:0 -3px 12px rgba(0,0,0,.16);padding-bottom:env(safe-area-inset-bottom)}"
+    ".gwnav .gwbar{max-width:640px;margin:0 auto;display:flex;justify-content:space-around}"
+    ".gwnav a,.gwnav button,.gwnav summary{flex:1;display:flex!important;flex-direction:column;align-items:center;gap:2px;padding:7px 0 8px;background:none;border:0;font:inherit;"
+    "font-size:12.5px!important;font-weight:700;color:#4d5d53!important;text-decoration:none;cursor:pointer;list-style:none;min-height:56px;box-sizing:border-box}"
+    ".gwnav summary::-webkit-details-marker{display:none}.gwnav i{font-style:normal;font-size:22px;line-height:1.1}.gwnav .on{color:#1b5632!important}"
+    ".gwnav details{flex:1;display:flex}.gwnav details>summary{width:100%}"
+    ".gwsheet{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:69;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -8px 28px rgba(0,0,0,.3);"
+    "max-height:calc(100vh - 140px);overflow:auto;padding:8px 12px 12px}.gwsheet .gwin{max-width:640px;margin:0 auto;display:block}.gwsheet .gwin>div{display:block}"
+    ".gwsheet:before{content:'';display:block;width:44px;height:5px;border-radius:3px;background:#cfd8d2;margin:2px auto 6px}"
+    ".gwsheet h4{margin:8px 2px 6px;font-size:15px;color:#1b5632}.gwsheet .gwgr{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}"
+    ".gwsheet .gwgr a,.gwsheet .gwgr button{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:74px;padding:6px 2px;border-radius:14px;"
+    "background:#eef4ef!important;border:0;color:#16231b!important;text-decoration:none;font:inherit;font-size:12.5px!important;font-weight:700;line-height:1.15;text-align:center;cursor:pointer}"
+    ".gwsheet .gwgr i{font-style:normal;font-size:25px;line-height:1}.gwsheet .gwgr img{width:26px!important;height:26px!important}.gwsheet [hidden],.gwsheet .gwgr [hidden]{display:none!important}"
+    ".gwmenu[open]>summary{color:#1b5632!important}.gwmenu[open]:before{content:'';position:fixed;left:0;right:0;top:0;bottom:calc(64px + env(safe-area-inset-bottom));background:rgba(0,0,0,.38);z-index:68}"
+    ".gwmenu.only-farm .g-w,.gwmenu.only-farm .g-m,.gwmenu.only-yoj .g-w,.gwmenu.only-yoj .g-f{display:none}"
+    ".totop{bottom:84px!important}"
 )
 
-ITEMS = ('<a href="/crop-advice/">🌾 પાક સલાહ</a>'
-         '<a href="/pashupalan/"><img src="/icons/buffalo-96.png" alt="" width="22" height="22">પશુપાલન</a>'
-         '<a href="/panchang/">📅 આજનું પંચાંગ</a><a href="/bagayat/">🥭 બાગાયતી ખેતી</a><a href="/borewell/">💧 બોરવેલ માર્ગદર્શિકા</a><a href="/vavetar-calendar/">🗓️ વાવેતર કેલેન્ડર</a><a href="/khedut-subsidy/">💰 ખેડૂત સબસિડી</a><a href="/bajar-bhav/">📈 આજના બજાર ભાવ</a><a href="/sadhan/">🧮 ખેડૂત સાધનો</a><a href="/helpline/">📞 હેલ્પલાઇન</a><a href="/aavtikal-nu-havaman/">📋 આવતીકાલનું હવામાન</a><a href="/chomasu-2027/">🌧️ ચોમાસું 2027</a>'
-         '<a href="/government-schemes/">🏛️ સરકારી યોજનાઓ</a>'
-         '<a href="/news/">📰 હવામાન લેખ</a><hr>'
-         '<a href="/about/">ℹ️ વિશે</a>')
+
+def _t(href, ic, label, extra=""):
+    return f'<a href="{href}"{extra}><i>{ic}</i>{label}</a>'
+
+
+GROUPS = [
+    ("g-w", "🌦️ હવામાન", [("/", "☀️", "આજનું હવામાન"), ("/aavtikal-nu-havaman/", "📋", "આવતીકાલ"), ("/chomasu-2027/", "🌧️", "ચોમાસું 2027"), ("/news/", "📰", "હવામાન લેખ")]),
+    ("g-f", "🌾 ખેતી", [("/crop-advice/", "🌾", "પાક સલાહ"), ("/vavetar-calendar/", "🗓️", "વાવેતર કેલેન્ડર"), ("/bagayat/", "🥭", "બાગાયત"),
+                       ("/pashupalan/", '<img src="/icons/buffalo-96.png" alt="" width="26" height="26">', "પશુપાલન"), ("/borewell/", "💧", "બોરવેલ"),
+                       ("/panchang/", "📅", "પંચાંગ"), ("/sadhan/", "🧮", "સાધનો"), ("/helpline/", "📞", "હેલ્પલાઇન")]),
+    ("g-m", "💰 બજાર અને યોજના", [("/bajar-bhav/", "📈", "બજારભાવ"), ("/khedut-subsidy/", "💰", "સબસિડી"), ("/government-schemes/", "🏛️", "સરકારી યોજના"), ("/about/", "ℹ️", "વિશે")]),
+]
+
+
+def sheet(extra_last=""):
+    out = []
+    for cls, title, items in GROUPS:
+        tiles = "".join(_t(h, i, l) for h, i, l in items)
+        if cls == "g-m":
+            tiles += extra_last
+        out.append(f'<div class="{cls}"><h4>{title}</h4><div class="gwgr">{tiles}</div></div>')
+    return "".join(out)
+
+
+QUICK = ('<nav class="sb-q" aria-label="ઝડપી લિંક">' + _t("/bajar-bhav/", "📈", "બજારભાવ") + _t("/panchang/", "📅", "પંચાંગ")
+         + _t("/chomasu-2027/", "🌧️", "ચોમાસું 2027") + "</nav>")
+
+
+def bottom(extra_last=""):
+    return ('<nav class="gwnav" aria-label="મુખ્ય મેનુ"><div class="gwbar">'
+            '<a href="/" data-t="w"><i>🌦️</i>હવામાન</a>'
+            '<button type="button" data-g="only-farm"><i>🌾</i>ખેતી</button>'
+            '<a href="/bajar-bhav/" data-t="m"><i>📈</i>બજારભાવ</a>'
+            '<button type="button" data-g="only-yoj"><i>💰</i>યોજના</button>'
+            '<details class="gwmenu" id="sbMenu"><summary aria-label="બધી સેવાઓ"><i>▦</i><span id="menuT">બધું</span></summary>'
+            f'<div class="gwsheet"><div class="gwin">{sheet(extra_last)}</div></div></details>'
+            '</div></nav>')
+
+
+DISTRICT_SLUGS = "vav-tharad,banaskantha,kutch,patan,mehsana,gandhinagar,sabarkantha,aravalli,morbi,surendranagar,ahmedabad,kheda,mahisagar,panchmahal,dahod,devbhoomi-dwarka,jamnagar,rajkot,botad,anand,vadodara,chhota-udaipur,porbandar,junagadh,amreli,bhavnagar,bharuch,narmada,gir-somnath,surat,tapi,navsari,dang,valsad"
+
+BAR_JS = ("<script>(function(){var m=document.getElementById('sbMenu');if(!m)return;var p=location.pathname,DS='" + DISTRICT_SLUGS + "';"
+          "document.querySelectorAll('.gwnav [data-t]').forEach(function(a){var h=a.getAttribute('href');var dm=p.match(/^\\/([a-z-]+)\\//),isd=dm&&(','+DS+',').indexOf(','+dm[1]+',')>=0;if((h==='/'&&(p==='/'||p==='/index.html'||isd))||(h!=='/'&&p.indexOf(h)===0))a.classList.add('on')});"
+          "document.querySelectorAll('.gwnav [data-g]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();var g=b.getAttribute('data-g'),same=m.open&&m.classList.contains(g);"
+          "m.classList.remove('only-farm','only-yoj');if(same){m.open=false;return}m.classList.add(g);m.open=true})});"
+          "m.querySelector('summary').addEventListener('click',function(ev){if(m.classList.contains('only-farm')||m.classList.contains('only-yoj')){m.classList.remove('only-farm','only-yoj');if(m.open)ev.preventDefault()}});"
+          "document.addEventListener('click',function(e){if(m.open&&!m.querySelector('.gwsheet').contains(e.target)&&!m.querySelector('summary').contains(e.target)&&!e.target.closest('[data-g]'))m.open=false});"
+          "document.addEventListener('keydown',function(e){if(e.key==='Escape')m.open=false})})()</script>")
+
 
 CLOSE_JS = ("<script>document.addEventListener('click',e=>{document.querySelectorAll('details.sb-menu[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})});"
             "document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('details.sb-menu[open]').forEach(d=>{d.open=false;d.querySelector('summary').focus()})})</script>")
@@ -35,7 +89,6 @@ CLOSE_JS = ("<script>document.addEventListener('click',e=>{document.querySelecto
 
 # "← પાછા જાઓ" row under the header on every page except the home page and the 34 district pages.
 # It goes back in history when the visitor came from this site, otherwise one level up (/crop-advice/rajkot/ -> /crop-advice/).
-DISTRICT_SLUGS = "vav-tharad,banaskantha,kutch,patan,mehsana,gandhinagar,sabarkantha,aravalli,morbi,surendranagar,ahmedabad,kheda,mahisagar,panchmahal,dahod,devbhoomi-dwarka,jamnagar,rajkot,botad,anand,vadodara,chhota-udaipur,porbandar,junagadh,amreli,bhavnagar,bharuch,narmada,gir-somnath,surat,tapi,navsari,dang,valsad"
 BACK = ('<div class="sb-back" id="sbBack" hidden><a href="/" id="sbBackA">← પાછા જાઓ</a></div>'
         "<script>(function(){var p=location.pathname,m=p.match(/^\\/([a-z-]+)\\/$/),b=document.getElementById('sbBack');"
         "if(p==='/'||p==='/index.html'||(m&&('," + DISTRICT_SLUGS + ",').indexOf(','+m[1]+',')>=0))return;"
@@ -45,8 +98,7 @@ BACK = ('<div class="sb-back" id="sbBack" hidden><a href="/" id="sbBackA">← �
 
 def html():
     return ('<header class="sitebar"><div class="sb"><a class="sb-home" href="/"><img src="/icons/icon-192.png" alt="" width="32" height="32">ગુજરાત હવામાન</a>'
-            f'<details class="sb-menu"><summary aria-label="મેનુ">☰ મેનુ</summary><nav class="sb-list" aria-label="મેનુ">{ITEMS}</nav></details></div>{BACK}</header>'
-            + CLOSE_JS)
+            f'{QUICK}</div>{BACK}</header>' + bottom() + BAR_JS)
 
 
 # ---- Site footer: who runs the site, how to reach us, main links (same on every page) ----

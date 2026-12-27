@@ -69,6 +69,10 @@ def ld(obj):
 
 def main():
     src = open(os.path.join(ROOT, "template.html"), encoding="utf-8").read()
+    bb = sitebar.bottom('<button id="langBtn" type="button"><i>🔤</i>English</button><button id="installBtn" type="button" hidden><i>📲</i>એપ</button>')
+    for href, idn in (("/crop-advice/", "cropBtn"), ("/pashupalan/", "pashuBtn"), ("/panchang/", "panchBtn"), ("/government-schemes/", "yojBtn"), ("/news/", "newsBtn"), ("/about/", "aboutBtn")):
+        bb = bb.replace(f'<a href="{href}"><i>', f'<a id="{idn}" href="{href}"><i>', 1)
+    src = src.replace("/*SBCSS*/", sitebar.CSS, 1).replace("<!--SBQUICK-->", sitebar.QUICK, 1).replace("<!--SBBOTTOM-->", bb + sitebar.BAR_JS, 1)
     src = src.replace("<!--SITEFOOT-->", sitebar.FOOTER, 1).replace("/*SITEFOOTCSS*/", sitebar.FOOT_CSS, 1)
     src = src.replace("/*MANDIY*/{}", json.dumps(mandi_page.yards_by_district(), ensure_ascii=False), 1)
     from crop_guide import G as CROP_GUIDE  # month-by-month crop stages, shared with /crop-advice/
