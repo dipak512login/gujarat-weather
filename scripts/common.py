@@ -28,6 +28,12 @@ DISTRICTS = [
     ("dang", "Dang", 20.76, 73.69), ("valsad", "Valsad", 20.61, 72.93),
 ]
 
+# Districts by region, for grouped lists (home page chips, tomorrow page).
+REGIONS = [("સૌરાષ્ટ્ર અને કચ્છ", ["kutch", "rajkot", "jamnagar", "devbhoomi-dwarka", "porbandar", "junagadh", "gir-somnath", "amreli", "bhavnagar", "botad", "morbi", "surendranagar"]),
+           ("ઉત્તર ગુજરાત", ["banaskantha", "vav-tharad", "patan", "mehsana", "sabarkantha", "aravalli", "gandhinagar"]),
+           ("મધ્ય ગુજરાત", ["ahmedabad", "kheda", "anand", "vadodara", "panchmahal", "mahisagar", "dahod", "chhota-udaipur"]),
+           ("દક્ષિણ ગુજરાત", ["surat", "bharuch", "narmada", "tapi", "navsari", "valsad", "dang"])]
+
 UA = {"User-Agent": "gujarat-weather-dashboard (github.com/dipak512login/gujarat-weather)"}
 
 

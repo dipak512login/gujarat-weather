@@ -198,10 +198,7 @@ def main():
     WD = ["સોમ", "મંગળ", "બુધ", "ગુરુ", "શુક્ર", "શનિ", "રવિ"]
     MONS = ["જાન્યુ", "ફેબ્રુ", "માર્ચ", "એપ્રિ", "મે", "જૂન", "જુલા", "ઑગ", "સપ્ટે", "ઑક્ટો", "નવે", "ડિસે"]
     # districts by region (compact chips; the current district is highlighted by the page script)
-    REG = [("સૌરાષ્ટ્ર અને કચ્છ", ["kutch", "rajkot", "jamnagar", "devbhoomi-dwarka", "porbandar", "junagadh", "gir-somnath", "amreli", "bhavnagar", "botad", "morbi", "surendranagar"]),
-           ("ઉત્તર ગુજરાત", ["banaskantha", "vav-tharad", "patan", "mehsana", "sabarkantha", "aravalli", "gandhinagar"]),
-           ("મધ્ય ગુજરાત", ["ahmedabad", "kheda", "anand", "vadodara", "panchmahal", "mahisagar", "dahod", "chhota-udaipur"]),
-           ("દક્ષિણ ગુજરાત", ["surat", "bharuch", "narmada", "tapi", "navsari", "valsad", "dang"])]
+    from common import REGIONS as REG
     gn = {s_: g_ for s_, _, g_, *_ in dists}
     assert sorted(x for _, r in REG for x in r) == sorted(gn), "every district in exactly one region"
     dist_links = ('<h3 style="margin:0">📍 જિલ્લાવાર હવામાન</h3><div class="dreg">'

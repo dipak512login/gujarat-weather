@@ -10,6 +10,7 @@ import os
 from datetime import datetime, timedelta, timezone
 
 import news
+from common import REGIONS
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 SITE = "https://gujarathavaman.in/"
@@ -27,7 +28,18 @@ def _list(names):
     return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " અને " + names[-1]
 
 
-CSS = """.tw{background:linear-gradient(135deg,#fff8e6,#fdecc8);border:2px solid #e9b61b;border-radius:18px;padding:14px 16px;margin:10px 0}
+def _emo(c):
+    return "⛈️" if c >= 95 else "🌧️" if 51 <= c <= 82 else "🌫️" if c in (45, 48) else "☁️" if c == 3 else "⛅" if c == 2 else "☀️"
+
+
+CSS = """.rj{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin:6px 0}.rj a{flex:none;background:#1b5632;color:#fff;border-radius:999px;padding:7px 13px;font-weight:800;font-size:14px;text-decoration:none}
+.rg h2{display:flex;align-items:center;gap:8px;font-size:19px;margin:18px 0 8px}
+.dg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}@media(min-width:700px){.dg2{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.dc2{display:flex;flex-direction:column;gap:3px;background:#fff;border:1px solid var(--line,#dfe6e1);border-radius:14px;padding:9px 10px;text-decoration:none;color:#16231b;border-top:5px solid var(--k,#c7d9a8)}
+.dc2.rn{--k:#2f7fd1;background:#f1f7fe}.dc2.wd{--k:#7b6ad1}.dc2 .n{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:16px}.dc2 .n i{font-style:normal;font-size:22px}
+.dc2 .tp{display:flex;gap:5px;font-weight:800;font-variant-numeric:tabular-nums}.dc2 .tp span{border-radius:8px;padding:1px 7px;font-size:15px}.dc2 .lo{background:#e2edfb;color:#1f4f8f}.dc2 .hi{background:#fde6d6;color:#8a3d10}
+.dc2 small{font-size:13px;color:#4d5d53;line-height:1.35}.dc2 .rr{font-weight:800;color:#1f63b0}
+.tw{background:linear-gradient(135deg,#fff8e6,#fdecc8);border:2px solid #e9b61b;border-radius:18px;padding:14px 16px;margin:10px 0}
 .tw p{margin:6px 0;font-size:17px;line-height:1.55}.tw .dt{font-size:15px;color:#5b4a1a;margin:0}
 .hl{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0}
 .hl div{background:#fff;border-radius:12px;padding:10px 12px;border-left:5px solid var(--a,#e9b61b)}.hl small{display:block;font-size:13px;color:#5b6a60}.hl b{font-size:18px}
@@ -47,7 +59,7 @@ def build(dists):
             continue
         rows.append({"slug": slug, "en": en, "gu": gu, "date": d1["date"], "lo": _r(d1["min_c"]), "hi": _r(d1["max_c"]),
                      "p": d1.get("rain_chance_pct") or 0, "mm": d1.get("rain_mm") or 0, "w": _r(d1.get("wind_max_kmh") or 0),
-                     "sky": (d1.get("sky_gu") or "").strip(), "dm": _r(d1["min_c"] - d0["min_c"])})
+                     "sky": (d1.get("sky_gu") or "").strip(), "dm": _r(d1["min_c"] - d0["min_c"]), "wc": d1.get("weather_code") or 0})
     if len(rows) < 20:
         return
     date = max(set(r["date"] for r in rows), key=[r["date"] for r in rows].count)
@@ -91,24 +103,32 @@ def build(dists):
             f'<meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{SITE}icons/share-1200x630.png">'
             + "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
             + f"<style>{CSS}</style>")
-    trs = "".join(
-        f'<tr><td><a href="/{r["slug"]}/">{e(r["gu"])}</a></td><td>{r["lo"]}° / {r["hi"]}°</td>'
-        f'<td class="{"wet" if r["p"] >= 15 else ""}">{str(r["p"]) + "%" if r["p"] >= 15 else "નહીં"}</td>'
-        f'<td>{e(r["sky"] or "—")}</td><td>{r["w"]} km/h</td></tr>' for r in rows)
+    by = {r["slug"]: r for r in rows}
+    reg_html = ""
+    for rg, sl in REGIONS:
+        cards = ""
+        for x in sorted((by[z] for z in sl if z in by), key=lambda r: r["gu"]):
+            cls = "rn" if x["p"] >= 15 else "wd" if x["w"] >= 30 else ""
+            rain = f'<span class="rr">☂ {x["p"]}%</span>' if x["p"] >= 15 else "☂ નહીં"
+            cards += (f'<a class="dc2 {cls}" href="/{x["slug"]}/"><span class="n">{e(x["gu"])}<i>{_emo(x["wc"])}</i></span>'
+                      f'<span class="tp"><span class="lo">{x["lo"]}°</span><span class="hi">{x["hi"]}°</span></span>'
+                      f'<small>{e(x["sky"] or "")}</small><small style="white-space:nowrap">{rain} · 💨 {x["w"]} km/h</small></a>')
+        reg_html += f'<section class="rg" id="r{REGIONS.index((rg, sl))}"><h2>📍 {e(rg)}</h2><div class="dg2">{cards}</div></section>'
+    jump = "".join(f'<a href="#r{k}">{e(rg)}</a>' for k, (rg, _) in enumerate(REGIONS))
     faq_html = "".join(f'<details class="q"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq)
     body = f"""
 <h1>📅 આવતીકાલનું ગુજરાતનું હવામાન</h1>
 <p id="stale" class="st" hidden>આ આંકડા {e(dlabel)}ના છે. નવી આગાહી થોડી વારમાં અહીં આવશે.</p>
 <div class="tw"><p class="dt">{e(dlabel)}</p><p>{e(summ)}</p></div>
 <div class="hl">
- <div style="--a:#2f7fd1"><small>સૌથી વધુ ઠંડી</small><b>{e(cold['gu'])} {cold['lo']}°</b></div>
- <div style="--a:#e2603a"><small>સૌથી વધુ ગરમી</small><b>{e(hot['gu'])} {hot['hi']}°</b></div>
- <div style="--a:#0f5aa8"><small>વરસાદવાળા જિલ્લા</small><b>{len(wet)} / {len(rows)}</b></div>
- <div style="--a:#2e9e5b"><small>જોરદાર પવન</small><b>{len(windy)} જિલ્લા</b></div>
+ <div style="--a:#2f7fd1"><small>🥶 સૌથી વધુ ઠંડી</small><b>{e(cold['gu'])} {cold['lo']}°</b></div>
+ <div style="--a:#e2603a"><small>🌡️ સૌથી વધુ ગરમી</small><b>{e(hot['gu'])} {hot['hi']}°</b></div>
+ <div style="--a:#0f5aa8"><small>🌧️ વરસાદવાળા જિલ્લા</small><b>{len(wet)} / {len(rows)}</b></div>
+ <div style="--a:#7b6ad1"><small>💨 જોરદાર પવન</small><b>{len(windy)} જિલ્લા</b></div>
 </div>
 <h2>જિલ્લાવાર આવતીકાલનું હવામાન</h2>
-<p class="note">જિલ્લાના નામ પર દબાવો: તાલુકાવાર, કલાકવાર અને 15 દિવસનું હવામાન.</p>
-<table class="tt"><thead><tr><th>જિલ્લો</th><th>લઘુતમ / મહત્તમ</th><th>વરસાદ</th><th>આકાશ</th><th>પવન</th></tr></thead><tbody>{trs}</tbody></table>
+<p class="note">વાદળી = સવારનું લઘુતમ, નારંગી = બપોરનું મહત્તમ તાપમાન. ☂ = વરસાદની શક્યતા, 💨 = પવન. જિલ્લા પર દબાવો: તાલુકાવાર, કલાકવાર અને 15 દિવસનું હવામાન.</p>
+<nav class="rj" aria-label="વિસ્તાર">{jump}</nav>{reg_html}
 <h2>સામાન્ય પ્રશ્નો</h2>{faq_html}
 <p class="note">સ્ત્રોત: ECMWF IFS 9 કિમી અને બીજાં 4 મોડેલ, Open-Meteo દ્વારા. આગાહી છે, ખાતરી નથી. સત્તાવાર ચેતવણી માટે <a href="https://mausam.imd.gov.in/" rel="noopener">IMD</a>.</p>
 <script>(function(){{try{{const n=new Date(Date.now()+(330+new Date().getTimezoneOffset())*6e4),t=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');if(t>='{date}')document.getElementById('stale').hidden=false}}catch(e){{}}}})()</script>

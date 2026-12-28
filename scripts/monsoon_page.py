@@ -12,6 +12,7 @@ import json
 import os
 from datetime import datetime, timedelta, timezone
 
+import drawings
 import news
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
@@ -58,6 +59,9 @@ ul.sm{padding-left:20px;margin:6px 0}ul.sm li{font-size:17px;line-height:1.6;mar
 .pc2 .good{background:#dff0e3}.pc2 .bad{background:#fde3dc}.pc2 .wait{background:#eef0f2}.pc2 .ar{background:none;font-size:24px;padding:0}
 details.q{border-bottom:1px solid var(--line,#dfe6e1);padding:8px 0}details.q summary{cursor:pointer;font-weight:700;font-size:17px}details.q p{font-size:16px;line-height:1.6}
 .src{font-size:14px;color:#5b6a60}.src a{color:#1b5632}
+.dg{display:grid;gap:12px}@media(min-width:760px){.dg{grid-template-columns:1fr 1fr}}.dg figure{margin:0;background:#f7fafd;border-radius:14px;padding:8px 10px}.dg figure p{font-size:15.5px;margin:4px 0}
+.dg figcaption{display:inline-block;font-weight:800;font-size:16px;border-radius:999px;padding:3px 12px;margin:0 0 4px}.dg .lt{background:#dff0e3;color:#17552b}.dg .et{background:#fde3dc;color:#8a2b14}
+ol.mj{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}ol.mj li{background:#f2f7fd;border-left:5px solid #2f7fd1;border-radius:12px;padding:8px 12px;font-size:15.5px;line-height:1.55}
 """
 
 JS = r"""
@@ -192,6 +196,24 @@ def build():
 <div class="wk"><p><b>📅 આ અઠવાડિયે: અલ નીનો કેટલો મજબૂત?</b></p><p class="big" id="wkv">—</p><p id="wkt"></p><p class="up" id="wkn"></p></div>
 
 <div class="cd"><h2>ટૂંકમાં</h2><ul class="sm">{summ}</ul></div>
+
+<div class="cd" id="samjo"><h2>📚 સમજો: અલ નીનો અને લા નીના એટલે શું?</h2>
+<p>ભારતથી હજારો કિમી દૂર, <b>પેસિફિક મહાસાગર</b>માં દરિયાનું પાણી ક્યારેક વધુ ગરમ, ક્યારેક વધુ ઠંડું થાય છે. તેનાથી દુનિયાના પવન અને વરસાદ બદલાય છે, અને આપણું ચોમાસું પણ.</p>
+<div class="dg"><figure><figcaption class="lt">🌧️ લા નીના</figcaption>{drawings.enso("la")}
+<p>પૂર્વથી પશ્ચિમ તરફના પવન <b>જોરદાર</b> ફૂંકાય છે. ગરમ પાણી અને વરસાદનાં વાદળ <b>એશિયા તરફ</b> ભેગાં થાય છે. ભારતમાં ચોમાસું <b>સામાન્ય રીતે સારું</b> રહે છે.</p></figure>
+<figure><figcaption class="et">☀️ અલ નીનો</figcaption>{drawings.enso("el")}
+<p>આ પવન <b>નબળા</b> પડે છે, એટલે ગરમ પાણી અને વરસાદ પેસિફિકના <b>પૂર્વ તરફ</b> ખસી જાય છે. ભારતમાં ચોમાસું <b>નબળું પડી શકે</b>, પણ દર વખતે એવું થતું નથી.</p></figure></div>
+<p class="up">બંને ન હોય ત્યારે સ્થિતિ <b>સામાન્ય (ન્યૂટ્રલ)</b> કહેવાય. ચોમાસા પર હિંદ મહાસાગરનું તાપમાન (IOD) અને બીજાં પરિબળ પણ અસર કરે છે. ચિત્રો સમજ માટે છે, માપ પ્રમાણે નથી.</p></div>
+
+<div class="cd" id="aagman"><h2>🧭 ચોમાસું ભારત અને ગુજરાત સુધી કેવી રીતે પહોંચે છે?</h2>
+<figure style="margin:0">{drawings.monsoon_map()}</figure>
+<ol class="mj">
+<li><b>☀️ જમીન તપે:</b> મે-જૂનમાં ભારતની જમીન દરિયા કરતાં ઘણી વધુ ગરમ થાય છે, એટલે જમીન પર હવાનું દબાણ હળવું થાય છે.</li>
+<li><b>🌬️ દરિયાનો ભેજવાળો પવન ખેંચાય:</b> હિંદ મહાસાગર પરથી નૈઋત્ય (દક્ષિણ-પશ્ચિમ) દિશાનો ભેજવાળો પવન ભારત તરફ આવે છે. એટલે તેને <b>નૈઋત્યનું ચોમાસું</b> કહે છે.</li>
+<li><b>🌴 પહેલાં કેરળ, 1 જૂન:</b> ત્યાંથી ચોમાસું બે શાખામાં આગળ વધે છે: <b>અરબી સમુદ્રની</b> અને <b>બંગાળની ખાડીની</b>.</li>
+<li><b>🌊 ગુજરાતમાં અરબી સમુદ્રની શાખા:</b> પશ્ચિમ કિનારે ઉપર ચઢતાં મુંબઈ (11 જૂન), પછી દક્ષિણ ગુજરાત: સુરત (19 જૂન), પછી અમદાવાદ (21 જૂન). કચ્છમાં સૌથી છેલ્લે: ભુજ (30 જૂન).</li>
+<li><b>🇮🇳 8 જુલાઈ સુધીમાં આખો દેશ:</b> છેક ઉત્તર-પશ્ચિમ ભારત સુધી ચોમાસું પહોંચી જાય છે.</li></ol>
+<p class="up">આ <b>સામાન્ય (સરેરાશ) તારીખો</b> છે; દર વર્ષે ચોમાસું થોડા દિવસ વહેલું કે મોડું આવે છે. સ્ત્રોત: <a href="https://mausam.imd.gov.in/backend/assets/press_release_pdf/IMD_Press_release_new_onset_and_withdrawal_dates%28Final%29.pdf" rel="noopener">IMD, ચોમાસાના આગમનની નવી સામાન્ય તારીખો (1961-2019ના આધારે, 2020)</a>. નકશો સમજ માટે છે, સત્તાવાર નકશો નથી.</p></div>
 
 <div class="cd"><h2>📈 આ વર્ષનો અલ નીનો અને 1997, 2015ના મોટા અલ નીનો</h2>
 <p>લાઇન જેટલી ઊંચી, તેટલો અલ નીનો મજબૂત. લાલ ડેશવાળી લાઇન (+0.5°) ઉપર એટલે અલ નીનો, વાદળી લાઇન (−0.5°) નીચે એટલે લા નીના. વાદળી પટ્ટો = આવતું ચોમાસું. ચાર્ટ પર દબાવો: તે મહિનાના આંક.</p>
