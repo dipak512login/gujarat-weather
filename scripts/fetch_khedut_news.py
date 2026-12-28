@@ -89,6 +89,9 @@ def main():
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     arc = load(ARC, {"articles": {}})
+    if out.get("ok") and (out["edition"].get("status") or "") != "sample":
+        # a real edition has arrived: the sample stories are not news, so they leave the list and their pages go
+        arc["articles"] = {k: v for k, v in arc["articles"].items() if v.get("edition_status") != "sample"}
     for a in (out.get("edition") or {}).get("articles") or []:
         old = arc["articles"].get(a["id"])
         if a.get("withdrawn"):  # taken down by the editor: its page goes on the next build
