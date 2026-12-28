@@ -35,6 +35,7 @@ import borewell_page
 import khedut_news
 import kesar_page
 import monsoon_page
+import vartaro_page
 import taluka_page
 import news
 
@@ -172,6 +173,10 @@ def main():
     trust_pages.build()
     mandi_urls = mandi_page.build(dists) + tools_pages.build() + subsidy_page.build() + calendar_page.build(dists) + bagayat_page.build(dists) + borewell_page.build(dists) + khedut_news.build(dists) + kesar_page.build(dists)
     monsoon_page.build()
+    try:
+        vartaro_page.build()
+    except Exception as ex:  # a folk-signs page must never stop the forecast build
+        print('vartaro:', ex)
     print("taluka pages:", taluka_page.build(dists))
     news.redirect("yojana", "government-schemes")
     def latest_box(items, head):
@@ -535,6 +540,7 @@ def main():
         + f"  <url><loc>{SITE}sudhara-ane-fariyad/</loc><changefreq>monthly</changefreq></url>\n"
         + "".join(f"  <url><loc>{SITE}{u}/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n" for u in mandi_urls)
         + f"  <url><loc>{SITE}chomasu-2027/</loc><lastmod>{mod[:10]}</lastmod><changefreq>weekly</changefreq></url>\n"
+        + f"  <url><loc>{SITE}desi-vartaro/</loc><lastmod>{mod[:10]}</lastmod><changefreq>weekly</changefreq></url>\n"
         + f"  <url><loc>{SITE}aavtikal-nu-havaman/</loc><lastmod>{mod}</lastmod><changefreq>hourly</changefreq></url>\n"
         + f"  <url><loc>{SITE}panchang/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n"
         + "".join(f"  <url><loc>{SITE}panchang/{d[0]}/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n" for d in dists)

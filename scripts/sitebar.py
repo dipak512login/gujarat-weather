@@ -121,7 +121,7 @@ FOOTER = (
     '<p class="tg">ગુજરાતના ખેડૂતો માટે મફત હવામાન, પાક સલાહ અને પંચાંગ: સાદી ભાષામાં, દરરોજ. જાહેરાત નહીં.</p>'
     '<div class="cols"><div><h3>મુખ્ય સેવાઓ</h3><ul>'
     '<li><a href="/">આજનું હવામાન</a></li><li><a href="/aavtikal-nu-havaman/">આવતીકાલનું હવામાન</a></li><li><a href="/bagayat/">બાગાયતી ખેતી</a></li><li><a href="/borewell/">બોરવેલ</a></li><li><a href="/vavetar-calendar/">વાવેતર કેલેન્ડર</a></li><li><a href="/khedut-subsidy/">ખેડૂત સબસિડી</a></li><li><a href="/bajar-bhav/">આજના બજાર ભાવ</a></li><li><a href="/sadhan/">ખેડૂત સાધનો</a></li><li><a href="/helpline/">હેલ્પલાઇન</a></li>'
-    '<li><a href="/chomasu-2027/">ચોમાસું 2027</a></li><li><a href="/crop-advice/">પાક સલાહ</a></li>'
+    '<li><a href="/chomasu-2027/">ચોમાસું 2027</a></li><li><a href="/desi-vartaro/">દેશી વરતારો</a></li><li><a href="/crop-advice/">પાક સલાહ</a></li>'
     '<li><a href="/pashupalan/">પશુપાલન</a></li><li><a href="/panchang/">આજનું પંચાંગ</a></li>'
     '<li><a href="/khedut-samachar/">ખેડૂત સમાચાર</a></li><li><a href="/government-schemes/">સરકારી યોજનાઓ</a></li><li><a href="/news/">હવામાન લેખ</a></li></ul></div>'
     '<div><h3>માહિતી</h3><ul>'
