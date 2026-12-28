@@ -129,6 +129,12 @@ def main():
         acts = "".join(f'<div class="act"><b>{html.escape(x["title_gu"])}</b><p>{html.escape(x["advice_gu"])}</p></div>' for x in al[:4]) \
             or f'<div class="act"><b>{html.escape(gu)}માં આજે હવામાનની કોઈ ખાસ ચિંતા નથી.</b></div>'
         p = p.replace("<!--ACTS-->", acts, 1)
+        # the top bulletin as page text (the script redraws it with the tiles and buttons in the same box)
+        rows = "".join(f'<li style="--s:#f2c230"><i>•</i><div><b>{html.escape(x["title_gu"])}</b><span>{html.escape(x["advice_gu"])}</span></div></li>' for x in al[:4])
+        bs = (f'<div class="bh"><b>📢 {html.escape(gu)}નું આજનું બુલેટિન</b></div><div class="bg"></div>'
+              + (f'<p class="fl">👨‍🌾 આજે શું કરવું</p><ul class="ar">{rows}</ul>' if rows else f'<p class="fl">✅ {html.escape(gu)}માં આજે હવામાનની કોઈ ખાસ ચિંતા નથી.</p>')
+              + '<div class="say" style="min-height:108px"></div>')
+        p = p.replace("<!--BULSTATIC-->", bs, 1)
         d = data.get(slug)
         p = p.replace('<h1 id="place"></h1>', f'<h1 id="place">{html.escape(gu)}</h1>', 1)
         if not d:
@@ -191,34 +197,50 @@ def main():
 
     WD = ["સોમ", "મંગળ", "બુધ", "ગુરુ", "શુક્ર", "શનિ", "રવિ"]
     MONS = ["જાન્યુ", "ફેબ્રુ", "માર્ચ", "એપ્રિ", "મે", "જૂન", "જુલા", "ઑગ", "સપ્ટે", "ઑક્ટો", "નવે", "ડિસે"]
-    tiles = [("/crop-advice/", "🌾", "પાક સલાહ", "પાક પ્રમાણે 3 દિવસની સલાહ", "#fff1c9"),
-             ("/pashupalan/", '<img src="/icons/buffalo-96.png" alt="" width="36" height="36">', "પશુપાલન", "ગાય-ભેંસ અને દૂધ પર અસર", "#e3efc9"),
-             ("/panchang/", "📅", "પંચાંગ", "તિથિ અને ચોઘડિયું", "#fbe0ec"),
-             ("/news/", "📰", "હવામાન લેખ", "ખેતી અને હવામાન માર્ગદર્શન", "#e0eaf8"),
-             ("/government-schemes/", "🏛️", "સરકારી યોજનાઓ", "જાહેરાતો અને યોજનાઓ", "#d9e8f6")]
-    dist_links = ('<h3 style="margin:0">વધુ ઉપયોગી માહિતી</h3><div class="ftiles">'
-                  + "".join(f'<a href="{u}" style="--c:{c}"><i>{ic}</i><b>{t}</b><small>{sub}</small></a>' for u, ic, t, sub, c in tiles)
-                  + '</div><h3 style="margin:0">જિલ્લાવાર હવામાન</h3><ul class="dlinks">'
-                  + "".join(f'<li><a href="/{s_}/">{html.escape(g_)}</a></li>' for s_, _, g_, *_ in sorted(dists, key=lambda d: d[2]))
-                  + '</ul><p style="margin:0 0 6px;font-size:14px"><a href="/about/">ℹ️ આ વેબસાઇટ વિશે</a> · <a href="/about/#privacy">ગોપનીયતા</a></p>')
+    # districts by region (compact chips; the current district is highlighted by the page script)
+    REG = [("સૌરાષ્ટ્ર અને કચ્છ", ["kutch", "rajkot", "jamnagar", "devbhoomi-dwarka", "porbandar", "junagadh", "gir-somnath", "amreli", "bhavnagar", "botad", "morbi", "surendranagar"]),
+           ("ઉત્તર ગુજરાત", ["banaskantha", "vav-tharad", "patan", "mehsana", "sabarkantha", "aravalli", "gandhinagar"]),
+           ("મધ્ય ગુજરાત", ["ahmedabad", "kheda", "anand", "vadodara", "panchmahal", "mahisagar", "dahod", "chhota-udaipur"]),
+           ("દક્ષિણ ગુજરાત", ["surat", "bharuch", "narmada", "tapi", "navsari", "valsad", "dang"])]
+    gn = {s_: g_ for s_, _, g_, *_ in dists}
+    assert sorted(x for _, r in REG for x in r) == sorted(gn), "every district in exactly one region"
+    dist_links = ('<h3 style="margin:0">📍 જિલ્લાવાર હવામાન</h3><div class="dreg">'
+                  + "".join(f'<div><h4>{rg}</h4><ul class="dlinks">' + "".join(f'<li><a href="/{x}/">{html.escape(gn[x])}</a></li>' for x in sorted(r, key=lambda z: gn[z])) + '</ul></div>'
+                            for rg, r in REG)
+                  + '</div><p style="margin:0 0 6px;font-size:14px"><a href="/about/">ℹ️ આ વેબસાઇટ વિશે</a> · <a href="/about/#privacy">ગોપનીયતા</a></p>')
     src = src.replace("<!--DISTLINKS-->", dist_links, 1)
-    # cross-link tiles on the home and district pages (where the IMD box was)
-    XL = [("/desi-vartaro/", "vartaro", "દેશી વરતારો", "કાતરા કેલ્ક્યુલેટર", "Desi vartaro", "Folk rain signs", "#fdeee4", "નવું"),
-          ("/chomasu-2027/", "monsoon", "ચોમાસું 2027", "અલ નીનો અને સંકેત", "Monsoon 2027", "El Niño signals", "#e3eefb", ""),
-          ("/vavetar-calendar/", "sowing", "વાવેતર કેલેન્ડર", "શું, ક્યારે વાવવું", "Sowing calendar", "What to sow when", "#e6f4e6", ""),
-          ("/crop-advice/", "crop", "પાક સલાહ", "3 દિવસની સલાહ", "Crop advice", "3-day advice", "#fff4d6", ""),
-          ("/bajar-bhav/", "bhav", "બજારભાવ", "આજના યાર્ડ ભાવ", "Market prices", "Today's yard rates", "#e8f3ea", ""),
-          ("/khedut-subsidy/", "subsidy", "ખેડૂત સબસિડી", "આઇ-ખેડૂત સહાય", "Farmer subsidy", "iKhedut schemes", "#fff1d9", ""),
-          ("/kesar-keri/", "kesar", "કેસર કેરી", "તાલાલા ભાવ", "Kesar mango", "Talala prices", "#fff0de", ""),
-          ("/pashupalan/", "pashu", "પશુપાલન", "ગાય-ભેંસ સંભાળ", "Livestock", "Cattle care", "#eef3e2", ""),
-          ("/panchang/", "panchang", "પંચાંગ", "તિથિ, ચોઘડિયું", "Panchang", "Tithi, choghadiya", "#fbe7ef", ""),
-          ("/khedut-samachar/", "samachar", "ખેડૂત સમાચાર", "આજના સમાચાર", "Farm news", "Today's news", "#e9eef8", ""),
-          ("/borewell/", "borewell", "બોરવેલ", "ભૂગર્ભ જળ", "Borewell", "Groundwater", "#e2f2f6", ""),
-          ("/helpline/", "helpline", "હેલ્પલાઇન", "જરૂરી નંબર", "Helpline", "Useful numbers", "#fde8e6", "")]
+    # cross-link buttons: two rows of four through the page, and the remaining tiles near the end
+    LK = {"bhav": ("/bajar-bhav/", "bhav", "બજારભાવ", "આજના યાર્ડ ભાવ", "Market prices", "Today's yard rates", "#e8f3ea", ""),
+          "monsoon": ("/chomasu-2027/", "monsoon", "ચોમાસું 2027", "અલ નીનો અને સંકેત", "Monsoon 2027", "El Niño signals", "#e3eefb", ""),
+          "samachar": ("/khedut-samachar/", "samachar", "ખેડૂત સમાચાર", "આજના સમાચાર", "Farm news", "Today's news", "#e9eef8", ""),
+          "vartaro": ("/desi-vartaro/", "vartaro", "દેશી વરતારો", "કાતરા કેલ્ક્યુલેટર", "Desi vartaro", "Folk rain signs", "#fdeee4", "નવું"),
+          "crop": ("/crop-advice/", "crop", "પાક સલાહ", "3 દિવસની સલાહ", "Crop advice", "3-day advice", "#fff4d6", ""),
+          "sowing": ("/vavetar-calendar/", "sowing", "વાવેતર કેલેન્ડર", "શું, ક્યારે વાવવું", "Sowing calendar", "What to sow when", "#e6f4e6", ""),
+          "subsidy": ("/khedut-subsidy/", "subsidy", "ખેડૂત સબસિડી", "આઇ-ખેડૂત સહાય", "Farmer subsidy", "iKhedut schemes", "#fff1d9", ""),
+          "pashu": ("/pashupalan/", "pashu", "પશુપાલન", "ગાય-ભેંસ સંભાળ", "Livestock", "Cattle care", "#eef3e2", ""),
+          "kesar": ("/kesar-keri/", "kesar", "કેસર કેરી", "તાલાલા ભાવ", "Kesar mango", "Talala prices", "#fff0de", ""),
+          "panchang": ("/panchang/", "panchang", "પંચાંગ", "તિથિ, ચોઘડિયું", "Panchang", "Tithi, choghadiya", "#fbe7ef", ""),
+          "borewell": ("/borewell/", "borewell", "બોરવેલ", "ભૂગર્ભ જળ", "Borewell", "Groundwater", "#e2f2f6", ""),
+          "helpline": ("/helpline/", "helpline", "હેલ્પલાઇન", "જરૂરી નંબર", "Helpline", "Useful numbers", "#fde8e6", ""),
+          "articles": ("/news/", "articles", "હવામાન લેખ", "ખેતી માર્ગદર્શન", "Weather articles", "Farm guides", "#e0eaf8", ""),
+          "yojana": ("/government-schemes/", "yojana", "સરકારી યોજના", "જાહેરાતો", "Govt schemes", "Announcements", "#d9e8f6", "")}
+    row = lambda ks: "".join(f'<a href="{u}" style="--c:{c}">' + (f'<span class="nw">{n}</span>' if n else "") + f'{sitebar.ic(i, 34)}<b>{g}</b></a>'
+                             for u, i, g, gs, en, es, c, n in (LK[k] for k in ks))
+    src = src.replace("<!--XROW1-->", row(["bhav", "monsoon", "samachar", "vartaro"]), 1)
+    src = src.replace("<!--XROW2-->", row(["crop", "sowing", "subsidy", "pashu"]), 1)
     xl = "".join(f'<a href="{u}" style="--c:{c}" data-gu="{g}" data-gs="{gs}" data-en="{en}" data-es="{es}">'
                  + (f'<span class="nw">{n}</span>' if n else "") + f'{sitebar.ic(i, 44)}<b>{g}</b><small>{gs}</small></a>'
-                 for u, i, g, gs, en, es, c, n in XL)
+                 for u, i, g, gs, en, es, c, n in (LK[k] for k in ["kesar", "panchang", "borewell", "helpline", "articles", "yojana"]))
     src = src.replace("<!--XLINKS-->", xl, 1)
+    # small 'monsoon 2027' box between the tile groups, from the monsoon page's own file
+    try:
+        M = json.load(open(os.path.join(ROOT, "content", "monsoon2027.json"), encoding="utf-8"))
+        mt = (f'<a class="mt2" href="/chomasu-2027/"><span class="mi">🌧️</span><span><small>ચોમાસું 2027 કેવું રહેશે?</small>'
+              f'<b>{html.escape(M["meter"]["label"])}</b><p>{html.escape(next((x for x in M.get("summary") or [] if "ચોમાસા" in x), (M.get("summary") or [""])[0]))}</p>'
+              f'<span class="go">વધુ જાણો →</span></span></a>')
+    except Exception:  # noqa: BLE001
+        mt = ""
+    src = src.replace("<!--MONTEASER-->", mt, 1)
 
 
     def qa(slug, gu, en):
