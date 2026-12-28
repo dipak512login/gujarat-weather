@@ -31,13 +31,13 @@ KATARA_FAL = {
     "ચૈત્ર": "મોડો પાછોતરો વરસાદ, કે શિયાળાની શરૂઆતમાં માવઠાની શક્યતા.",
 }
 MONSOON_NAK = list(range(3, 15))  # રોહિણી ... સ્વાતિ
-DIRS = [  # (key, label, folk reading)
-    ("w", "પશ્ચિમ (આથમણી)", "સૌથી સારો સંકેત ગણાય: ચોમાસું સમયસર, સારો અને બધે વરસાદ, મબલખ પાક (સુકાળ)."),
-    ("nw", "વાયવ્ય (ઉત્તર-પશ્ચિમ)", "સારો અને નિયમિત વરસાદ; વાવણી સમયસર થાય."),
-    ("s", "દક્ષિણ (દખણાદી)", "મધ્યમ અને અનિયમિત વરસાદ: ક્યાંક વધુ, ક્યાંક ઓછો; પાછોતરા વરસાદની શક્યતા વધુ."),
-    ("e", "પૂર્વ (ઉગમણી)", "ચિંતાનો સંકેત ગણાય: વરસાદ ખેંચાય, દુષ્કાળ જેવી સ્થિતિ કે પાકમાં જીવાત-રોગ."),
-    ("n", "ઉત્તર (ઓતરાદી)", "વાવાઝોડું કે અતિવૃષ્ટિ: ભારે પવન સાથે વરસાદ કે કમોસમી આફત."),
-    ("up", "સીધી ઉપર (ઝાળ ઊભી)", "આકરો ઉનાળો અને અનિશ્ચિત ચોમાસું; અચાનક ભારે વરસાદની શક્યતા."),
+DIRS = [  # (key, label, folk reading, tone, grid area)
+    ("w", "પશ્ચિમ (આથમણી)", "સૌથી સારો સંકેત ગણાય: ચોમાસું સમયસર, સારો અને બધે વરસાદ, મબલખ પાક (સુકાળ).", "good", "w"),
+    ("nw", "વાયવ્ય (ઉત્તર-પશ્ચિમ)", "સારો અને નિયમિત વરસાદ; વાવણી સમયસર થાય.", "good", "nw"),
+    ("s", "દક્ષિણ (દખણાદી)", "મધ્યમ અને અનિયમિત વરસાદ: ક્યાંક વધુ, ક્યાંક ઓછો; પાછોતરા વરસાદની શક્યતા વધુ.", "mid", "s"),
+    ("e", "પૂર્વ (ઉગમણી)", "ચિંતાનો સંકેત ગણાય: વરસાદ ખેંચાય, દુષ્કાળ જેવી સ્થિતિ કે પાકમાં જીવાત-રોગ.", "bad", "e"),
+    ("n", "ઉત્તર (ઓતરાદી)", "વાવાઝોડું કે અતિવૃષ્ટિ: ભારે પવન સાથે વરસાદ કે કમોસમી આફત.", "bad", "n"),
+    ("up", "સીધી ઉપર", "આકરો ઉનાળો અને અનિશ્ચિત ચોમાસું; અચાનક ભારે વરસાદની શક્યતા.", "mid", "c"),
 ]
 
 
@@ -50,6 +50,10 @@ def tithi_name(t):
     paksha = "સુદ" if t < 15 else "વદ"
     k = t % 15
     return f"{paksha} {'પૂનમ' if t == 14 else 'અમાસ' if t == 29 else P.TITHI[k]}"
+
+
+def guj(row):
+    return f"{row[1]} {tithi_name(row[2])}" if row else ""
 
 
 def days_table(start, end):
@@ -83,8 +87,25 @@ CSS = """
 .calc{border:2px solid #1b5632;background:linear-gradient(135deg,#f1f8f2,#e3f1e6)}
 .calc label{display:block;font-size:17px;font-weight:700;margin:10px 0 4px}
 .calc input[type=date]{font:inherit;font-size:18px;padding:8px 10px;border-radius:10px;border:1px solid #1b5632;background:#fff;max-width:100%}
-.btn{font:inherit;font-size:16px;padding:8px 14px;border-radius:999px;border:1px solid #1b5632;background:#fff;color:#1b5632;cursor:pointer;font-weight:700;margin:3px 2px}
-.btn[aria-pressed=true]{background:#1b5632;color:#fff}
+.vb{font:inherit;font-size:16px;padding:9px 14px;border-radius:999px;border:2px solid #1b5632;background:#fff;color:#1b5632;cursor:pointer;font-weight:700;margin:3px 2px;line-height:1.2}
+.vb[aria-pressed=true]{background:#1b5632;color:#fff}
+.cmp{position:relative;width:min(100%,330px);aspect-ratio:1;margin:10px auto 4px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:6px;
+ grid-template-areas:"nw n ne" "w c e" "sw s se";background:radial-gradient(circle,#fff7e6 0 34%,#ffe7c2 35% 64%,transparent 65%);border-radius:50%}
+.cmp:before{content:"";position:absolute;inset:6%;border:2px dashed #e0b77a;border-radius:50%;pointer-events:none}
+.cmp button{position:relative;z-index:1;font:inherit;border:2px solid #c9621a;background:#fff;color:#7a3a0b;border-radius:16px;cursor:pointer;font-weight:800;font-size:15px;line-height:1.15;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px;box-shadow:0 3px 0 #e0a36a;transition:transform .15s}
+.cmp button i{font-style:normal;font-size:22px}.cmp button small{font-size:12px;font-weight:700;color:#9a5a26}
+.cmp button:active{transform:translateY(2px);box-shadow:0 1px 0 #e0a36a}
+.cmp button[aria-pressed=true]{background:#c9621a;color:#fff;border-color:#8f3f08}.cmp button[aria-pressed=true] small{color:#ffe7c2}
+.cmp.wait button{animation:pl 1.6s ease-in-out infinite}@keyframes pl{0%,100%{box-shadow:0 3px 0 #e0a36a,0 0 0 0 #f0a02066}50%{box-shadow:0 3px 0 #e0a36a,0 0 0 7px #f0a02000}}
+@media(prefers-reduced-motion:reduce){.cmp.wait button{animation:none}}
+.cmp .mid{grid-area:c;display:flex;align-items:center;justify-content:center;font-size:44px;z-index:1}
+.tap{text-align:center;font-weight:800;color:#b3540d;font-size:17px;margin:8px 0 0}
+.res.good{border:2px solid #2e9e5b;background:#effaf2}.res.mid{border:2px solid #e9b61b;background:#fffaea}.res.bad{border:2px solid #d4553a;background:#fdf0ec}
+.res .tg{display:inline-block;font-size:14px;font-weight:800;border-radius:999px;padding:3px 10px;margin-bottom:4px}
+.res.good .tg{background:#dff0e3;color:#17552b}.res.mid .tg{background:#fdf1c9;color:#7a5a00}.res.bad .tg{background:#fde3dc;color:#8a2b14}
+.hcd{background:linear-gradient(160deg,#fff3e0,#ffe3c2);border:2px solid #f0a020}
+.when{display:inline-block;background:#fff;border:1px solid #f0a020;border-radius:999px;padding:5px 12px;font-size:15px;margin:4px 0}
 .res{background:#fff;border-radius:14px;padding:12px 14px;margin:12px 0 4px;border:1px solid #cfe0d4}
 .res .big{font-size:26px;font-weight:800;color:#0c3d73;margin:2px 0}.res p{margin:4px 0;font-size:17px;line-height:1.55}
 .res .note{font-size:15px;color:#8a4b00}.res .fal{background:#f4f7f5;border-radius:10px;padding:8px 10px}
@@ -138,12 +159,16 @@ $('kq').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
  $('kq').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.q===q?'true':'false'));calc()});
 calc();
 /* holi / akhatrij */
-const D=V.dirs;['hd','ad'].forEach(id=>{const box=$(id),res=$(id+'r'),nm=box.dataset.n;
- box.innerHTML=D.map(x=>`<button type="button" class="btn" aria-pressed="false" data-k="${x[0]}">${x[1]}</button>`).join('');
- box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=D.find(y=>y[0]===b.dataset.k);
+const D=V.dirs,SH={w:'પ',nw:'વાયવ્ય',s:'દ',e:'પૂ',n:'ઉ'},TG={good:'👍 સારો સંકેત',mid:'😐 મિશ્ર સંકેત',bad:'⚠️ ચિંતાનો સંકેત'};
+['hd','ad'].forEach(id=>{const box=$(id),res=$(id+'r'),nm=box.dataset.n,ic=box.dataset.i,fire=id==='hd';
+ box.innerHTML=D.filter(x=>fire||x[0]!=='up').map(x=>x[0]==='up'?`<button type="button" aria-pressed="false" data-k="up" style="grid-area:c;border-radius:50%"><i>🔥</i>${x[1]}</button>`
+  :`<button type="button" aria-pressed="false" data-k="${x[0]}" style="grid-area:${x[4]}"><i>${ic}</i>${x[1].split(' (')[0]}<small>${(x[1].split(' (')[1]||'').replace(')','')}</small></button>`).join('')+(fire?'':'<div class="mid">🌬️</div>');
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=D.find(y=>y[0]===b.dataset.k);box.classList.remove('wait');
   box.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y===b?'true':'false'));
-  const msg=`🔥 ${nm}: ${x[1]} દિશા. લોકમાન્યતા મુજબ: ${x[2]}\nદેશી વરતારો: ${V.url}`;
-  res.innerHTML=`<p><b>${x[1]}:</b> ${x[2]}</p><p class="note">લોકમાન્યતા છે, આગાહી નથી. પ્રદેશ પ્રમાણે અર્થ અલગ હોઈ શકે.</p><a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">વોટ્સએપ પર શેર કરો</a>`;res.hidden=false})});
+  const msg=`${fire?'🔥':'🌬️'} ${nm}: ${x[1]}. લોકમાન્યતા મુજબ: ${x[2]}\nતમારા ગામનો વરતારો જુઓ: ${V.url}`;
+  res.className='res '+x[3];
+  res.innerHTML=`<span class="tg">${TG[x[3]]}</span><p><b>${nm}: ${x[1]}</b></p><p>${x[2]}</p><p class="note">લોકમાન્યતા છે, આગાહી નથી. પ્રદેશ પ્રમાણે અર્થ અલગ હોઈ શકે.</p><a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">વોટ્સએપ પર શેર કરો</a>`;
+  res.hidden=false;res.scrollIntoView({behavior:'smooth',block:'nearest'})})});
 })();
 """
 
@@ -177,12 +202,13 @@ def build():
 
     # Sun's monsoon nakshatras
     ent = nak_entries(year)
+    byday = {x[0]: x for x in days}
     nrows = ""
     for (k, t), (_, t2) in zip(ent, ent[1:]):
         d0, d1 = t.date(), t2.date()
         nrows += (f'<tr data-from="{d0.isoformat()}" data-to="{d1.isoformat()}"><td><b>{P.NAK[k]}</b></td>'
-                  f'<td>{gdate(d0, False, True)}<small>{t.strftime("%H:%M")} વાગ્યે</small></td>'
-                  f'<td>{gdate(d1 - timedelta(1), False)} સુધી</td></tr>')
+                  f'<td><b>{gdate(d0, False)}</b><small>{guj(byday.get(d0))} · {VAAR[d0.weekday()]}, {t.strftime("%H:%M")}</small></td>'
+                  f'<td>{gdate(d1 - timedelta(1), False)}<small>{guj(byday.get(d1 - timedelta(1)))}</small></td></tr>')
     rohini = ent[0][1].date()
 
     # Holi and Akhatrij from the panchang's own festival list
@@ -199,8 +225,8 @@ def build():
                 akha = dd
     except Exception:  # noqa: BLE001
         pass
-    holi_txt = f"હોળી {year}: <b>{gdate(holi, True, True)}</b>, સાંજે હોલિકા દહન." if holi else ""
-    akha_txt = f"અખાત્રીજ {year}: <b>{gdate(akha, True, True)}</b>, વહેલી સવારે પવન જુઓ." if akha else ""
+    holi_txt = f"📅 હોળી {year}: <b>{gdate(holi, True, True)}</b>, સાંજે હોલિકા દહન" if holi else ""
+    akha_txt = f"📅 અખાત્રીજ {year}: <b>{gdate(akha, True, True)}</b>, વહેલી સવારે પવન જુઓ" if akha else ""
 
     title = f"દેશી વરતારો {year}: કાતરા કેલ્ક્યુલેટર, હોળીની ઝાળ અને ચોમાસાનાં નક્ષત્ર (Varsad Vartaro)"
     desc = (f"વરસાદના કાતરા જોયા? તારીખ નાખો અને 195 દિવસના દેશી નિયમ મુજબ વરસાદની સંભવિત તારીખ જાણો. "
@@ -243,7 +269,7 @@ def build():
 <div class="cd calc"><h2>☁️ કાતરા કેલ્ક્યુલેટર: વરસાદ ક્યારે?</h2>
 <p>આકાશમાં કાતરા જોયા હોય તે તારીખ પસંદ કરો. 195 દિવસ (સાડા છ મહિના)ના દેશી નિયમ મુજબ વરસાદની સંભવિત તારીખ અને તિથિ તરત દેખાશે.</p>
 <label for="kd">કાતરા કઈ તારીખે જોયા?</label><input type="date" id="kd">
-<label>કાતરા કેવા હતા? (મરજિયાત)</label><div id="kq"><button type="button" class="btn" aria-pressed="false" data-q="dark">ઘાટા, લાલાશ/સોનેરી</button><button type="button" class="btn" aria-pressed="false" data-q="thin">આછા, વિખરાયેલા</button></div>
+<label>કાતરા કેવા હતા? (મરજિયાત)</label><div id="kq"><button type="button" class="vb" aria-pressed="false" data-q="dark">ઘાટા, લાલાશ/સોનેરી</button><button type="button" class="vb" aria-pressed="false" data-q="thin">આછા, વિખરાયેલા</button></div>
 <label style="font-weight:400"><input type="checkbox" id="kl"> કાતરા વખતે વીજળી થઈ હતી</label>
 <div class="res" id="kr" aria-live="polite"><p>તારીખ પસંદ કરો.</p></div></div>
 
@@ -255,13 +281,15 @@ def build():
 
 <div class="cd"><h2>🌧️ ચોમાસું {year}: વરસાદનાં નક્ષત્ર ક્યારે બેસશે?</h2>
 <p>સૂર્ય દર લગભગ 13-14 દિવસે નવા નક્ષત્રમાં જાય છે. ખેડૂતો રોહિણીથી સ્વાતિ સુધીનાં નક્ષત્રને ચોમાસાનાં નક્ષત્ર ગણે છે. તારીખો ખગોળીય ગણતરી (લાહિરી અયનાંશ) પરથી છે.</p>
-<div style="overflow-x:auto"><table class="t"><tr><th>નક્ષત્ર</th><th>બેસે (સમય IST)</th><th>સુધી</th></tr>{nrows}</table></div>
+<div style="overflow-x:auto"><table class="t"><tr><th>નક્ષત્ર</th><th>બેસે (ગુજરાતી તિથિ, સમય)</th><th>સુધી</th></tr>{nrows}</table></div>
 <p class="up">નક્ષત્રનું વાહન (દેડકો, હાથી, ઘોડો...) દરેક પંચાંગ પોતાની ગણતરીથી લખે છે, એટલે અહીં આપ્યું નથી. <a href="/panchang/">આજનું પંચાંગ →</a></p></div>
 
-<div class="cd"><h2>🔥 હોળીની ઝાળ અને અખાત્રીજનો પવન</h2>
+<div class="cd hcd"><h2>🔥 હોળીની ઝાળ અને અખાત્રીજનો પવન</h2>
 <p>હોળીના દિવસે હોલિકા પ્રગટ્યા પછીની પહેલી 10-15 મિનિટમાં ઝાળ કઈ દિશામાં નમે છે, અને અખાત્રીજે વહેલી સવારે પવન કઈ દિશાનો છે, તે પરથી ચોમાસાનો વરતારો કઢાય છે.</p>
-<h3>હોળીની ઝાળ કઈ દિશામાં ગઈ?</h3><p>{holi_txt}</p><div class="dirs" id="hd" data-n="હોળીની ઝાળ"></div><div class="res" id="hdr" hidden></div>
-<h3>અખાત્રીજે પવન કઈ દિશામાંથી?</h3><p>{akha_txt}</p><div class="dirs" id="ad" data-n="અખાત્રીજનો પવન"></div><div class="res" id="adr" hidden></div>
+<h3>🔥 હોળીની ઝાળ કઈ દિશા તરફ ગઈ?</h3><p class="when">{holi_txt}</p>
+<p class="tap">👇 ઝાળ જે દિશા તરફ નમી, તે બટન દબાવો</p><div class="cmp wait" id="hd" data-n="હોળીની ઝાળ" data-i="🔥"></div><div class="res" id="hdr" hidden aria-live="polite"></div>
+<h3>🌬️ અખાત્રીજે સવારે પવન કઈ દિશામાંથી આવ્યો?</h3><p class="when">{akha_txt}</p>
+<p class="tap">👇 પવન જે દિશામાંથી આવ્યો, તે બટન દબાવો</p><div class="cmp wait" id="ad" data-n="અખાત્રીજનો પવન" data-i="💨"></div><div class="res" id="adr" hidden aria-live="polite"></div>
 <p class="up">દિશાના અર્થ ગુજરાતની પ્રચલિત લોકમાન્યતા મુજબ છે; ગામ અને પ્રદેશ પ્રમાણે થોડા અલગ હોઈ શકે.</p></div>
 
 <div class="cd"><h2>☁️ કાતરા એટલે શું, અને કેવી રીતે જોવા?</h2>
