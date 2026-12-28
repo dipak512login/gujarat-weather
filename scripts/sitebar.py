@@ -43,11 +43,11 @@ def _t(href, key, label, extra="", size=30):
 
 
 GROUPS = [
-    ("g-w", "🌦️ હવામાન", [("/", "today", "આજનું હવામાન"), ("/aavtikal-nu-havaman/", "tomorrow", "આવતીકાલ"), ("/chomasu-2027/", "monsoon", "ચોમાસું 2027"), ("/news/", "articles", "હવામાન લેખ")]),
+    ("g-w", "🌦️ હવામાન", [("/", "today", "આજનું હવામાન"), ("/aavtikal-nu-havaman/", "tomorrow", "આવતીકાલ"), ("/chomasu-2027/", "monsoon", "ચોમાસું 2027"), ("/desi-vartaro/", "vartaro", "દેશી વરતારો"), ("/news/", "articles", "હવામાન લેખ")]),
     ("g-f", "🌾 ખેતી", [("/khedut-samachar/", "samachar", "ખેડૂત સમાચાર"), ("/crop-advice/", "crop", "પાક સલાહ"), ("/vavetar-calendar/", "sowing", "વાવેતર કેલેન્ડર"), ("/bagayat/", "bagayat", "બાગાયત"),
                        ("/pashupalan/", "pashu", "પશુપાલન"), ("/borewell/", "borewell", "બોરવેલ"),
                        ("/panchang/", "panchang", "પંચાંગ"), ("/sadhan/", "sadhan", "સાધનો"), ("/helpline/", "helpline", "હેલ્પલાઇન")]),
-    ("g-m", "💰 બજાર અને યોજના", [("/bajar-bhav/", "bhav", "બજારભાવ"), ("/khedut-subsidy/", "subsidy", "સબસિડી"), ("/government-schemes/", "yojana", "સરકારી યોજના"), ("/about/", "about", "વિશે")]),
+    ("g-m", "💰 બજાર અને યોજના", [("/bajar-bhav/", "bhav", "બજારભાવ"), ("/kesar-keri/", "kesar", "કેસર કેરી ભાવ"), ("/khedut-subsidy/", "subsidy", "સબસિડી"), ("/government-schemes/", "yojana", "સરકારી યોજના"), ("/about/", "about", "વિશે")]),
 ]
 
 
@@ -120,7 +120,7 @@ FOOTER = (
     '<div class="br"><img src="/icons/icon-192.png" alt="" width="52" height="52"><b>ગુજરાત હવામાન</b></div>'
     '<p class="tg">ગુજરાતના ખેડૂતો માટે મફત હવામાન, પાક સલાહ અને પંચાંગ: સાદી ભાષામાં, દરરોજ. જાહેરાત નહીં.</p>'
     '<div class="cols"><div><h3>મુખ્ય સેવાઓ</h3><ul>'
-    '<li><a href="/">આજનું હવામાન</a></li><li><a href="/aavtikal-nu-havaman/">આવતીકાલનું હવામાન</a></li><li><a href="/bagayat/">બાગાયતી ખેતી</a></li><li><a href="/borewell/">બોરવેલ</a></li><li><a href="/vavetar-calendar/">વાવેતર કેલેન્ડર</a></li><li><a href="/khedut-subsidy/">ખેડૂત સબસિડી</a></li><li><a href="/bajar-bhav/">આજના બજાર ભાવ</a></li><li><a href="/sadhan/">ખેડૂત સાધનો</a></li><li><a href="/helpline/">હેલ્પલાઇન</a></li>'
+    '<li><a href="/">આજનું હવામાન</a></li><li><a href="/aavtikal-nu-havaman/">આવતીકાલનું હવામાન</a></li><li><a href="/bagayat/">બાગાયતી ખેતી</a></li><li><a href="/borewell/">બોરવેલ</a></li><li><a href="/vavetar-calendar/">વાવેતર કેલેન્ડર</a></li><li><a href="/khedut-subsidy/">ખેડૂત સબસિડી</a></li><li><a href="/bajar-bhav/">આજના બજાર ભાવ</a></li><li><a href="/kesar-keri/">કેસર કેરી ભાવ</a></li><li><a href="/sadhan/">ખેડૂત સાધનો</a></li><li><a href="/helpline/">હેલ્પલાઇન</a></li>'
     '<li><a href="/chomasu-2027/">ચોમાસું 2027</a></li><li><a href="/desi-vartaro/">દેશી વરતારો</a></li><li><a href="/crop-advice/">પાક સલાહ</a></li>'
     '<li><a href="/pashupalan/">પશુપાલન</a></li><li><a href="/panchang/">આજનું પંચાંગ</a></li>'
     '<li><a href="/khedut-samachar/">ખેડૂત સમાચાર</a></li><li><a href="/government-schemes/">સરકારી યોજનાઓ</a></li><li><a href="/news/">હવામાન લેખ</a></li></ul></div>'
