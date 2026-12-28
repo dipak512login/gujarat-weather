@@ -695,7 +695,7 @@ function renderState(){$('stTitle').textContent=t('stT');$('stSub').textContent=
 let IMD=null;
 let IMDB=null;
 var SPRAY=null;
-const MANDIY={"mehsana": [["unjha", "ઊંઝા"], ["mehsana", "મહેસાણા"], ["visnagar", "વિસનગર"]], "banaskantha": [["deesa", "ડીસા"], ["palanpur", "પાલનપુર"]], "rajkot": [["rajkot", "રાજકોટ"], ["gondal", "ગોંડલ"]], "amreli": [["amreli", "અમરેલી"]], "bhavnagar": [["mahuva", "મહુવા"]], "kutch": [["bhuj", "ભૂજ"]], "ahmedabad": [["ahmedabad", "અમદાવાદ"]], "vadodara": [["vadodara", "વડોદરા (સયાજીપુરા)"]], "anand": [["anand", "આણંદ (શાકમાર્કેટ)"]], "surat": [["surat", "સુરત"]], "navsari": [["navsari", "નવસારી"]]};
+const MANDIY={"mehsana": [["unjha", "ઊંઝા"], ["mehsana", "મહેસાણા"], ["visnagar", "વિસનગર"]], "banaskantha": [["deesa", "ડીસા"], ["palanpur", "પાલનપુર"]], "rajkot": [["rajkot", "રાજકોટ"], ["gondal", "ગોંડલ"]], "amreli": [["amreli", "અમરેલી"]], "bhavnagar": [["mahuva", "મહુવા"]], "kutch": [["bhuj", "ભૂજ"]], "gir-somnath": [["talalagir", "તાલાલા ગીર"]], "ahmedabad": [["ahmedabad", "અમદાવાદ"]], "vadodara": [["vadodara", "વડોદરા (સયાજીપુરા)"]], "anand": [["anand", "આણંદ (શાકમાર્કેટ)"]], "surat": [["surat", "સુરત"]], "navsari": [["navsari", "નવસારી"]]};
 
 /* ---- one warning truth: official alerts by district and day ----
    SACHET (NDMA/IMD CAP alerts) names districts: those are used as given.
