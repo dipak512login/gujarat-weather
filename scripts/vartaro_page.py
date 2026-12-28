@@ -31,6 +31,7 @@ KATARA_FAL = {
     "ચૈત્ર": "મોડો પાછોતરો વરસાદ, કે શિયાળાની શરૂઆતમાં માવઠાની શક્યતા.",
 }
 SMON = ["જાન્યુ", "ફેબ્રુ", "માર્ચ", "એપ્રિલ", "મે", "જૂન", "જુલાઈ", "ઑગ", "સપ્ટે", "ઑક્ટો", "નવે", "ડિસે"]
+NCOL = ["#8fbbe8", "#5c9fe0", "#2f7fd1", "#1f63b0", "#174d8c", "#2a6f9e", "#3d8a8a", "#5b9a6a"]
 KCOL = {"માગશર": "#4f6fd0", "પોષ": "#1f8ea3", "મહા": "#2e9e5b", "ફાગણ": "#d9701f", "ચૈત્ર": "#b8456f"}
 MONSOON_NAK = list(range(3, 15))  # રોહિણી ... સ્વાતિ
 DIRS = [  # (key, label, folk reading, tone, grid area)
@@ -121,6 +122,17 @@ ul.sm{padding-left:20px;margin:6px 0}ul.sm li{font-size:17px;line-height:1.6;mar
 .sci{background:#ecf8f1;border-left:5px solid #2e9e5b;border-radius:10px;padding:10px 14px;margin:10px 0}.sci p{font-size:16px}
 details.q{border-bottom:1px solid var(--line,#dfe6e1);padding:8px 0}details.q summary{cursor:pointer;font-weight:700;font-size:17px}details.q p{font-size:16px;line-height:1.6}
 .src{font-size:14px;color:#5b6a60}.src a{color:#1b5632}
+.ncd{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#1f63b0,#2f7fd1);color:#fff;border-radius:16px;padding:12px 16px;margin:10px 0}
+.ncd span{font-size:34px}.ncd small{display:block;font-size:14px;opacity:.9}.ncd b{font-size:21px;line-height:1.3}
+ol.nql{list-style:none;padding:0;margin:10px 0;position:relative}ol.nql:before{content:"";position:absolute;left:31px;top:20px;bottom:20px;width:4px;border-radius:2px;background:linear-gradient(#8fbbe8,#1f63b0,#5b9a6a)}
+.nq{display:flex;gap:12px;margin:0 0 10px;position:relative}
+.nq .nd{flex:none;width:66px;height:66px;border-radius:18px;background:var(--c);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 4px #fff;z-index:1}
+.nq .nd b{font-size:26px;line-height:1}.nq .nd small{font-size:13px;font-weight:700}
+.nq .nb{flex:1;background:#f5f9fe;border:1px solid #d6e5f6;border-left:5px solid var(--c);border-radius:14px;padding:8px 12px;min-width:0}
+.nq .nt{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}.nq .nt b{font-size:19px;color:#0c3d73}
+.nq .nx{font-size:13px;font-weight:800;border-radius:999px;padding:3px 10px;background:#e3eefb;color:#1f63b0;white-space:nowrap}
+.nq p{margin:3px 0 0!important;font-size:15px!important;line-height:1.45!important;color:#3c4a41}.nq .nu{color:#5b6a60;font-size:14px!important}
+.nq.on .nb{background:#fff6d6;border-color:#e9b61b}.nq.on .nx{background:#ffe066;color:#4a3500}.nq.nn .nx{background:#1f63b0;color:#fff}
 .kms{display:grid;gap:12px;margin-top:10px}@media(min-width:760px){.kms{grid-template-columns:1fr 1fr}}
 .km{border-radius:16px;border:2px solid var(--c);background:#fff;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06)}
 .km .kh{background:var(--c);color:#fff;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:18px}
@@ -152,7 +164,12 @@ const today=new Date(),tIso=today.getFullYear()+'-'+String(today.getMonth()+1).p
 /* current sun nakshatra */
 if(V.d[ti]){const n=V.d[ti][2];let j=ti;while(V.d[j]&&V.d[j][2]===n)j++;
  $('nk').textContent=V.nak[n];$('nkt').textContent='આજે '+lab(ti)+'. સૂર્ય '+V.nak[n]+' નક્ષત્રમાં છે'+(V.d[j]?'; '+gd(t0+j*DAY)+'થી '+V.nak[V.d[j][2]]+' નક્ષત્ર બેસશે.':'.');}
-document.querySelectorAll('tr[data-from]').forEach(tr=>{if(tIso>=tr.dataset.from&&tIso<tr.dataset.to)tr.className='now'});
+{const L=[...document.querySelectorAll('.nq')],cur=L.find(x=>tIso>=x.dataset.from&&tIso<x.dataset.to),nxt=L.find(x=>x.dataset.from>tIso),cd=$('ncd');
+ const dd=s=>Math.round((Date.UTC(...s.split('-').map((x,i)=>i==1?x-1:+x))-Date.UTC(today.getFullYear(),today.getMonth(),today.getDate()))/DAY);
+ if(cur){cur.classList.add('on');const t=cur.querySelector('.nx');t.textContent='☔ હમણાં ચાલે છે';t.hidden=false}
+ if(nxt){const t=nxt.querySelector('.nx'),n=dd(nxt.dataset.from);t.textContent=n+' દિવસ પછી';t.hidden=false;nxt.classList.add('nn');
+  cd.innerHTML=`<span>⏳</span><div><small>${cur?'હવે પછીનું નક્ષત્ર':'ચોમાસાનું પહેલું નક્ષત્ર'}</small><b>${nxt.dataset.n} બેસવામાં ${n} દિવસ</b></div>`}
+ else if(cur){cd.innerHTML=`<span>☔</span><div><small>અત્યારે</small><b>${cur.dataset.n} નક્ષત્ર ચાલે છે</b></div>`}else cd.hidden=true}
 document.querySelectorAll('.km[data-from]').forEach(k=>{if(tIso>=k.dataset.from&&tIso<k.dataset.to){k.classList.add('on');k.querySelector('.kt').hidden=false}});
 /* katara calculator */
 const inp=$('kd'),out=$('kr');let q='';
@@ -223,11 +240,16 @@ def build():
     ent = nak_entries(year)
     byday = {x[0]: x for x in days}
     nrows = ""
-    for (k, t), (_, t2) in zip(ent, ent[1:]):
+    pairs = list(zip(ent, ent[1:]))
+    for j, ((k, t), (_, t2)) in enumerate(pairs):
         d0, d1 = t.date(), t2.date()
-        nrows += (f'<tr data-from="{d0.isoformat()}" data-to="{d1.isoformat()}"><td><b>{P.NAK[k]}</b></td>'
-                  f'<td><b>{gdate(d0, False)}</b><small>{guj(byday.get(d0))} · {VAAR[d0.weekday()]}, {t.strftime("%H:%M")}</small></td>'
-                  f'<td>{gdate(d1 - timedelta(1), False)}<small>{guj(byday.get(d1 - timedelta(1)))}</small></td></tr>')
+        last = d1 - timedelta(1)
+        col = NCOL[min(j * len(NCOL) // len(pairs), len(NCOL) - 1)]
+        nrows += (f'<li class="nq" style="--c:{col}" data-from="{d0.isoformat()}" data-to="{d1.isoformat()}" data-n="{P.NAK[k]}">'
+                  f'<div class="nd"><b>{d0.day}</b><small>{SMON[d0.month - 1]}</small></div>'
+                  f'<div class="nb"><div class="nt"><b>{P.NAK[k]}</b><span class="nx" hidden></span></div>'
+                  f'<p>🗓️ {guj(byday.get(d0))} · {VAAR[d0.weekday()]}, {t.strftime("%H:%M")} વાગ્યે</p>'
+                  f'<p class="nu">⏳ {(d1 - d0).days} દિવસ · {last.day} {SMON[last.month - 1]} ({guj(byday.get(last))}) સુધી</p></div></li>')
     rohini = ent[0][1].date()
 
     # Holi and Akhatrij from the panchang's own festival list
@@ -260,7 +282,7 @@ def build():
         ("શું દેશી વરતારો સાચો પડે?",
          "દેશી વરતારો વડીલોના અનુભવ પર આધારિત લોકપરંપરા છે. વિજ્ઞાને તેને ચોમાસાની આગાહી તરીકે સાબિત કર્યો નથી. વાવણી કે મોટા ખેતી નિર્ણય માટે IMDની સત્તાવાર આગાહી અને કૃષિ યુનિવર્સિટીની સલાહ જરૂર જુઓ."),
         (f"{year}માં રોહિણી નક્ષત્ર ક્યારે બેસશે?",
-         f"સૂર્ય {gdate(rohini, True, True)}ના રોજ રોહિણી નક્ષત્રમાં પ્રવેશશે. ચોમાસાનાં બધાં નક્ષત્રની તારીખો ઉપરના કોષ્ટકમાં છે."),
+         f"સૂર્ય {gdate(rohini, True, True)}ના રોજ રોહિણી નક્ષત્રમાં પ્રવેશશે. ચોમાસાનાં બધાં નક્ષત્રની તારીખો આ પેજ પર છે."),
     ]
     ld = [{"@context": "https://schema.org", "@type": "Article", "headline": title, "inLanguage": "gu", "description": desc,
            "datePublished": "2026-12-28", "dateModified": today.isoformat(), "mainEntityOfPage": url,
@@ -300,7 +322,7 @@ def build():
 
 <div class="cd"><h2>🌧️ ચોમાસું {year}: વરસાદનાં નક્ષત્ર ક્યારે બેસશે?</h2>
 <p>સૂર્ય દર લગભગ 13-14 દિવસે નવા નક્ષત્રમાં જાય છે. ખેડૂતો રોહિણીથી સ્વાતિ સુધીનાં નક્ષત્રને ચોમાસાનાં નક્ષત્ર ગણે છે. તારીખો ખગોળીય ગણતરી (લાહિરી અયનાંશ) પરથી છે.</p>
-<div style="overflow-x:auto"><table class="t"><tr><th>નક્ષત્ર</th><th>બેસે (ગુજરાતી તિથિ, સમય)</th><th>સુધી</th></tr>{nrows}</table></div>
+<div class="ncd" id="ncd"></div><ol class="nql">{nrows}</ol>
 <p class="up">નક્ષત્રનું વાહન (દેડકો, હાથી, ઘોડો...) દરેક પંચાંગ પોતાની ગણતરીથી લખે છે, એટલે અહીં આપ્યું નથી. <a href="/panchang/">આજનું પંચાંગ →</a></p></div>
 
 <div class="cd hcd"><h2>🔥 હોળીની ઝાળ અને અખાત્રીજનો પવન</h2>
