@@ -6,10 +6,10 @@ CSS = (
     ".sitebar{position:sticky;top:0;z-index:60;background:#163f27;color:#fff;box-shadow:0 1px 6px rgba(0,0,0,.25)}"
     ".sb{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px max(3vw,10px);min-height:54px;box-sizing:border-box}"
     ".sb-home{display:inline-flex!important;align-items:center;gap:8px;color:#fff!important;text-decoration:none;font-weight:700;font-size:18px!important;line-height:1.15;min-width:0}"
-    ".sb-home img{width:32px!important;height:32px!important;border-radius:8px;flex:none}"
+    ".sb-home img{width:40px!important;height:40px!important;border-radius:10px;flex:none}"
     ".sb-q{display:flex;gap:6px;flex:none}.sb-q a{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:50px;padding:4px 6px;border-radius:12px;"
     "background:#ffffff1f;color:#fff!important;text-decoration:none;font-size:11.5px!important;font-weight:700;line-height:1.1;white-space:nowrap}.sb-q a i{font-style:normal;font-size:19px;line-height:1}.sb-q a{text-align:center}"
-    "@media(max-width:400px){.sb-home{font-size:15px!important}.sb-home img{width:28px!important;height:28px!important}.sb-q a{min-width:44px;padding:4px 4px;font-size:10.5px!important}}"
+    "@media(max-width:400px){.sb-home{font-size:15px!important}.sb-home img{width:34px!important;height:34px!important}.sb-q a{min-width:44px;padding:4px 4px;font-size:10.5px!important}}"
     ".sb-back{max-width:1240px;margin:0 auto;padding:0 max(3vw,10px) 6px;box-sizing:border-box}.sb-back[hidden]{display:none}"
     ".sb-back a{display:inline-flex!important;align-items:center;gap:6px;min-height:34px;padding:0 14px;border-radius:999px;background:#e9b61b;color:#16231b!important;"
     "text-decoration:none;font-weight:700;font-size:15px!important;line-height:1}"
@@ -101,7 +101,7 @@ BACK = ('<div class="sb-back" id="sbBack" hidden><a href="/" id="sbBackA">← �
 
 
 def html():
-    return ('<header class="sitebar"><div class="sb"><a class="sb-home" href="/"><img src="/icons/icon-192.png" alt="" width="32" height="32">ગુજરાત હવામાન</a>'
+    return ('<header class="sitebar"><div class="sb"><a class="sb-home" href="/"><img src="/icons/logo-96.png" alt="" width="40" height="40">ગુજરાત હવામાન</a>'
             f'{QUICK}</div>{BACK}</header>' + bottom() + BAR_JS)
 
 

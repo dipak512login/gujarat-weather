@@ -1,7 +1,7 @@
 // Gujarat Havaman service worker: makes the site installable and shows the last
 // forecast when the network is weak or offline. Fresh data always comes first.
-const V = 'gh-v5';
-const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/geo/gujarat-districts.json'];
+const V = 'gh-v6';
+const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/logo-96.png', '/geo/gujarat-districts.json'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
