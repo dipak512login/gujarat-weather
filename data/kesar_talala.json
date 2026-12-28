@@ -1,6 +1,6 @@
 {
  "data": null,
  "ok": false,
- "checked_at": "2026-12-29T00:15:08+05:30",
- "error": "HTTPError: HTTP Error 404: Not Found"
+ "checked_at": "2026-12-29T00:46:14+05:30",
+ "error": "HTTPError: HTTP Error 503: Backend.max_conn reached"
 }
