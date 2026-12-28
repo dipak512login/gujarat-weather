@@ -89,3 +89,6 @@ End every guide with:
 - 2026-12-21 · crop · guide-aamba-mor-sambhal
 - 2026-12-21 · animal · guide-thandi-gay-bhens-doodh
 - 2026-12-21 · scheme · guide-soil-health-card-kevi-rite
+- 2026-12-28 · crop · guide-jiru-charmi-bhuki-chharo
+- 2026-12-28 · machinery · guide-thresher-salamati-taiyari
+- 2026-12-28 · scheme · guide-pm-kisan-ekyc-kevi-rite
