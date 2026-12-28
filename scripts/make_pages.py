@@ -202,6 +202,24 @@ def main():
                   + "".join(f'<li><a href="/{s_}/">{html.escape(g_)}</a></li>' for s_, _, g_, *_ in sorted(dists, key=lambda d: d[2]))
                   + '</ul><p style="margin:0 0 6px;font-size:14px"><a href="/about/">ℹ️ આ વેબસાઇટ વિશે</a> · <a href="/about/#privacy">ગોપનીયતા</a></p>')
     src = src.replace("<!--DISTLINKS-->", dist_links, 1)
+    # cross-link tiles on the home and district pages (where the IMD box was)
+    XL = [("/desi-vartaro/", "vartaro", "દેશી વરતારો", "કાતરા કેલ્ક્યુલેટર", "Desi vartaro", "Folk rain signs", "#fdeee4", "નવું"),
+          ("/chomasu-2027/", "monsoon", "ચોમાસું 2027", "અલ નીનો અને સંકેત", "Monsoon 2027", "El Niño signals", "#e3eefb", ""),
+          ("/vavetar-calendar/", "sowing", "વાવેતર કેલેન્ડર", "શું, ક્યારે વાવવું", "Sowing calendar", "What to sow when", "#e6f4e6", ""),
+          ("/crop-advice/", "crop", "પાક સલાહ", "3 દિવસની સલાહ", "Crop advice", "3-day advice", "#fff4d6", ""),
+          ("/bajar-bhav/", "bhav", "બજારભાવ", "આજના યાર્ડ ભાવ", "Market prices", "Today's yard rates", "#e8f3ea", ""),
+          ("/khedut-subsidy/", "subsidy", "ખેડૂત સબસિડી", "આઇ-ખેડૂત સહાય", "Farmer subsidy", "iKhedut schemes", "#fff1d9", ""),
+          ("/kesar-keri/", "kesar", "કેસર કેરી", "તાલાલા ભાવ", "Kesar mango", "Talala prices", "#fff0de", ""),
+          ("/pashupalan/", "pashu", "પશુપાલન", "ગાય-ભેંસ સંભાળ", "Livestock", "Cattle care", "#eef3e2", ""),
+          ("/panchang/", "panchang", "પંચાંગ", "તિથિ, ચોઘડિયું", "Panchang", "Tithi, choghadiya", "#fbe7ef", ""),
+          ("/khedut-samachar/", "samachar", "ખેડૂત સમાચાર", "આજના સમાચાર", "Farm news", "Today's news", "#e9eef8", ""),
+          ("/borewell/", "borewell", "બોરવેલ", "ભૂગર્ભ જળ", "Borewell", "Groundwater", "#e2f2f6", ""),
+          ("/helpline/", "helpline", "હેલ્પલાઇન", "જરૂરી નંબર", "Helpline", "Useful numbers", "#fde8e6", "")]
+    xl = "".join(f'<a href="{u}" style="--c:{c}" data-gu="{g}" data-gs="{gs}" data-en="{en}" data-es="{es}">'
+                 + (f'<span class="nw">{n}</span>' if n else "") + f'{sitebar.ic(i, 44)}<b>{g}</b><small>{gs}</small></a>'
+                 for u, i, g, gs, en, es, c, n in XL)
+    src = src.replace("<!--XLINKS-->", xl, 1)
+
 
     def qa(slug, gu, en):
         """Short questions and direct answers (Gujarati, with English words), as people search them."""
