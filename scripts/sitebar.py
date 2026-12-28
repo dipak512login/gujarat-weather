@@ -6,10 +6,10 @@ CSS = (
     ".sitebar{position:sticky;top:0;z-index:60;background:#163f27;color:#fff;box-shadow:0 1px 6px rgba(0,0,0,.25)}"
     ".sb{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px max(3vw,10px);min-height:54px;box-sizing:border-box}"
     ".sb-home{display:inline-flex!important;align-items:center;gap:8px;color:#fff!important;text-decoration:none;font-weight:700;font-size:18px!important;line-height:1.15;min-width:0}"
-    ".sb-home img{width:40px!important;height:40px!important;border-radius:10px;flex:none}"
+    ".sb-home img{width:48px!important;height:48px!important;border-radius:12px;flex:none}"
     ".sb-q{display:flex;gap:6px;flex:none}.sb-q a{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:50px;padding:4px 6px;border-radius:12px;"
     "background:#ffffff1f;color:#fff!important;text-decoration:none;font-size:11.5px!important;font-weight:700;line-height:1.1;white-space:nowrap}.sb-q a i{font-style:normal;font-size:19px;line-height:1}.sb-q a{text-align:center}"
-    "@media(max-width:400px){.sb-home{font-size:15px!important}.sb-home img{width:34px!important;height:34px!important}.sb-q a{min-width:44px;padding:4px 4px;font-size:10.5px!important}}"
+    "@media(max-width:400px){.sb-home{font-size:15px!important}.sb-home img{width:42px!important;height:42px!important}.sb-q a{min-width:44px;padding:4px 4px;font-size:10.5px!important}}"
     ".sb-back{max-width:1240px;margin:0 auto;padding:0 max(3vw,10px) 6px;box-sizing:border-box}.sb-back[hidden]{display:none}"
     ".sb-back a{display:inline-flex!important;align-items:center;gap:6px;min-height:34px;padding:0 14px;border-radius:999px;background:#e9b61b;color:#16231b!important;"
     "text-decoration:none;font-weight:700;font-size:15px!important;line-height:1}"
@@ -101,14 +101,14 @@ BACK = ('<div class="sb-back" id="sbBack" hidden><a href="/" id="sbBackA">← �
 
 
 def html():
-    return ('<header class="sitebar"><div class="sb"><a class="sb-home" href="/"><img src="/icons/logo-96.png" alt="" width="40" height="40">ગુજરાત હવામાન</a>'
+    return ('<header class="sitebar"><div class="sb"><a class="sb-home" href="/"><img src="/icons/logo-96.png" alt="" width="48" height="48">ગુજરાત હવામાન</a>'
             f'{QUICK}</div>{BACK}</header>' + bottom() + BAR_JS)
 
 
 # ---- Site footer: who runs the site, how to reach us, main links (same on every page) ----
 FOOT_CSS = (
     ".sf{background:#163f27;color:#e8f1ea;margin-top:28px;padding:22px max(4vw,14px) 26px;font-size:16px;line-height:1.55}"
-    ".sf .in{max-width:1240px;margin:0 auto}.sf .br{display:flex;gap:12px;align-items:center}.sf .br img{width:52px;height:52px;border-radius:12px;background:#fff}"
+    ".sf .in{max-width:1240px;margin:0 auto}.sf .br{display:flex;gap:12px;align-items:center}.sf .br img{width:64px;height:64px;border-radius:14px}"
     ".sf .br b{font-size:22px;color:#fff}.sf .tg{margin:8px 0 14px;color:#cfe0d4}"
     ".sf .cols{display:block}.sf h3{color:#f2c230;font-size:17px;margin:10px 0 6px}"
     ".sf ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}.sf li{margin:0}.sf li a{display:inline-block;padding:6px 12px;border:1px solid #ffffff38;border-radius:999px;background:#ffffff12;font-size:15px}.sf a{color:#fff;text-decoration:none}.sf a:hover{text-decoration:underline}"
@@ -117,7 +117,7 @@ FOOT_CSS = (
 )
 FOOTER = (
     '<footer class="sf" id="siteFoot"><div class="in">'
-    '<div class="br"><img src="/icons/icon-192.png" alt="" width="52" height="52"><b>ગુજરાત હવામાન</b></div>'
+    '<div class="br"><img src="/icons/logo-192.png" alt="" width="64" height="64"><b>ગુજરાત હવામાન</b></div>'
     '<p class="tg">ગુજરાતના ખેડૂતો માટે મફત હવામાન, પાક સલાહ અને પંચાંગ: સાદી ભાષામાં, દરરોજ. જાહેરાત નહીં.</p>'
     '<div class="cols"><div><h3>મુખ્ય સેવાઓ</h3><ul>'
     '<li><a href="/">આજનું હવામાન</a></li><li><a href="/aavtikal-nu-havaman/">આવતીકાલનું હવામાન</a></li><li><a href="/bagayat/">બાગાયતી ખેતી</a></li><li><a href="/borewell/">બોરવેલ</a></li><li><a href="/vavetar-calendar/">વાવેતર કેલેન્ડર</a></li><li><a href="/khedut-subsidy/">ખેડૂત સબસિડી</a></li><li><a href="/bajar-bhav/">આજના બજાર ભાવ</a></li><li><a href="/kesar-keri/">કેસર કેરી ભાવ</a></li><li><a href="/sadhan/">ખેડૂત સાધનો</a></li><li><a href="/helpline/">હેલ્પલાઇન</a></li>'
