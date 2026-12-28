@@ -146,7 +146,7 @@ const IC={frost:'🧊',cold:'❄️',disease:'🌫️',damp:'💧',wind:'💨',s
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const PG=(document.querySelector('meta[name=gh-page]')||{}).content||'',PD=(document.querySelector('meta[name=gh-district]')||{}).content,TITLE0=document.title;
 let L=store.get('gw-lang')||'gu',MODE=store.get('gw-mode')||'all',sel=Math.max(0,D.findIndex(d=>d.slug===store.get('gw-d')));if(sel<0||!store.get('gw-d'))sel=10;{const q=PD||new URLSearchParams(location.search).get('d'),i=D.findIndex(d=>d.slug===q);if(i>=0){sel=i;store.set('gw-d',q)}}
-let S=null,H={},AL=null,CY=null,day=0,met='alert',alF='all',cyB='all',map=null,mapLayer=null,leafletReq=null;
+let S=null,H={},AL=null,CY=null,day=0,met='alert',alF='all',cyB='nio',map=null,mapLayer=null,leafletReq=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const t=k=>T[L][k];const nm=i=>L==='gu'?D[i].gu:D[i].en;const loc=()=>L==='gu'?'gu-IN':'en-IN';
@@ -1066,9 +1066,13 @@ function stormInfo(s){const tr=s.track||[],obs=tr.filter(p=>!p.fc),fc=tr.filter(
  const pop39=Math.max(0,...tr.map(p=>p.pop39||0)),pop74=Math.max(0,...tr.map(p=>p.pop74||0));
  const lands=[...new Set([...tr.map(p=>p.country).filter(Boolean),...(s.affected||[])])];const rainMax=Math.max(0,...fc.map(p=>p.rain_mm||0));
  return{tr,obs,fc,cur,mv,peak,end,pop39,pop74,lands,rainMax}}
-{const m=istNow?istNow().getMonth()+1:new Date().getMonth()+1;if([5,6,10,11].includes(m)){const a=$('allD'),c=$('cyclones');if(a&&c)a.before(c)}}
+
 function markDist(){document.querySelectorAll('#allD .dlinks a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='/'+D[sel].slug+'/'))}
-function renderCyclones(){$('cyTitle').textContent=t('cyT');$('cySub').textContent=t('cyS');
+function renderCyclones(){
+ /* shown only while a storm is active in the Arabian Sea or Bay of Bengal; otherwise the section stays hidden */
+ {const sec=$('cyclones'),live=!!(CY&&CY.ok&&CY.storms.some(s=>s.basin==='North Indian Ocean'&&!(s.to&&Date.now()-new Date(/Z|[+-]\d\d:?\d\d$/.test(s.to)?s.to:s.to+'Z')>12*36e5)));
+  const was=sec.hidden;sec.hidden=!live;if(!live)return;if(was){const a=$('allD');if(a)a.before(sec);try{renderNav()}catch(e){}}}
+ $('cyTitle').textContent=t('cyT');$('cySub').textContent=t('cyS');
  $('cyCtl').innerHTML=[['all',t('world')],['nio',t('nio')]].map(([k,l])=>`<button class="chip" type="button" data-cyb="${k}" aria-pressed="${cyB===k}">${esc(l)}</button>`).join('');
  $('cyLeg').innerHTML=t('cyLeg').map((s,i)=>`<span><i style="background:${['#c0392b','#c0392b','#9aa5ae','#f2c230'][i]}${i===1?';opacity:.5':''}"></i>${esc(s)}</span>`).join('');
  const box=$('cyBul');if(!CY){box.innerHTML=`<div class="empty">${esc(t('load'))}</div>`;return}
@@ -1152,9 +1156,9 @@ function renderGov(){const box=$('govBox'),sec=$('govSec');const k=D[sel]&&D[sel
  const mine=it.filter(x=>x.districts.length),rest=it.filter(x=>!x.districts.length),show=[...mine,...rest].slice(0,4);
  box.innerHTML=`<h3 style="margin:0 0 8px">📌 ${gu?'હાલ ચાલુ યોજનાઓ અને અરજીઓ':'Open schemes and applications'}</h3><div style="display:grid;gap:8px">${show.map(card).join('')}</div><a href="/government-schemes/" style="display:inline-flex;margin-top:10px;padding:8px 14px;border-radius:999px;background:#d9e8f6;color:#1d3e72;font-weight:700;text-decoration:none">🏛️ ${gu?'બધી યોજનાઓ અને જાહેરાતો ›':'All schemes ›'}</a><p class="mut" style="font-size:13px;margin:8px 0 0">${gu?'અરજી પહેલાં સત્તાવાર પોર્ટલ પર ખાતરી કરો.':'Confirm on the official portal before applying.'}</p>`}
 // Section strip: jump to any section; the current one lights up.
-const SECS=[['today','📍 આજે','📍 Today'],['state','🗺️ નકશો','🗺️ Map'],['bulletin','📢 બુલેટિન','📢 Bulletin'],['next','📅 આગાહી','📅 Forecast'],['farmer','👨‍🌾 ખેડૂત','👨‍🌾 Farmers'],['ksSec','📰 સમાચાર','📰 News'],['dtable','📊 જિલ્લા કોષ્ટક','📊 Table'],['imd','🛰️ IMD','🛰️ IMD'],['alertsSec','⚠️ ચેતવણી','⚠️ Alerts'],['cyclones','🌀 ચક્રવાત','🌀 Cyclones']];
+const SECS=[['today','📍 આજે','📍 Today'],['state','🗺️ નકશો','🗺️ Map'],['bulletin','📢 બુલેટિન','📢 Bulletin'],['next','📅 આગાહી','📅 Forecast'],['farmer','👨‍🌾 ખેડૂત','👨‍🌾 Farmers'],['ksSec','📰 સમાચાર','📰 News'],['dtable','📊 જિલ્લા કોષ્ટક','📊 Table'],['xlinks','🧭 વધુ','🧭 More'],['alertsSec','⚠️ ચેતવણી','⚠️ Alerts'],['cyclones','🌀 ચક્રવાત','🌀 Cyclones']];
 const LINKS=[['/crop-advice/','🌾 પાક સલાહ','🌾 Crop advice'],['/pashupalan/',BUFI(20)+'પશુપાલન',BUFI(20)+'Livestock'],['/panchang/','📅 પંચાંગ','📅 Panchang'],['/news/','📰 લેખ','📰 Articles'],['/government-schemes/','🏛️ યોજનાઓ','🏛️ Schemes']];
-function renderNav(){const gu=L==='gu',nav=$('secnav');{const f=$('dtFold');if(f)f.textContent=gu?'📊 બધા જિલ્લાનું વિગતવાર હવામાન જુઓ':'📊 See detailed weather for every district'}$('totopT').textContent=gu?'ઉપર જાઓ':'Back to top';
+function renderNav(){const gu=L==='gu',nav=$('secnav');$('xlT').textContent=gu?'ખેડૂત માટે વધુ ઉપયોગી':'More for farmers';$('xlS').textContent=gu?'હવામાન સાથે ખેતીનું બધું એક જગ્યાએ: ટૅપ કરો અને જુઓ.':'Everything for the farm in one place: tap to open.';document.querySelectorAll('.xl a').forEach(a=>{a.querySelector('b').textContent=gu?a.dataset.gu:a.dataset.en;a.querySelector('small').textContent=gu?a.dataset.gs:a.dataset.es});{const f=$('dtFold');if(f)f.textContent=gu?'📊 બધા જિલ્લાનું વિગતવાર હવામાન જુઓ':'📊 See detailed weather for every district'}$('totopT').textContent=gu?'ઉપર જાઓ':'Back to top';
  nav.innerHTML=SECS.filter(([id])=>{const e=$(id);return e&&!e.hidden&&e.offsetParent!==null}).map(([id,g,e])=>`<a href="#${id}" data-sec="${id}">${gu?g:e}</a>`).join('')+LINKS.map(([h,g,e])=>`<a href="${h}">${gu?g:e}</a>`).join('');
  navSpy()}
 let navObs=null;
