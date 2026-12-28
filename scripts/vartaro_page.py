@@ -30,6 +30,8 @@ KATARA_FAL = {
     "ફાગણ": "પાછોતરો વરસાદ; તળાવ, કૂવા ભરાય તેવા વરસાદનો સંકેત.",
     "ચૈત્ર": "મોડો પાછોતરો વરસાદ, કે શિયાળાની શરૂઆતમાં માવઠાની શક્યતા.",
 }
+SMON = ["જાન્યુ", "ફેબ્રુ", "માર્ચ", "એપ્રિલ", "મે", "જૂન", "જુલાઈ", "ઑગ", "સપ્ટે", "ઑક્ટો", "નવે", "ડિસે"]
+KCOL = {"માગશર": "#4f6fd0", "પોષ": "#1f8ea3", "મહા": "#2e9e5b", "ફાગણ": "#d9701f", "ચૈત્ર": "#b8456f"}
 MONSOON_NAK = list(range(3, 15))  # રોહિણી ... સ્વાતિ
 DIRS = [  # (key, label, folk reading, tone, grid area)
     ("w", "પશ્ચિમ (આથમણી)", "સૌથી સારો સંકેત ગણાય: ચોમાસું સમયસર, સારો અને બધે વરસાદ, મબલખ પાક (સુકાળ).", "good", "w"),
@@ -119,6 +121,18 @@ ul.sm{padding-left:20px;margin:6px 0}ul.sm li{font-size:17px;line-height:1.6;mar
 .sci{background:#ecf8f1;border-left:5px solid #2e9e5b;border-radius:10px;padding:10px 14px;margin:10px 0}.sci p{font-size:16px}
 details.q{border-bottom:1px solid var(--line,#dfe6e1);padding:8px 0}details.q summary{cursor:pointer;font-weight:700;font-size:17px}details.q p{font-size:16px;line-height:1.6}
 .src{font-size:14px;color:#5b6a60}.src a{color:#1b5632}
+.kms{display:grid;gap:12px;margin-top:10px}@media(min-width:760px){.kms{grid-template-columns:1fr 1fr}}
+.km{border-radius:16px;border:2px solid var(--c);background:#fff;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.km .kh{background:var(--c);color:#fff;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:18px}
+.km .kt{background:#ffe066;color:#4a3500;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:800;white-space:nowrap}
+.km .kf{display:grid;grid-template-columns:1fr auto 1.25fr;align-items:stretch;gap:6px;padding:12px 12px 4px}
+.km .ka,.km .kb{border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.km .ka{background:#f1f4f8}.km .kb{background:linear-gradient(135deg,#e6f1fd,#d3e7fb)}
+.km .ka small,.km .kb small{font-size:13px;color:#4d5d53;line-height:1.35}.km .ka b,.km .kb b{font-size:18px;line-height:1.25;color:#16231b}.km .kb b{color:#0c3d73}
+.km .kar{display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--c);font-weight:800;text-align:center}
+.km .kar span{font-size:26px;line-height:1}.km .kar small{font-size:12px;line-height:1.2}
+.km .kl{margin:6px 12px 12px!important;font-size:16px!important;background:#fafbf7;border-radius:10px;padding:8px 10px;line-height:1.5}
+.km.on{box-shadow:0 0 0 4px #ffe06699,0 4px 14px rgba(0,0,0,.12)}
 .up{font-size:14px;color:#5b6a60;margin:6px 0 0}
 """
 
@@ -139,6 +153,7 @@ const today=new Date(),tIso=today.getFullYear()+'-'+String(today.getMonth()+1).p
 if(V.d[ti]){const n=V.d[ti][2];let j=ti;while(V.d[j]&&V.d[j][2]===n)j++;
  $('nk').textContent=V.nak[n];$('nkt').textContent='આજે '+lab(ti)+'. સૂર્ય '+V.nak[n]+' નક્ષત્રમાં છે'+(V.d[j]?'; '+gd(t0+j*DAY)+'થી '+V.nak[V.d[j][2]]+' નક્ષત્ર બેસશે.':'.');}
 document.querySelectorAll('tr[data-from]').forEach(tr=>{if(tIso>=tr.dataset.from&&tIso<tr.dataset.to)tr.className='now'});
+document.querySelectorAll('.km[data-from]').forEach(k=>{if(tIso>=k.dataset.from&&tIso<k.dataset.to){k.classList.add('on');k.querySelector('.kt').hidden=false}});
 /* katara calculator */
 const inp=$('kd'),out=$('kr');let q='';
 inp.min=V.start;inp.max=iso(t0+(V.d.length-1-195)*DAY);
@@ -196,9 +211,13 @@ def build():
         ra, rb = byd.get(a[0] + timedelta(195)), byd.get(b[0] + timedelta(195))
         if not (ra and rb):
             continue
-        rows += (f'<tr><td><b>{m}</b><small>{gdate(a[0], False)} – {gdate(b[0], False)}</small></td>'
-                 f'<td><b>{gdate(ra[0], False)} – {gdate(rb[0], False)}</b><small>{ra[1]} {tithi_name(ra[2])} થી {rb[1]} {tithi_name(rb[2])}</small></td>'
-                 f'<td>{e(KATARA_FAL[m])}</td></tr>')
+        sd = lambda d: f"{d.day} {SMON[d.month - 1]}"
+        rows += (f'<div class="km" style="--c:{KCOL[m]}" data-from="{a[0].isoformat()}" data-to="{(b[0] + timedelta(1)).isoformat()}">'
+                 f'<div class="kh"><b>☁️ {m}ના કાતરા</b><span class="kt" hidden>👀 હમણાં ચાલે છે</span></div>'
+                 f'<div class="kf"><div class="ka"><small>આકાશમાં દેખાય</small><b>{sd(a[0])} – {sd(b[0])}</b><small>{year - 1 if a[0].year < year else year}</small></div>'
+                 f'<div class="kar"><span>➜</span><small>+195<br>દિવસ</small></div>'
+                 f'<div class="kb"><small>🌧️ વરસાદ {year}</small><b>{sd(ra[0])} – {sd(rb[0])}</b><small>{ra[1]} {tithi_name(ra[2])} → {rb[1]} {tithi_name(rb[2])}</small></div></div>'
+                 f'<p class="kl">💬 {e(KATARA_FAL[m])}</p></div>')
 
     # Sun's monsoon nakshatras
     ent = nak_entries(year)
@@ -276,8 +295,8 @@ def build():
 <div class="nw"><p><b>☀️ અત્યારે સૂર્ય કયા નક્ષત્રમાં?</b></p><p class="big" id="nk">—</p><p id="nkt"></p></div>
 
 <div class="cd"><h2>📅 કયા મહિનાના કાતરાનો વરસાદ ક્યારે? ({year - 1}-{str(year)[2:]})</h2>
-<p>આ વર્ષની ખરી તારીખો, પંચાંગ મુજબ ગણેલી: દરેક મહિનાના કાતરામાં 195 દિવસ ઉમેર્યા છે.</p>
-<div style="overflow-x:auto"><table class="t"><tr><th>કાતરાનો મહિનો</th><th>વરસાદનો સંભવિત સમય ({year})</th><th>લોકમાન્યતા</th></tr>{rows}</table></div></div>
+<p>જે મહિનામાં કાતરા દેખાય, તેનો વરસાદ લગભગ સાડા છ મહિને પડે. આ વર્ષની ખરી તારીખો પંચાંગ મુજબ ગણી છે.</p>
+<div class="kms">{rows}</div></div>
 
 <div class="cd"><h2>🌧️ ચોમાસું {year}: વરસાદનાં નક્ષત્ર ક્યારે બેસશે?</h2>
 <p>સૂર્ય દર લગભગ 13-14 દિવસે નવા નક્ષત્રમાં જાય છે. ખેડૂતો રોહિણીથી સ્વાતિ સુધીનાં નક્ષત્રને ચોમાસાનાં નક્ષત્ર ગણે છે. તારીખો ખગોળીય ગણતરી (લાહિરી અયનાંશ) પરથી છે.</p>

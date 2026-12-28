@@ -43,6 +43,18 @@ ul.sm{padding-left:20px;margin:6px 0}ul.sm li{font-size:17px;line-height:1.6;mar
 .sci{background:#ecf8f1;border-left:5px solid #2e9e5b;border-radius:10px;padding:10px 14px;margin:10px 0}.sci p{font-size:16px}
 details.q{border-bottom:1px solid var(--line,#dfe6e1);padding:8px 0}details.q summary{cursor:pointer;font-weight:700;font-size:17px}details.q p{font-size:16px;line-height:1.6}
 .src{font-size:14px;color:#5b6a60}.src a{color:#1b5632}
+.kms{display:grid;gap:12px;margin-top:10px}@media(min-width:760px){.kms{grid-template-columns:1fr 1fr}}
+.km{border-radius:16px;border:2px solid var(--c);background:#fff;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.km .kh{background:var(--c);color:#fff;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:18px}
+.km .kt{background:#ffe066;color:#4a3500;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:800;white-space:nowrap}
+.km .kf{display:grid;grid-template-columns:1fr auto 1.25fr;align-items:stretch;gap:6px;padding:12px 12px 4px}
+.km .ka,.km .kb{border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.km .ka{background:#f1f4f8}.km .kb{background:linear-gradient(135deg,#e6f1fd,#d3e7fb)}
+.km .ka small,.km .kb small{font-size:13px;color:#4d5d53;line-height:1.35}.km .ka b,.km .kb b{font-size:18px;line-height:1.25;color:#16231b}.km .kb b{color:#0c3d73}
+.km .kar{display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--c);font-weight:800;text-align:center}
+.km .kar span{font-size:26px;line-height:1}.km .kar small{font-size:12px;line-height:1.2}
+.km .kl{margin:6px 12px 12px!important;font-size:16px!important;background:#fafbf7;border-radius:10px;padding:8px 10px;line-height:1.5}
+.km.on{box-shadow:0 0 0 4px #ffe06699,0 4px 14px rgba(0,0,0,.12)}
 .up{font-size:14px;color:#5b6a60;margin:6px 0 0}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -78,8 +90,8 @@ a{color:var(--band)}ul{padding-left:22px}li{margin:4px 0}
 <div class="nw"><p><b>☀️ અત્યારે સૂર્ય કયા નક્ષત્રમાં?</b></p><p class="big" id="nk">—</p><p id="nkt"></p></div>
 
 <div class="cd"><h2>📅 કયા મહિનાના કાતરાનો વરસાદ ક્યારે? (2026-27)</h2>
-<p>આ વર્ષની ખરી તારીખો, પંચાંગ મુજબ ગણેલી: દરેક મહિનાના કાતરામાં 195 દિવસ ઉમેર્યા છે.</p>
-<div style="overflow-x:auto"><table class="t"><tr><th>કાતરાનો મહિનો</th><th>વરસાદનો સંભવિત સમય (2027)</th><th>લોકમાન્યતા</th></tr><tr><td><b>માગશર</b><small>9 ડિસેમ્બર – 7 જાન્યુઆરી</small></td><td><b>22 જૂન – 21 જુલાઈ</b><small>જેઠ વદ ત્રીજ થી અષાઢ વદ ત્રીજ</small></td><td>ચોમાસાની શરૂઆતનો, વાવણીના વરસાદનો સમય.</td></tr><tr><td><b>પોષ</b><small>8 જાન્યુઆરી – 6 ફેબ્રુઆરી</small></td><td><b>22 જુલાઈ – 20 ઑગસ્ટ</b><small>અષાઢ વદ ચોથ થી શ્રાવણ વદ ત્રીજ</small></td><td>ચોમાસાની સમયસર શરૂઆત અને વાવણી લાયક સારો વરસાદ.</td></tr><tr><td><b>મહા</b><small>7 ફેબ્રુઆરી – 8 માર્ચ</small></td><td><b>21 ઑગસ્ટ – 19 સપ્ટેમ્બર</b><small>શ્રાવણ વદ ચોથ થી ભાદરવો વદ ત્રીજ</small></td><td>પાકના વિકાસ માટેનો મહત્વનો વરસાદ. પરંપરા મુજબ મહામાં માવઠું કે ઝાકળ વધુ પડે તો &#x27;ગર્ભ ધોવાઈ જાય&#x27; અને ચોમાસામાં ખેંચ આવે.</td></tr><tr><td><b>ફાગણ</b><small>9 માર્ચ – 6 એપ્રિલ</small></td><td><b>20 સપ્ટેમ્બર – 18 ઑક્ટોબર</b><small>ભાદરવો વદ ચોથ થી આસો વદ ત્રીજ</small></td><td>પાછોતરો વરસાદ; તળાવ, કૂવા ભરાય તેવા વરસાદનો સંકેત.</td></tr><tr><td><b>ચૈત્ર</b><small>7 એપ્રિલ – 6 મે</small></td><td><b>19 ઑક્ટોબર – 17 નવેમ્બર</b><small>આસો વદ ચોથ થી કારતક વદ ચોથ</small></td><td>મોડો પાછોતરો વરસાદ, કે શિયાળાની શરૂઆતમાં માવઠાની શક્યતા.</td></tr></table></div></div>
+<p>જે મહિનામાં કાતરા દેખાય, તેનો વરસાદ લગભગ સાડા છ મહિને પડે. આ વર્ષની ખરી તારીખો પંચાંગ મુજબ ગણી છે.</p>
+<div class="kms"><div class="km" style="--c:#4f6fd0" data-from="2026-12-09" data-to="2027-01-08"><div class="kh"><b>☁️ માગશરના કાતરા</b><span class="kt" hidden>👀 હમણાં ચાલે છે</span></div><div class="kf"><div class="ka"><small>આકાશમાં દેખાય</small><b>9 ડિસે – 7 જાન્યુ</b><small>2026</small></div><div class="kar"><span>➜</span><small>+195<br>દિવસ</small></div><div class="kb"><small>🌧️ વરસાદ 2027</small><b>22 જૂન – 21 જુલાઈ</b><small>જેઠ વદ ત્રીજ → અષાઢ વદ ત્રીજ</small></div></div><p class="kl">💬 ચોમાસાની શરૂઆતનો, વાવણીના વરસાદનો સમય.</p></div><div class="km" style="--c:#1f8ea3" data-from="2027-01-08" data-to="2027-02-07"><div class="kh"><b>☁️ પોષના કાતરા</b><span class="kt" hidden>👀 હમણાં ચાલે છે</span></div><div class="kf"><div class="ka"><small>આકાશમાં દેખાય</small><b>8 જાન્યુ – 6 ફેબ્રુ</b><small>2027</small></div><div class="kar"><span>➜</span><small>+195<br>દિવસ</small></div><div class="kb"><small>🌧️ વરસાદ 2027</small><b>22 જુલાઈ – 20 ઑગ</b><small>અષાઢ વદ ચોથ → શ્રાવણ વદ ત્રીજ</small></div></div><p class="kl">💬 ચોમાસાની સમયસર શરૂઆત અને વાવણી લાયક સારો વરસાદ.</p></div><div class="km" style="--c:#2e9e5b" data-from="2027-02-07" data-to="2027-03-09"><div class="kh"><b>☁️ મહાના કાતરા</b><span class="kt" hidden>👀 હમણાં ચાલે છે</span></div><div class="kf"><div class="ka"><small>આકાશમાં દેખાય</small><b>7 ફેબ્રુ – 8 માર્ચ</b><small>2027</small></div><div class="kar"><span>➜</span><small>+195<br>દિવસ</small></div><div class="kb"><small>🌧️ વરસાદ 2027</small><b>21 ઑગ – 19 સપ્ટે</b><small>શ્રાવણ વદ ચોથ → ભાદરવો વદ ત્રીજ</small></div></div><p class="kl">💬 પાકના વિકાસ માટેનો મહત્વનો વરસાદ. પરંપરા મુજબ મહામાં માવઠું કે ઝાકળ વધુ પડે તો &#x27;ગર્ભ ધોવાઈ જાય&#x27; અને ચોમાસામાં ખેંચ આવે.</p></div><div class="km" style="--c:#d9701f" data-from="2027-03-09" data-to="2027-04-07"><div class="kh"><b>☁️ ફાગણના કાતરા</b><span class="kt" hidden>👀 હમણાં ચાલે છે</span></div><div class="kf"><div class="ka"><small>આકાશમાં દેખાય</small><b>9 માર્ચ – 6 એપ્રિલ</b><small>2027</small></div><div class="kar"><span>➜</span><small>+195<br>દિવસ</small></div><div class="kb"><small>🌧️ વરસાદ 2027</small><b>20 સપ્ટે – 18 ઑક્ટો</b><small>ભાદરવો વદ ચોથ → આસો વદ ત્રીજ</small></div></div><p class="kl">💬 પાછોતરો વરસાદ; તળાવ, કૂવા ભરાય તેવા વરસાદનો સંકેત.</p></div><div class="km" style="--c:#b8456f" data-from="2027-04-07" data-to="2027-05-07"><div class="kh"><b>☁️ ચૈત્રના કાતરા</b><span class="kt" hidden>👀 હમણાં ચાલે છે</span></div><div class="kf"><div class="ka"><small>આકાશમાં દેખાય</small><b>7 એપ્રિલ – 6 મે</b><small>2027</small></div><div class="kar"><span>➜</span><small>+195<br>દિવસ</small></div><div class="kb"><small>🌧️ વરસાદ 2027</small><b>19 ઑક્ટો – 17 નવે</b><small>આસો વદ ચોથ → કારતક વદ ચોથ</small></div></div><p class="kl">💬 મોડો પાછોતરો વરસાદ, કે શિયાળાની શરૂઆતમાં માવઠાની શક્યતા.</p></div></div></div>
 
 <div class="cd"><h2>🌧️ ચોમાસું 2027: વરસાદનાં નક્ષત્ર ક્યારે બેસશે?</h2>
 <p>સૂર્ય દર લગભગ 13-14 દિવસે નવા નક્ષત્રમાં જાય છે. ખેડૂતો રોહિણીથી સ્વાતિ સુધીનાં નક્ષત્રને ચોમાસાનાં નક્ષત્ર ગણે છે. તારીખો ખગોળીય ગણતરી (લાહિરી અયનાંશ) પરથી છે.</p>
@@ -129,6 +141,7 @@ const today=new Date(),tIso=today.getFullYear()+'-'+String(today.getMonth()+1).p
 if(V.d[ti]){const n=V.d[ti][2];let j=ti;while(V.d[j]&&V.d[j][2]===n)j++;
  $('nk').textContent=V.nak[n];$('nkt').textContent='આજે '+lab(ti)+'. સૂર્ય '+V.nak[n]+' નક્ષત્રમાં છે'+(V.d[j]?'; '+gd(t0+j*DAY)+'થી '+V.nak[V.d[j][2]]+' નક્ષત્ર બેસશે.':'.');}
 document.querySelectorAll('tr[data-from]').forEach(tr=>{if(tIso>=tr.dataset.from&&tIso<tr.dataset.to)tr.className='now'});
+document.querySelectorAll('.km[data-from]').forEach(k=>{if(tIso>=k.dataset.from&&tIso<k.dataset.to){k.classList.add('on');k.querySelector('.kt').hidden=false}});
 /* katara calculator */
 const inp=$('kd'),out=$('kr');let q='';
 inp.min=V.start;inp.max=iso(t0+(V.d.length-1-195)*DAY);
