@@ -1,2 +1,2 @@
-saved data/mandi.json (19 KB)
-saved data/mandi_hist.json (6 KB)
+saved data/mandi.json (23 KB)
+saved data/mandi_hist.json (10 KB)
