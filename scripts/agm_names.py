@@ -69,6 +69,9 @@ MARKET = {
     "Bardoli(Kadod) APMC": ("kadod", "કડોદ (બારડોલી)", "surat"), "Chikli(Khorgam) APMC": ("khergam", "ખેરગામ (ચીખલી)", "navsari"),
     "Pardi(Motavagachiya) APMC": ("pardi-motavaghchhipa", "પારડી (મોટા વાઘછીપા)", "valsad"), "Pardi(Rohinee) APMC": ("pardi-rohina", "પારડી (રોહિણા)", "valsad"),
     "Pardi(Ugvada) APMC": ("pardi-ugvada", "પારડી (ઉગવાડા)", "valsad"), "Pardi(Vapi) APMC": ("vapi", "વાપી", "valsad"),
+    "Manavdar APMC": ("manavadar", "માણાવદર", "junagadh"), "Thara(Shihori) APMC": ("thara-shihori", "થરા (શિહોરી)", "banaskantha"),
+    "Vijapur(Gojjariya) APMC": ("vijapur-gozariya", "વિજાપુર (ગોઝારિયા)", "mehsana"), "Vijapur(Kukarvada) APMC": ("vijapur-kukarvada", "વિજાપુર (કુકરવાડા)", "mehsana"),
+    "Zalod(Sanjeli) APMC": ("sanjeli", "સંજેલી (ઝાલોદ)", "dahod"),
     "Jetpur(Dist.Rajkot) APMC": ("jetpur", "જેતપુર", "rajkot"), "Kalol APMC": ("kalol", "કલોલ", "gandhinagar"),
 }
 
@@ -109,7 +112,8 @@ COMM = {  # Agmarknet commodity -> (our crop id, Gujarati). Ids match the earlie
     "Rajgir": ("rajgir", "રાજગરો"), "Dry Chillies": ("dry-chilli", "સૂકા મરચા"), "Corriander seed": ("coriander-seed", "ધાણા"),
     "Garlic": ("garlic", "લસણ"), "Methi Seeds": ("fenugreek-seed", "મેથી"), "Soyabean": ("soybean", "સોયાબીન"), "Maize": ("maize", "મકાઈ"),
     "Paddy(Common)": ("paddy", "ડાંગર"), "Paddy(Fine/Superfine/Grade A)": ("paddy-fine", "ડાંગર (ઝીણી)"), "Rice": ("rice", "ચોખા"),
-    "Cotton Seed": ("cotton-seed", "કપાસિયા"), "Kulthi(Horse Gram)": ("horse-gram", "કળથી"), "Mataki": ("moth-bean", "મઠ"),
+    "Groundnut(Split)": ("groundnut-split", "મગફળી (ફાડા)"), "Moath Dal": ("moth-dal", "મઠની દાળ"), "Beans": ("beans", "બીન્સ (શીંગ)"),
+    "Lime": ("lime", "લીંબુ (લાઈમ)"), "Cotton Seed": ("cotton-seed", "કપાસિયા"), "Kulthi(Horse Gram)": ("horse-gram", "કળથી"), "Mataki": ("moth-bean", "મઠ"),
     "Millets": ("millets", "હલકા ધાન્ય"), "Asalia": ("asalia", "અસાળિયો"), "Sanai/Sunhemp": ("sunhemp", "શણ"),
     "Gram Raw(Chholia)": ("green-chickpea", "લીલા ચણા (પોપટા)"),
     "Onion": ("onion", "ડુંગળી"), "Onion Green": ("green-onion", "લીલી ડુંગળી"), "Potato": ("potato", "બટાકા"), "Tomato": ("tomato", "ટામેટા"),

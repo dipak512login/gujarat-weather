@@ -74,7 +74,7 @@ CSS = """
 .yh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}.yh h3{margin:0;font-size:19px}.yh h3 a{color:inherit}
 .dt{font-size:14px;font-weight:700;border-radius:999px;padding:3px 10px;background:#e3f3e8;color:#17552b;white-space:nowrap}.dt.old{background:#fdeceb;color:#8a2b14}
 .yd{font-size:14px;color:#5b6a60;margin:2px 0 6px}
-.pr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0;border-top:1px solid #eef2ef;align-items:center}
+.pr{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:9px 0 7px;border-top:1px solid #eef2ef;align-items:center}.lh{display:flex;gap:14px;text-align:right}.lh span{display:block;font-size:19px;font-weight:800;line-height:1.15;min-width:72px}.lh i{display:block;font-style:normal;font-size:12px;font-weight:700;color:#5b6a60}.lh span:last-child{color:#17552b}.av{grid-column:1/-1;font-size:13.5px;color:#5b6a60;margin-top:3px}.av .up{color:#17552b;font-weight:700}.av .dn{color:#8a2b14;font-weight:700}.sum{background:#f4f7f5;border-radius:14px;padding:10px 14px;margin:10px 0}.sum p{margin:5px 0;font-size:16.5px;line-height:1.55}.sum a{color:#1b5632;font-weight:700}table.tr{border-collapse:collapse;font-size:15px;margin:6px 0}table.tr td,table.tr th{padding:4px 10px 4px 0;text-align:left}table.tr th{font-size:13px;color:#5b6a60}
 .pr .n{font-size:17px;font-weight:700}.pr .n small{display:block;font-weight:400;font-size:13px;color:#5b6a60}
 .pr .v{text-align:right;font-size:19px;font-weight:800}.pr .v small{display:block;font-size:13px;font-weight:400;color:#5b6a60}
 .ch{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:1px 6px;margin-top:2px}.ch.up{background:#e3f3e8;color:#17552b}.ch.dn{background:#fdeceb;color:#8a2b14}.ch.eq{background:#eef0f2;color:#3c4a41}
@@ -87,7 +87,7 @@ table.ct th{font-size:13px;color:#5b6a60}table.ct td b{font-size:18px}
 details.q{border-bottom:1px solid var(--line,#dfe6e1);padding:8px 0}details.q summary{cursor:pointer;font-weight:700;font-size:17px}details.q p{font-size:16px;line-height:1.6}
 """
 
-NOTE = ("<p>💡 ભાવ 20 કિલો (1 મણ) ના છે. <b>મોડલ ભાવ</b> એટલે યાર્ડમાં સૌથી વધુ સોદા થયા તે ભાવ; નીચો-ઊંચો ભાવ ગુણવત્તા પ્રમાણે છે.</p>"
+NOTE = ("<p>💡 ભાવ 20 કિલો (1 મણ) ના છે. નીચો અને ઊંચો ભાવ માલની ગુણવત્તા પ્રમાણે છે. નાના અક્ષરમાં આપેલો <b>સરેરાશ ભાવ</b> (મોડલ ભાવ) એટલે યાર્ડમાં સૌથી વધુ સોદા થયા તે ભાવ.</p>"
         "<p>⚠️ ભાવ માલની ગુણવત્તા, ભેજ અને હરાજી પ્રમાણે બદલાય છે. <b>વેચતાં પહેલાં યાર્ડમાં ખાતરી કરો.</b> "
         "સ્ત્રોત: Agmarknet (ભારત સરકાર), યાર્ડના છેલ્લા અહેવાલ મુજબ. આ સરકારી વેબસાઇટ નથી.</p>")
 
@@ -108,17 +108,26 @@ def write(path, title, desc, hd, body):
 
 
 def row(c, m, hist, extra=""):
+    """One crop: નીચો and ઊંચો ભાવ big (what Gujarat yards and papers quote), the average (modal) and its change small."""
     last, week = change(hist, m["id"], c["id"], m["date"])
-    wk = f' <span class="ch {"up" if week[0] > 0 else "dn" if week[0] < 0 else "eq"}">અઠવાડિયે {"▲" if week[0] > 0 else "▼" if week[0] < 0 else "="} {rs(abs(week[0]))}</span>' if week else ""
     vn = var_name(c.get("variety"))
     var = f'<small>{e(vn)}</small>' if vn and vn.lower() not in ("other", "local", c["gu"].lower()) else ""
+    ch = ""
+    if last:
+        v = last[0]
+        ch = (" · ગયા ભાવ જેટલો" if v == 0 else f' · <span class="{"up" if v > 0 else "dn"}">{"▲" if v > 0 else "▼"} {rs(abs(v))}</span>')
+    wk = (f' · અઠવાડિયે <span class="{"up" if week[0] > 0 else "dn" if week[0] < 0 else ""}">{"▲" if week[0] > 0 else "▼" if week[0] < 0 else "="} {rs(abs(week[0]))}</span>'
+          if week else "")
+    one = c["lo"] == c["hi"]
+    nums = (f'<span class="lh1"><i>ભાવ</i>{rs(c["hi"])}</span>' if one
+            else f'<span><i>નીચો</i>{rs(c["lo"])}</span><span><i>ઊંચો</i>{rs(c["hi"])}</span>')
     return (f'<div class="pr" data-c="{e(c["id"])} {e(c["gu"])}"{extra}><div class="n">{e(c["gu"])}{var}</div>'
-            f'<div class="v">{rs(c["mo"])}<small>{rs(c["lo"])}–{rs(c["hi"])}</small>{arrow(last)}{wk}</div></div>')
+            f'<div class="lh">{nums}</div><div class="av">સરેરાશ ભાવ {rs(c["mo"])}{ch}{wk}</div></div>')
 
 
 def share_text(m):
     lines = [f"📈 {m['gu']} માર્કેટ યાર્ડના ભાવ ({dl(m['date'])}, ₹ પ્રતિ 20 કિલો)"]
-    lines += [f"{c['gu']}: {rs(c['mo'])} ({rs(c['lo'])}–{rs(c['hi'])})" for c in order(m["crops"])[:12]]
+    lines += [f"{c['gu']}: {rs(c['hi'])}" if c["lo"] == c["hi"] else f"{c['gu']}: નીચો {rs(c['lo'])}, ઊંચો {rs(c['hi'])}" for c in order(m["crops"])[:12]]
     lines += ["વેચતાં પહેલાં યાર્ડમાં ખાતરી કરો.", f"{SITE}{BASE}/{m['id']}/"]
     return "https://wa.me/?text=" + urllib.parse.quote("\n".join(lines))
 
@@ -148,6 +157,47 @@ VAR_FIX = {"cucumbar": "Cucumber", "soyabeen": "", "guaar": "", "bhindi": "", "m
 def var_name(v):
     k = (v or "").strip().lower()
     return VAR_FIX.get(k, (v or "").strip())
+
+
+ORD = {2: "બીજા", 3: "ત્રીજા", 4: "ચોથા", 5: "પાંચમા", 6: "છઠ્ઠા", 7: "સાતમા", 8: "આઠમા", 9: "નવમા", 10: "દસમા"}
+
+
+def yard_summary(m, ms, hist, crop_pages, today):
+    """A few sentences made from this yard's own numbers, so each yard page says something of its own."""
+    cs, rg = order(m["crops"]), dict(REGIONS).get(m["region"], "")
+    out = [(f"<b>{e(dl(m['date'], True))}ના રોજ {e(m['gu'])} યાર્ડમાં {len(cs)} પાકના ભાવ નોંધાયા.</b>" if not stale(m, today)
+            else f"<b>{e(m['gu'])} યાર્ડનો છેલ્લો અહેવાલ {e(dl(m['date'], True))}નો છે: {len(cs)} પાકના ભાવ.</b> નવો અહેવાલ આવતાં અહીં બદલાશે.")]
+    main = ", ".join(f"{e(c['gu'])} {rs(c['hi'])}" if c["lo"] == c["hi"] else f"{e(c['gu'])} {rs(c['lo'])} થી {rs(c['hi'])}" for c in cs[:2])
+    out.append(f"મુખ્ય પાક: {main} (20 કિલો).")
+    up = dn = eq = 0
+    for c in cs:
+        last = change(hist, m["id"], c["id"], m["date"])[0]
+        if last:
+            up, dn, eq = up + (last[0] > 0), dn + (last[0] < 0), eq + (last[0] == 0)
+    if up + dn + eq:
+        bits = [f"{up} પાકના સરેરાશ ભાવ વધ્યા" if up else "", f"{dn} પાકના ઘટ્યા" if dn else "", f"{eq} પાકના સ્થિર રહ્યા" if eq else ""]
+        bits = [b for b in bits if b]
+        out.append("ગયા અહેવાલ કરતાં " + (", ".join(bits[:-1]) + " અને " + bits[-1] if len(bits) > 1 else bits[0]) + ".")
+    for c in cs[:3]:
+        if c["id"] not in crop_pages:
+            continue
+        rows = [(x, cc) for x, cc in crop_pages[c["id"]]["rows"] if x["region"] == m["region"]]
+        if len(rows) < 2:
+            continue
+        his = sorted((cc["hi"] for _, cc in rows), reverse=True)
+        rank = his.index(c["hi"]) + 1
+        pos = ("એટલે આ વિસ્તારમાં સૌથી ઊંચો ભાવ અહીં છે" if rank == 1
+               else f"એટલે ઊંચા ભાવમાં આ યાર્ડ {ORD.get(rank, f'{rank}મા')} ક્રમે છે")
+        out.append(f'<a href="/{BASE}/{e(c["id"])}/">{e(c["gu"])}</a>: અહીં ઊંચો ભાવ {rs(c["hi"])}; {e(rg)}નાં {len(rows)} યાર્ડમાં '
+                   f"ઊંચો ભાવ {rs(his[-1])} થી {rs(his[0])} વચ્ચે છે, {pos}.")
+    trend = ""
+    if cs:
+        h = (hist.get(m["id"]) or {}).get(cs[0]["id"]) or {}
+        pts = [d for d in sorted(h) if d <= m["date"]][-6:]
+        if len(pts) >= 3:
+            trend = (f'<p>{e(cs[0]["gu"])}નો સરેરાશ ભાવ, છેલ્લા {len(pts)} અહેવાલમાં:</p><table class="tr"><tr><th>તારીખ</th><th>સરેરાશ ભાવ</th></tr>'
+                     + "".join(f"<tr><td>{e(dl(d))}</td><td>{rs(h[d])}</td></tr>" for d in reversed(pts)) + "</table>")
+    return '<div class="sum">' + "".join(f"<p>{x}</p>" for x in out) + trend + "</div>"
 
 
 def build(dists):
@@ -192,13 +242,13 @@ def build(dists):
           ("ભાવ કેટલા કિલોના છે?", "બધા ભાવ 20 કિલો (1 મણ) ના છે. Agmarknet ક્વિન્ટલ (100 કિલો)ના ભાવ આપે છે, તેને 5 વડે ભાગીને મણનો ભાવ બતાવ્યો છે."),
           ("મોડલ ભાવ એટલે શું?", "યાર્ડમાં તે દિવસે સૌથી વધુ સોદા જે ભાવે થયા તે ભાવ. નીચો અને ઊંચો ભાવ માલની ગુણવત્તા પ્રમાણે હોય છે."),
           ("રવિવારે ભાવ કેમ નથી બદલાતા?", "ઘણાં યાર્ડમાં રવિવારે અથવા રજાના દિવસે હરાજી થતી નથી. ત્યારે છેલ્લા કામકાજના દિવસના ભાવ તેની તારીખ સાથે બતાવીએ છીએ.")]
-    qa += [(f"{v['gu']}નો ભાવ શું છે?", "; ".join(f"{m['gu']} {rs(c['mo'])} ({dl(m['date'])})" for m, c in sorted(v["rows"], key=lambda x: -x[1]["mo"])[:4]) + " (20 કિલો).") for k, v in top]
+    qa += [(f"{v['gu']}નો ભાવ શું છે?", "; ".join(f"{m['gu']} {rs(c['lo'])} થી {rs(c['hi'])} ({dl(m['date'])})" for m, c in sorted(v["rows"], key=lambda x: -x[1]["hi"])[:4]) + " (20 કિલો).") for k, v in top]
     ld_faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}
     is_today = main_date == today
     title = (f"આજના બજાર ભાવ ગુજરાત ({dl(main_date)})" if is_today else f"બજાર ભાવ ગુજરાત ({dl(main_date)})") + ": માર્કેટ યાર્ડ ભાવ, કપાસ, જીરું, મગફળી | APMC Rates"
-    desc = (f"ગુજરાતનાં {len(ms)} માર્કેટ યાર્ડના ભાવ: " + ", ".join(f"{v['gu']} {rs(max(c['mo'] for _, c in v['rows']))}" for _, v in top)
-            + f" (20 કિલો, {dl(main_date)}). દરેક પાકનો નીચો, ઊંચો અને મોડલ ભાવ, યાર્ડની તારીખ સાથે.")
+    desc = (f"ગુજરાતનાં {len(ms)} માર્કેટ યાર્ડના ભાવ: " + ", ".join(f"{v['gu']} {rs(max(c['hi'] for _, c in v['rows']))} સુધી" for _, v in top)
+            + f" (20 કિલો, {dl(main_date)}). દરેક પાકનો નીચો અને ઊંચો ભાવ, યાર્ડની તારીખ સાથે.")
     js = r"""
 (function(){const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];let my='';try{my=localStorage.getItem('gw-yard')||''}catch(e){}
 function mine(){const sel=$('#myy');if(sel)sel.value=my;$$('.yc').forEach(c=>c.classList.toggle('my',c.dataset.y===my));if(my){const c=$('#y-'+my),f=$('#myslot');if(c&&f){f.innerHTML='';f.appendChild(c.cloneNode(true));f.querySelector('.yc').id='';wire(f)}}else if($('#myslot'))$('#myslot').innerHTML=''}
@@ -224,12 +274,13 @@ const q=$('#q');if(q)q.oninput=()=>{const v=q.value.trim().toLowerCase();let n=0
         dname = dgu.get(m["district"], m.get("district_gu", ""))
         rows = "".join(row(c, m, hist) for c in cs)
         same = [x for x in ms if x["district"] == m["district"] and x["id"] != m["id"]]
-        top3 = ", ".join(f"{c['gu']} {rs(c['mo'])}" for c in cs[:3])
+        top3 = ", ".join(f"{c['gu']} {rs(c['lo'])}–{rs(c['hi'])}" for c in cs[:3])
         title = f"{m['gu']} માર્કેટ યાર્ડના ભાવ ({dl(m['date'])}): {', '.join(c['gu'] for c in cs[:3])} | {m['en']} APMC Rates"
-        desc = f"{m['gu']} યાર્ડ ({dname} જિલ્લો), {dl(m['date'])}ના ભાવ: {top3} (20 કિલો). બધા {len(cs)} પાકનો નીચો, ઊંચો અને મોડલ ભાવ."
+        desc = f"{m['gu']} યાર્ડ ({dname} જિલ્લો), {dl(m['date'])}ના ભાવ: {top3} (20 કિલો). બધા {len(cs)} પાકનો નીચો અને ઊંચો ભાવ."
         links = "".join(f'<a class="lk" href="/{BASE}/{e(x["id"])}/">{e(x["gu"])} યાર્ડ</a>' for x in same)
         body = f"""<h1>📈 {e(m['gu'])} માર્કેટ યાર્ડના ભાવ</h1>
 <div class="yh"><p class="yd">{e(dname)} જિલ્લો · {len(cs)} પાક · ₹ પ્રતિ 20 કિલો</p>{badge(m, today)}</div>
+{yard_summary(m, ms, hist, crop_pages, today)}
 <section class="yc">{rows}</section>
 <div class="ya"><a class="wa" href="{e(share_text(m))}" rel="noopener">WhatsApp પર મોકલો</a><a class="lk" href="/{e(m['district'])}/">{e(dname)}નું હવામાન</a><a class="lk" href="/crop-advice/{e(m['district'])}/">પાક સલાહ</a>{links}<a class="lk" href="/{BASE}/">બધાં યાર્ડ →</a></div>
 <div class="mi">{NOTE}</div>"""
@@ -239,17 +290,26 @@ const q=$('#q');if(q)q.oninput=()=>{const v=q.value.trim().toLowerCase();let n=0
 
     # ---------- crop pages ----------
     for k, v in crop_pages.items():
-        rows = sorted(v["rows"], key=lambda x: -x[1]["mo"])
-        hi, lo = rows[0], rows[-1]
+        rows = sorted(v["rows"], key=lambda x: (-x[1]["hi"], -x[1]["mo"]))
+        top = rows[0]
+        fresh = sum(1 for m, _ in rows if not stale(m, today))
+        his = [c["hi"] for _, c in rows]
+        reg = []
+        for rid, rgu in REGIONS:
+            rr = [x for x in rows if x[0]["region"] == rid]
+            if rr:
+                reg.append(f"{e(rgu)}: <b>{e(rr[0][0]['gu'])} {rs(rr[0][1]['hi'])}</b> ({len(rr)} યાર્ડ)")
         tr = "".join(f'<tr><td><a href="/{BASE}/{e(m["id"])}/">{e(m["gu"])}</a><br><small>{e(dl(m["date"]))}{" · છેલ્લો ભાવ" if stale(m, today) else ""}</small></td>'
-                     f'<td><b>{rs(c["mo"])}</b><br><small>{rs(c["lo"])}–{rs(c["hi"])}</small></td><td>{arrow(change(hist, m["id"], k, m["date"])[0])}</td></tr>' for m, c in rows)
+                     f'<td>{rs(c["lo"])}</td><td><b>{rs(c["hi"])}</b></td><td><small>{rs(c["mo"])}</small><br>{arrow(change(hist, m["id"], k, m["date"])[0])}</td></tr>' for m, c in rows)
         title = f"{v['gu']}નો ભાવ{' આજે' if all(m['date'] == today for m, _ in rows) else ''} ({dl(max(m['date'] for m, _ in rows))}): ગુજરાતનાં માર્કેટ યાર્ડમાં | {k.replace('-', ' ').title()} Price Gujarat"
-        desc = (f"{v['gu']}નો ભાવ {len(rows)} યાર્ડમાં: સૌથી ઊંચો {hi[0]['gu']} {rs(hi[1]['mo'])}, સૌથી નીચો {lo[0]['gu']} {rs(lo[1]['mo'])} (20 કિલો, મોડલ ભાવ). "
-                "દરેક યાર્ડની તારીખ અને નીચો-ઊંચો ભાવ.")
+        desc = (f"{v['gu']}નો ભાવ {len(rows)} યાર્ડમાં: સૌથી ઊંચો ભાવ {top[0]['gu']} {rs(top[1]['hi'])} (20 કિલો). "
+                "દરેક યાર્ડનો નીચો અને ઊંચો ભાવ, તારીખ સાથે.")
         body = f"""<h1>📈 {e(v['gu'])}નો ભાવ: ગુજરાતનાં માર્કેટ યાર્ડમાં</h1>
-<div class="mi"><p>સૌથી ઊંચો મોડલ ભાવ: <b>{e(hi[0]['gu'])} {rs(hi[1]['mo'])}</b> · સૌથી નીચો: <b>{e(lo[0]['gu'])} {rs(lo[1]['mo'])}</b> (20 કિલો).</p>
+<div class="mi"><p>સૌથી ઊંચો ભાવ: <b>{e(top[0]['gu'])} {rs(top[1]['hi'])}</b> (20 કિલો). {len(rows)} યાર્ડમાં ઊંચો ભાવ {rs(min(his))} થી {rs(max(his))} વચ્ચે છે.</p>
+<p>{fresh} યાર્ડના ભાવ તાજા અહેવાલના છે{f"; બાકીના {len(rows) - fresh} યાર્ડમાં છેલ્લો ભાવ તેની તારીખ સાથે છે" if fresh < len(rows) else ""}.</p>
 <p>ફરક ઘણી વાર ગુણવત્તા અને જાતને લીધે હોય છે; ફક્ત ભાવ જોઈને દૂરના યાર્ડમાં ન જાઓ, ભાડું પણ ગણો.</p></div>
-<table class="ct"><thead><tr><th>યાર્ડ (તારીખ)</th><th>મોડલ (નીચો–ઊંચો)</th><th>ફેરફાર</th></tr></thead><tbody>{tr}</tbody></table>
+{('<div class="sum"><p><b>વિસ્તાર પ્રમાણે સૌથી ઊંચો ભાવ</b></p>' + "".join(f"<p>{x}</p>" for x in reg) + "</div>") if len(reg) > 1 else ""}
+<table class="ct"><thead><tr><th>યાર્ડ (તારીખ)</th><th>નીચો</th><th>ઊંચો</th><th>સરેરાશ</th></tr></thead><tbody>{tr}</tbody></table>
 <div class="ya"><a class="lk" href="/{BASE}/">બધાં યાર્ડ →</a></div><div class="mi">{NOTE}</div>"""
         write(f"{BASE}/{k}", title, desc, head(title, desc, SITE + f"{BASE}/{k}/",
               [("ગુજરાત હવામાન", SITE), ("બજાર ભાવ", SITE + BASE + "/"), (v["gu"], SITE + f"{BASE}/{k}/")]), body)
