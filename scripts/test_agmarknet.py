@@ -22,6 +22,11 @@ def probe(label, params, ua=UA):
 import urllib.error
 if KEY:
     log("key length", len(KEY), "looks hex", all(c in "0123456789abcdef" for c in KEY.lower()))
+    log("shape: http", KEY.lower().startswith("http"), "| has api-key=", "api-key=" in KEY, "| curl", KEY.lower().startswith("curl"), "| spaces", KEY.count(" "), "| newlines", KEY.count("\n"), "| dots", KEY.count("."), "| &", KEY.count("&"), "| quotes", KEY.count("'")+KEY.count('"'))
+    import re
+    m = re.search(r"api-key=([0-9a-fA-F]{20,})", KEY)
+    if m:
+        KEY = m.group(1); log("found a key inside the secret, length", len(KEY))
     probe("no-filter limit1", {"limit": 1})
     probe("no-filter python-ua", {"limit": 1}, ua="Python-urllib/3")
     try:
