@@ -1,1 +1,1 @@
-key length 56; public sample key: True; same first 20 as sample (all user keys start alike): True
+key length 56; public sample key: False; same first 20 as sample (all user keys start alike): True
