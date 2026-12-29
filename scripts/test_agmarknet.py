@@ -11,11 +11,12 @@ def get(params):
     req = urllib.request.Request(f"https://api.data.gov.in/resource/{RES}?{q}", headers={"User-Agent": UA})
     for t in range(5):
         try:
-            with urllib.request.urlopen(req, timeout=90) as r:
+            with urllib.request.urlopen(req, timeout=150) as r:
                 return json.load(r)
-        except urllib.error.HTTPError as e:
-            if e.code != 429 or t == 4: raise
-            log("429, waiting", 20 * (t + 1), "s"); time.sleep(20 * (t + 1))
+        except (TimeoutError, urllib.error.URLError) as e:
+            if isinstance(e, urllib.error.HTTPError) and e.code != 429 or t == 4: raise
+            log("retry after", type(e).__name__, getattr(e, "code", ""))
+            time.sleep(20 * (t + 1))
 def probe(label, params, ua=UA):
     q = urllib.parse.urlencode({"api-key": KEY, "format": "json", **params})
     req = urllib.request.Request(f"https://api.data.gov.in/resource/{RES}?{q}", headers={"User-Agent": ua, "Accept": "application/json"})
@@ -41,7 +42,7 @@ else:
         try:
             recs, off = [], 0
             while True:
-                d = get({flt: "Gujarat", "limit": 1000, "offset": off})
+                d = get({flt: "Gujarat", "limit": 250, "offset": off})
                 total = d.get("total"); batch = d.get("records", [])
                 recs += batch; off += len(batch)
                 if not batch or off >= int(total or 0) or off > 20000: break
