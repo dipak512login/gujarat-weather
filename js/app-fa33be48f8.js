@@ -1048,12 +1048,28 @@ function hzWhy(k,i,lg=L){const gu=lg==='gu',f=Math.round,out=[],o=offL(k,i);if(o
 function mapPick(k){const el=$('mapPick');if(!el||!S)return;const gu=L==='gu',lv=hzAll(k,day),why=hzWhy(k,day),farm=(fullAlerts(k,day)||[]).filter(x=>x.key!=='good').map(x=>x.title).slice(0,3);
  el.hidden=false;el.className='mpick sev'+lv;el.innerHTML=`<div style="flex:1 1 220px"><b>📍 ${esc(nm(k))}: ${lv?'⚠️':'✅'} ${esc(T[L].lv[lv])}</b>${why.length?`<div style="font-size:15px;margin-top:3px">${esc(gu?'કારણ: ':'Why: ')}${esc(why.join(' · '))}</div>`:''}${farm.length?`<div style="font-size:14px;color:var(--mut);margin-top:3px">${esc(gu?'ખેતી સલાહ: ':'Farm advice: ')}${esc(farm.join(', '))}</div>`:''}</div>
  <button type="button" id="mpUp">${gu?'આખું બુલેટિન વાંચો ↑':'Read the bulletin ↑'}</button>`;$('mpUp').onclick=()=>$('top').scrollIntoView({behavior:'smooth'})}
-/* under the map: which districts carry a colour today, and why (no tap needed) */
+/* under the map: one plain sentence per kind of warning for the chosen day, the districts it covers, and its source.
+   Official (IMD / SACHET) warnings first; then the forecast model's own cold, heat, rain, wind and fog levels. */
+const WSEN={'cold wave':['શીતલહેરની શક્યતા છે','a cold wave is likely'],'cold day':['દિવસે પણ ભારે ઠંડી (ઠંડો દિવસ) રહેશે','a cold day is likely'],
+ 'heat wave':['લૂ (હીટવેવ)ની શક્યતા છે','a heat wave is likely'],'fog':['ગાઢ ધુમ્મસની શક્યતા છે','dense fog is likely'],
+ 'very heavy rain':['અતિ ભારે વરસાદની શક્યતા છે','very heavy rain is likely'],'heavy rain':['ભારે વરસાદની શક્યતા છે','heavy rain is likely'],
+ 'hail':['કરા પડવાની શક્યતા છે','hail is possible'],'thunderstorm':['ગાજવીજ સાથે વરસાદની શક્યતા છે','thunderstorms are likely'],'strong wind':['ઝડપી પવન ફૂંકાશે','strong winds will blow'],
+ m_tmin:['ઠંડી વધુ રહેશે','it will be very cold'],m_tmax:['ગરમી વધુ રહેશે','it will be very hot'],m_rain:['ભારે વરસાદની શક્યતા છે','heavy rain is possible'],
+ m_wind:['ઝડપી પવન ફૂંકાશે','strong winds will blow'],m_fog:['ગાઢ ધુમ્મસની શક્યતા છે','dense fog is likely']};
 function mapWhy(){const el=$('mapWhy');if(!el||!S)return;const gu=L==='gu';if(met!=='alert'){el.hidden=true;return}
- const by={};D.forEach((x,k)=>{const lv=hzAll(k,day);if(!lv)return;const r=hzWhy(k,day).join(' · ')||'—',key=lv+'|'+r;(by[key]=by[key]||{lv,r,ks:[]}).ks.push(k)});
- const g=Object.values(by).sort((a,b)=>b.lv-a.lv||b.ks.length-a.ks.length);
- el.hidden=false;el.innerHTML=g.length?g.map(x=>`<p class="mwl sev${x.lv}"><b>${esc(T[L].lv[x.lv])}: ${esc(x.ks.map(k=>nm(k)).join(', '))}</b><br>${esc((gu?'કારણ: ':'Why: ')+x.r)}</p>`).join('')
-  :`<p class="mwl sev0">✅ ${esc(gu?'આ દિવસે કોઈ જિલ્લામાં હવામાનની ચેતવણી નથી.':'No weather warning in any district on this day.')}</p>`}
+ const dt=S.data[0].daily.time[day],z=dt?parseLocal(dt):null,WD=gu?['રવિવાર','સોમવાર','મંગળવાર','બુધવાર','ગુરુવાર','શુક્રવાર','શનિવાર']:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
+  MF=gu?['જાન્યુઆરી','ફેબ્રુઆરી','માર્ચ','એપ્રિલ','મે','જૂન','જુલાઈ','ઓગસ્ટ','સપ્ટેમ્બર','ઓક્ટોબર','નવેમ્બર','ડિસેમ્બર']:['January','February','March','April','May','June','July','August','September','October','November','December'];
+ const when=day===0?(gu?'આજે':'Today'):day===1?(gu?'આવતીકાલે':'Tomorrow'):z?(gu?`${WD[z.getDay()]}, ${z.getDate()} ${MF[z.getMonth()]}ના રોજ`:`On ${WD[z.getDay()]}, ${z.getDate()} ${MF[z.getMonth()]}`):'';
+ const G={},add=(key,src,lv,k,q)=>{const x=G[key+'|'+src]=G[key+'|'+src]||{key,src,lv:0,ks:new Set(),q:false};x.lv=Math.max(x.lv,lv);x.ks.add(k);x.q=x.q||q};
+ D.forEach((_,k)=>{const o=offL(k,day);if(o)o.items.forEach(x=>{if(WSEN[x.ty])add(x.ty,x.src,x.l,k,!!x.q)});
+  const has=re=>o&&o.items.some(x=>re.test(x.ty));
+  [['tmin',/cold/],['tmax',/heat/],['rain',/rain|thunder|hail/],['wind',/wind/]].forEach(([m,re])=>{const v=HZ[m](k,day)??0;if(v>0&&!has(re))add('m_'+m,'model',v,k,false)});
+  if(fogL(k,day)>=2&&!has(/fog/))add('m_fog','model',2,k,false)});
+ const list=ks=>{const n=[...ks].map(k=>nm(k));return n.length===1?n[0]:gu?n.slice(0,-1).join(', ')+' અને '+n[n.length-1]:n.slice(0,-1).join(', ')+' and '+n[n.length-1]};
+ const rows=Object.values(G).sort((a,b)=>(a.src==='model')-(b.src==='model')||b.lv-a.lv||b.ks.size-a.ks.size);
+ el.hidden=false;el.innerHTML=rows.length?rows.map(x=>{const w=WSEN[x.key],src=x.src==='model'?(gu?'આગાહી મોડેલ (ECMWF)':'forecast model (ECMWF)'):x.src==='SACHET'?'NDMA SACHET':'IMD';
+  return `<p class="mwl sev${x.lv}"><b>${gu?'ચેતવણી':'Warning'}:</b> ${esc(gu?`${when} ${list(x.ks)} જિલ્લામાં ${x.q?'છૂટાછવાયા સ્થળે ':''}${w[0]}.`:`${when} ${w[1]} in ${list(x.ks)}${x.q?' (isolated places)':''}.`)}<br><small>${esc(gu?'સ્રોત: ':'Source: ')}${esc(src)}</small></p>`}).join('')
+  :`<p class="mwl sev0">✅ ${esc(gu?`${when} કોઈ જિલ્લામાં હવામાનની ચેતવણી નથી.`:`${when} there is no weather warning in any district.`)}</p>`}
 
 // ---- District colour table ----------------------------------------------------------------
 let sortK='name',sortDir=1;
