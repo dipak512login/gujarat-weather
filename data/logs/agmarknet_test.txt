@@ -1,5 +1,26 @@
 key length 200 looks hex False
 shape: http True | has api-key= True | curl False | spaces 0 | newlines 0 | dots 4 | & 4 | quotes 0
 found a key inside the secret, length 56
-filter filters[state.keyword] ERROR URLError <urlopen error timed out>
-filter filters[state] ERROR URLError <urlopen error timed out>
+retry after HTTPError 429
+retry after HTTPError 429
+unfiltered ERR HTTPError
+retry after HTTPError 429
+page 10 of 524 89 s
+page 20 of 524 95 s
+page 30 of 524 101 s
+page 40 of 524 107 s
+page 50 of 524 114 s
+page 60 of 524 120 s
+page 70 of 524 126 s
+retry after HTTPError 429
+retry after HTTPError 429
+filter filters[state.keyword] ERROR HTTPError HTTP Error 429: Too Many Requests
+fields ['arrival_date', 'commodity', 'district', 'grade', 'market', 'max_price', 'min_price', 'modal_price', 'state', 'variety']
+dates [('29/12/2026', 70)]
+markets 28 [('Gondal(Veg.market Gondal) APMC', 6), ('Surat APMC', 6), ('Rajkot APMC', 5), ('Damnagar APMC', 4), ('Dahod APMC', 4), ('Ankleshwar APMC', 4), ('Botad APMC', 4), ('Deesa(Deesa Veg Yard) APMC', 4), ('Himatnagar(Veg.Market Himatnagar) APMC', 3), ('Anand(Veg,Yard,Anand) APMC', 3), ('Palanpur APMC', 3), ('Himatnagar APMC', 2), ('Dhoraji APMC', 2), ('Navsari APMC', 2), ('Kalol(Veg,Market,Kalol) APMC', 2), ('Padra APMC', 2), ('Upleta APMC', 2), ('Dahod(Veg. Market) APMC', 2), ('Deesa APMC', 1), ('Sami APMC', 1), ('Botad(Haddad) APMC', 1), ('Botad(Bhabarkot) APMC', 1), ('Pardi(Ugvada) APMC', 1), ('Siddhpur APMC', 1), ('Dholka APMC', 1), ('Visnagar APMC', 1), ('Dasada Patadi APMC', 1), ('Morbi APMC', 1)]
+commodities 40 [('Green Chilli', 5), ('Brinjal', 4), ('Cotton', 4), ('Bhindi(Ladies Finger)', 3), ('Cauliflower', 3), ('Groundnut', 3), ('Castor Seed', 3), ('Wheat', 3), ('Black Gram(Urd Beans)(Whole)', 3), ('Tomato', 2), ('Cabbage', 2), ('Potato', 2), ('Jowar(Sorghum)', 2), ('Red gram/Arhar/Tur(whole)', 2), ('Bengal Gram(Gram)(Whole)', 2), ('Chikoos(Sapota)', 2), ('Bajra(Pearl Millet/Cumbu)', 2), ('Seetapal', 1), ('Sweet Potato', 1), ('Bitter gourd', 1), ('Isabgul(Psyllium)', 1), ('Bottle gourd', 1), ('Soyabean', 1), ('Tinda', 1), ('Cluster beans', 1), ('Papaya(Raw)', 1), ('Pea Pod/Pea Cod/हरी मटर', 1), ('Pointed gourd(Parval)', 1), ('Sesamum(Sesame,Gingelly,Til)', 1), ('Cummin Seed(Jeera)', 1), ('Turmeric(raw)', 1), ('Apple', 1), ('Onion', 1), ('Carrot', 1), ('Coriander(Leaves)', 1), ('Paddy(Common)', 1), ('Surat Beans(Papadi)', 1), ('Lemon', 1), ('Rajgir', 1), ('Guar Seed(Cluster Beans Seed)', 1)]
+sample {'district': 'Amreli', 'market': 'Damnagar APMC', 'commodity': 'Brinjal', 'variety': 'Brinjal', 'arrival_date': '29/12/2026', 'min_price': 2800, 'max_price': 2800, 'modal_price': 2800}
+sample {'district': 'Amreli', 'market': 'Damnagar APMC', 'commodity': 'Tomato', 'variety': 'Local', 'arrival_date': '29/12/2026', 'min_price': 1800, 'max_price': 1800, 'modal_price': 1800}
+sample {'district': 'Amreli', 'market': 'Damnagar APMC', 'commodity': 'Green Chilli', 'variety': 'Green Chilly', 'arrival_date': '29/12/2026', 'min_price': 2500, 'max_price': 2500, 'modal_price': 2500}
+sample {'district': 'Amreli', 'market': 'Damnagar APMC', 'commodity': 'Cabbage', 'variety': 'Cabbage', 'arrival_date': '29/12/2026', 'min_price': 2000, 'max_price': 2000, 'modal_price': 2000}
+sample {'district': 'Rajkot', 'market': 'Gondal(Veg.market Gondal) APMC', 'commodity': 'Seetapal', 'variety': 'Seethaphal', 'arrival_date': '29/12/2026', 'min_price': 2000, 'max_price': 6000, 'modal_price': 4000}
