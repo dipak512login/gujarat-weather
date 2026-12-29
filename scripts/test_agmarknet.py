@@ -11,6 +11,23 @@ def get(params):
     req = urllib.request.Request(f"https://api.data.gov.in/resource/{RES}?{q}", headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=60) as r:
         return json.load(r)
+def probe(label, params, ua=UA):
+    q = urllib.parse.urlencode({"api-key": KEY, "format": "json", **params})
+    req = urllib.request.Request(f"https://api.data.gov.in/resource/{RES}?{q}", headers={"User-Agent": ua, "Accept": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r: b = r.read(400); log(label, r.status, b[:300].decode("utf8","replace").replace(KEY,"KEY"))
+    except urllib.error.HTTPError as e:
+        b = e.read(500).decode("utf8","replace").replace(KEY,"KEY"); log(label, "HTTP", e.code, dict(list(e.headers.items())[:8]), b[:400])
+    except Exception as e: log(label, "ERR", type(e).__name__, str(e)[:200])
+import urllib.error
+if KEY:
+    log("key length", len(KEY), "looks hex", all(c in "0123456789abcdef" for c in KEY.lower()))
+    probe("no-filter limit1", {"limit": 1})
+    probe("no-filter python-ua", {"limit": 1}, ua="Python-urllib/3")
+    try:
+        with urllib.request.urlopen(urllib.request.Request("https://api.data.gov.in/", headers={"User-Agent": UA}), timeout=30) as r: log("root", r.status)
+    except urllib.error.HTTPError as e: log("root HTTP", e.code)
+    except Exception as e: log("root ERR", e)
 if not KEY:
     log("NO KEY: secret AGMARKNET_API_KEY is not set"); 
 else:
