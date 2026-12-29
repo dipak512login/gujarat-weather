@@ -1,1 +1,16 @@
-saved 82 yards (75 with today's report), 671 prices
+total 697, 100 rows per request
+fetched 697 of 697 rows in 34s
+UNKNOWN market: Manavdar APMC | Junagarh
+UNKNOWN market: Thara(Shihori) APMC | Banaskanth
+UNKNOWN market: Vijapur(Gojjariya) APMC | Mehsana
+UNKNOWN market: Vijapur(Kukarvada) APMC | Mehsana
+UNKNOWN market: Zalod(Sanjeli) APMC | Dahod
+UNKNOWN commodity: Beans
+UNKNOWN commodity: Groundnut(Split)
+UNKNOWN commodity: Lime
+UNKNOWN commodity: Moath Dal
+dropped outlier: talalagir green-chilli 80 median 590
+dropped outlier: talalagir okra 50 median 750
+dropped outlier: talalagir brinjal 40 median 340
+dropped outlier: talalagir cabbage 20 median 140.0
+saved 96 yards (88 with today's report), 773 prices
