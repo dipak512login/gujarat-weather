@@ -549,12 +549,11 @@ function cropPanel(){const gu=L==='gu',m=new Date().getMonth()+1,season=CROPS.fi
  const mk=dk.includes('keri')&&[12,1,2,3,4,5].includes(m)?cropRisk('keri',sel):null,mal=mk&&mk.lv>=1?`<p style="margin:6px 0 10px;padding:8px 10px;border-radius:10px;background:${mk.lv>1?'#f6c3b0':'#f8e3a6'};font-size:15px">🥭 <b>${gu?'આંબાવાડિયા એલર્ટ':'Mango orchard alert'}:</b> ${esc(mk.lines[0])} <a href="/bagayat/#keri">${gu?'બાગાયત ›':'Horticulture ›'}</a></p>`:'';
  return `<div class="pnl" style="grid-column:1/-1"><h3>🌾 ${gu?'પાક મુજબ સલાહ':'Advice by crop'} <span class="mut" style="font-weight:500;font-size:14px">· ${gu?'આગામી 3 દિવસ':'next 3 days'} · ${esc(nm(sel))}</span></h3>${mal}
  <div class="chips" style="margin:8px 0 12px">${list.map(x=>`<button type="button" class="chip${x[0]===CROP?' on':''}" data-crop="${x[0]}" aria-pressed="${x[0]===CROP}">${esc(gu?x[1]:x[2])}</button>`).join('')}${rest.length&&main.length?`<button type="button" class="chip" data-crop="${more?'-less':'-more'}">${more?(gu?'− ઓછા પાક':'− Fewer'):(gu?'+ બીજા પાક':'+ Other crops')}</button>`:''}</div>
- <div class="cph" style="--rc:${['#2e9e5b','#e0a800','#d4553a'][r.lv]}"><div><b>${esc(gu?c[1]:c[2])}</b>${st?`<small>🌱 ${gu?'અવસ્થા':'Stage'}: ${esc(st.s)}</small>`:''}</div>
-  <div class="rm"><span class="rl">${LVN[r.lv]}</span><span class="rs">${[0,1,2].map(i=>`<i${i<=r.lv?' class="f"':''}></i>`).join('')}</span></div></div>
- <div class="cpg">
-  <div class="cpb" style="--bb:#e6f1fd;--bl:#5c9fe0"><h4>🌦️ ${gu?'હવામાનની અસર':'Weather effect'}</h4><ul>${r.lines.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
-  ${st?`<div class="cpb" style="--bb:#e8f5ea;--bl:#2e9e5b"><h4>✅ ${gu?'અત્યારે શું કરવું':'What to do now'}</h4><ul>${st.do.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
-  <div class="cpb" style="--bb:#fff4dc;--bl:#e0a800"><h4>🔍 ${gu?'ખેતરમાં શું તપાસવું':'What to check'}</h4><ul>${st.watch.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+ <div class="cp1" style="--rc:${['#2e9e5b','#e0a800','#d4553a'][r.lv]}">
+  <div class="cp1h"><div><b>${esc(gu?c[1]:c[2])}</b>${st?`<small>🌱 ${esc(st.s)}</small>`:''}</div><span class="rl">${LVN[r.lv]}</span></div>
+  <p><b>🌦️ ${gu?'હવામાન':'Weather'}:</b> ${r.lines.map(x=>esc(x)).join(' ')}</p>
+  ${st?`<p class="cp1t">✅ ${gu?'અત્યારે શું કરવું':'What to do now'}</p><ul>${st.do.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  <p class="cp1t">🔍 ${gu?'ખેતરમાં શું તપાસવું':'What to check'}</p><ul>${st.watch.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
  </div>
  <a class="cpa" href="/crop-advice/${D[sel].slug}/">🌾 ${gu?'બધા પાકની સલાહ એક સાથે જુઓ →':'See advice for all crops →'}</a>
  <p class="mut" style="margin:0;font-size:14px">⚠️ ${gu?'આ ફક્ત હવામાન આધારિત જાણકારી છે. કોઈ પણ દવા, ખાતર કે પગલું લેતાં પહેલાં કૃષિ વૈજ્ઞાનિક, નજીકના કૃષિ વિજ્ઞાન કેન્દ્ર (KVK) કે IMD ની કૃષિ-હવામાન સલાહ જરૂર લો.':'This is weather-based information only. Before using any pesticide, fertiliser or other measure, consult an agricultural scientist, your nearest Krishi Vigyan Kendra (KVK) or IMD agromet advice.'}</p></div>`}
@@ -1292,7 +1291,7 @@ function renderGov(){const box=$('govBox'),sec=$('govSec');const k=D[sel]&&D[sel
 // Section strip: jump to any section; the current one lights up.
 const SECS=[['today','📍 આજે','📍 Today'],['state','🗺️ નકશો','🗺️ Map'],['next','📅 આગાહી','📅 Forecast'],['farmer','👨‍🌾 ખેડૂત','👨‍🌾 Farmers'],['ksSec','📰 સમાચાર','📰 News'],['dtable','📊 જિલ્લા સરખામણી','📊 Districts'],['xlinks','🧭 વધુ','🧭 More'],['alertsSec','⚠️ ચેતવણી','⚠️ Alerts'],['cyclones','🌀 ચક્રવાત','🌀 Cyclones']];
 const LINKS=[['/crop-advice/','🌾 પાક સલાહ','🌾 Crop advice'],['/pashupalan/',BUFI(20)+'પશુપાલન',BUFI(20)+'Livestock'],['/panchang/','📅 પંચાંગ','📅 Panchang'],['/news/','📰 લેખ','📰 Articles'],['/government-schemes/','🏛️ યોજનાઓ','🏛️ Schemes']];
-function renderNav(){const gu=L==='gu',nav=$('secnav');$('xlT').textContent=gu?'ખેડૂત માટે વધુ ઉપયોગી':'More for farmers';$('xlS').textContent=gu?'હવામાન સાથે ખેતીનું બધું એક જગ્યાએ: ટૅપ કરો અને જુઓ.':'Everything for the farm in one place: tap to open.';document.querySelectorAll('.xl a').forEach(a=>{a.querySelector('b').textContent=gu?a.dataset.gu:a.dataset.en;a.querySelector('small').textContent=gu?a.dataset.gs:a.dataset.es});{const f=$('dtFold');if(f)f.textContent=gu?'📊 બધા આંકડા એક સાથે (મોટું કોષ્ટક)':'📊 All numbers at once (full table)'}$('totopT').textContent=gu?'ઉપર જાઓ':'Back to top';
+function renderNav(){const gu=L==='gu',nav=$('secnav');if(!gu){$('xlT').textContent='🌧️ How will monsoon 2027 be?'}document.querySelectorAll('.xl a').forEach(a=>{a.querySelector('b').textContent=gu?a.dataset.gu:a.dataset.en;a.querySelector('small').textContent=gu?a.dataset.gs:a.dataset.es});{const f=$('dtFold');if(f)f.textContent=gu?'📊 બધા આંકડા એક સાથે (મોટું કોષ્ટક)':'📊 All numbers at once (full table)'}$('totopT').textContent=gu?'ઉપર જાઓ':'Back to top';
  nav.innerHTML=SECS.filter(([id])=>{const e=$(id);return e&&!e.hidden&&e.offsetParent!==null}).map(([id,g,e])=>`<a href="#${id}" data-sec="${id}">${gu?g:e}</a>`).join('')+LINKS.map(([h,g,e])=>`<a href="${h}">${gu?g:e}</a>`).join('');
  navSpy()}
 let navObs=null;
