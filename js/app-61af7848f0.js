@@ -290,41 +290,83 @@ function todayLines(k,c,uv,vis,a){const gu=L==='gu',d=S.data[k].daily,R=Math.rou
  if(a&&a.us_aqi>=150)out.push([gu?`😷 હવા પ્રદૂષિત (AQI ${a.us_aqi}) — બાળકો, વૃદ્ધો અને દમના દર્દીઓ બહાર ઓછું રહે.`:`😷 Polluted air (AQI ${a.us_aqi}) — children, elderly and asthma patients should limit time outdoors.`,2]);
  if(uv>=8)out.push([gu?'☀️ બપોરે 12 થી 3 તડકો ખૂબ તેજ — માથું ઢાંકો, પાણી પીતા રહો.':'☀️ Very strong sun 12–3 pm — cover your head, drink water.',2]);
  return out}
-/* the district bulletin at the top: IMD warnings, four tiles (cold/heat, rain, tonight, sun), today's farm advice, listen / WhatsApp / picture */
-function renderBul(){const box=$('tbox');if(!box||!S)return;const k=sel,gu=L==='gu',d=S.data[k].daily,R=Math.round,i0=Math.max(0,d.time.indexOf(ymd(istNow()))),now=istNow();
- const wd=gu?['રવિવાર','સોમવાર','મંગળવાર','બુધવાર','ગુરુવાર','શુક્રવાર','શનિવાર'][now.getDay()]:now.toLocaleDateString('en-IN',{weekday:'long'});
- const MS=gu?['જાન્યુ','ફેબ્રુ','માર્ચ','એપ્રિલ','મે','જૂન','જુલાઈ','ઑગસ્ટ','સપ્ટે','ઑક્ટો','નવે','ડિસે']:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
- const wk=j=>{const t=d.time[j];return t?dlab(t,{weekday:'long'}):''},tiles=[];
+/* The district bulletin at the top: one written bulletin in full sentences (the same text is read aloud and sent on
+   WhatsApp), then today's farm advice cards, each with its reason. Every line appears only when it applies. */
+const gTxt=s=>String(s||'').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]\s*/gu,'').replace(/(\d)\s*ડિસે(?=[\s.,;]|$)/g,'$1 ડિસેમ્બર').replace(/\s*કિમી/g,' કિલોમીટર').replace(/(\d+)\s*ડિગ્રી(?! સેલ્સિયસ)/g,'$1 ડિગ્રી સેલ્સિયસ').replace(/\s*\([\d.]+\s*MJ\/m²\)/g,'').replace(/(\d+(?:\.\d+)?)\s*°(?:\s*C)?/g,'$1 ડિગ્રી સેલ્સિયસ').replace(/\s*km\/h/g,' કિલોમીટર પ્રતિ કલાક')
+ .replace(/(\d+(?:\.\d+)?)\s*%/g,'$1 ટકા').replace(/(\d)\s*મિમી/g,'$1 મિલીમીટર').replace(/ડિગ્રી સેલ્સિયસ\s*ડિગ્રી(?: સેલ્સિયસ)?/g,'ડિગ્રી સેલ્સિયસ');
+function bulText(k,lg=L){if(!S)return null;const gu=lg==='gu',d=S.data[k].daily,R=Math.round,now=istNow(),hr=now.getHours(),i0=Math.max(0,d.time.indexOf(ymd(now))),G=(f,j)=>g(k,f,j);
+ const WD=gu?['રવિવાર','સોમવાર','મંગળવાર','બુધવાર','ગુરુવાર','શુક્રવાર','શનિવાર']:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+ const MF=gu?['જાન્યુઆરી','ફેબ્રુઆરી','માર્ચ','એપ્રિલ','મે','જૂન','જુલાઈ','ઓગસ્ટ','સપ્ટેમ્બર','ઓક્ટોબર','નવેમ્બર','ડિસેમ્બર']:['January','February','March','April','May','June','July','August','September','October','November','December'];
+ const DIR=gu?['ઉત્તર','ઉત્તર-પૂર્વ','પૂર્વ','દક્ષિણ-પૂર્વ','દક્ષિણ','દક્ષિણ-પશ્ચિમ','પશ્ચિમ','ઉત્તર-પશ્ચિમ']:['north','north-east','east','south-east','south','south-west','west','north-west'];
+ const day=j=>{const z=parseLocal(d.time[j]||(S.data[k].ext||{time:[]}).time[j]);return z?{w:WD[z.getDay()],dt:z.getDate()+' '+MF[z.getMonth()]}:{w:'',dt:''}};
+ const dname=j=>j===i0?(gu?'આજે':'today'):j===i0+1?(gu?'આવતીકાલે':'tomorrow'):gu?`${day(j).w}, ${day(j).dt}ના રોજ`:`on ${day(j).w}, ${day(j).dt}`;
+ const clock=z=>{const h=z.getHours(),m=String(z.getMinutes()).padStart(2,'0'),h12=h%12||12;return gu?`${h<12?(h<5?'રાત્રે':'સવારે'):h<16?'બપોરે':h<20?'સાંજે':'રાત્રે'} ${h12}:${m}`:`${h12}:${m} ${h<12?'am':'pm'}`};
+ const deg=v=>gu?`${R(v)} ડિગ્રી સેલ્સિયસ`:`${R(v)} °C`,kmh=v=>gu?`${R(v)} કિલોમીટર પ્રતિ કલાક`:`${R(v)} km/h`,N=gu?nm(k):D[k].en;
+ const fz=S.fetched_at?new Date(new Date(S.fetched_at).getTime()+(330+new Date().getTimezoneOffset())*6e4):null;
+ const head=gu?`${N}નું હવામાન બુલેટિન: ${WD[now.getDay()]}, ${now.getDate()} ${MF[now.getMonth()]} ${now.getFullYear()}`:`${N} weather bulletin: ${WD[now.getDay()]}, ${now.getDate()} ${MF[now.getMonth()]} ${now.getFullYear()}`;
+ const asof=fz?(gu?`આગાહીના આંકડા ${fz.getDate()===now.getDate()?'આજે':fz.getDate()+' '+MF[fz.getMonth()]} ${clock(fz)}ના`:`Forecast data from ${clock(fz)}${fz.getDate()===now.getDate()?' today':''}`):'';
+ const P=[],m=now.getMonth()+1,hot=m>=3&&m<=6;
+ /* now */
+ {const c=S.data[k].current,ct=c&&c.time?parseLocal(c.time):null,fresh=ct&&Math.abs(now-ct)<3*36e5,tx=G('temperature_2m_max',i0);let t='';
+  if(fresh&&c.temperature_2m!=null){const a=c.apparent_temperature;t=gu?`${N}માં હમણાં તાપમાન ${deg(c.temperature_2m)} છે`:`It is ${deg(c.temperature_2m)} in ${N} now`;
+   if(a!=null&&c.temperature_2m-a>=3)t+=gu?`, પરંતુ પવનને કારણે ${deg(a)} જેટલી ઠંડી લાગે છે.`:`, but the wind makes it feel like ${deg(a)}.`;
+   else if(a!=null&&a-c.temperature_2m>=3)t+=gu?`, પરંતુ ભેજને કારણે ${deg(a)} જેટલી ગરમી લાગે છે.`:`, but humidity makes it feel like ${deg(a)}.`;else t+='.'}
+  if(tx!=null)t+=(t?' ':'')+(hr<15?(gu?`આજે બપોરે મહત્તમ તાપમાન ${deg(tx)} સુધી પહોંચશે.`:`The afternoon maximum will reach ${deg(tx)}.`):(gu?`આજે દિવસનું મહત્તમ તાપમાન ${deg(tx)} રહ્યું.`:`Today's maximum was ${deg(tx)}.`));
+  if(t)P.push(['',t])}
+ /* IMD, in its own words */
+ {const iw=imdbFor(k,gu).filter(x=>x.today).map(x=>x.text.replace(/IMD:\s*/,'').trim()).filter(Boolean);
+  if(iw.length)P.push([gu?'સરકારી ચેતવણી':'Official warning',(gu?'ભારતીય હવામાન વિભાગ (IMD) મુજબ ':'According to the India Meteorological Department (IMD): ')+iw.map(x=>{x=gu?gTxt(x):x.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]\s*/gu,'');return /[.।]$/.test(x)?x:x+'.'}).join(' ')])}
  /* cold or heat */
- {const m=now.getMonth()+1,hot=m>=3&&m<=6,f=hot?'temperature_2m_max':'temperature_2m_min',v0=g(k,f,i0),v1=g(k,f,i0+1);
-  if(v1!=null){const df=v0!=null?R(v1-v0):0;let ch=null;for(let j=i0+2;j<Math.min(d.time.length,i0+7);j++){const v=g(k,f,j);if(v==null)continue;if(v-v1<=-1.5){ch=[j,-1];break}if(v-v1>=1.5){ch=[j,1];break}}
-   const a=hot?(df>=2?(gu?`કાલે ${df}° વધુ`:`${df}° hotter tmrw`):df<=-2?(gu?`કાલે ${-df}° ઓછી`:`${-df}° cooler tmrw`):(gu?'આજ જેવી':'same as today')):(df<=-2?(gu?`${-df}° વધુ ઠંડી`:`${-df}° colder`):df>=2?(gu?`${df}° ઓછી ઠંડી`:`${df}° milder`):(gu?'ગઈકાલ જેવી':'like last night'));
-   const b=ch?(gu?`${wk(ch[0])}થી ${(ch[1]<0)===!hot?'વધશે':'ઘટશે'}`:`${(ch[1]<0)===!hot?'rises':'eases'} from ${wk(ch[0])}`):'';
-   tiles.push([hot?'🌡️':'🥶',hot?(gu?'બપોરની ગરમી':'Afternoon heat'):(gu?'રાતની ઠંડી':'Night cold'),R(v1)+'°',a+(b?' · '+b:''),df<=-3&&!hot||df>=3&&hot?2:0])}}
- /* rain */
- {let n=0,hit=null;for(let i=i0;i<i0+10;i++){const r=rainAt(k,i);if(!r)break;n=i-i0+1;if(r.p>=25||r.mm>=1){hit=Object.assign({i:i-i0},r);break}}
-  if(!hit)tiles.push(['☀️',gu?'વરસાદ':'Rain',gu?'નહીં':'None',gu?`આગામી ${n} દિવસ`:`next ${n} days`,0]);
-  else{const z=parseLocal(hit.t),when=hit.i===0?(gu?'આજે':'today'):hit.i===1?(gu?'કાલે':'tomorrow'):`${z.getDate()} ${MS[z.getMonth()]}`;
-   tiles.push(['🌧️',gu?'વરસાદ':'Rain',hit.p+'%',when+(hit.mm>=0.5&&hit.i<=1?` · ${r1(hit.mm)} mm`:''),hit.p>=60&&hit.i<=1?2:hit.p>=40?1:0])}}
- /* tonight: frost, fog, dew or clear */
+ if(!hot){const t1=G('temperature_2m_min',i0+1),t0=G('temperature_2m_min',i0);
+  if(t1!=null){const df=t0!=null?t1-t0:0;let t=gu?`આજે રાત્રે લઘુતમ તાપમાન ${deg(t1)} રહેશે`:`Tonight's minimum will be ${deg(t1)}`;
+   t+=Math.abs(df)<2?(gu?', એટલે ઠંડી ગઈ રાત જેટલી જ રહેશે.':', about the same as last night.'):df<0?(gu?`, એટલે ઠંડી ગઈ રાત કરતાં ${R(-df)} ડિગ્રી વધુ રહેશે.`:`, ${R(-df)} degrees colder than last night.`):(gu?`, એટલે ઠંડી ગઈ રાત કરતાં ${R(df)} ડિગ્રી ઓછી રહેશે.`:`, ${R(df)} degrees milder than last night.`);
+   const x=S.data[k].ext,mn=j=>j<d.time.length?G('temperature_2m_min',j):x&&x.temperature_2m_min?x.temperature_2m_min[j]:null;let ch=null;
+   for(let j=i0+2;j<i0+8;j++){const v=mn(j);if(v==null)break;if(Math.abs(v-t1)>=1.5){ch=j;break}}
+   if(ch){const up=mn(ch)>t1,e2=mn(ch+2)!=null?ch+2:ch;t+=gu?` ${day(ch-1).w}, ${day(ch-1).dt}ની રાતથી ઠંડી ધીમે ધીમે ${up?'ઘટશે':'વધશે'}, અને ${day(e2).w} સવાર સુધીમાં તાપમાન આશરે ${deg(mn(e2))} થશે.`:` From the night of ${day(ch-1).w}, ${day(ch-1).dt} it turns ${up?'milder':'colder'}, reaching about ${deg(mn(e2))} by ${day(e2).w} morning.`}
+   else t+=gu?' આગામી થોડા દિવસ ઠંડી આવી જ રહેશે.':' Nights stay much the same for the next few days.';
+   P.push([gu?'ઠંડી':'Cold',t])}}
+ else{const tx=G('temperature_2m_max',i0),t1=G('temperature_2m_max',i0+1);if(tx!=null){let t=gu?`આજે બપોરે મહત્તમ તાપમાન ${deg(tx)} રહેશે`:`Today's maximum is ${deg(tx)}`;
+   t+=t1!=null&&Math.abs(t1-tx)>=2?(gu?`, અને આવતીકાલે ${deg(t1)}, એટલે ગરમી ${t1>tx?'વધશે':'ઘટશે'}.`:`; tomorrow ${deg(t1)}, so it gets ${t1>tx?'hotter':'cooler'}.`):(gu?', અને આવતીકાલે પણ ગરમી આટલી જ રહેશે.':', much the same tomorrow.');
+   if(tx>=40)t+=gu?' બપોરે 12થી 4 વાગ્યા સુધી તડકામાં કામ ટાળો અને પાણી પીતા રહો.':' Avoid work in the sun from 12 to 4 pm and keep drinking water.';P.push([gu?'ગરમી':'Heat',t])}}
+ /* wind and spraying, by the site's one spray rule */
+ {const w=G('wind_speed_10m_max',i0),gs=G('wind_gusts_10m_max',i0),wd=G('wind_direction_10m_dominant',i0);
+  if(w!=null){const dr=wd!=null?DIR[Math.round(wd/45)%8]:'';let t=w<10?(gu?`આજે પવન હળવો રહેશે (${kmh(w)} સુધી).`:`Winds stay light today (up to ${kmh(w)}).`)
+    :(gu?`આજે ${dr?dr+' દિશામાંથી ':''}${kmh(w)}ની ઝડપે પવન ફૂંકાશે`:`Winds ${dr?'from the '+dr+' ':''}reach ${kmh(w)} today`)+(gs!=null&&gs>=w+10?(gu?`, અને પવનના ઝાપટાં ${kmh(gs)} સુધી પહોંચી શકે છે.`:`, with gusts up to ${kmh(gs)}.`):'.');
+   const ok=sprayDay(k,i0);
+   if(!ok){t+=gu?(w>=15?' આટલા પવનમાં છાંટેલી દવા પાક પર ટકતી નથી, એટલે આજે દવાનો છંટકાવ ન કરો.':' આજે દવાના છંટકાવ માટે યોગ્ય સમય નથી.'):(w>=15?' Spray drifts off the crop in this wind, so do not spray today.':' There is no good spraying window today.');
+    for(let j=i0+1;j<Math.min(d.time.length,i0+5);j++)if(sprayDay(k,j)){const wj=G('wind_speed_10m_max',j);t+=gu?` ${dname(j)} પવન ઘટીને આશરે ${kmh(wj)} થશે, અને છંટકાવ માટે સમય મળશે.`:` ${dname(j)[0].toUpperCase()+dname(j).slice(1)} winds ease to about ${kmh(wj)} and spraying should be possible.`;break}}
+   else t+=gu?' દવાના છંટકાવ માટે આજે યોગ્ય સમય મળશે; સમય માટે નીચે “આજે શું કરવું” જુઓ.':' There is a good spraying window today; see “What to do today” below for the time.';
+   P.push([gu?'પવન':'Wind',t])}}
+ /* rain, and dry air for irrigation */
+ {let n=0,hit=null;for(let j=i0;j<i0+10;j++){const r=rainAt(k,j);if(!r)break;n=j-i0+1;if(r.p>=25||r.mm>=1){hit=Object.assign({j},r);break}}
+  let t=!hit?(gu?`આગામી ${n} દિવસમાં વરસાદની કોઈ શક્યતા નથી.`:`No rain is expected in the next ${n} days.`)
+   :(gu?`${dname(hit.j)} વરસાદની ${hit.p} ટકા શક્યતા છે${hit.mm>=1?`, અને આશરે ${R(hit.mm)} મિલીમીટર વરસાદ પડી શકે છે`:''}.`:`${dname(hit.j)[0].toUpperCase()+dname(hit.j).slice(1)} there is a ${hit.p}% chance of rain${hit.mm>=1?`, about ${R(hit.mm)} mm`:''}.`);
+  const rl=G('relative_humidity_2m_min',i0),et=G('et0_fao_evapotranspiration',i0);
+  if(rl!=null&&et!=null&&rl<=30&&et>=4&&!(hit&&hit.j<=i0+1))t+=gu?` હવા ખૂબ સૂકી છે અને બપોરે ભેજ ઘટીને ${R(rl)} ટકા સુધી જશે. આ કારણે પાક આજે આશરે ${R(et)} મિલીમીટર જેટલું પાણી ગુમાવશે, એટલે પિયતનું ધ્યાન રાખો.`:` The air is very dry, with humidity falling to ${R(rl)}% this afternoon, so crops lose about ${R(et)} mm of water today. Keep an eye on irrigation.`;
+  P.push([gu?(t.includes('પિયત')?'વરસાદ અને પિયત':'વરસાદ'):'Rain',t])}
+ /* tonight, air, sun */
  {const h=H[D[k].slug];let fog=false,dew=false,frost=false;
-  if(h&&h.time){const t0=ymd(now),t1=ymd(new Date(now.getTime()+864e5)),from=now.getHours()>=9?t0+'T18:00':t0+'T00:00',to=now.getHours()>=9?t1+'T09:00':t0+'T09:00';
+  if(h&&h.time){const t0=ymd(now),t1=ymd(new Date(now.getTime()+864e5)),from=hr>=6?t0+'T18:00':t0+'T00:00',to=hr>=6?t1+'T09:00':t0+'T09:00';
    h.time.forEach((t,j)=>{if(t<from||t>to)return;const v=h.visibility?.[j],wc=h.weather_code[j];if((v!=null&&v<1000)||wc===45||wc===48)fog=true;
     if(h.relative_humidity_2m[j]>=95&&h.temperature_2m[j]-h.dew_point_2m[j]<=1.5)dew=true;if(h.temperature_2m[j]<=4)frost=true})}
   else{const l=fogL(k,1);fog=l===2;dew=l===1}
-  const lab=now.getHours()>=9?(gu?'આજે રાત્રે':'Tonight'):(gu?'સવાર સુધી':'This morning');
-  tiles.push(frost?['❄️',lab,gu?'ઠાર':'Frost',gu?'પાક-પશુ બચાવો':'protect crops',3]:fog?['🌫️',lab,gu?'ધુમ્મસ':'Fog',gu?'વાહન ધીમે':'drive slowly',2]:dew?['💧',lab,gu?'ઝાકળ':'Dew',gu?'સવારે છંટકાવ નહીં':'no early spraying',1]:['🌙',lab,gu?'સાફ':'Clear',gu?'ધુમ્મસ નથી':'no fog',0])}
- /* sun */
- {const key=ymd(now)+'T'+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),j=d.sunset&&d.sunset[i0]&&key>d.sunset[i0]&&d.sunrise[i0+1]?i0+1:i0,
-   tm=t=>{const z=parseLocal(t);return `${z.getHours()%12||12}:${String(z.getMinutes()).padStart(2,'0')}`};
-  if(d.sunrise&&d.sunrise[j])tiles.push(['🌅',j>i0?(gu?'કાલે સૂર્ય':'Sun tomorrow'):(gu?'આજે સૂર્ય':'Sun today'),tm(d.sunrise[j]),(gu?'આથમે ':'sets ')+tm(d.sunset[j]),0])}
- const COL=['#7cc290','#f2c230','#f08a24','#e0533d'];
- const iw=imdbFor(k).filter(x=>x.today),imd=iw.length?`<div class="iw"><i>IMD</i><ul>${iw.map(x=>`<li>${esc(x.text.replace(/IMD:\s*/,''))}</li>`).join('')}</ul></div>`:'';
- const fa=(fullAlerts(k,0)||[]).slice(0,4).map(x=>`<li style="--s:${COL[Math.min(3,x.l||0)]}"><i>${x.icon}</i><div><b>${esc(x.title)}</b><span>${esc(x.text)}</span></div></li>`).join('');
+  const wh=hr>=6?(gu?'આજે રાત્રે':'Tonight'):(gu?'આજે સવાર સુધી':'Until this morning');
+  let t=frost?(gu?`${wh} હિમ (ઠાર) પડવાની શક્યતા છે; પાક અને પશુઓનું રક્ષણ કરો.`:`${wh} frost is possible; protect crops and animals.`):fog?(gu?`${wh} ગાઢ ધુમ્મસની શક્યતા છે; વાહન ધીમે ચલાવો.`:`${wh} dense fog is likely; drive slowly.`)
+   :dew?(gu?`${wh} ઝાકળ પડશે, એટલે વહેલી સવારે પાક ભીનો રહેશે.`:`${wh} dew will fall, so crops stay wet early in the morning.`):(gu?`${wh} ધુમ્મસ કે ઝાકળની શક્યતા નથી.`:`${wh} no fog or dew is expected.`);
+  const a=S.data[k].aqi&&S.data[k].aqi.us_aqi;if(a!=null)t+=' '+(a<=50?(gu?`હવાની ગુણવત્તા સારી છે (AQI ${a}).`:`Air quality is good (AQI ${a}).`):a<=100?(gu?`હવાની ગુણવત્તા સામાન્ય છે (AQI ${a}).`:`Air quality is moderate (AQI ${a}).`)
+   :a<=150?(gu?`હવા બાળકો, વૃદ્ધો અને દમના દર્દીઓ માટે અનુકૂળ નથી (AQI ${a}).`:`The air is unhealthy for children, the elderly and asthma patients (AQI ${a}).`):(gu?`હવા પ્રદૂષિત છે (AQI ${a}); બાળકો, વૃદ્ધો અને દમના દર્દીઓ બહાર ઓછું રહે.`:`The air is polluted (AQI ${a}); children, the elderly and asthma patients should stay in.`));
+  const key=ymd(now)+'T'+String(hr).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),j=d.sunset&&d.sunset[i0]&&key>d.sunset[i0]&&d.sunrise[i0+1]?i0+1:i0;
+  if(d.sunrise&&d.sunrise[j])t+=' '+(gu?`${j>i0?'આવતીકાલે':'આજે'} સૂર્યોદય ${clock(parseLocal(d.sunrise[j]))} વાગ્યે અને સૂર્યાસ્ત ${clock(parseLocal(d.sunset[j]))} વાગ્યે થશે.`:`${j>i0?'Tomorrow':'Today'} sunrise is at ${clock(parseLocal(d.sunrise[j]))} and sunset at ${clock(parseLocal(d.sunset[j]))}.`);
+  P.push([gu?'રાત અને હવા':'Night and air',t])}
+ return {head,asof,P}}
+function bulPlain(k,lg='gu'){const b=bulText(k,lg);if(!b)return '';return b.head+'. '+b.P.map(x=>(x[0]?x[0]+': ':'')+x[1]).join(' ')}
+function renderBul(){const box=$('tbox');if(!box||!S)return;const k=sel,gu=L==='gu',b=bulText(k);if(!b)return;
+ const COL=['#7cc290','#f2c230','#f08a24','#e0533d'],cl=s=>gu?gTxt(s):s;
+ const fa=(fullAlerts(k,0)||[]).slice(0,4).map(x=>{let r='';try{r=why(k,Math.max(0,S.data[k].daily.time.indexOf(ymd(istNow()))),x.key)||''}catch(e){}
+  return `<li style="--s:${COL[Math.min(3,x.l||0)]}"><i>${x.icon}</i><div><b>${esc(x.title)}</b><span>${esc(cl(x.text))}</span>${r?`<small class="rs">${esc((gu?'કારણ: ':'Why: ')+cl(r))}</small>`:''}</div></li>`}).join('');
  box.className='bul';
- box.innerHTML=`<div class="bh"><b>📢 ${esc(gu?nm(k)+'નું આજનું બુલેટિન':nm(k)+' today')}</b><small>${esc(wd)}, ${now.getDate()} ${MS[now.getMonth()]}</small></div>${imd}
-  <div class="bg">${tiles.map(x=>`<div class="bt" style="--s:${COL[x[4]]}"><i>${x[0]}</i><div><span>${esc(x[1])}</span><b>${esc(x[2])}</b><small>${esc(x[3])}</small></div></div>`).join('')}</div>
-  ${fa?`<p class="fl">👨‍🌾 ${gu?'આજે શું કરવું':'What to do today'}</p><ul class="ar">${fa}</ul>`:`<p class="fl">✅ ${gu?'આજે હવામાનની કોઈ ખાસ ચિંતા નથી.':'No weather worries today.'}</p>`}${sayBar(k,true)}`}
+ box.innerHTML=`<div class="bh"><b>📢 ${esc(b.head)}</b><small>${esc(b.asof)}</small></div><div class="btx">${b.P.map(x=>`<p>${x[0]?`<b>${esc(x[0])}:</b> `:''}${esc(x[1])}</p>`).join('')}</div>${sayBar(k,true)}
+  ${fa?`<p class="fl">👨‍🌾 ${gu?'આજે શું કરવું':'What to do today'}</p><ul class="ar">${fa}</ul>`:`<p class="fl">✅ ${gu?'આજે હવામાનની કોઈ ખાસ ચિંતા નથી.':'No weather worries today.'}</p>`}`}
 function renderHeader(){
  document.documentElement.lang=L;document.title=PD&&L==='gu'&&D[sel].slug===PD?TITLE0:PD?(L==='gu'?`${D[sel].gu} હવામાન આજે | ગુજરાત હવામાન`:`${D[sel].en} weather today | Gujarat Havaman`):t('brand');$('installBtn').innerHTML='<img class="gwi" src="/icons/m/app.webp" alt="" width="30" height="30">'+(L==='gu'?'એપ':'App');$('brand').textContent=t('brand');$('menuT').textContent=L==='gu'?'બધું':'All';{const y=$('yojBtn'),n=$('newsBtn'),a=$('aboutBtn');if(y)y.innerHTML='<img class="gwi" src="/icons/m/yojana.webp" alt="" width="30" height="30">'+(L==='gu'?'સરકારી યોજના':'Govt schemes');if(n)n.innerHTML='<img class="gwi" src="/icons/m/articles.webp" alt="" width="30" height="30">'+(L==='gu'?'હવામાન લેખ':'Weather articles');if(a)a.innerHTML='<img class="gwi" src="/icons/m/about.webp" alt="" width="30" height="30">'+(L==='gu'?'વિશે':'About')}$('langBtn').innerHTML='<img class="gwi" src="/icons/m/english.webp" alt="" width="30" height="30">'+t('other');
  $('mAll').textContent=t('all');$('mFarm').textContent=t('farm');$('mAll').setAttribute('aria-pressed',MODE==='all');$('mFarm').setAttribute('aria-pressed',MODE==='farm');
@@ -992,8 +1034,11 @@ function why(k,i,key){const gu=L==='gu',f=Math.round,tn=g(k,'temperature_2m_min'
  case'heat':return gu?`મહત્તમ તાપમાન ${f(tx)}°; તેજ તડકો (${r1(sw)} MJ/m²).`:`Maximum ${f(tx)}° under strong sun (${r1(sw)} MJ/m²).`;
  case'good':return gu?`પવન હળવો (${f(w)} km/h), વરસાદની શક્યતા ${f(p)}%, ધુમ્મસ નથી: છાંટેલી દવા પાક પર જ રહે છે.`:`Light wind (${f(w)} km/h), ${f(p)}% rain chance and no fog: spray stays on the crop.`}
  return''}
-function renderWhy(){const box=$('why');try{renderBul()}catch(e){}if(!S){box.innerHTML='';return}const al=advs(sel,day),lv=lvl(sel,day),o=offL(sel,day);
- box.innerHTML=`<div class="why sev${lv}"><h3>${esc(L==='gu'?nm(sel)+'નું હવામાન':nm(sel)+' weather')}</h3><p class="wlv sev${lv}">${lv?'⚠️':'✅'} ${esc(o?offTxt(o):T[L].lv[lv])}</p><p class="mut" style="margin:0 0 10px;font-size:14px">${esc(t('whyT'))} · ${esc(day===0?t('today'):dlab(S.data[0].daily.time[day]))}</p>${hasTTS?`<div class="say"><button type="button" class="auto" data-auto aria-pressed="${SND}">${SND?'🔊 '+(L==='gu'?'નકશો દબાવતાં બોલે: ચાલુ':'Speak on map tap: on'):'🔇 '+(L==='gu'?'નકશો દબાવતાં બોલે: બંધ':'Speak on map tap: off')}</button></div>`:''}<ul class="wch">${fullAlerts(sel,day).map(x=>`<li class="sev${x.l}"><i class="emo" aria-hidden="true">${x.icon}</i>${esc(x.title)}</li>`).join('')||(o?'':`<li class="sev0"><p style="font-size:16px">${esc(L==='gu'?`${PL(sel)} કોઈ ખાસ ચેતવણી નથી.`:`No particular warnings ${PL(sel)}.`)}</p></li>`)}</ul></div>`}
+function renderWhy(){try{renderBul()}catch(e){console.error(e)}}
+/* a tapped district on the map: one line under the map, and a button up to its bulletin */
+function mapPick(k){const el=$('mapPick');if(!el||!S)return;const gu=L==='gu',lv=lvl(k,day),al=(fullAlerts(k,day)||[]).filter(x=>x.key!=='good').slice(0,2);
+ el.hidden=false;el.className='mpick sev'+lv;el.innerHTML=`<b>📍 ${esc(nm(k))}</b> <span>${lv?'⚠️':'✅'} ${esc(T[L].lv[lv])}${al.length?' · '+esc(al.map(x=>x.title).join(', ')):''}</span>
+ <button type="button" id="mpUp">${gu?'આખું બુલેટિન વાંચો ↑':'Read the bulletin ↑'}</button>`;$('mpUp').onclick=()=>$('top').scrollIntoView({behavior:'smooth'})}
 
 // ---- District colour table ----------------------------------------------------------------
 let sortK='name',sortDir=1;
@@ -1302,9 +1347,11 @@ let playing=-1,sayTok=0,noVoice=false,SND=store.get('gw-snd')!=='0';
 const hasTTS='speechSynthesis' in window;
 const guVoice=()=>hasTTS&&speechSynthesis.getVoices().find(v=>/^gu/i.test(v.lang));
 // After 6 pm the day is mostly over, so speak about tomorrow.
-const sayDay=()=>S&&new Date().getHours()>=18&&S.data[0].daily.time.length>1?1:0;
+const sayDay=()=>0;  /* the bulletin is today's, read as written */
 const SITE='https://gujarathavaman.in/';
-function sayText(k){const i=sayDay(),f=Math.round,dt=S.data[0].daily.time,n=dt.length,G=(v,j)=>g(k,v,j);
+function sayText(k){const al=(fullAlerts(k,Math.max(0,S.data[k].daily.time.indexOf(ymd(istNow()))),'gu')||[]).filter(x=>x.key!=='good').slice(0,4);
+ return bulPlain(k,'gu')+' '+(al.length?'આજે શું કરવું. '+al.map(x=>x.title+'. '+gTxt(x.text)).join(' ')+' ':'')+'આ આગાહી કમ્પ્યુટર મોડેલની છે; સત્તાવાર ચેતવણી માટે હવામાન વિભાગની સૂચના જુઓ. વધુ માહિતી: ગુજરાત હવામાન ડોટ ઇન.'}
+function sayTextOld(k){const i=sayDay(),f=Math.round,dt=S.data[0].daily.time,n=dt.length,G=(v,j)=>g(k,v,j);
  const sky=j=>{const c=dCode(k,j),w=T.gu.wc[c];return c<=1?'આકાશ ચોખ્ખું રહેશે':c===2?'આકાશ થોડું વાદળછાયું રહેશે':c===3?'આકાશ વાદળછાયું રહેશે':w?w+' થઈ શકે છે':'આકાશ મોટે ભાગે ચોખ્ખું રહેશે'};
  const rainS=j=>{const rp=rainD(k,j).p,mm=rainD(k,j).mm;return rp<20?'વરસાદની શક્યતા નથી':rp<40?`વરસાદની થોડી, ${rp} ટકા શક્યતા છે`:`વરસાદની ${rp} ટકા શક્યતા છે${mm>=1?`, અને આશરે ${f(mm)} મિલીમીટર વરસાદ પડી શકે`:''}`};
  const W=i?'આવતીકાલે':'આજે',tn=G('temperature_2m_min',i),tx=G('temperature_2m_max',i),w=G('wind_speed_10m_max',i),rh=G('relative_humidity_2m_max',i);
@@ -1365,9 +1412,10 @@ async function shareCard(k){gcEv('card-'+D[k].slug);await Promise.race([ensureH(
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
 
 // WhatsApp opens directly with a short written alert and the district's own page link.
-async function shareD(k){gcEv('whatsapp-'+D[k].slug);await Promise.race([ensureH(k),new Promise(r=>setTimeout(r,1500))]);const i=sayDay(),url=SITE+D[k].slug+'/?listen=1',al=fullAlerts(k,i,'gu').slice(0,3);
- const tx=`🌦️ *${D[k].gu}નું હવામાન · ${i?'આવતીકાલનું':'આજનું'} બુલેટિન*\n${lvl(k,i)?'⚠️':'✅'} ${T.gu.lv[lvl(k,i)]}\n\n`+(al.length?al.map(x=>`${x.icon} *${x.title}*\n${x.text}`).join('\n\n'):`${PL(k,'gu')} કોઈ ખાસ ચેતવણી નથી.`)+`\n\n🐄 *પશુઓ માટે:* ${pashuTag(pashuDay(k,i))} · 🥛 ${pashuMilkShort(pashuDay(k,i))}`+`\n\n🔊 લિંક ખોલો અને સ્ક્રીન પર એક વાર ટચ કરો: હવામાન ગુજરાતીમાં સંભળાશે
-${url}`;
+async function shareD(k){gcEv('whatsapp-'+D[k].slug);await Promise.race([ensureH(k),new Promise(r=>setTimeout(r,1500))]);const url=SITE+D[k].slug+'/?listen=1',b=bulText(k,'gu');
+ const al=(fullAlerts(k,Math.max(0,S.data[k].daily.time.indexOf(ymd(istNow()))),'gu')||[]).slice(0,4);
+ const tx=`📢 *${b.head}*\n\n`+b.P.map(x=>(x[0]?`*${x[0]}:* `:'')+x[1]).join('\n\n')+(al.length?`\n\n👨‍🌾 *આજે શું કરવું*\n`+al.map(x=>`${x.icon} *${x.title}:* ${gTxt(x.text)}`).join('\n'):'')
+  +`\n\n🔊 લિંક ખોલો અને સ્ક્રીન પર એક વાર ટચ કરો: આ બુલેટિન ગુજરાતીમાં સંભળાશે\n${url}`;
  location.href='https://wa.me/?text='+encodeURIComponent(tx)}
 if(hasTTS){speechSynthesis.getVoices();speechSynthesis.addEventListener?.('voiceschanged',()=>renderWhy())}
 
@@ -1411,7 +1459,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-card],[dat
  if(b.dataset.alf){alF=b.dataset.alf;renderAlerts();return}
  if(b.dataset.cyb){cyB=b.dataset.cyb;renderCyclones();return}
  if(b.dataset.storm){const s=storms().find(x=>String(x.id)===b.dataset.storm);if(s&&map&&s.lat!=null)map.setView([s.lat,s.lon],5);return}
- if(b.dataset.k!=null){const inMap=!!b.closest('#map');pick(+b.dataset.k);if(inMap&&SND&&hasTTS)playD(+b.dataset.k);if(!inMap)$('top').scrollIntoView({behavior:'smooth'})}});
+ if(b.dataset.k!=null){const inMap=!!b.closest('#map');pick(+b.dataset.k);if(inMap)mapPick(+b.dataset.k);else $('top').scrollIntoView({behavior:'smooth'})}});
 $('dSel').addEventListener('change',e=>{const k=+e.target.value;if(PD&&D[k].slug!==PD){store.set('gw-d',D[k].slug);location.href='/'+D[k].slug+'/';return}pick(k)});
 document.addEventListener('change',e=>{if(e.target.id==='cySel'){cySel=e.target.value;renderCyclones()}});
 // Share today's bulletin on WhatsApp: the opening of the bulletin plus the link (WhatsApp links have a length limit).
