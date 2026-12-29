@@ -1,5 +1,5 @@
-total 928, 100 rows per request
-fetched 928 of 928 rows in 50s
+total 931, 100 rows per request
+fetched 931 of 931 rows in 51s
 UNKNOWN market: Ahwa-Dang APMC | The Dangs
 UNKNOWN market: Dehgam(Rekhiyal) APMC | Gandhinagar
 UNKNOWN market: Garudeshwal APMC | Narmada
@@ -14,9 +14,9 @@ UNKNOWN market: The Agricultural Produce Market Committee-Amreli | Amreli
 UNKNOWN commodity: Grapes
 UNKNOWN commodity: Kabuli Chana(Chickpeas-White)
 UNKNOWN commodity: Toria
+dropped outlier: talalagir brinjal 38 median 335.0
 dropped outlier: talalagir cabbage 14 median 140
-dropped outlier: talalagir brinjal 38 median 345.0
+dropped outlier: talalagir tomato 40 median 215.0
 dropped outlier: talalagir green-chilli 82 median 595.0
 dropped outlier: talalagir okra 52 median 775.0
-dropped outlier: talalagir tomato 40 median 215.0
-saved 114 yards (110 with today's report), 895 prices
+saved 117 yards (0 with today's report), 898 prices
