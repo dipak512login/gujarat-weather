@@ -51,29 +51,36 @@ def today_ist():
 
 
 def fetch(k):
+    """All Gujarat rows; if the server stops answering part-way, the rows so far (flag in the log)."""
     rows, off, total, t0 = [], 0, None, time.time()
     while True:
         q = urllib.parse.urlencode({"api-key": k, "format": "json", "filters[state.keyword]": "Gujarat", "limit": 100, "offset": off})
         req = urllib.request.Request(f"https://api.data.gov.in/resource/{RES}?{q}", headers={"User-Agent": UA, "Accept": "application/json"})
-        for t in range(7):
+        d = None
+        for t in range(5):
             try:
-                with urllib.request.urlopen(req, timeout=60) as r:
+                with urllib.request.urlopen(req, timeout=45) as r:
                     d = json.load(r)
                 break
-            except (urllib.error.URLError, TimeoutError, ValueError) as e:
+            except (urllib.error.URLError, TimeoutError, ValueError, OSError) as e:
                 code = getattr(e, "code", None)
-                if code in (401, 403) or t == 6:
+                if code in (401, 403) or (t == 4 and not rows):
                     raise
+                if t == 4:
+                    log(f"server stopped answering at offset {off}; using the {len(rows)} rows fetched (partial)")
+                    return rows
                 wait = 30 * (t + 1)
                 log(f"offset {off}: {type(e).__name__} {code or ''}, waiting {wait}s")
                 time.sleep(wait)
         total = int(d.get("total") or 0)
         batch = d.get("records") or []
+        if off == 0:
+            log(f"total {total}, {len(batch)} rows per request")
         rows += batch
         off += len(batch)
         if not batch or off >= total or off > 30000:
             break
-        time.sleep(7)  # stay well under the key's rate limit
+        time.sleep(3)  # stay under the key's rate limit
     log(f"fetched {len(rows)} of {total} rows in {round(time.time() - t0)}s")
     return rows
 
