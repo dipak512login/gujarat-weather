@@ -69,7 +69,7 @@ CSS = """
 .mi{background:#fff8e1;border:2px solid #e9b61b;border-radius:14px;padding:10px 14px;margin:10px 0}.mi p{margin:4px 0;font-size:16px;line-height:1.5}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.chips a{background:#1b5632;color:#fff;border-radius:999px;padding:7px 13px;font-weight:700;font-size:16px;text-decoration:none}
 .tools{display:grid;gap:8px;margin:12px 0}.tools input,.tools select{font:inherit;font-size:17px;padding:10px 12px;border:2px solid #cfd8d2;border-radius:12px;width:100%;box-sizing:border-box;background:#fff}
-.rg{margin:18px 0 6px;font-size:21px}
+.rg{margin:22px 0 8px;font-size:20px;color:#fff;border-radius:12px;padding:8px 14px;display:flex;justify-content:space-between;align-items:baseline}.rg small{font-size:14px;font-weight:600;opacity:.9}.rg.rg-north-gujarat{background:#2f5d8a}.rg.rg-saurashtra-kutch{background:#a3591b}.rg.rg-central-south-gujarat{background:#2e6b3c}.yc.rg-north-gujarat{border-left:6px solid #2f5d8a}.yc.rg-saurashtra-kutch{border-left:6px solid #a3591b}.yc.rg-central-south-gujarat{border-left:6px solid #2e6b3c}.yc.rg-north-gujarat .yh{background:#e8f0f8}.yc.rg-saurashtra-kutch .yh{background:#fbefe3}.yc.rg-central-south-gujarat .yh{background:#e6f2e9}.yc.rg-north-gujarat.t1 .yh{background:#dde8f4}.yc.rg-saurashtra-kutch.t1 .yh{background:#f7e4d1}.yc.rg-central-south-gujarat.t1 .yh{background:#d9ecdf}.yc.rg-north-gujarat.t2 .yh{background:#f1f5fa}.yc.rg-saurashtra-kutch.t2 .yh{background:#fdf5ec}.yc.rg-central-south-gujarat.t2 .yh{background:#eef6f0}.yc[class*=rg-] .yh{margin:-10px -14px 4px;padding:10px 14px 8px;border-radius:14px 14px 0 0}.yc[class*=rg-] .yd{margin-top:6px}
 .yc{background:#fff;border:1px solid var(--line,#dfe6e1);border-radius:16px;padding:10px 14px 6px;margin:10px 0}.yc.my{border:3px solid #e9b61b;background:#fffdf5}
 .yh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}.yh h3{margin:0;font-size:19px}.yh h3 a{color:inherit}
 .dt{font-size:14px;font-weight:700;border-radius:999px;padding:3px 10px;background:#e3f3e8;color:#17552b;white-space:nowrap}.dt.old{background:#fdeceb;color:#8a2b14}
@@ -228,12 +228,12 @@ def build(dists):
         yards = [m for m in ms if m["region"] == rid]
         if not yards:
             continue
-        cards.append(f'<h2 class="rg">{e(rgu)}</h2>')
-        for m in yards:
+        cards.append(f'<h2 class="rg rg-{rid}">{e(rgu)} <small>{len(yards)} યાર્ડ</small></h2>')
+        for yi, m in enumerate(yards):
             cs = order(m["crops"])
             rows = "".join(row(c, m, hist, ' data-x="1"' if i >= 6 else "") for i, c in enumerate(cs))
             more = f'<button type="button" class="more" data-n="{len(cs)}">બધા {len(cs)} પાક જુઓ ▾</button>' if len(cs) > 6 else ""
-            cards.append(f'<section class="yc" id="y-{e(m["id"])}" data-y="{e(m["id"])}"><div class="yh"><h3><a href="/{BASE}/{e(m["id"])}/">{e(m["gu"])} યાર્ડ</a></h3>{badge(m, today)}</div>'
+            cards.append(f'<section class="yc rg-{rid} t{yi % 3}" id="y-{e(m["id"])}" data-y="{e(m["id"])}"><div class="yh"><h3><a href="/{BASE}/{e(m["id"])}/">{e(m["gu"])} યાર્ડ</a></h3>{badge(m, today)}</div>'
                          f'<p class="yd">{e(dgu.get(m["district"], m.get("district_gu", "")))} જિલ્લો · {len(cs)} પાક</p>{rows}{more}'
                          f'<div class="ya"><a class="lk" href="/{BASE}/{e(m["id"])}/">બધા ભાવ →</a><a class="wa" href="{e(share_text(m))}" rel="noopener">WhatsApp પર મોકલો</a></div></section>')
     opts = "".join(f'<option value="{e(m["id"])}">{e(m["gu"])}</option>' for m in sorted(ms, key=lambda m: m["gu"]))
