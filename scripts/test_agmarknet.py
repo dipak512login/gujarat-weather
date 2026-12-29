@@ -9,12 +9,12 @@ def log(*a): out.append(" ".join(str(x) for x in a)); print(*a)
 def get(params):
     q = urllib.parse.urlencode({"api-key": KEY, "format": "json", **params})
     req = urllib.request.Request(f"https://api.data.gov.in/resource/{RES}?{q}", headers={"User-Agent": UA})
-    for t in range(5):
+    for t in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=150) as r:
+            with urllib.request.urlopen(req, timeout=60) as r:
                 return json.load(r)
         except (TimeoutError, urllib.error.URLError) as e:
-            if isinstance(e, urllib.error.HTTPError) and e.code != 429 or t == 4: raise
+            if isinstance(e, urllib.error.HTTPError) and e.code != 429 or t == 2: raise
             log("retry after", type(e).__name__, getattr(e, "code", ""))
             time.sleep(20 * (t + 1))
 def probe(label, params, ua=UA):
@@ -38,13 +38,17 @@ if not KEY:
     log("NO KEY: secret AGMARKNET_API_KEY is not set"); 
 else:
     recs, total = [], None
-    for flt in ("filters[state.keyword]", "filters[state]"):
+    t0=time.time()
+    try: d=get({"limit": 100}); log("unfiltered 100 ok in", round(time.time()-t0), "s; total", d.get("total"), "states", sorted({r.get("state") for r in d.get("records",[])}))
+    except Exception as e: log("unfiltered ERR", type(e).__name__)
+    for flt in ("filters[state.keyword]",):
         try:
             recs, off = [], 0
             while True:
-                d = get({flt: "Gujarat", "limit": 250, "offset": off})
+                d = get({flt: "Gujarat", "limit": 100, "offset": off})
                 total = d.get("total"); batch = d.get("records", [])
                 recs += batch; off += len(batch)
+                log("page", off, "of", total, round(time.time()-t0), "s")
                 if not batch or off >= int(total or 0) or off > 20000: break
                 time.sleep(4)
             log("filter", flt, "total", total, "got", len(recs))
