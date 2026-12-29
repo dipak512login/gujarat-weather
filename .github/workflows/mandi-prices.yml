@@ -1,0 +1,36 @@
+name: Mandi prices (Agmarknet)
+
+on:
+  schedule:
+    - cron: "38 8 * * *"    # about 2:08 pm IST
+    - cron: "8 15 * * *"    # about 8:38 pm IST (closing prices)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: mandi
+  cancel-in-progress: false
+
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch Gujarat prices from data.gov.in
+        env:
+          AGMARKNET_API_KEY: ${{ secrets.AGMARKNET_API_KEY }}
+        run: python3 scripts/fetch_agmarknet.py
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898499+github-actions[bot]@users.noreply.github.com"
+          git add data/mandi.json data/mandi_hist.json data/agmarknet_raw.json data/logs/agmarknet.txt
+          git commit -qm "Mandi prices (Agmarknet)" || exit 0
+          for i in 1 2 3 4; do git pull -q --rebase -X theirs origin main && git push -q && break; sleep 8; done
+      - name: Rebuild pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run update-forecast.yml -R ${{ github.repository }} --ref main || true
