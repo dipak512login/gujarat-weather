@@ -279,7 +279,7 @@ def build(dists):
         if curl:
             body += '<div class="ksgrp">' + card(curl[0], names, today, lead=True) + "".join(card(a, names, today) for a in curl[1:]) + "</div>"
         if older:
-            body += '<div class="ksgrp"><h2 class="ksh">અગાઉના સમાચાર</h2>' + "".join(card(a, names, today) for a in older) + "</div>"
+            body += '<div class="ksgrp">' + "".join(card(a, names, today) for a in older) + "</div>"
         body += '<p class="ksnone" id="ksNone" hidden>આ પસંદગી માટે હાલ કોઈ સમાચાર નથી. બીજો વિભાગ કે “બધા જિલ્લા” પસંદ કરો.</p>'
     else:
         body += ('<p class="ksnone">હાલ ખેડૂત સમાચાર ઉપલબ્ધ નથી. નવી આવૃત્તિ મળતાં જ અહીં દેખાશે.<br>'

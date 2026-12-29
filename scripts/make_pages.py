@@ -278,12 +278,21 @@ def main():
     # small 'monsoon 2027' box between the tile groups, from the monsoon page's own file
     try:
         M = json.load(open(os.path.join(ROOT, "content", "monsoon2027.json"), encoding="utf-8"))
-        mt = (f'<a class="mt2" href="/chomasu-2027/"><span class="mi">🌧️</span><span><small>ચોમાસું 2027 કેવું રહેશે?</small>'
-              f'<b>{html.escape(M["meter"]["label"])}</b><p>{html.escape(next((x for x in M.get("summary") or [] if "ચોમાસા" in x), (M.get("summary") or [""])[0]))}</p>'
-              f'<span class="go">વધુ જાણો →</span></span></a>')
+        GM = ["જાન્યુ.", "ફેબ્રુ.", "માર્ચ", "એપ્રિલ", "મે", "જૂન", "જુલાઈ", "ઑગસ્ટ", "સપ્ટે.", "ઑક્ટો.", "નવે.", "ડિસે."]
+        dd = lambda iso: f"{int(iso[8:10])} {GM[int(iso[5:7]) - 1]}"
+        sm = M.get("summary") or []
+        pick = [x for i, x in enumerate(sm) if i != 1][:3]
+        pr = next((r for r in (M.get("probs") or {}).get("rows", []) if "જુલાઈ" in r["season"]), None)
+        prl = (f'<p class="pb">📊 <b>{html.escape(pr["season"])}</b>: લા નીના {pr["la"]}% · ન્યૂટ્રલ {pr["n"]}% · અલ નીનો {pr["el"]}% '
+               f'<small style="display:inline;color:#4d6782">({html.escape(M["probs"]["source"])})</small></p>') if pr else ""
+        mt = (f'<a class="mt2" href="/chomasu-2027/"><span>'
+              f'<b>{html.escape(M["meter"]["label"])}</b><ul>{"".join(f"<li>{html.escape(x)}</li>" for x in pick)}</ul>{prl}'
+              f'<span class="go">ચોમાસું 2027: પૂરી માહિતી →</span></span></a>')
+        msub = (f'છેલ્લું વિશ્લેષણ: {dd(M["analysis_date"])}' + (f' · આગળનું અપડેટ: {dd(M["next_big_update"])}' if M.get("next_big_update") else "")
+                + " · સ્ત્રોત: NOAA, IMD")
     except Exception:  # noqa: BLE001
-        mt = ""
-    src = src.replace("<!--MONTEASER-->", mt, 1)
+        mt, msub = "", "ચોમાસાની આગાહી"
+    src = src.replace("<!--MONTEASER-->", mt, 1).replace("<!--MONSUB-->", msub, 1)
 
 
     def qa(slug, gu, en):
