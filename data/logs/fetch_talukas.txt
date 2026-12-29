@@ -1,1 +1,35 @@
-talukas: data less than 6 hours old, not fetched
+  attempt 1 failed for https://api.open-meteo.com/v1/forecast?models=ecmwf_ifs,best_match&latitude=23.0258,22.828: HTTP Error 429: Too Many Requests
+  attempt 1 failed for https://api.open-meteo.com/v1/forecast?models=ecmwf_ifs,best_match&latitude=23.0258,22.828: HTTP Error 429: Too Many Requests
+  attempt 1 failed for https://api.open-meteo.com/v1/forecast?models=ecmwf_ifs,best_match&latitude=23.0258,22.828: HTTP Error 429: Too Many Requests
+  attempt 1 failed for https://api.open-meteo.com/v1/forecast?latitude=23.0258,22.8284,22.909,23.3333,22.3819,22.: HTTP Error 429: Too Many Requests
+  attempt 2 failed for https://api.open-meteo.com/v1/forecast?latitude=23.0258,22.8284,22.909,23.3333,22.3819,22.: HTTP Error 429: Too Many Requests
+talukas: request failed: HTTP Error 429: Too Many Requests
+talukas: request failed: HTTP Error 429: Too Many Requests
+talukas: request failed: HTTP Error 429: Too Many Requests
+talukas: ECMWF request failed three times, best match only
+Traceback (most recent call last):
+  File "/home/runner/work/gujarat-weather/gujarat-weather/scripts/fetch_talukas.py", line 125, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/gujarat-weather/gujarat-weather/scripts/fetch_talukas.py", line 93, in main
+    resp, two = get(url(FC, **params), tries=2), False
+                ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/gujarat-weather/gujarat-weather/scripts/common.py", line 49, in get
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 493, in open
+    response = meth(req, response)
+  File "/usr/lib/python3.14/urllib/request.py", line 602, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/usr/lib/python3.14/urllib/request.py", line 531, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.14/urllib/request.py", line 611, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 429: Too Many Requests
