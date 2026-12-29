@@ -71,6 +71,50 @@ def ld(obj):
     return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False) + "</script>"
 
 
+SITEMAP_GROUPS = [  # (file part, test on the path) — first match wins
+    ("bajar-bhav", lambda p: p.startswith("bajar-bhav/")),
+    ("samachar", lambda p: p.startswith("news/") or p.startswith("khedut-samachar/")),
+    ("kheti", lambda p: p.split("/")[0] in ("crop-advice", "pashupalan", "pak-havaman", "kesar-keri", "bagayat", "vavetar-calendar", "borewell")),
+    ("panchang", lambda p: p.startswith("panchang/")),
+    ("jilla", lambda p: p.count("/") == 1 and p.rstrip("/") in DISTRICT_SLUGS),
+    ("taluka", lambda p: p.count("/") == 2 and p.split("/")[0] in DISTRICT_SLUGS),
+]
+DISTRICT_SLUGS = set()
+
+
+def split_sitemap():
+    """sitemap.xml (one list) -> sitemap.xml as an index of sitemap-<group>.xml, so Search Console shows each group."""
+    import xml.etree.ElementTree as ET
+    path = os.path.join(ROOT, "sitemap.xml")
+    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    root = ET.parse(path).getroot()
+    seen, groups = set(), {}
+    for u in root.findall("s:url", ns):
+        loc = u.findtext("s:loc", default="", namespaces=ns).strip()
+        if not loc or loc in seen:
+            continue
+        seen.add(loc)
+        rel = loc.replace(SITE, "", 1)
+        g = next((name for name, test in SITEMAP_GROUPS if test(rel)), "mukhya")
+        groups.setdefault(g, []).append((loc, u.findtext("s:lastmod", default="", namespaces=ns), u.findtext("s:changefreq", default="", namespaces=ns)))
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    for old in os.listdir(ROOT):
+        if old.startswith("sitemap-") and old.endswith(".xml"):
+            os.remove(os.path.join(ROOT, old))
+    idx = []
+    for g in sorted(groups):
+        rows = groups[g]
+        open(os.path.join(ROOT, f"sitemap-{g}.xml"), "w", encoding="utf-8").write(
+            '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + "".join(f"  <url><loc>{html.escape(l)}</loc>" + (f"<lastmod>{m}</lastmod>" if m else "") + (f"<changefreq>{c}</changefreq>" if c else "") + "</url>\n"
+                      for l, m, c in rows) + "</urlset>\n")
+        last = max((m for _, m, _ in rows if m), default="") or now
+        idx.append(f"  <sitemap><loc>{SITE}sitemap-{g}.xml</loc><lastmod>{last}</lastmod></sitemap>\n")
+    open(path, "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                            + "".join(idx) + "</sitemapindex>\n")
+    print("sitemap groups:", {g: len(v) for g, v in groups.items()})
+
+
 def main():
     src = open(os.path.join(ROOT, "template.html"), encoding="utf-8").read()
 
@@ -106,6 +150,7 @@ def main():
     dists = re.findall(r"\['([a-z-]+)','([^']+)','([^']+)',([\d.]+),([\d.]+),\d+,\d+\]", src)
     src = src.replace("/*BUILT*/''", json.dumps(dists[DEFAULT][0]), 1)  # default district the home page is built with
     assert len(dists) >= 33, len(dists)
+    DISTRICT_SLUGS.update(d[0] for d in dists)
     wc = dict((int(k), v) for k, v in re.findall(r"(\d+):'([^']*)'", re.search(r"wc:\{([^}]*)\}", src).group(1)))
 
     try:
@@ -588,7 +633,12 @@ def main():
         + "".join(f"  <url><loc>{SITE}news/tag/{t}/</loc><lastmod>{mod}</lastmod></url>\n" for t in sorted({t[0] for x in arts for t in x.get('topics', [])}))
         + f"  <url><loc>{SITE}news/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n"
         + f"  <url><loc>{SITE}about/</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq></url>\n</urlset>\n")
-    open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\nSitemap: {SITE}news-sitemap.xml\n")
+    split_sitemap()
+    # GPTBot (OpenAI model training) is kept out at the publisher's choice; OAI-SearchBot (ChatGPT Search),
+    # Googlebot and Bingbot stay allowed through the * rule.
+    open(os.path.join(ROOT, "robots.txt"), "w").write(
+        "User-agent: GPTBot\nDisallow: /\n\n"
+        f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\nSitemap: {SITE}news-sitemap.xml\n")
     print(f"home + {len(dists)} district pages, data {'yes' if data else 'no'}, updated {mod} ({day})")
 
 
