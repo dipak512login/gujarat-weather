@@ -71,7 +71,7 @@ CSS = """
 .tools{display:grid;gap:8px;margin:12px 0}.tools input,.tools select{font:inherit;font-size:17px;padding:10px 12px;border:2px solid #cfd8d2;border-radius:12px;width:100%;box-sizing:border-box;background:#fff}
 .rg{margin:22px 0 8px;font-size:20px;color:#fff;border-radius:12px;padding:8px 14px;display:flex;justify-content:space-between;align-items:baseline}.rg small{font-size:14px;font-weight:600;opacity:.9}.rg.rg-north-gujarat{background:#2f5d8a}.rg.rg-saurashtra-kutch{background:#a3591b}.rg.rg-central-south-gujarat{background:#2e6b3c}.yc.rg-north-gujarat{border-left:6px solid #2f5d8a}.yc.rg-saurashtra-kutch{border-left:6px solid #a3591b}.yc.rg-central-south-gujarat{border-left:6px solid #2e6b3c}.yc.rg-north-gujarat .yh{background:#e8f0f8}.yc.rg-saurashtra-kutch .yh{background:#fbefe3}.yc.rg-central-south-gujarat .yh{background:#e6f2e9}.yc.rg-north-gujarat.t1 .yh{background:#dde8f4}.yc.rg-saurashtra-kutch.t1 .yh{background:#f7e4d1}.yc.rg-central-south-gujarat.t1 .yh{background:#d9ecdf}.yc.rg-north-gujarat.t2 .yh{background:#f1f5fa}.yc.rg-saurashtra-kutch.t2 .yh{background:#fdf5ec}.yc.rg-central-south-gujarat.t2 .yh{background:#eef6f0}.yc[class*=rg-] .yh{margin:-10px -14px 4px;padding:10px 14px 8px;border-radius:14px 14px 0 0}.yc[class*=rg-] .yd{margin-top:6px}
 .yc{background:#fff;border:1px solid var(--line,#dfe6e1);border-radius:16px;padding:10px 14px 6px;margin:10px 0}.yc.my{border:3px solid #e9b61b;background:#fffdf5}
-.yh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}.yh h3{margin:0;font-size:19px}.yh h3 a{color:inherit}
+.lead{font-size:15px;color:#5b6a60;margin:2px 0 10px}.sh{font-size:20px;margin:22px 0 6px}.yh h3 a{text-decoration:none;color:#14361f}.yh h3{font-size:22px!important;font-weight:800}a.all{flex:1 1 100%;text-align:center;background:#1b5632;color:#fff;font-size:17px;font-weight:800;border-radius:12px;padding:11px;text-decoration:none}table.ct td a{font-size:18px;font-weight:800;color:#14361f;text-decoration:none}table.ct td a::after{content:' ›';color:#1b5632}.yh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}.yh h3{margin:0;font-size:19px}.yh h3 a{color:inherit}
 .dt{font-size:14px;font-weight:700;border-radius:999px;padding:3px 10px;background:#e3f3e8;color:#17552b;white-space:nowrap}.dt.old{background:#fdeceb;color:#8a2b14}
 .yd{font-size:14px;color:#5b6a60;margin:2px 0 6px}
 .pr{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:9px 0 7px;border-top:1px solid #eef2ef;align-items:center}.lh{display:flex;gap:14px;text-align:right}.lh span{display:block;font-size:19px;font-weight:800;line-height:1.15;min-width:72px}.lh i{display:block;font-style:normal;font-size:12px;font-weight:700;color:#5b6a60}.lh span:last-child{color:#17552b}.av{grid-column:1/-1;font-size:13.5px;color:#5b6a60;margin-top:3px}.av .up{color:#17552b;font-weight:700}.av .dn{color:#8a2b14;font-weight:700}.sum{background:#f4f7f5;border-radius:14px;padding:10px 14px;margin:10px 0}.sum p{margin:5px 0;font-size:16.5px;line-height:1.55}.sum a{color:#1b5632;font-weight:700}table.tr{border-collapse:collapse;font-size:15px;margin:6px 0}table.tr td,table.tr th{padding:4px 10px 4px 0;text-align:left}table.tr th{font-size:13px;color:#5b6a60}
@@ -232,10 +232,9 @@ def build(dists):
         for yi, m in enumerate(yards):
             cs = order(m["crops"])
             rows = "".join(row(c, m, hist, ' data-x="1"' if i >= 6 else "") for i, c in enumerate(cs))
-            more = f'<button type="button" class="more" data-n="{len(cs)}">બધા {len(cs)} પાક જુઓ ▾</button>' if len(cs) > 6 else ""
-            cards.append(f'<section class="yc rg-{rid} t{yi % 3}" id="y-{e(m["id"])}" data-y="{e(m["id"])}"><div class="yh"><h3><a href="/{BASE}/{e(m["id"])}/">{e(m["gu"])} યાર્ડ</a></h3>{badge(m, today)}</div>'
-                         f'<p class="yd">{e(dgu.get(m["district"], m.get("district_gu", "")))} જિલ્લો · {len(cs)} પાક</p>{rows}{more}'
-                         f'<div class="ya"><a class="lk" href="/{BASE}/{e(m["id"])}/">બધા ભાવ →</a><a class="wa" href="{e(share_text(m))}" rel="noopener">WhatsApp પર મોકલો</a></div></section>')
+            cards.append(f'<section class="yc rg-{rid} t{yi % 3}" id="y-{e(m["id"])}" data-y="{e(m["id"])}"><div class="yh"><h3><a href="/{BASE}/{e(m["id"])}/">{e(m["gu"])} યાર્ડ ›</a></h3>{badge(m, today)}</div>'
+                         f'<p class="yd">{e(dgu.get(m["district"], m.get("district_gu", "")))} જિલ્લો · {len(cs)} પાક</p>{rows}'
+                         f'<div class="ya"><a class="all" href="/{BASE}/{e(m["id"])}/">બધા {len(cs)} પાકના ભાવ →</a><a class="wa" href="{e(share_text(m))}" rel="noopener">WhatsApp પર મોકલો</a></div></section>')
     opts = "".join(f'<option value="{e(m["id"])}">{e(m["gu"])}</option>' for m in sorted(ms, key=lambda m: m["gu"]))
     top = [(k, crop_pages[k]) for k in MAIN if k in crop_pages][:4]
     qa = [("આજના બજાર ભાવ ક્યાંથી આવે છે?", "ભારત સરકારના Agmarknet પોર્ટલ પર દરેક માર્કેટ યાર્ડ જે ભાવ નોંધાવે છે તે. દરેક યાર્ડ સાથે તેના અહેવાલની તારીખ લખેલી છે."),
@@ -256,12 +255,13 @@ function wire(root){root.querySelectorAll('.more').forEach(b=>{b.onclick=()=>{co
 wire(document);const s=$('#myy');if(s)s.onchange=()=>{my=s.value;try{localStorage.setItem('gw-yard',my)}catch(e){}mine()};mine();
 const q=$('#q');if(q)q.oninput=()=>{const v=q.value.trim().toLowerCase();let n=0;$$('#all .yc').forEach(c=>{let hit=0;c.querySelectorAll('.pr').forEach(r=>{const ok=!v||r.dataset.c.toLowerCase().includes(v);r.classList.toggle('hide',!ok||(!v&&r.hasAttribute('data-x')&&!c.classList.contains('open')));hit+=ok});c.classList.toggle('hide',!!v&&!hit);n+=hit&&v?1:0});$$('#all .rg').forEach(h=>{let x=h.nextElementSibling,any=0;while(x&&x.classList.contains('yc')){if(!x.classList.contains('hide'))any=1;x=x.nextElementSibling}h.classList.toggle('hide',!any)});$$('#all .more').forEach(b=>b.classList.toggle('hide',!!v));$('#nf').classList.toggle('hide',!v||n>0)}})();"""
     body = f"""<h1>📈 {"આજના બજાર ભાવ" if is_today else "બજાર ભાવ"}: ગુજરાતનાં માર્કેટ યાર્ડ</h1>
-<div class="mi"><p><b>{len(ms)} યાર્ડ, {sum(len(m['crops']) for m in ms)} ભાવ.</b> મોટા ભાગના યાર્ડના ભાવ {e(dl(main_date, True))}ના છે; દરેક યાર્ડની તારીખ તેના નામ પાસે લખી છે.</p>{NOTE}</div>
+<p class="lead">{len(ms)} યાર્ડ · {sum(len(m['crops']) for m in ms)} ભાવ · મોટા ભાગના ભાવ {e(dl(main_date, True))}ના · ₹ પ્રતિ 20 કિલો (1 મણ)</p>
 <div class="chips">{chips}</div>
 <div class="tools"><input id="q" type="search" placeholder="🔎 પાક શોધો (જેમ કે કપાસ, જીરું)" aria-label="પાક શોધો">
 <select id="myy" aria-label="મારું યાર્ડ"><option value="">⭐ મારું યાર્ડ પસંદ કરો (ફોનમાં યાદ રહેશે)</option>{opts}</select></div>
 <div id="myslot"></div><p id="nf" class="nf hide">આ નામનો પાક આજે કોઈ યાર્ડના અહેવાલમાં નથી.</p>
 <div id="all">{''.join(cards)}</div>
+<div class="mi"><p>દરેક યાર્ડની તારીખ તેના નામ પાસે લખી છે.</p>{NOTE}</div>
 <h2>સામાન્ય પ્રશ્નો</h2>{''.join(f'<details class="q"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in qa)}
 <script>{js}</script>"""
     hd = head(title, desc, SITE + BASE + "/", [("ગુજરાત હવામાન", SITE), ("બજાર ભાવ", SITE + BASE + "/")])
@@ -280,9 +280,10 @@ const q=$('#q');if(q)q.oninput=()=>{const v=q.value.trim().toLowerCase();let n=0
         links = "".join(f'<a class="lk" href="/{BASE}/{e(x["id"])}/">{e(x["gu"])} યાર્ડ</a>' for x in same)
         body = f"""<h1>📈 {e(m['gu'])} માર્કેટ યાર્ડના ભાવ</h1>
 <div class="yh"><p class="yd">{e(dname)} જિલ્લો · {len(cs)} પાક · ₹ પ્રતિ 20 કિલો</p>{badge(m, today)}</div>
-{yard_summary(m, ms, hist, crop_pages, today)}
 <section class="yc">{rows}</section>
 <div class="ya"><a class="wa" href="{e(share_text(m))}" rel="noopener">WhatsApp પર મોકલો</a><a class="lk" href="/{e(m['district'])}/">{e(dname)}નું હવામાન</a><a class="lk" href="/crop-advice/{e(m['district'])}/">પાક સલાહ</a>{links}<a class="lk" href="/{BASE}/">બધાં યાર્ડ →</a></div>
+<h2 class="sh">📊 {e(m['gu'])} યાર્ડ: આજનો સાર</h2>
+{yard_summary(m, ms, hist, crop_pages, today)}
 <div class="mi">{NOTE}</div>"""
         write(f"{BASE}/{m['id']}", title, desc, head(title, desc, SITE + f"{BASE}/{m['id']}/",
               [("ગુજરાત હવામાન", SITE), ("બજાર ભાવ", SITE + BASE + "/"), (f"{m['gu']} યાર્ડ", SITE + f"{BASE}/{m['id']}/")]), body)
@@ -305,11 +306,14 @@ const q=$('#q');if(q)q.oninput=()=>{const v=q.value.trim().toLowerCase();let n=0
         desc = (f"{v['gu']}નો ભાવ {len(rows)} યાર્ડમાં: સૌથી ઊંચો ભાવ {top[0]['gu']} {rs(top[1]['hi'])} (20 કિલો). "
                 "દરેક યાર્ડનો નીચો અને ઊંચો ભાવ, તારીખ સાથે.")
         body = f"""<h1>📈 {e(v['gu'])}નો ભાવ: ગુજરાતનાં માર્કેટ યાર્ડમાં</h1>
+<p class="lead">{len(rows)} યાર્ડ · ઊંચા ભાવ પ્રમાણે ક્રમ · ₹ પ્રતિ 20 કિલો (1 મણ)</p>
+<table class="ct"><thead><tr><th>યાર્ડ (તારીખ)</th><th>નીચો</th><th>ઊંચો</th><th>સરેરાશ</th></tr></thead><tbody>{tr}</tbody></table>
+<h2 class="sh">📊 {e(v['gu'])}નો ભાવ: આજનો સાર</h2>
 <div class="mi"><p>સૌથી ઊંચો ભાવ: <b>{e(top[0]['gu'])} {rs(top[1]['hi'])}</b> (20 કિલો). {len(rows)} યાર્ડમાં ઊંચો ભાવ {rs(min(his))} થી {rs(max(his))} વચ્ચે છે.</p>
 <p>{fresh} યાર્ડના ભાવ તાજા અહેવાલના છે{f"; બાકીના {len(rows) - fresh} યાર્ડમાં છેલ્લો ભાવ તેની તારીખ સાથે છે" if fresh < len(rows) else ""}.</p>
 <p>ફરક ઘણી વાર ગુણવત્તા અને જાતને લીધે હોય છે; ફક્ત ભાવ જોઈને દૂરના યાર્ડમાં ન જાઓ, ભાડું પણ ગણો.</p></div>
 {('<div class="sum"><p><b>વિસ્તાર પ્રમાણે સૌથી ઊંચો ભાવ</b></p>' + "".join(f"<p>{x}</p>" for x in reg) + "</div>") if len(reg) > 1 else ""}
-<table class="ct"><thead><tr><th>યાર્ડ (તારીખ)</th><th>નીચો</th><th>ઊંચો</th><th>સરેરાશ</th></tr></thead><tbody>{tr}</tbody></table>
+
 <div class="ya"><a class="lk" href="/{BASE}/">બધાં યાર્ડ →</a></div><div class="mi">{NOTE}</div>"""
         write(f"{BASE}/{k}", title, desc, head(title, desc, SITE + f"{BASE}/{k}/",
               [("ગુજરાત હવામાન", SITE), ("બજાર ભાવ", SITE + BASE + "/"), (v["gu"], SITE + f"{BASE}/{k}/")]), body)
