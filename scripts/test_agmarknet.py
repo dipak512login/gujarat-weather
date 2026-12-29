@@ -1,0 +1,45 @@
+"""One-off test of the official data.gov.in mandi resource (9ef84268...) with our own key.
+Reads the key from the AGMARKNET_API_KEY secret, never prints it, writes only a summary."""
+import json, os, sys, time, urllib.parse, urllib.request, collections
+KEY = os.environ.get("AGMARKNET_API_KEY", "").strip()
+RES = "9ef84268-d588-465a-a308-a864a43d0070"
+UA = "gujarathavaman.in mandi test (non-commercial; gujarathavaman.in@gmail.com)"
+out = []
+def log(*a): out.append(" ".join(str(x) for x in a)); print(*a)
+def get(params):
+    q = urllib.parse.urlencode({"api-key": KEY, "format": "json", **params})
+    req = urllib.request.Request(f"https://api.data.gov.in/resource/{RES}?{q}", headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.load(r)
+if not KEY:
+    log("NO KEY: secret AGMARKNET_API_KEY is not set"); 
+else:
+    recs, total = [], None
+    for flt in ("filters[state.keyword]", "filters[state]"):
+        try:
+            recs, off = [], 0
+            while True:
+                d = get({flt: "Gujarat", "limit": 1000, "offset": off})
+                total = d.get("total"); batch = d.get("records", [])
+                recs += batch; off += len(batch)
+                if not batch or off >= int(total or 0) or off > 20000: break
+                time.sleep(1)
+            log("filter", flt, "total", total, "got", len(recs))
+            if recs: break
+        except Exception as e:
+            log("filter", flt, "ERROR", type(e).__name__, str(e)[:200])
+    if recs:
+        log("fields", sorted(recs[0].keys()))
+        dates = collections.Counter(r.get("arrival_date") for r in recs)
+        mk = collections.Counter(r.get("market") for r in recs)
+        cm = collections.Counter(r.get("commodity") for r in recs)
+        log("dates", dates.most_common(6))
+        log("markets", len(mk), mk.most_common(60))
+        log("commodities", len(cm), cm.most_common(40))
+        for r in recs[:5]: log("sample", {k: r.get(k) for k in ("district","market","commodity","variety","arrival_date","min_price","max_price","modal_price")})
+        for name in ("Rajkot", "Gondal", "Unjha", "Amreli"):
+            for r in recs:
+                if name.lower() in str(r.get("market","")).lower() and "cotton" in str(r.get("commodity","")).lower():
+                    log("check", r.get("market"), r.get("commodity"), r.get("arrival_date"), r.get("modal_price")); break
+os.makedirs("data/logs", exist_ok=True)
+open("data/logs/agmarknet_test.txt", "w").write("\n".join(out) + "\n")
