@@ -200,6 +200,8 @@ def yard_summary(m, ms, hist, crop_pages, today):
     return '<div class="sum">' + "".join(f"<p>{x}</p>" for x in out) + trend + "</div>"
 
 
+PAKH = {"cumin": "jiru", "cotton": "kapas", "groundnut": "magfali", "wheat": "ghau", "castor": "erando"}
+
 STAR = "<script>(function(){const k=%r,id=%r;let A=[];try{A=JSON.parse(localStorage.getItem(k)||'[]');if(!Array.isArray(A))A=[]}catch(e){}\nconst b=document.getElementById('stb'),l=document.getElementById('stl');function r(){const on=A.includes(id);b.textContent=on?'⭐ સાચવેલું (ફોનમાં)':'☆ મારા ભાવમાં સાચવો';b.classList.toggle('on',on);l.hidden=!on}\nb.onclick=()=>{const i=A.indexOf(id);i<0?A.push(id):A.splice(i,1);try{localStorage.setItem(k,JSON.stringify(A))}catch(e){}r()};r()})();</script>"
 
 
@@ -342,7 +344,7 @@ const q=$('#q');if(q)q.oninput=()=>{const v=q.value.trim().toLowerCase();let n=0
 <p>ફરક ઘણી વાર ગુણવત્તા અને જાતને લીધે હોય છે; ફક્ત ભાવ જોઈને દૂરના યાર્ડમાં ન જાઓ, ભાડું પણ ગણો.</p></div>
 {('<div class="sum"><p><b>વિસ્તાર પ્રમાણે સૌથી ઊંચો ભાવ</b></p>' + "".join(f"<p>{x}</p>" for x in reg) + "</div>") if len(reg) > 1 else ""}
 
-<div class="ya"><a class="lk" href="/{BASE}/">બધાં યાર્ડ →</a></div><div class="mi">{NOTE}</div>{STAR % ("gw-crops", k)}"""
+<div class="ya">{f'<a class="lk" href="/pak-havaman/{PAKH[k]}/">🌾 {e(v["gu"])} અને હવામાન</a>' if k in PAKH else ""}<a class="lk" href="/{BASE}/">બધાં યાર્ડ →</a></div><div class="mi">{NOTE}</div>{STAR % ("gw-crops", k)}"""
         write(f"{BASE}/{k}", title, desc, head(title, desc, SITE + f"{BASE}/{k}/",
               [("ગુજરાત હવામાન", SITE), ("બજાર ભાવ", SITE + BASE + "/"), (v["gu"], SITE + f"{BASE}/{k}/")]), body)
         urls.append(f"{BASE}/{k}")

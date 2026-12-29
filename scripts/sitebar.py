@@ -44,7 +44,7 @@ def _t(href, key, label, extra="", size=30):
 
 GROUPS = [
     ("g-w", "🌦️ હવામાન", [("/", "today", "આજનું હવામાન"), ("/aavtikal-nu-havaman/", "tomorrow", "આવતીકાલ"), ("/chomasu-2027/", "monsoon", "ચોમાસું 2027"), ("/desi-vartaro/", "vartaro", "દેશી વરતારો"), ("/news/", "articles", "હવામાન લેખ")]),
-    ("g-f", "🌾 ખેતી", [("/khedut-samachar/", "samachar", "ખેડૂત સમાચાર"), ("/crop-advice/", "crop", "પાક સલાહ"), ("/vavetar-calendar/", "sowing", "વાવેતર કેલેન્ડર"), ("/bagayat/", "bagayat", "બાગાયત"),
+    ("g-f", "🌾 ખેતી", [("/khedut-samachar/", "samachar", "ખેડૂત સમાચાર"), ("/crop-advice/", "crop", "પાક સલાહ"), ("/vavetar-calendar/", "sowing", "વાવેતર કેલેન્ડર"), ("/pak-havaman/", "today", "પાક અને હવામાન"), ("/bagayat/", "bagayat", "બાગાયત"),
                        ("/pashupalan/", "pashu", "પશુપાલન"), ("/borewell/", "borewell", "બોરવેલ"),
                        ("/panchang/", "panchang", "પંચાંગ"), ("/sadhan/", "sadhan", "સાધનો"), ("/helpline/", "helpline", "હેલ્પલાઇન")]),
     ("g-m", "💰 બજાર અને યોજના", [("/bajar-bhav/", "bhav", "બજારભાવ"), ("/kesar-keri/", "kesar", "કેસર કેરી ભાવ"), ("/khedut-subsidy/", "subsidy", "સબસિડી"), ("/government-schemes/", "yojana", "સરકારી યોજના"), ("/about/", "about", "વિશે")]),
