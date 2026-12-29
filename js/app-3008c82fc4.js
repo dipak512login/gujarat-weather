@@ -1094,27 +1094,15 @@ const DT=[
  {k:'conf',v:k=>conf(k,day),col:v=>confCol[v],txt:k=>{const c=conf(k,day);return c==null?'—':T[L].conf[c].split(' ')[L==='gu'?1:0]}}
 ];
 let dMet='temp',dAll=false;
-function renderDcl(){if(!S||!$('dtc'))return;const gu=L==='gu',idx=D.map((_,k)=>k),m=(istNow?istNow():new Date()).getMonth()+1,cold=m>=10||m<=2;
- const M=[['temp',gu?'🌡️ તાપમાન':'🌡️ Temperature','#c8402f'],['rain',gu?'☂ વરસાદ':'☂ Rain','#1f63b0'],['wind',gu?'💨 પવન':'💨 Wind','#4a3d8f'],['fog',gu?'🌫️ ધુમ્મસ':'🌫️ Fog','#4b6070'],['alert',gu?'⚠️ ચેતવણી':'⚠️ Alerts','#b5600c']];
- $('dtMet').innerHTML=M.map(([k,l,c])=>`<button type="button" data-dm="${k}" aria-pressed="${dMet===k}" style="--k:${c}">${l}</button>`).join('');
- const tn=k=>g(k,'temperature_2m_min',day),tx=k=>g(k,'temperature_2m_max',day),lo=Math.min(...idx.map(tn).filter(v=>v!=null)),hi=Math.max(...idx.map(tx).filter(v=>v!=null)),sp=Math.max(1,hi-lo);
- const val={temp:k=>cold?-(tn(k)??99):(tx(k)??-99),rain:k=>rainD(k,day).p,wind:k=>g(k,'wind_speed_10m_max',day)??0,fog:k=>fogL(k,day)*100+(g(k,'relative_humidity_2m_max',day)||0),alert:k=>lvl(k,day)}[dMet];
- let rows=idx.slice().sort((a,b)=>val(b)-val(a));const top=dAll?rows:rows.slice(0,8);if(!dAll&&!top.includes(sel))top.push(sel);
- const cell=k=>{if(dMet==='temp'){const a=tn(k),b=tx(k);return `<span class="vl">${r0(a)}° <small>થી</small> ${r0(b)}°</span><div class="bar"><i style="--b:linear-gradient(90deg,${mix('#2b5ea7','#f3d27a',(a-6)/16)},${mix('#f6e7b0','#c8402f',(b-24)/16)});left:${(a-lo)/sp*100}%;right:${100-(b-lo)/sp*100}%"></i></div>`}
-  if(dMet==='rain'){const r=rainD(k,day);return `<span class="vl">${r.p}%${r.mm>=0.5?` <small>· ${r1(r.mm)} mm</small>`:''}</span><div class="bar"><i style="--b:#1f63b0;left:0;width:${Math.max(2,r.p)}%"></i></div>`}
-  if(dMet==='wind'){const w=g(k,'wind_speed_10m_max',day)||0,gs=g(k,'wind_gusts_10m_max',day);return `<span class="vl">${r0(w)} km/h${gs!=null?` <small>· ${gu?'ઝાપટાં':'gusts'} ${r0(gs)}</small>`:''}</span><div class="bar"><i style="--b:#4a3d8f;left:0;width:${Math.min(100,w/45*100)}%"></i></div>`}
-  if(dMet==='fog'){const f=fogL(k,day),c=['#e3e9e5','#9fb2bf','#4b6070'][f];return `<span class="pl" style="background:${c};color:${ink(c)}">${esc(T[L].fog[f])}</span> <small class="mut">${gu?'ભેજ':'RH'} ${r0(g(k,'relative_humidity_2m_max',day))}%</small>`}
-  const v=lvl(k,day);return `<span class="pl" style="background:${sevCol[v]};color:${ink(sevCol[v])}">${esc(T[L].lv[v])}</span> <small class="mut">${esc(advWhy(k,day))}</small>`};
- $('dtc').querySelector('tbody').innerHTML=top.map(k=>`<tr data-k="${k}"${k===sel?' class="on"':''}><td><span class="rk">${rows.indexOf(k)+1}.</span>${esc(nm(k))}</td><td class="ic"><svg aria-hidden="true"><use href="#${icon(dCode(k,day),1)}"/></svg></td><td>${cell(k)}</td></tr>`).join('');
- $('dtMore').textContent=dAll?(gu?'ઓછું બતાવો ▴':'Show fewer ▴'):(gu?`બધા ${D.length} જિલ્લા જુઓ ▾`:`See all ${D.length} districts ▾`);
- $('dtSub').textContent=gu?({temp:cold?'સૌથી ઠંડા જિલ્લા ઉપર. પટ્ટો = રાતથી બપોરનું તાપમાન.':'સૌથી ગરમ જિલ્લા ઉપર.',rain:'વરસાદની સૌથી વધુ શક્યતા ઉપર.',wind:'સૌથી વધુ પવન ઉપર.',fog:'ધુમ્મસની સૌથી વધુ શક્યતા ઉપર.',alert:'સૌથી વધુ ચેતવણીવાળા જિલ્લા ઉપર.'})[dMet]+' તમારો જિલ્લો પીળો. જિલ્લો દબાવો: તેનું હવામાન ખુલશે.'
-  :({temp:cold?'Coldest districts first. Bar = night to afternoon.':'Hottest districts first.',rain:'Highest rain chance first.',wind:'Windiest first.',fog:'Most fog first.',alert:'Most alerts first.'})[dMet]+' Your district in yellow. Tap a district to open it.'}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-dm],#dtMore');if(!b)return;if(b.id==='dtMore')dAll=!dAll;else dMet=b.dataset.dm;renderDcl()});
+function renderDcl(){}
+document.addEventListener('click',e=>{if(!e.target.closest('#dtMore'))return;dAll=!dAll;renderTable();if(!dAll)$('dtable').scrollIntoView({block:'start'})});
 function renderTable(){$('dtTitle').textContent=t('dtT');$('dtSub').textContent=t('dtS');if(!S)return;const times=S.data[0].daily.time;
  $('dtDay').innerHTML=times.map((d,i)=>`<button class="chip" type="button" data-day="${i}" aria-pressed="${i===day}">${esc(i===0?t('today'):dlab(d))}</button>`).join('');try{renderDcl()}catch(e){}
  const dc=T[L].dc;$('dt').querySelector('thead').innerHTML='<tr>'+DT.map(c=>`<th data-sort="${c.k}"${sortK===c.k?` aria-sort="${sortDir>0?'ascending':'descending'}"`:''}>${(c.k==='tmin'?THERMO(TCOL.cold,16)+' ':c.k==='tmax'?THERMO(TCOL.hot,16)+' ':'')+esc(dc[c.k])}</th>`).join('')+'</tr>';
  const col=DT.find(c=>c.k===sortK)||DT[0];const rows=D.map((_,k)=>k).sort((a,b)=>{const x=col.v(a),y=col.v(b);if(x==null)return 1;if(y==null)return-1;return(typeof x==='string'?x.localeCompare(y,L):x-y)*sortDir});
- $('dt').querySelector('tbody').innerHTML=rows.map(k=>`<tr data-k="${k}"${k===sel?' class="on"':''}>`+DT.map(c=>{if(c.ic){const code=c.v(k);return `<td class="ic" title="${esc(wtxt(code))}"><svg><use href="#${icon(code,1)}"/></svg></td>`}
+ let show=dAll?rows:rows.slice(0,5);if(!dAll&&!show.includes(sel))show=show.concat([sel]);
+ $('dtMore').textContent=dAll?(L==='gu'?'ઓછા જિલ્લા બતાવો ▴':'Show fewer ▴'):(L==='gu'?`બધા ${D.length} જિલ્લા જોવા અહીં ક્લિક કરો ▾`:`See all ${D.length} districts ▾`);
+ $('dt').querySelector('tbody').innerHTML=show.map(k=>`<tr data-k="${k}"${k===sel?' class="on"':''}>`+DT.map(c=>{if(c.ic){const code=c.v(k);return `<td class="ic" title="${esc(wtxt(code))}"><svg><use href="#${icon(code,1)}"/></svg></td>`}
   const v=c.v(k),bg=c.col&&v!=null?c.col(v):null,tx=c.txt?c.txt(k):(v==null?'—':c.f(v));return `<td${bg?` style="background:${bg};color:${ink(bg)}"`:''}${c.tip?` title="${esc(c.tip(k))}"`:''}>${esc(tx)}</td>`}).join('')+'</tr>').join('');
  $('dtLeg').innerHTML=`<span><i style="background:#2b5ea7"></i>${L==='gu'?'ઠંડું':'Cold'}</span><span><i style="background:#c8402f"></i>${L==='gu'?'ગરમ':'Hot'}</span><span><i style="background:#1f5fa8"></i>${L==='gu'?'વરસાદ':'Rain'}</span><span><i style="background:#4a3d8f"></i>${L==='gu'?'પવન':'Wind'}</span><span><i style="background:#4b6070"></i>${L==='gu'?'ધુમ્મસ':'Fog'}</span>`+(day>0?`<span>${L==='gu'?'દૃશ્યતા અને AQI ફક્ત આજ માટે.':'Visibility and AQI are for today only.'}</span>`:'')}
 
