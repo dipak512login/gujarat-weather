@@ -9,8 +9,13 @@ def log(*a): out.append(" ".join(str(x) for x in a)); print(*a)
 def get(params):
     q = urllib.parse.urlencode({"api-key": KEY, "format": "json", **params})
     req = urllib.request.Request(f"https://api.data.gov.in/resource/{RES}?{q}", headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.load(r)
+    for t in range(5):
+        try:
+            with urllib.request.urlopen(req, timeout=90) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or t == 4: raise
+            log("429, waiting", 20 * (t + 1), "s"); time.sleep(20 * (t + 1))
 def probe(label, params, ua=UA):
     q = urllib.parse.urlencode({"api-key": KEY, "format": "json", **params})
     req = urllib.request.Request(f"https://api.data.gov.in/resource/{RES}?{q}", headers={"User-Agent": ua, "Accept": "application/json"})
@@ -27,12 +32,7 @@ if KEY:
     m = re.search(r"api-key=([0-9a-fA-F]{20,})", KEY)
     if m:
         KEY = m.group(1); log("found a key inside the secret, length", len(KEY))
-    probe("no-filter limit1", {"limit": 1})
-    probe("no-filter python-ua", {"limit": 1}, ua="Python-urllib/3")
-    try:
-        with urllib.request.urlopen(urllib.request.Request("https://api.data.gov.in/", headers={"User-Agent": UA}), timeout=30) as r: log("root", r.status)
-    except urllib.error.HTTPError as e: log("root HTTP", e.code)
-    except Exception as e: log("root ERR", e)
+    time.sleep(30)
 if not KEY:
     log("NO KEY: secret AGMARKNET_API_KEY is not set"); 
 else:
@@ -45,7 +45,7 @@ else:
                 total = d.get("total"); batch = d.get("records", [])
                 recs += batch; off += len(batch)
                 if not batch or off >= int(total or 0) or off > 20000: break
-                time.sleep(1)
+                time.sleep(4)
             log("filter", flt, "total", total, "got", len(recs))
             if recs: break
         except Exception as e:
