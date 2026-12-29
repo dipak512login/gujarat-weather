@@ -1,3 +1,4 @@
+# NOT USED since 29 Dec 2026: prices come from scripts/fetch_agmarknet.py (data.gov.in, own key). Kept as a fallback.
 """APMC prices for 15 Gujarat yards from dipak512login/gujarat-mandi-bhav (data/latest.json, Agmarknet based).
 
 Writes

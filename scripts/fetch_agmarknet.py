@@ -25,7 +25,7 @@ import urllib.parse
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(__file__))
-from agm_names import COMM, DIST, MARKET, REGION  # noqa: E402
+from agm_names import COMM, REGION, market  # noqa: E402
 
 RES = "9ef84268-d588-465a-a308-a864a43d0070"
 UA = "gujarathavaman.in mandi prices (non-commercial; gujarathavaman.in@gmail.com)"
@@ -111,7 +111,7 @@ def convert(rows):
         d = ddate(r.get("arrival_date"))
         if not d or d > td or (td - d).days > KEEP_DAYS:
             continue
-        y = MARKET.get(mk)
+        y = market(mk, r.get("district"))
         if not y:
             unk_m.add((mk, r.get("district")))
             continue
@@ -129,6 +129,9 @@ def convert(rows):
         yd["_dates"][d.isoformat()] = yd["_dates"].get(d.isoformat(), 0) + 1
         cid, cgu = c
         var = str(r.get("variety") or "").strip()
+        kv, kc = re.sub(r"[^a-z]", "", var.lower()), re.sub(r"[^a-z]", "", cm.lower())
+        if kv in ("", "other", "local", "faq", "average") or kv in kc or kc in kv or kv[:5] == kc[:5]:
+            var = ""  # variety that only repeats the crop name
         yd["crops"].append({"id": cid, "gu": cgu, "variety": var[:40], "lo": round(lo / 5), "mo": round(mo / 5), "hi": round(hi / 5),
                             "_d": d.isoformat(), "_q": (lo, mo, hi)})
     for m, dname in sorted(unk_m):

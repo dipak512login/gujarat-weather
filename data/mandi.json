@@ -1,10 +1,120 @@
 {
  "ok": true,
  "via": "data.gov.in (Agmarknet)",
- "updated_at_ist": "2026-12-29 15:21",
+ "updated_at_ist": "2026-12-29 15:27",
  "unit": "₹ per 20 kg",
- "checked_at": "2026-12-29T09:51:42+00:00",
+ "checked_at": "2026-12-29T09:57:30+00:00",
  "markets": [
+  {
+   "id": "ankleshwar",
+   "gu": "અંકલેશ્વર",
+   "en": "Ankleshwar",
+   "district": "bharuch",
+   "region": "central-south-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "onion",
+     "gu": "ડુંગળી",
+     "variety": "",
+     "lo": 200,
+     "mo": 360,
+     "hi": 440
+    },
+    {
+     "id": "surat-beans",
+     "gu": "પાપડી",
+     "variety": "",
+     "lo": 600,
+     "mo": 800,
+     "hi": 900
+    },
+    {
+     "id": "tomato",
+     "gu": "ટામેટા",
+     "variety": "",
+     "lo": 160,
+     "mo": 200,
+     "hi": 240
+    },
+    {
+     "id": "green-chilli",
+     "gu": "લીલા મરચા",
+     "variety": "",
+     "lo": 400,
+     "mo": 500,
+     "hi": 560
+    },
+    {
+     "id": "brinjal",
+     "gu": "રીંગણ",
+     "variety": "",
+     "lo": 200,
+     "mo": 300,
+     "hi": 400
+    },
+    {
+     "id": "potato",
+     "gu": "બટાકા",
+     "variety": "",
+     "lo": 160,
+     "mo": 240,
+     "hi": 300
+    },
+    {
+     "id": "green-ginger",
+     "gu": "લીલું આદુ",
+     "variety": "Green Ginger",
+     "lo": 800,
+     "mo": 1000,
+     "hi": 1100
+    },
+    {
+     "id": "coriander-leaves",
+     "gu": "લીલા ધાણા",
+     "variety": "",
+     "lo": 400,
+     "mo": 600,
+     "hi": 700
+    },
+    {
+     "id": "cauliflower",
+     "gu": "ફુલેવર",
+     "variety": "",
+     "lo": 200,
+     "mo": 240,
+     "hi": 300
+    },
+    {
+     "id": "bottle-gourd",
+     "gu": "દૂધી",
+     "variety": "",
+     "lo": 160,
+     "mo": 240,
+     "hi": 360
+    },
+    {
+     "id": "cabbage",
+     "gu": "કોબી",
+     "variety": "",
+     "lo": 100,
+     "mo": 160,
+     "hi": 260
+    },
+    {
+     "id": "lemon",
+     "gu": "લીંબુ",
+     "variety": "",
+     "lo": 600,
+     "mo": 800,
+     "hi": 1000
+    }
+   ]
+  },
   {
    "id": "ahmedabad",
    "gu": "અમદાવાદ",
@@ -458,17 +568,47 @@
    ]
   },
   {
-   "id": "anand",
-   "gu": "આણંદ (શાકમાર્કેટ)",
-   "en": "Anand",
+   "id": "anand-main",
+   "gu": "આણંદ (મુખ્ય યાર્ડ)",
+   "en": "APMC ANAND",
    "district": "anand",
    "region": "central-south-gujarat",
-   "region_gu": "મધ્ય અને દક્ષિણ ગુજરાત",
-   "district_gu": "આણંદ",
-   "date": "2026-12-28",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
    "status": "reported",
    "source": "agmarknet",
    "crops": [
+    {
+     "id": "paddy",
+     "gu": "ડાંગર",
+     "variety": "",
+     "lo": 330,
+     "mo": 340,
+     "hi": 361
+    }
+   ]
+  },
+  {
+   "id": "anand",
+   "gu": "આણંદ (શાકમાર્કેટ)",
+   "en": "Anand(Veg,Yard,Anand)",
+   "district": "anand",
+   "region": "central-south-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "cabbage",
+     "gu": "કોબી",
+     "variety": "",
+     "lo": 80,
+     "mo": 100,
+     "hi": 120
+    },
     {
      "id": "onion",
      "gu": "ડુંગળી",
@@ -476,6 +616,54 @@
      "lo": 300,
      "mo": 400,
      "hi": 500
+    },
+    {
+     "id": "bottle-gourd",
+     "gu": "દૂધી",
+     "variety": "",
+     "lo": 200,
+     "mo": 300,
+     "hi": 400
+    },
+    {
+     "id": "cauliflower",
+     "gu": "ફુલેવર",
+     "variety": "",
+     "lo": 200,
+     "mo": 300,
+     "hi": 400
+    },
+    {
+     "id": "green-ginger",
+     "gu": "લીલું આદુ",
+     "variety": "Green Ginger",
+     "lo": 600,
+     "mo": 650,
+     "hi": 700
+    },
+    {
+     "id": "potato",
+     "gu": "બટાકા",
+     "variety": "",
+     "lo": 160,
+     "mo": 170,
+     "hi": 180
+    },
+    {
+     "id": "lemon",
+     "gu": "લીંબુ",
+     "variety": "",
+     "lo": 400,
+     "mo": 450,
+     "hi": 500
+    },
+    {
+     "id": "bitter-gourd",
+     "gu": "કારેલા",
+     "variety": "",
+     "lo": 500,
+     "mo": 550,
+     "hi": 600
     },
     {
      "id": "carrot",
@@ -494,84 +682,144 @@
      "hi": 200
     },
     {
-     "id": "cabbage",
-     "gu": "કોબી",
+     "id": "green-chilli",
+     "gu": "લીલા મરચા",
      "variety": "",
-     "lo": 60,
-     "mo": 90,
-     "hi": 120
+     "lo": 600,
+     "mo": 700,
+     "hi": 800
     },
     {
      "id": "okra",
      "gu": "ભીંડા",
-     "variety": "Bhindi",
-     "lo": 400,
-     "mo": 450,
-     "hi": 500
-    },
-    {
-     "id": "green-ginger",
-     "gu": "લીલું આદુ",
-     "variety": "Green Ginger",
-     "lo": 600,
-     "mo": 650,
-     "hi": 700
-    },
-    {
-     "id": "cauliflower",
-     "gu": "ફુલેવર",
      "variety": "",
      "lo": 300,
      "mo": 350,
      "hi": 400
-    },
-    {
-     "id": "lemon",
-     "gu": "લીંબુ",
-     "variety": "",
-     "lo": 400,
-     "mo": 450,
-     "hi": 500
-    },
-    {
-     "id": "bitter-gourd",
-     "gu": "કારેલા",
-     "variety": "",
-     "lo": 400,
-     "mo": 450,
-     "hi": 500
-    },
-    {
-     "id": "bottle-gourd",
-     "gu": "દૂધી",
-     "variety": "",
-     "lo": 200,
-     "mo": 350,
-     "hi": 500
     },
     {
      "id": "brinjal",
      "gu": "રીંગણ",
      "variety": "",
-     "lo": 300,
-     "mo": 350,
-     "hi": 400
-    },
+     "lo": 200,
+     "mo": 250,
+     "hi": 300
+    }
+   ]
+  },
+  {
+   "id": "una",
+   "gu": "ઉના",
+   "en": "Una",
+   "district": "gir-somnath",
+   "region": "saurashtra-kutch",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
     {
-     "id": "green-chilli",
-     "gu": "લીલા મરચા",
-     "variety": "Green Chilly",
-     "lo": 500,
-     "mo": 600,
-     "hi": 700
-    },
+     "id": "cotton",
+     "gu": "કપાસ",
+     "variety": "Shanker 4 31mm FIne",
+     "lo": 1700,
+     "mo": 1880,
+     "hi": 1940
+    }
+   ]
+  },
+  {
+   "id": "upleta",
+   "gu": "ઉપલેટા",
+   "en": "Upleta",
+   "district": "rajkot",
+   "region": "saurashtra-kutch",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
     {
-     "id": "potato",
-     "gu": "બટાકા",
+     "id": "cotton",
+     "gu": "કપાસ",
      "variety": "",
-     "lo": 160,
-     "mo": 170,
-     "hi": 180
+     "lo": 1730,
+     "mo": 1860,
+     "hi": 1980
+    },
+    {
+     "id": "bajra",
+     "gu": "બાજરી",
+     "variety": "Deshi",
+     "lo": 450,
+     "mo": 460,
+     "hi": 470
+    },
+    {
+     "id": "groundnut-seed",
+     "gu": "મગફળીના દાણા",
+     "variety": "",
+     "lo": 1490,
+     "mo": 1520,
+     "hi": 1590
+    },
+    {
+     "id": "bengal-gram",
+     "gu": "ચણા",
+     "variety": "Desi (Whole)",
+     "lo": 1165,
+     "mo": 1260,
+     "hi": 1300
+    },
+    {
+     "id": "wheat",
+     "gu": "ઘઉં",
+     "variety": "",
+     "lo": 520,
+     "mo": 580,
+     "hi": 600
+    },
+    {
+     "id": "castor",
+     "gu": "એરંડા",
+     "variety": "",
+     "lo": 1450,
+     "mo": 1470,
+     "hi": 1483
+    },
+    {
+     "id": "groundnut",
+     "gu": "મગફળી",
+     "variety": "",
+     "lo": 1065,
+     "mo": 1500,
+     "hi": 1575
+    },
+    {
+     "id": "red-gram",
+     "gu": "તુવેર",
+     "variety": "",
+     "lo": 1400,
+     "mo": 1404,
+     "hi": 1405
+    },
+    {
+     "id": "black-gram",
+     "gu": "અડદ",
+     "variety": "",
+     "lo": 1400,
+     "mo": 1500,
+     "hi": 1590
+    },
+    {
+     "id": "soybean",
+     "gu": "સોયાબીન",
+     "variety": "",
+     "lo": 1380,
+     "mo": 1400,
+     "hi": 1443
     }
    ]
   },
@@ -634,6 +882,372 @@
      "lo": 1758,
      "mo": 2000,
      "hi": 2101
+    }
+   ]
+  },
+  {
+   "id": "unava",
+   "gu": "ઊનાવા",
+   "en": "Unava",
+   "district": "mehsana",
+   "region": "north-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "castor",
+     "gu": "એરંડા",
+     "variety": "",
+     "lo": 1521,
+     "mo": 1521,
+     "hi": 1521
+    },
+    {
+     "id": "cotton",
+     "gu": "કપાસ",
+     "variety": "",
+     "lo": 1811,
+     "mo": 1925,
+     "hi": 1955
+    }
+   ]
+  },
+  {
+   "id": "kadi",
+   "gu": "કડી (કપાસ યાર્ડ)",
+   "en": "Kadi(Kadi cotton Yard)",
+   "district": "mehsana",
+   "region": "north-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "cotton",
+     "gu": "કપાસ",
+     "variety": "",
+     "lo": 1850,
+     "mo": 1920,
+     "hi": 1934
+    }
+   ]
+  },
+  {
+   "id": "kadod",
+   "gu": "કડોદ (બારડોલી)",
+   "en": "Bardoli(Kadod)",
+   "district": "surat",
+   "region": "central-south-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "okra",
+     "gu": "ભીંડા",
+     "variety": "",
+     "lo": 220,
+     "mo": 500,
+     "hi": 700
+    },
+    {
+     "id": "green-chilli",
+     "gu": "લીલા મરચા",
+     "variety": "",
+     "lo": 300,
+     "mo": 700,
+     "hi": 840
+    },
+    {
+     "id": "brinjal",
+     "gu": "રીંગણ",
+     "variety": "",
+     "lo": 300,
+     "mo": 600,
+     "hi": 720
+    },
+    {
+     "id": "cauliflower",
+     "gu": "ફુલેવર",
+     "variety": "",
+     "lo": 240,
+     "mo": 500,
+     "hi": 600
+    }
+   ]
+  },
+  {
+   "id": "kapadvanj",
+   "gu": "કપડવંજ",
+   "en": "Kapadvanj",
+   "district": "kheda",
+   "region": "central-south-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "brinjal",
+     "gu": "રીંગણ",
+     "variety": "",
+     "lo": 200,
+     "mo": 300,
+     "hi": 400
+    },
+    {
+     "id": "potato",
+     "gu": "બટાકા",
+     "variety": "",
+     "lo": 200,
+     "mo": 250,
+     "hi": 300
+    },
+    {
+     "id": "onion",
+     "gu": "ડુંગળી",
+     "variety": "",
+     "lo": 240,
+     "mo": 250,
+     "hi": 300
+    }
+   ]
+  },
+  {
+   "id": "kalediya",
+   "gu": "કલેડિયા",
+   "en": "Kalediya",
+   "district": "chhota-udaipur",
+   "region": "central-south-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "cotton",
+     "gu": "કપાસ",
+     "variety": "Shanker 6 (B) 30mm FIne",
+     "lo": 1830,
+     "mo": 1855,
+     "hi": 1879
+    }
+   ]
+  },
+  {
+   "id": "kalol",
+   "gu": "કલોલ",
+   "en": "Kalol",
+   "district": "gandhinagar",
+   "region": "north-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "wheat",
+     "gu": "ઘઉં",
+     "variety": "",
+     "lo": 550,
+     "mo": 565,
+     "hi": 580
+    },
+    {
+     "id": "bajra",
+     "gu": "બાજરી",
+     "variety": "",
+     "lo": 500,
+     "mo": 510,
+     "hi": 527
+    },
+    {
+     "id": "guar-seed",
+     "gu": "ગુવાર",
+     "variety": "",
+     "lo": 1200,
+     "mo": 1340,
+     "hi": 1484
+    },
+    {
+     "id": "paddy",
+     "gu": "ડાંગર",
+     "variety": "",
+     "lo": 600,
+     "mo": 640,
+     "hi": 671
+    },
+    {
+     "id": "castor",
+     "gu": "એરંડા",
+     "variety": "",
+     "lo": 1515,
+     "mo": 1540,
+     "hi": 1553
+    }
+   ]
+  },
+  {
+   "id": "kalol-veg",
+   "gu": "કલોલ (શાકભાજી)",
+   "en": "Kalol(Veg,Market,Kalol)",
+   "district": "gandhinagar",
+   "region": "north-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "tomato",
+     "gu": "ટામેટા",
+     "variety": "",
+     "lo": 240,
+     "mo": 300,
+     "hi": 400
+    },
+    {
+     "id": "okra",
+     "gu": "ભીંડા",
+     "variety": "",
+     "lo": 380,
+     "mo": 600,
+     "hi": 750
+    },
+    {
+     "id": "cauliflower",
+     "gu": "ફુલેવર",
+     "variety": "",
+     "lo": 240,
+     "mo": 300,
+     "hi": 350
+    },
+    {
+     "id": "lemon",
+     "gu": "લીંબુ",
+     "variety": "",
+     "lo": 650,
+     "mo": 950,
+     "hi": 1080
+    },
+    {
+     "id": "green-chilli",
+     "gu": "લીલા મરચા",
+     "variety": "",
+     "lo": 480,
+     "mo": 550,
+     "hi": 600
+    }
+   ]
+  },
+  {
+   "id": "kalavad",
+   "gu": "કાલાવડ",
+   "en": "Kalawad",
+   "district": "jamnagar",
+   "region": "saurashtra-kutch",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "bengal-gram",
+     "gu": "ચણા",
+     "variety": "",
+     "lo": 1380,
+     "mo": 1423,
+     "hi": 1452
+    },
+    {
+     "id": "cotton",
+     "gu": "કપાસ",
+     "variety": "",
+     "lo": 1786,
+     "mo": 1823,
+     "hi": 1950
+    },
+    {
+     "id": "groundnut",
+     "gu": "મગફળી",
+     "variety": "",
+     "lo": 1200,
+     "mo": 1445,
+     "hi": 1597
+    },
+    {
+     "id": "black-gram",
+     "gu": "અડદ",
+     "variety": "",
+     "lo": 1370,
+     "mo": 1504,
+     "hi": 1720
+    },
+    {
+     "id": "wheat",
+     "gu": "ઘઉં",
+     "variety": "",
+     "lo": 450,
+     "mo": 570,
+     "hi": 635
+    }
+   ]
+  },
+  {
+   "id": "khergam",
+   "gu": "ખેરગામ (ચીખલી)",
+   "en": "Chikli(Khorgam)",
+   "district": "navsari",
+   "region": "central-south-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "bottle-gourd",
+     "gu": "દૂધી",
+     "variety": "",
+     "lo": 300,
+     "mo": 325,
+     "hi": 350
+    },
+    {
+     "id": "bitter-gourd",
+     "gu": "કારેલા",
+     "variety": "",
+     "lo": 500,
+     "mo": 550,
+     "hi": 600
+    },
+    {
+     "id": "pointed-gourd",
+     "gu": "પરવળ",
+     "variety": "",
+     "lo": 700,
+     "mo": 750,
+     "hi": 800
+    },
+    {
+     "id": "tinda",
+     "gu": "ટીંડા",
+     "variety": "",
+     "lo": 850,
+     "mo": 875,
+     "hi": 900
     }
    ]
   },
@@ -780,80 +1394,1476 @@
    ]
   },
   {
-   "id": "deesa",
-   "gu": "ડીસા",
-   "en": "Deesa",
-   "district": "banaskantha",
-   "region": "north-gujarat",
-   "region_gu": "ઉત્તર ગુજરાત",
-   "district_gu": "બનાસકાંઠા",
-   "date": "2026-12-28",
+   "id": "gondal-veg",
+   "gu": "ગોંડલ (શાકભાજી)",
+   "en": "Gondal(Veg.market Gondal)",
+   "district": "rajkot",
+   "region": "saurashtra-kutch",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
    "status": "reported",
    "source": "agmarknet",
    "crops": [
     {
-     "id": "sesame",
-     "gu": "તલ",
-     "variety": "White",
-     "lo": 2850,
-     "mo": 2850,
-     "hi": 2850
+     "id": "sweet-lime",
+     "gu": "મોસંબી",
+     "variety": "",
+     "lo": 500,
+     "mo": 650,
+     "hi": 800
     },
     {
-     "id": "rajgir",
-     "gu": "રાજગરો",
+     "id": "okra",
+     "gu": "ભીંડા",
      "variety": "",
-     "lo": 1924,
-     "mo": 1970,
-     "hi": 1980
+     "lo": 180,
+     "mo": 690,
+     "hi": 1200
+    },
+    {
+     "id": "cabbage",
+     "gu": "કોબી",
+     "variety": "",
+     "lo": 40,
+     "mo": 120,
+     "hi": 200
+    },
+    {
+     "id": "carrot",
+     "gu": "ગાજર",
+     "variety": "",
+     "lo": 200,
+     "mo": 400,
+     "hi": 600
+    },
+    {
+     "id": "cucumber",
+     "gu": "કાકડી",
+     "variety": "",
+     "lo": 200,
+     "mo": 650,
+     "hi": 1100
+    },
+    {
+     "id": "potato",
+     "gu": "બટાકા",
+     "variety": "",
+     "lo": 140,
+     "mo": 195,
+     "hi": 250
+    },
+    {
+     "id": "tomato",
+     "gu": "ટામેટા",
+     "variety": "",
+     "lo": 80,
+     "mo": 240,
+     "hi": 400
+    },
+    {
+     "id": "orange",
+     "gu": "સંતરા",
+     "variety": "",
+     "lo": 400,
+     "mo": 650,
+     "hi": 900
+    },
+    {
+     "id": "radish",
+     "gu": "મૂળા",
+     "variety": "",
+     "lo": 200,
+     "mo": 300,
+     "hi": 400
+    },
+    {
+     "id": "sweet-potato",
+     "gu": "શક્કરિયાં",
+     "variety": "",
+     "lo": 300,
+     "mo": 500,
+     "hi": 700
+    },
+    {
+     "id": "pomegranate",
+     "gu": "દાડમ",
+     "variety": "Pomogranate",
+     "lo": 300,
+     "mo": 1350,
+     "hi": 2400
+    },
+    {
+     "id": "cauliflower",
+     "gu": "ફુલેવર",
+     "variety": "",
+     "lo": 40,
+     "mo": 170,
+     "hi": 300
+    },
+    {
+     "id": "apple",
+     "gu": "સફરજન",
+     "variety": "",
+     "lo": 800,
+     "mo": 1800,
+     "hi": 2800
+    },
+    {
+     "id": "sapota",
+     "gu": "ચીકુ",
+     "variety": "",
+     "lo": 200,
+     "mo": 900,
+     "hi": 1600
+    },
+    {
+     "id": "guava",
+     "gu": "જામફળ",
+     "variety": "",
+     "lo": 200,
+     "mo": 800,
+     "hi": 1400
+    },
+    {
+     "id": "bitter-gourd",
+     "gu": "કારેલા",
+     "variety": "",
+     "lo": 200,
+     "mo": 500,
+     "hi": 800
+    },
+    {
+     "id": "brinjal",
+     "gu": "રીંગણ",
+     "variety": "",
+     "lo": 100,
+     "mo": 450,
+     "hi": 800
+    },
+    {
+     "id": "guar",
+     "gu": "ગુવારફળી",
+     "variety": "Gwar",
+     "lo": 180,
+     "mo": 890,
+     "hi": 1600
+    },
+    {
+     "id": "papaya",
+     "gu": "પપૈયા",
+     "variety": "",
+     "lo": 100,
+     "mo": 300,
+     "hi": 500
+    },
+    {
+     "id": "custard-apple",
+     "gu": "સીતાફળ",
+     "variety": "Seethaphal",
+     "lo": 400,
+     "mo": 800,
+     "hi": 1200
+    },
+    {
+     "id": "watermelon",
+     "gu": "તરબૂચ",
+     "variety": "",
+     "lo": 100,
+     "mo": 150,
+     "hi": 200
+    },
+    {
+     "id": "green-chilli",
+     "gu": "લીલા મરચા",
+     "variety": "",
+     "lo": 180,
+     "mo": 590,
+     "hi": 1000
+    },
+    {
+     "id": "lemon",
+     "gu": "લીંબુ",
+     "variety": "",
+     "lo": 180,
+     "mo": 690,
+     "hi": 1200
+    },
+    {
+     "id": "ber",
+     "gu": "બોર",
+     "variety": "",
+     "lo": 200,
+     "mo": 700,
+     "hi": 1200
+    }
+   ]
+  },
+  {
+   "id": "jamnagar",
+   "gu": "જામનગર",
+   "en": "Jamnagar",
+   "district": "jamnagar",
+   "region": "saurashtra-kutch",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "cotton",
+     "gu": "કપાસ",
+     "variety": "",
+     "lo": 1780,
+     "mo": 1868,
+     "hi": 1955
+    },
+    {
+     "id": "wheat",
+     "gu": "ઘઉં",
+     "variety": "",
+     "lo": 480,
+     "mo": 515,
+     "hi": 550
     },
     {
      "id": "groundnut",
      "gu": "મગફળી",
      "variety": "",
-     "lo": 1251,
-     "mo": 1550,
-     "hi": 1851
+     "lo": 1300,
+     "mo": 1470,
+     "hi": 1620
+    }
+   ]
+  },
+  {
+   "id": "jetpur",
+   "gu": "જેતપુર",
+   "en": "Jetpur(Dist.Rajkot)",
+   "district": "rajkot",
+   "region": "saurashtra-kutch",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "groundnut",
+     "gu": "મગફળી",
+     "variety": "",
+     "lo": 1370,
+     "mo": 1380,
+     "hi": 1601
     },
     {
-     "id": "mustard",
-     "gu": "રાઈ",
-     "variety": "",
-     "lo": 1641,
-     "mo": 1641,
-     "hi": 1641
+     "id": "coriander-seed",
+     "gu": "ધાણા",
+     "variety": "Coriander Seed",
+     "lo": 1821,
+     "mo": 2301,
+     "hi": 2411
     },
     {
-     "id": "castor",
-     "gu": "એરંડા",
+     "id": "garlic",
+     "gu": "લસણ",
      "variety": "",
-     "lo": 1521,
-     "mo": 1545,
-     "hi": 1551
+     "lo": 850,
+     "mo": 1211,
+     "hi": 1671
     },
     {
-     "id": "guar-seed",
-     "gu": "ગુવાર",
+     "id": "dry-chilli",
+     "gu": "સૂકા મરચા",
      "variety": "",
-     "lo": 1485,
-     "mo": 1510,
-     "hi": 1515
+     "lo": 1800,
+     "mo": 3851,
+     "hi": 5251
+    },
+    {
+     "id": "cotton",
+     "gu": "કપાસ",
+     "variety": "CO-2 (Unginned)",
+     "lo": 1726,
+     "mo": 1940,
+     "hi": 1981
+    },
+    {
+     "id": "bengal-gram",
+     "gu": "ચણા",
+     "variety": "Desi (Whole)",
+     "lo": 1350,
+     "mo": 1421,
+     "hi": 1461
+    },
+    {
+     "id": "black-gram",
+     "gu": "અડદ",
+     "variety": "",
+     "lo": 1651,
+     "mo": 1711,
+     "hi": 1761
+    },
+    {
+     "id": "wheat",
+     "gu": "ઘઉં",
+     "variety": "Lokwan",
+     "lo": 506,
+     "mo": 605,
+     "hi": 636
+    },
+    {
+     "id": "soybean",
+     "gu": "સોયાબીન",
+     "variety": "",
+     "lo": 1350,
+     "mo": 1401,
+     "hi": 1451
+    },
+    {
+     "id": "wheat-1",
+     "gu": "ઘઉં",
+     "variety": "",
+     "lo": 528,
+     "mo": 621,
+     "hi": 651
+    },
+    {
+     "id": "groundnut-bold",
+     "gu": "મગફળી",
+     "variety": "Bold",
+     "lo": 1350,
+     "mo": 1400,
+     "hi": 1631
+    },
+    {
+     "id": "sesame",
+     "gu": "તલ",
+     "variety": "",
+     "lo": 2171,
+     "mo": 2871,
+     "hi": 3021
+    },
+    {
+     "id": "red-gram",
+     "gu": "તુવેર",
+     "variety": "Arhar (Whole)",
+     "lo": 1450,
+     "mo": 1831,
+     "hi": 1911
+    },
+    {
+     "id": "onion",
+     "gu": "ડુંગળી",
+     "variety": "",
+     "lo": 70,
+     "mo": 191,
+     "hi": 271
+    }
+   ]
+  },
+  {
+   "id": "deesa",
+   "gu": "ડીસા",
+   "en": "Deesa",
+   "district": "banaskantha",
+   "region": "north-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "rajgir",
+     "gu": "રાજગરો",
+     "variety": "",
+     "lo": 1926,
+     "mo": 1975,
+     "hi": 2011
+    },
+    {
+     "id": "groundnut",
+     "gu": "મગફળી",
+     "variety": "",
+     "lo": 1151,
+     "mo": 1525,
+     "hi": 1861
     },
     {
      "id": "jowar",
      "gu": "જુવાર",
      "variety": "",
-     "lo": 1180,
-     "mo": 1180,
-     "hi": 1180
+     "lo": 1190,
+     "mo": 1190,
+     "hi": 1190
     },
     {
      "id": "bajra",
      "gu": "બાજરી",
      "variety": "Bold",
-     "lo": 521,
+     "lo": 511,
      "mo": 575,
-     "hi": 603
+     "hi": 602
+    },
+    {
+     "id": "cumin",
+     "gu": "જીરું",
+     "variety": "Bold",
+     "lo": 4651,
+     "mo": 4651,
+     "hi": 4651
+    },
+    {
+     "id": "castor",
+     "gu": "એરંડા",
+     "variety": "",
+     "lo": 1541,
+     "mo": 1560,
+     "hi": 1565
+    },
+    {
+     "id": "wheat",
+     "gu": "ઘઉં",
+     "variety": "",
+     "lo": 510,
+     "mo": 560,
+     "hi": 578
+    },
+    {
+     "id": "guar-seed",
+     "gu": "ગુવાર",
+     "variety": "",
+     "lo": 1501,
+     "mo": 1510,
+     "hi": 1512
+    }
+   ]
+  },
+  {
+   "id": "deesa-veg",
+   "gu": "ડીસા (શાકભાજી)",
+   "en": "Deesa(Deesa Veg Yard)",
+   "district": "banaskantha",
+   "region": "north-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "apple",
+     "gu": "સફરજન",
+     "variety": "",
+     "lo": 1600,
+     "mo": 2000,
+     "hi": 2400
+    },
+    {
+     "id": "cauliflower",
+     "gu": "ફુલેવર",
+     "variety": "",
+     "lo": 200,
+     "mo": 270,
+     "hi": 340
+    },
+    {
+     "id": "coriander-leaves",
+     "gu": "લીલા ધાણા",
+     "variety": "",
+     "lo": 500,
+     "mo": 600,
+     "hi": 700
+    },
+    {
+     "id": "green-chilli",
+     "gu": "લીલા મરચા",
+     "variety": "",
+     "lo": 400,
+     "mo": 550,
+     "hi": 700
+    },
+    {
+     "id": "lemon",
+     "gu": "લીંબુ",
+     "variety": "",
+     "lo": 500,
+     "mo": 550,
+     "hi": 600
+    },
+    {
+     "id": "green-ginger",
+     "gu": "લીલું આદુ",
+     "variety": "",
+     "lo": 1000,
+     "mo": 1050,
+     "hi": 1100
+    },
+    {
+     "id": "guava",
+     "gu": "જામફળ",
+     "variety": "",
+     "lo": 500,
+     "mo": 650,
+     "hi": 800
+    },
+    {
+     "id": "papaya",
+     "gu": "પપૈયા",
+     "variety": "",
+     "lo": 300,
+     "mo": 400,
+     "hi": 500
+    },
+    {
+     "id": "pomegranate",
+     "gu": "દાડમ",
+     "variety": "",
+     "lo": 800,
+     "mo": 1200,
+     "hi": 1600
+    },
+    {
+     "id": "onion",
+     "gu": "ડુંગળી",
+     "variety": "",
+     "lo": 300,
+     "mo": 350,
+     "hi": 400
+    },
+    {
+     "id": "tomato",
+     "gu": "ટામેટા",
+     "variety": "",
+     "lo": 100,
+     "mo": 190,
+     "hi": 280
+    },
+    {
+     "id": "brinjal",
+     "gu": "રીંગણ",
+     "variety": "",
+     "lo": 200,
+     "mo": 300,
+     "hi": 400
+    },
+    {
+     "id": "sweet-lime",
+     "gu": "મોસંબી",
+     "variety": "",
+     "lo": 800,
+     "mo": 900,
+     "hi": 1000
+    },
+    {
+     "id": "pineapple",
+     "gu": "અનાનસ",
+     "variety": "",
+     "lo": 800,
+     "mo": 900,
+     "hi": 1000
+    },
+    {
+     "id": "sweet-potato",
+     "gu": "શક્કરિયાં",
+     "variety": "",
+     "lo": 500,
+     "mo": 550,
+     "hi": 600
+    },
+    {
+     "id": "fenugreek-leaves",
+     "gu": "મેથીની ભાજી",
+     "variety": "",
+     "lo": 300,
+     "mo": 400,
+     "hi": 500
+    },
+    {
+     "id": "sapota",
+     "gu": "ચીકુ",
+     "variety": "",
+     "lo": 1200,
+     "mo": 1400,
+     "hi": 1600
+    },
+    {
+     "id": "potato",
+     "gu": "બટાકા",
+     "variety": "",
+     "lo": 140,
+     "mo": 170,
+     "hi": 200
+    },
+    {
+     "id": "guar",
+     "gu": "ગુવારફળી",
+     "variety": "",
+     "lo": 900,
+     "mo": 1000,
+     "hi": 1100
+    },
+    {
+     "id": "bottle-gourd",
+     "gu": "દૂધી",
+     "variety": "",
+     "lo": 240,
+     "mo": 320,
+     "hi": 400
+    },
+    {
+     "id": "pea-pod",
+     "gu": "લીલા વટાણા",
+     "variety": "",
+     "lo": 300,
+     "mo": 350,
+     "hi": 400
+    },
+    {
+     "id": "cucumber",
+     "gu": "કાકડી",
+     "variety": "",
+     "lo": 500,
+     "mo": 550,
+     "hi": 600
+    },
+    {
+     "id": "green-onion",
+     "gu": "લીલી ડુંગળી",
+     "variety": "",
+     "lo": 340,
+     "mo": 420,
+     "hi": 500
+    },
+    {
+     "id": "orange",
+     "gu": "સંતરા",
+     "variety": "",
+     "lo": 900,
+     "mo": 950,
+     "hi": 1000
+    },
+    {
+     "id": "garlic",
+     "gu": "લસણ",
+     "variety": "",
+     "lo": 2000,
+     "mo": 3000,
+     "hi": 4000
+    },
+    {
+     "id": "cabbage",
+     "gu": "કોબી",
+     "variety": "",
+     "lo": 200,
+     "mo": 230,
+     "hi": 260
+    },
+    {
+     "id": "okra",
+     "gu": "ભીંડા",
+     "variety": "",
+     "lo": 800,
+     "mo": 900,
+     "hi": 1000
+    },
+    {
+     "id": "carrot",
+     "gu": "ગાજર",
+     "variety": "",
+     "lo": 300,
+     "mo": 330,
+     "hi": 360
+    },
+    {
+     "id": "banana",
+     "gu": "કેળા",
+     "variety": "",
+     "lo": 400,
+     "mo": 500,
+     "hi": 600
+    },
+    {
+     "id": "ber",
+     "gu": "બોર",
+     "variety": "",
+     "lo": 600,
+     "mo": 650,
+     "hi": 700
+    },
+    {
+     "id": "tender-coconut",
+     "gu": "લીલું નાળિયેર",
+     "variety": "",
+     "lo": 500,
+     "mo": 550,
+     "hi": 600
+    }
+   ]
+  },
+  {
+   "id": "talaja",
+   "gu": "તળાજા",
+   "en": "Taleja",
+   "district": "bhavnagar",
+   "region": "saurashtra-kutch",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "cotton",
+     "gu": "કપાસ",
+     "variety": "Shanker 6 (B) 30mm FIne",
+     "lo": 1700,
+     "mo": 1835,
+     "hi": 1970
+    },
+    {
+     "id": "bengal-gram",
+     "gu": "ચણા",
+     "variety": "",
+     "lo": 1200,
+     "mo": 1338,
+     "hi": 1475
+    },
+    {
+     "id": "red-gram",
+     "gu": "તુવેર",
+     "variety": "",
+     "lo": 1100,
+     "mo": 1417,
+     "hi": 1733
+    },
+    {
+     "id": "groundnut",
+     "gu": "મગફળી",
+     "variety": "",
+     "lo": 1377,
+     "mo": 1464,
+     "hi": 1550
+    },
+    {
+     "id": "sesame",
+     "gu": "તલ",
+     "variety": "White",
+     "lo": 2825,
+     "mo": 2948,
+     "hi": 3071
+    },
+    {
+     "id": "onion",
+     "gu": "ડુંગળી",
+     "variety": "Red",
+     "lo": 222,
+     "mo": 284,
+     "hi": 346
+    },
+    {
+     "id": "wheat",
+     "gu": "ઘઉં",
+     "variety": "Kalyan",
+     "lo": 435,
+     "mo": 549,
+     "hi": 663
+    },
+    {
+     "id": "bajra",
+     "gu": "બાજરી",
+     "variety": "",
+     "lo": 542,
+     "mo": 576,
+     "hi": 610
+    },
+    {
+     "id": "groundnut-bold",
+     "gu": "મગફળી",
+     "variety": "Bold",
+     "lo": 1580,
+     "mo": 1746,
+     "hi": 1912
+    },
+    {
+     "id": "black-gram",
+     "gu": "અડદ",
+     "variety": "",
+     "lo": 1550,
+     "mo": 1675,
+     "hi": 1799
+    },
+    {
+     "id": "coriander-seed",
+     "gu": "ધાણા",
+     "variety": "",
+     "lo": 2631,
+     "mo": 2631,
+     "hi": 2631
+    },
+    {
+     "id": "jowar",
+     "gu": "જુવાર",
+     "variety": "",
+     "lo": 821,
+     "mo": 821,
+     "hi": 821
+    },
+    {
+     "id": "sesame-black",
+     "gu": "તલ",
+     "variety": "Black",
+     "lo": 2792,
+     "mo": 2792,
+     "hi": 2792
+    },
+    {
+     "id": "green-gram",
+     "gu": "મગ",
+     "variety": "",
+     "lo": 1580,
+     "mo": 2190,
+     "hi": 2800
+    }
+   ]
+  },
+  {
+   "id": "dasada-patdi",
+   "gu": "દસાડા (પાટડી)",
+   "en": "Dasada Patadi",
+   "district": "surendranagar",
+   "region": "saurashtra-kutch",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "red-gram",
+     "gu": "તુવેર",
+     "variety": "Tur/Arhar-Organic",
+     "lo": 1610,
+     "mo": 1780,
+     "hi": 1951
+    },
+    {
+     "id": "castor",
+     "gu": "એરંડા",
+     "variety": "",
+     "lo": 1484,
+     "mo": 1489,
+     "hi": 1494
+    },
+    {
+     "id": "cumin",
+     "gu": "જીરું",
+     "variety": "",
+     "lo": 4300,
+     "mo": 4630,
+     "hi": 4775
+    },
+    {
+     "id": "horse-gram",
+     "gu": "કળથી",
+     "variety": "Horse gram (Whole)",
+     "lo": 1321,
+     "mo": 1355,
+     "hi": 1382
+    },
+    {
+     "id": "guar-seed",
+     "gu": "ગુવાર",
+     "variety": "Whole",
+     "lo": 1430,
+     "mo": 1450,
+     "hi": 1475
+    }
+   ]
+  },
+  {
+   "id": "damnagar",
+   "gu": "દામનગર",
+   "en": "Damnagar",
+   "district": "amreli",
+   "region": "saurashtra-kutch",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "guar",
+     "gu": "ગુવારફળી",
+     "variety": "Gwar",
+     "lo": 1100,
+     "mo": 1100,
+     "hi": 1100
+    },
+    {
+     "id": "green-chilli",
+     "gu": "લીલા મરચા",
+     "variety": "",
+     "lo": 500,
+     "mo": 500,
+     "hi": 500
+    },
+    {
+     "id": "okra",
+     "gu": "ભીંડા",
+     "variety": "",
+     "lo": 800,
+     "mo": 800,
+     "hi": 800
+    },
+    {
+     "id": "green-ginger",
+     "gu": "લીલું આદુ",
+     "variety": "Green Ginger",
+     "lo": 1100,
+     "mo": 1100,
+     "hi": 1100
+    },
+    {
+     "id": "tomato",
+     "gu": "ટામેટા",
+     "variety": "",
+     "lo": 360,
+     "mo": 360,
+     "hi": 360
+    },
+    {
+     "id": "cauliflower",
+     "gu": "ફુલેવર",
+     "variety": "",
+     "lo": 200,
+     "mo": 200,
+     "hi": 200
+    },
+    {
+     "id": "brinjal",
+     "gu": "રીંગણ",
+     "variety": "",
+     "lo": 560,
+     "mo": 560,
+     "hi": 560
+    },
+    {
+     "id": "bottle-gourd",
+     "gu": "દૂધી",
+     "variety": "",
+     "lo": 400,
+     "mo": 400,
+     "hi": 400
+    },
+    {
+     "id": "coriander-leaves",
+     "gu": "લીલા ધાણા",
+     "variety": "",
+     "lo": 700,
+     "mo": 700,
+     "hi": 700
+    },
+    {
+     "id": "cabbage",
+     "gu": "કોબી",
+     "variety": "",
+     "lo": 400,
+     "mo": 400,
+     "hi": 400
+    },
+    {
+     "id": "lemon",
+     "gu": "લીંબુ",
+     "variety": "",
+     "lo": 800,
+     "mo": 800,
+     "hi": 800
+    }
+   ]
+  },
+  {
+   "id": "dahod",
+   "gu": "દાહોદ",
+   "en": "Dahod",
+   "district": "dahod",
+   "region": "central-south-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "maize",
+     "gu": "મકાઈ",
+     "variety": "White (SAFED)",
+     "lo": 543,
+     "mo": 550,
+     "hi": 574
+    },
+    {
+     "id": "sesame",
+     "gu": "તલ",
+     "variety": "White",
+     "lo": 2000,
+     "mo": 2200,
+     "hi": 2400
+    },
+    {
+     "id": "dry-chilli",
+     "gu": "સૂકા મરચા",
+     "variety": "",
+     "lo": 2500,
+     "mo": 5000,
+     "hi": 5500
+    },
+    {
+     "id": "wheat",
+     "gu": "ઘઉં",
+     "variety": "",
+     "lo": 590,
+     "mo": 620,
+     "hi": 630
+    },
+    {
+     "id": "rice",
+     "gu": "ચોખા",
+     "variety": "Lashkari",
+     "lo": 1500,
+     "mo": 1560,
+     "hi": 1600
+    },
+    {
+     "id": "red-gram",
+     "gu": "તુવેર",
+     "variety": "Arhar (Whole)",
+     "lo": 1640,
+     "mo": 1680,
+     "hi": 1710
+    },
+    {
+     "id": "black-gram",
+     "gu": "અડદ",
+     "variety": "",
+     "lo": 1520,
+     "mo": 1600,
+     "hi": 1700
+    },
+    {
+     "id": "soybean",
+     "gu": "સોયાબીન",
+     "variety": "",
+     "lo": 1460,
+     "mo": 1480,
+     "hi": 1500
+    },
+    {
+     "id": "bajra",
+     "gu": "બાજરી",
+     "variety": "",
+     "lo": 520,
+     "mo": 530,
+     "hi": 540
+    },
+    {
+     "id": "paddy-fine",
+     "gu": "ડાંગર (ઝીણી)",
+     "variety": "",
+     "lo": 600,
+     "mo": 610,
+     "hi": 620
+    },
+    {
+     "id": "bengal-gram",
+     "gu": "ચણા",
+     "variety": "Desi (Whole)",
+     "lo": 1440,
+     "mo": 1443,
+     "hi": 1445
+    },
+    {
+     "id": "green-gram",
+     "gu": "મગ",
+     "variety": "",
+     "lo": 1500,
+     "mo": 1550,
+     "hi": 1600
+    }
+   ]
+  },
+  {
+   "id": "dahod-veg",
+   "gu": "દાહોદ (શાકભાજી)",
+   "en": "Dahod(Veg. Market)",
+   "district": "dahod",
+   "region": "central-south-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "fenugreek-leaves",
+     "gu": "મેથીની ભાજી",
+     "variety": "",
+     "lo": 200,
+     "mo": 400,
+     "hi": 600
+    },
+    {
+     "id": "green-chilli",
+     "gu": "લીલા મરચા",
+     "variety": "",
+     "lo": 600,
+     "mo": 800,
+     "hi": 900
+    },
+    {
+     "id": "mint",
+     "gu": "ફુદીનો",
+     "variety": "",
+     "lo": 600,
+     "mo": 800,
+     "hi": 1000
+    },
+    {
+     "id": "onion",
+     "gu": "ડુંગળી",
+     "variety": "",
+     "lo": 300,
+     "mo": 400,
+     "hi": 500
+    },
+    {
+     "id": "spinach",
+     "gu": "પાલક",
+     "variety": "",
+     "lo": 200,
+     "mo": 300,
+     "hi": 400
+    },
+    {
+     "id": "lemon",
+     "gu": "લીંબુ",
+     "variety": "",
+     "lo": 800,
+     "mo": 940,
+     "hi": 1200
+    },
+    {
+     "id": "little-gourd",
+     "gu": "ટીંડોળા",
+     "variety": "",
+     "lo": 400,
+     "mo": 440,
+     "hi": 500
+    },
+    {
+     "id": "green-chickpea",
+     "gu": "લીલા ચણા (પોપટા)",
+     "variety": "",
+     "lo": 300,
+     "mo": 400,
+     "hi": 500
+    },
+    {
+     "id": "pigeon-pea-pods",
+     "gu": "તુવેરની શીંગો",
+     "variety": "Pigeon Pea (Arhar Fali)",
+     "lo": 800,
+     "mo": 900,
+     "hi": 1000
+    },
+    {
+     "id": "pumpkin",
+     "gu": "કોળું",
+     "variety": "",
+     "lo": 200,
+     "mo": 240,
+     "hi": 300
+    },
+    {
+     "id": "radish",
+     "gu": "મૂળા",
+     "variety": "",
+     "lo": 160,
+     "mo": 200,
+     "hi": 240
+    },
+    {
+     "id": "tomato",
+     "gu": "ટામેટા",
+     "variety": "",
+     "lo": 100,
+     "mo": 200,
+     "hi": 240
+    },
+    {
+     "id": "okra",
+     "gu": "ભીંડા",
+     "variety": "",
+     "lo": 400,
+     "mo": 500,
+     "hi": 600
+    },
+    {
+     "id": "bottle-gourd",
+     "gu": "દૂધી",
+     "variety": "",
+     "lo": 200,
+     "mo": 240,
+     "hi": 300
+    },
+    {
+     "id": "brinjal",
+     "gu": "રીંગણ",
+     "variety": "",
+     "lo": 100,
+     "mo": 300,
+     "hi": 400
+    },
+    {
+     "id": "cucumber",
+     "gu": "કાકડી",
+     "variety": "",
+     "lo": 300,
+     "mo": 400,
+     "hi": 500
+    },
+    {
+     "id": "drumstick",
+     "gu": "સરગવો",
+     "variety": "",
+     "lo": 800,
+     "mo": 900,
+     "hi": 1000
+    },
+    {
+     "id": "green-onion",
+     "gu": "લીલી ડુંગળી",
+     "variety": "",
+     "lo": 200,
+     "mo": 300,
+     "hi": 400
+    },
+    {
+     "id": "potato",
+     "gu": "બટાકા",
+     "variety": "",
+     "lo": 160,
+     "mo": 200,
+     "hi": 240
+    },
+    {
+     "id": "pea-pod",
+     "gu": "લીલા વટાણા",
+     "variety": "Peas cod",
+     "lo": 400,
+     "mo": 500,
+     "hi": 600
+    },
+    {
+     "id": "surat-beans",
+     "gu": "પાપડી",
+     "variety": "",
+     "lo": 200,
+     "mo": 300,
+     "hi": 400
+    },
+    {
+     "id": "carrot",
+     "gu": "ગાજર",
+     "variety": "",
+     "lo": 300,
+     "mo": 440,
+     "hi": 500
+    },
+    {
+     "id": "elephant-yam",
+     "gu": "સૂરણ",
+     "variety": "",
+     "lo": 400,
+     "mo": 440,
+     "hi": 500
+    },
+    {
+     "id": "garlic",
+     "gu": "લસણ",
+     "variety": "",
+     "lo": 1600,
+     "mo": 2400,
+     "hi": 3200
+    },
+    {
+     "id": "green-ginger",
+     "gu": "લીલું આદુ",
+     "variety": "Green Ginger",
+     "lo": 800,
+     "mo": 1000,
+     "hi": 1100
+    },
+    {
+     "id": "yam",
+     "gu": "રતાળુ",
+     "variety": "",
+     "lo": 800,
+     "mo": 900,
+     "hi": 1000
+    },
+    {
+     "id": "sweet-potato",
+     "gu": "શક્કરિયાં",
+     "variety": "",
+     "lo": 240,
+     "mo": 400,
+     "hi": 500
+    },
+    {
+     "id": "coriander-leaves",
+     "gu": "લીલા ધાણા",
+     "variety": "",
+     "lo": 200,
+     "mo": 400,
+     "hi": 600
+    },
+    {
+     "id": "cabbage",
+     "gu": "કોબી",
+     "variety": "",
+     "lo": 60,
+     "mo": 140,
+     "hi": 200
+    },
+    {
+     "id": "cauliflower",
+     "gu": "ફુલેવર",
+     "variety": "",
+     "lo": 100,
+     "mo": 240,
+     "hi": 360
+    },
+    {
+     "id": "sponge-gourd",
+     "gu": "ગલકાં",
+     "variety": "",
+     "lo": 400,
+     "mo": 700,
+     "hi": 800
+    }
+   ]
+  },
+  {
+   "id": "dhanera",
+   "gu": "ધાનેરા",
+   "en": "Dhanera",
+   "district": "banaskantha",
+   "region": "north-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "bajra",
+     "gu": "બાજરી",
+     "variety": "",
+     "lo": 780,
+     "mo": 863,
+     "hi": 951
+    },
+    {
+     "id": "castor",
+     "gu": "એરંડા",
+     "variety": "Caster",
+     "lo": 1490,
+     "mo": 1537,
+     "hi": 1562
+    },
+    {
+     "id": "dill-seed",
+     "gu": "સુવા",
+     "variety": "",
+     "lo": 1900,
+     "mo": 2068,
+     "hi": 2177
+    },
+    {
+     "id": "fennel",
+     "gu": "વરિયાળી",
+     "variety": "",
+     "lo": 1900,
+     "mo": 1900,
+     "hi": 1900
+    },
+    {
+     "id": "groundnut",
+     "gu": "મગફળી",
+     "variety": "",
+     "lo": 1050,
+     "mo": 1318,
+     "hi": 1600
+    },
+    {
+     "id": "sesame",
+     "gu": "તલ",
+     "variety": "White",
+     "lo": 2900,
+     "mo": 2950,
+     "hi": 3000
+    },
+    {
+     "id": "asalia",
+     "gu": "અસાળિયો",
+     "variety": "",
+     "lo": 1368,
+     "mo": 1423,
+     "hi": 1478
+    },
+    {
+     "id": "isabgol",
+     "gu": "ઈસબગુલ",
+     "variety": "",
+     "lo": 2734,
+     "mo": 2928,
+     "hi": 3121
+    },
+    {
+     "id": "bajra-hybrid",
+     "gu": "બાજરી",
+     "variety": "Hybrid",
+     "lo": 525,
+     "mo": 554,
+     "hi": 580
+    },
+    {
+     "id": "mustard",
+     "gu": "રાઈ",
+     "variety": "",
+     "lo": 1600,
+     "mo": 1614,
+     "hi": 1635
+    },
+    {
+     "id": "rajgir",
+     "gu": "રાજગરો",
+     "variety": "",
+     "lo": 1931,
+     "mo": 1948,
+     "hi": 1978
+    },
+    {
+     "id": "guar-seed",
+     "gu": "ગુવાર",
+     "variety": "",
+     "lo": 1311,
+     "mo": 1449,
+     "hi": 1500
     },
     {
      "id": "wheat",
@@ -862,6 +2872,152 @@
      "lo": 587,
      "mo": 587,
      "hi": 587
+    },
+    {
+     "id": "fenugreek-seed",
+     "gu": "મેથી",
+     "variety": "",
+     "lo": 1448,
+     "mo": 1470,
+     "hi": 1500
+    },
+    {
+     "id": "moth-bean",
+     "gu": "મઠ",
+     "variety": "",
+     "lo": 1951,
+     "mo": 1951,
+     "hi": 1951
+    },
+    {
+     "id": "cumin",
+     "gu": "જીરું",
+     "variety": "",
+     "lo": 3751,
+     "mo": 4290,
+     "hi": 4541
+    }
+   ]
+  },
+  {
+   "id": "dhoraji",
+   "gu": "ધોરાજી",
+   "en": "Dhoraji",
+   "district": "rajkot",
+   "region": "saurashtra-kutch",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "wheat",
+     "gu": "ઘઉં",
+     "variety": "Lokwan Gujrat",
+     "lo": 451,
+     "mo": 606,
+     "hi": 641
+    },
+    {
+     "id": "cotton",
+     "gu": "કપાસ",
+     "variety": "H.B (Unginned)",
+     "lo": 1696,
+     "mo": 1901,
+     "hi": 1956
+    },
+    {
+     "id": "groundnut",
+     "gu": "મગફળી",
+     "variety": "",
+     "lo": 1000,
+     "mo": 1376,
+     "hi": 1596
+    },
+    {
+     "id": "soybean",
+     "gu": "સોયાબીન",
+     "variety": "Yellow",
+     "lo": 1300,
+     "mo": 1446,
+     "hi": 1466
+    }
+   ]
+  },
+  {
+   "id": "dholka",
+   "gu": "ધોળકા",
+   "en": "Dholka",
+   "district": "ahmedabad",
+   "region": "central-south-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "paddy",
+     "gu": "ડાંગર",
+     "variety": "",
+     "lo": 480,
+     "mo": 580,
+     "hi": 700
+    }
+   ]
+  },
+  {
+   "id": "dhrol",
+   "gu": "ધ્રોલ",
+   "en": "Dhrol",
+   "district": "jamnagar",
+   "region": "saurashtra-kutch",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "groundnut",
+     "gu": "મગફળી",
+     "variety": "",
+     "lo": 1130,
+     "mo": 1380,
+     "hi": 1630
+    },
+    {
+     "id": "cumin",
+     "gu": "જીરું",
+     "variety": "",
+     "lo": 3700,
+     "mo": 4160,
+     "hi": 4620
+    },
+    {
+     "id": "cotton",
+     "gu": "કપાસ",
+     "variety": "",
+     "lo": 1730,
+     "mo": 1824,
+     "hi": 1918
+    },
+    {
+     "id": "bengal-gram",
+     "gu": "ચણા",
+     "variety": "",
+     "lo": 1210,
+     "mo": 1300,
+     "hi": 1390
+    },
+    {
+     "id": "wheat",
+     "gu": "ઘઉં",
+     "variety": "",
+     "lo": 554,
+     "mo": 602,
+     "hi": 650
     }
    ]
   },
@@ -871,91 +3027,67 @@
    "en": "Navsari",
    "district": "navsari",
    "region": "central-south-gujarat",
-   "region_gu": "મધ્ય અને દક્ષિણ ગુજરાત",
-   "district_gu": "નવસારી",
-   "date": "2026-12-28",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
    "status": "reported",
    "source": "agmarknet",
    "crops": [
     {
-     "id": "pointed-gourd",
-     "gu": "પરવળ",
-     "variety": "Pointed gourd (Parval)",
-     "lo": 1300,
-     "mo": 1400,
-     "hi": 1500
+     "id": "tomato",
+     "gu": "ટામેટા",
+     "variety": "",
+     "lo": 200,
+     "mo": 275,
+     "hi": 350
+    },
+    {
+     "id": "sapota",
+     "gu": "ચીકુ",
+     "variety": "",
+     "lo": 700,
+     "mo": 800,
+     "hi": 900
     },
     {
      "id": "guar",
      "gu": "ગુવારફળી",
      "variety": "Guaar",
-     "lo": 1200,
-     "mo": 1300,
-     "hi": 1400
-    },
-    {
-     "id": "little-gourd",
-     "gu": "ટીંડોળા",
-     "variety": "Little gourd (Kundru)",
-     "lo": 1200,
-     "mo": 1250,
-     "hi": 1300
-    },
-    {
-     "id": "pigeon-pea-pods",
-     "gu": "તુવેરની શીંગો",
-     "variety": "Pigeon Pea (Arhar Fali)",
-     "lo": 1000,
-     "mo": 1150,
-     "hi": 1300
-    },
-    {
-     "id": "cowpea",
-     "gu": "ચોળા",
-     "variety": "Cowpea (Veg)",
      "lo": 1000,
      "mo": 1100,
      "hi": 1200
     },
     {
-     "id": "lemon",
-     "gu": "લીંબુ",
-     "variety": "",
-     "lo": 600,
-     "mo": 900,
-     "hi": 1200
-    },
-    {
      "id": "okra",
      "gu": "ભીંડા",
-     "variety": "Bhindi",
-     "lo": 800,
+     "variety": "",
+     "lo": 900,
      "mo": 950,
+     "hi": 1000
+    },
+    {
+     "id": "pigeon-pea-pods",
+     "gu": "તુવેરની શીંગો",
+     "variety": "Pigeon Pea (Arhar Fali)",
+     "lo": 900,
+     "mo": 1000,
      "hi": 1100
     },
     {
-     "id": "fenugreek-leaves",
-     "gu": "મેથીની ભાજી",
-     "variety": "Methi",
-     "lo": 800,
-     "mo": 900,
-     "hi": 1000
+     "id": "potato",
+     "gu": "બટાકા",
+     "variety": "",
+     "lo": 120,
+     "mo": 260,
+     "hi": 400
     },
     {
-     "id": "coriander-leaves",
-     "gu": "લીલા ધાણા",
-     "variety": "Coriander",
-     "lo": 800,
-     "mo": 900,
-     "hi": 1000
-    },
-    {
-     "id": "sapota",
-     "gu": "ચીકુ",
-     "variety": "Sapota",
-     "lo": 700,
-     "mo": 800,
-     "hi": 900
+     "id": "bottle-gourd",
+     "gu": "દૂધી",
+     "variety": "",
+     "lo": 300,
+     "mo": 350,
+     "hi": 400
     },
     {
      "id": "capsicum",
@@ -966,12 +3098,52 @@
      "hi": 800
     },
     {
+     "id": "onion",
+     "gu": "ડુંગળી",
+     "variety": "",
+     "lo": 300,
+     "mo": 400,
+     "hi": 500
+    },
+    {
+     "id": "brinjal",
+     "gu": "રીંગણ",
+     "variety": "",
+     "lo": 300,
+     "mo": 400,
+     "hi": 500
+    },
+    {
+     "id": "cabbage",
+     "gu": "કોબી",
+     "variety": "",
+     "lo": 200,
+     "mo": 250,
+     "hi": 300
+    },
+    {
+     "id": "cowpea",
+     "gu": "ચોળા",
+     "variety": "",
+     "lo": 1000,
+     "mo": 1100,
+     "hi": 1200
+    },
+    {
      "id": "green-chilli",
      "gu": "લીલા મરચા",
-     "variety": "Green Chilly",
+     "variety": "",
      "lo": 400,
-     "mo": 600,
-     "hi": 800
+     "mo": 550,
+     "hi": 700
+    },
+    {
+     "id": "lemon",
+     "gu": "લીંબુ",
+     "variety": "",
+     "lo": 800,
+     "mo": 1000,
+     "hi": 1200
     },
     {
      "id": "carrot",
@@ -982,76 +3154,448 @@
      "hi": 600
     },
     {
+     "id": "banana",
+     "gu": "કેળા",
+     "variety": "",
+     "lo": 200,
+     "mo": 325,
+     "hi": 450
+    },
+    {
+     "id": "coriander-leaves",
+     "gu": "લીલા ધાણા",
+     "variety": "",
+     "lo": 800,
+     "mo": 900,
+     "hi": 1000
+    },
+    {
+     "id": "cauliflower",
+     "gu": "ફુલેવર",
+     "variety": "",
+     "lo": 300,
+     "mo": 350,
+     "hi": 400
+    },
+    {
+     "id": "little-gourd",
+     "gu": "ટીંડોળા",
+     "variety": "",
+     "lo": 1000,
+     "mo": 1100,
+     "hi": 1200
+    },
+    {
      "id": "long-melon",
      "gu": "કાકડી (કાકરી)",
-     "variety": "Long Melon (Kakri)",
+     "variety": "",
      "lo": 500,
      "mo": 550,
      "hi": 600
     },
     {
+     "id": "fenugreek-leaves",
+     "gu": "મેથીની ભાજી",
+     "variety": "",
+     "lo": 800,
+     "mo": 900,
+     "hi": 1000
+    }
+   ]
+  },
+  {
+   "id": "patan",
+   "gu": "પાટણ",
+   "en": "Patan",
+   "district": "patan",
+   "region": "north-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "ajwain",
+     "gu": "અજમો",
+     "variety": "",
+     "lo": 1590,
+     "mo": 2701,
+     "hi": 2701
+    },
+    {
+     "id": "jowar",
+     "gu": "જુવાર",
+     "variety": "",
+     "lo": 1150,
+     "mo": 1200,
+     "hi": 1245
+    },
+    {
+     "id": "cotton",
+     "gu": "કપાસ",
+     "variety": "",
+     "lo": 1770,
+     "mo": 1880,
+     "hi": 1951
+    },
+    {
+     "id": "wheat",
+     "gu": "ઘઉં",
+     "variety": "",
+     "lo": 550,
+     "mo": 610,
+     "hi": 653
+    },
+    {
+     "id": "mustard",
+     "gu": "રાઈ",
+     "variety": "",
+     "lo": 1535,
+     "mo": 1600,
+     "hi": 1671
+    },
+    {
+     "id": "castor",
+     "gu": "એરંડા",
+     "variety": "",
+     "lo": 1521,
+     "mo": 1560,
+     "hi": 1597
+    },
+    {
+     "id": "fennel",
+     "gu": "વરિયાળી",
+     "variety": "",
+     "lo": 2380,
+     "mo": 2600,
+     "hi": 2785
+    },
+    {
+     "id": "bajra",
+     "gu": "બાજરી",
+     "variety": "",
+     "lo": 500,
+     "mo": 561,
+     "hi": 561
+    },
+    {
+     "id": "green-gram",
+     "gu": "મગ",
+     "variety": "",
+     "lo": 1000,
+     "mo": 1000,
+     "hi": 1000
+    },
+    {
+     "id": "black-gram",
+     "gu": "અડદ",
+     "variety": "",
+     "lo": 1500,
+     "mo": 1670,
+     "hi": 1788
+    },
+    {
+     "id": "sesame",
+     "gu": "તલ",
+     "variety": "",
+     "lo": 2511,
+     "mo": 2560,
+     "hi": 2610
+    },
+    {
+     "id": "dill-seed",
+     "gu": "સુવા",
+     "variety": "",
+     "lo": 1790,
+     "mo": 1870,
+     "hi": 1955
+    },
+    {
+     "id": "fenugreek-seed",
+     "gu": "મેથી",
+     "variety": "",
+     "lo": 900,
+     "mo": 900,
+     "hi": 900
+    }
+   ]
+  },
+  {
+   "id": "padra",
+   "gu": "પાદરા",
+   "en": "Padra",
+   "district": "vadodara",
+   "region": "central-south-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "cabbage",
+     "gu": "કોબી",
+     "variety": "",
+     "lo": 160,
+     "mo": 180,
+     "hi": 200
+    },
+    {
+     "id": "drumstick",
+     "gu": "સરગવો",
+     "variety": "",
+     "lo": 500,
+     "mo": 650,
+     "hi": 800
+    },
+    {
+     "id": "lemon",
+     "gu": "લીંબુ",
+     "variety": "",
+     "lo": 800,
+     "mo": 900,
+     "hi": 1000
+    },
+    {
+     "id": "surat-beans",
+     "gu": "પાપડી",
+     "variety": "",
+     "lo": 600,
+     "mo": 650,
+     "hi": 700
+    },
+    {
+     "id": "onion",
+     "gu": "ડુંગળી",
+     "variety": "",
+     "lo": 400,
+     "mo": 480,
+     "hi": 550
+    },
+    {
+     "id": "pea-pod",
+     "gu": "લીલા વટાણા",
+     "variety": "",
+     "lo": 500,
+     "mo": 550,
+     "hi": 600
+    },
+    {
+     "id": "potato",
+     "gu": "બટાકા",
+     "variety": "",
+     "lo": 300,
+     "mo": 350,
+     "hi": 400
+    },
+    {
+     "id": "radish",
+     "gu": "મૂળા",
+     "variety": "",
+     "lo": 150,
+     "mo": 180,
+     "hi": 200
+    },
+    {
+     "id": "coriander-leaves",
+     "gu": "લીલા ધાણા",
+     "variety": "",
+     "lo": 500,
+     "mo": 600,
+     "hi": 700
+    },
+    {
+     "id": "green-ginger",
+     "gu": "લીલું આદુ",
+     "variety": "",
+     "lo": 1100,
+     "mo": 1150,
+     "hi": 1200
+    },
+    {
+     "id": "spinach",
+     "gu": "પાલક",
+     "variety": "",
+     "lo": 200,
+     "mo": 250,
+     "hi": 300
+    },
+    {
      "id": "brinjal",
      "gu": "રીંગણ",
      "variety": "",
-     "lo": 200,
-     "mo": 350,
+     "lo": 120,
+     "mo": 180,
+     "hi": 240
+    },
+    {
+     "id": "carrot",
+     "gu": "ગાજર",
+     "variety": "",
+     "lo": 450,
+     "mo": 480,
      "hi": 500
+    },
+    {
+     "id": "cucumber",
+     "gu": "કાકડી",
+     "variety": "",
+     "lo": 700,
+     "mo": 725,
+     "hi": 750
+    },
+    {
+     "id": "green-chilli",
+     "gu": "લીલા મરચા",
+     "variety": "",
+     "lo": 800,
+     "mo": 900,
+     "hi": 1000
+    },
+    {
+     "id": "indian-beans",
+     "gu": "વાલ",
+     "variety": "",
+     "lo": 400,
+     "mo": 450,
+     "hi": 500
+    },
+    {
+     "id": "okra",
+     "gu": "ભીંડા",
+     "variety": "",
+     "lo": 800,
+     "mo": 900,
+     "hi": 1000
     },
     {
      "id": "bottle-gourd",
      "gu": "દૂધી",
      "variety": "",
      "lo": 300,
-     "mo": 400,
-     "hi": 500
-    },
-    {
-     "id": "papaya",
-     "gu": "પપૈયા",
-     "variety": "",
-     "lo": 200,
-     "mo": 350,
-     "hi": 500
-    },
-    {
-     "id": "banana",
-     "gu": "કેળા",
-     "variety": "Banana - Ripe",
-     "lo": 250,
-     "mo": 350,
-     "hi": 450
+     "mo": 450,
+     "hi": 600
     },
     {
      "id": "cauliflower",
      "gu": "ફુલેવર",
      "variety": "",
-     "lo": 200,
-     "mo": 300,
-     "hi": 400
+     "lo": 400,
+     "mo": 450,
+     "hi": 500
     },
     {
-     "id": "cabbage",
-     "gu": "કોબી",
+     "id": "pigeon-pea-pods",
+     "gu": "તુવેરની શીંગો",
      "variety": "",
-     "lo": 300,
-     "mo": 350,
-     "hi": 400
+     "lo": 800,
+     "mo": 1000,
+     "hi": 1200
+    },
+    {
+     "id": "fenugreek-leaves",
+     "gu": "મેથીની ભાજી",
+     "variety": "",
+     "lo": 600,
+     "mo": 625,
+     "hi": 650
     },
     {
      "id": "tomato",
      "gu": "ટામેટા",
      "variety": "",
-     "lo": 200,
-     "mo": 280,
-     "hi": 360
-    },
-    {
-     "id": "potato",
-     "gu": "બટાકા",
-     "variety": "",
-     "lo": 120,
+     "lo": 160,
      "mo": 200,
-     "hi": 280
+     "hi": 240
+    }
+   ]
+  },
+  {
+   "id": "pardi",
+   "gu": "પારડી",
+   "en": "Pardi",
+   "district": "valsad",
+   "region": "central-south-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "sapota",
+     "gu": "ચીકુ",
+     "variety": "",
+     "lo": 700,
+     "mo": 800,
+     "hi": 900
+    }
+   ]
+  },
+  {
+   "id": "pardi-ugvada",
+   "gu": "પારડી (ઉગવાડા)",
+   "en": "Pardi(Ugvada)",
+   "district": "valsad",
+   "region": "central-south-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "sapota",
+     "gu": "ચીકુ",
+     "variety": "",
+     "lo": 700,
+     "mo": 800,
+     "hi": 900
+    }
+   ]
+  },
+  {
+   "id": "pardi-motavaghchhipa",
+   "gu": "પારડી (મોટા વાઘછીપા)",
+   "en": "Pardi(Motavagachiya)",
+   "district": "valsad",
+   "region": "central-south-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "sapota",
+     "gu": "ચીકુ",
+     "variety": "",
+     "lo": 700,
+     "mo": 800,
+     "hi": 900
+    }
+   ]
+  },
+  {
+   "id": "pardi-rohina",
+   "gu": "પારડી (રોહિણા)",
+   "en": "Pardi(Rohinee)",
+   "district": "valsad",
+   "region": "central-south-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "sapota",
+     "gu": "ચીકુ",
+     "variety": "",
+     "lo": 700,
+     "mo": 800,
+     "hi": 900
     }
    ]
   },
@@ -1061,59 +3605,521 @@
    "en": "Palanpur",
    "district": "banaskantha",
    "region": "north-gujarat",
-   "region_gu": "ઉત્તર ગુજરાત",
-   "district_gu": "બનાસકાંઠા",
-   "date": "2026-12-28",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "bajra",
+     "gu": "બાજરી",
+     "variety": "Deshi",
+     "lo": 546,
+     "mo": 546,
+     "hi": 546
+    },
+    {
+     "id": "wheat",
+     "gu": "ઘઉં",
+     "variety": "Deshi",
+     "lo": 580,
+     "mo": 580,
+     "hi": 580
+    },
+    {
+     "id": "guar-seed",
+     "gu": "ગુવાર",
+     "variety": "",
+     "lo": 1428,
+     "mo": 1428,
+     "hi": 1428
+    },
+    {
+     "id": "castor",
+     "gu": "એરંડા",
+     "variety": "",
+     "lo": 1537,
+     "mo": 1590,
+     "hi": 1608
+    },
+    {
+     "id": "rajgir",
+     "gu": "રાજગરો",
+     "variety": "",
+     "lo": 1926,
+     "mo": 1926,
+     "hi": 1926
+    },
+    {
+     "id": "jowar",
+     "gu": "જુવાર",
+     "variety": "",
+     "lo": 1134,
+     "mo": 1134,
+     "hi": 1134
+    }
+   ]
+  },
+  {
+   "id": "porbandar",
+   "gu": "પોરબંદર",
+   "en": "Porbandar",
+   "district": "porbandar",
+   "region": "saurashtra-kutch",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "jowar",
+     "gu": "જુવાર",
+     "variety": "",
+     "lo": 1025,
+     "mo": 1062,
+     "hi": 1100
+    }
+   ]
+  },
+  {
+   "id": "bagasara",
+   "gu": "બગસરા",
+   "en": "APMC Bagasara",
+   "district": "amreli",
+   "region": "saurashtra-kutch",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "cotton",
+     "gu": "કપાસ",
+     "variety": "",
+     "lo": 1700,
+     "mo": 1837,
+     "hi": 1974
+    },
+    {
+     "id": "wheat",
+     "gu": "ઘઉં",
+     "variety": "Lokwan Gujrat",
+     "lo": 536,
+     "mo": 580,
+     "hi": 624
+    },
+    {
+     "id": "bengal-gram",
+     "gu": "ચણા",
+     "variety": "Desi (Whole)",
+     "lo": 1200,
+     "mo": 1306,
+     "hi": 1412
+    },
+    {
+     "id": "groundnut",
+     "gu": "મગફળી",
+     "variety": "Balli/Habbu",
+     "lo": 1070,
+     "mo": 1253,
+     "hi": 1436
+    },
+    {
+     "id": "soybean",
+     "gu": "સોયાબીન",
+     "variety": "Yellow",
+     "lo": 1060,
+     "mo": 1258,
+     "hi": 1456
+    },
+    {
+     "id": "red-gram",
+     "gu": "તુવેર",
+     "variety": "777 New Ind",
+     "lo": 1590,
+     "mo": 1647,
+     "hi": 1704
+    }
+   ]
+  },
+  {
+   "id": "babra",
+   "gu": "બાબરા",
+   "en": "Babra",
+   "district": "amreli",
+   "region": "saurashtra-kutch",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "wheat",
+     "gu": "ઘઉં",
+     "variety": "Medium",
+     "lo": 545,
+     "mo": 598,
+     "hi": 650
+    },
+    {
+     "id": "groundnut",
+     "gu": "મગફળી",
+     "variety": "",
+     "lo": 1330,
+     "mo": 1423,
+     "hi": 1515
+    },
+    {
+     "id": "cumin",
+     "gu": "જીરું",
+     "variety": "",
+     "lo": 4430,
+     "mo": 4540,
+     "hi": 4650
+    },
+    {
+     "id": "cotton",
+     "gu": "કપાસ",
+     "variety": "Shanker 6 (B) 30mm FIne",
+     "lo": 1890,
+     "mo": 1952,
+     "hi": 2015
+    },
+    {
+     "id": "red-gram",
+     "gu": "તુવેર",
+     "variety": "",
+     "lo": 1740,
+     "mo": 1774,
+     "hi": 1809
+    },
+    {
+     "id": "sesame",
+     "gu": "તલ",
+     "variety": "Black",
+     "lo": 2910,
+     "mo": 3310,
+     "hi": 3710
+    }
+   ]
+  },
+  {
+   "id": "bayad",
+   "gu": "બાયડ",
+   "en": "Bayad",
+   "district": "aravalli",
+   "region": "north-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
    "status": "reported",
    "source": "agmarknet",
    "crops": [
     {
      "id": "groundnut",
      "gu": "મગફળી",
-     "variety": "Groundnut seed",
-     "lo": 1637,
-     "mo": 1637,
-     "hi": 1637
-    },
-    {
-     "id": "castor",
-     "gu": "એરંડા",
      "variety": "",
-     "lo": 1532,
-     "mo": 1532,
-     "hi": 1532
+     "lo": 1650,
+     "mo": 1650,
+     "hi": 1650
     },
     {
-     "id": "guar-seed",
-     "gu": "ગુવાર",
+     "id": "cotton",
+     "gu": "કપાસ",
      "variety": "",
-     "lo": 1437,
-     "mo": 1437,
-     "hi": 1437
-    },
-    {
-     "id": "jowar",
-     "gu": "જુવાર",
-     "variety": "Jowar (Yellow)",
-     "lo": 1132,
-     "mo": 1132,
-     "hi": 1132
-    },
-    {
-     "id": "wheat",
-     "gu": "ઘઉં",
-     "variety": "Deshi",
-     "lo": 568,
-     "mo": 568,
-     "hi": 568
+     "lo": 1700,
+     "mo": 1700,
+     "hi": 1700
     },
     {
      "id": "bajra",
      "gu": "બાજરી",
      "variety": "Deshi",
-     "lo": 533,
-     "mo": 533,
-     "hi": 533
+     "lo": 530,
+     "mo": 530,
+     "hi": 530
+    },
+    {
+     "id": "wheat",
+     "gu": "ઘઉં",
+     "variety": "",
+     "lo": 560,
+     "mo": 560,
+     "hi": 560
+    }
+   ]
+  },
+  {
+   "id": "bilimora",
+   "gu": "બીલીમોરા",
+   "en": "Bilimora",
+   "district": "navsari",
+   "region": "central-south-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "cauliflower",
+     "gu": "ફુલેવર",
+     "variety": "",
+     "lo": 200,
+     "mo": 240,
+     "hi": 400
+    },
+    {
+     "id": "green-chilli",
+     "gu": "લીલા મરચા",
+     "variety": "",
+     "lo": 600,
+     "mo": 640,
+     "hi": 700
+    },
+    {
+     "id": "long-melon",
+     "gu": "કાકડી (કાકરી)",
+     "variety": "",
+     "lo": 500,
+     "mo": 560,
+     "hi": 600
+    },
+    {
+     "id": "brinjal",
+     "gu": "રીંગણ",
+     "variety": "",
+     "lo": 200,
+     "mo": 240,
+     "hi": 300
+    },
+    {
+     "id": "cabbage",
+     "gu": "કોબી",
+     "variety": "",
+     "lo": 100,
+     "mo": 160,
+     "hi": 220
+    },
+    {
+     "id": "tomato",
+     "gu": "ટામેટા",
+     "variety": "",
+     "lo": 200,
+     "mo": 240,
+     "hi": 400
+    },
+    {
+     "id": "okra",
+     "gu": "ભીંડા",
+     "variety": "",
+     "lo": 700,
+     "mo": 800,
+     "hi": 900
+    },
+    {
+     "id": "bottle-gourd",
+     "gu": "દૂધી",
+     "variety": "",
+     "lo": 300,
+     "mo": 360,
+     "hi": 400
+    },
+    {
+     "id": "onion",
+     "gu": "ડુંગળી",
+     "variety": "Nasik",
+     "lo": 200,
+     "mo": 300,
+     "hi": 400
+    },
+    {
+     "id": "potato",
+     "gu": "બટાકા",
+     "variety": "",
+     "lo": 280,
+     "mo": 320,
+     "hi": 380
+    }
+   ]
+  },
+  {
+   "id": "botad",
+   "gu": "બોટાદ",
+   "en": "Botad",
+   "district": "botad",
+   "region": "saurashtra-kutch",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "groundnut",
+     "gu": "મગફળી",
+     "variety": "",
+     "lo": 880,
+     "mo": 1175,
+     "hi": 1455
+    },
+    {
+     "id": "red-gram",
+     "gu": "તુવેર",
+     "variety": "",
+     "lo": 1090,
+     "mo": 1380,
+     "hi": 1650
+    },
+    {
+     "id": "jowar",
+     "gu": "જુવાર",
+     "variety": "",
+     "lo": 420,
+     "mo": 1008,
+     "hi": 1575
+    },
+    {
+     "id": "black-gram",
+     "gu": "અડદ",
+     "variety": "",
+     "lo": 1150,
+     "mo": 1460,
+     "hi": 1750
+    },
+    {
+     "id": "fennel",
+     "gu": "વરિયાળી",
+     "variety": "",
+     "lo": 1815,
+     "mo": 2048,
+     "hi": 2260
+    },
+    {
+     "id": "bajra",
+     "gu": "બાજરી",
+     "variety": "",
+     "lo": 520,
+     "mo": 530,
+     "hi": 540
+    },
+    {
+     "id": "wheat",
+     "gu": "ઘઉં",
+     "variety": "",
+     "lo": 515,
+     "mo": 603,
+     "hi": 671
+    },
+    {
+     "id": "sesame",
+     "gu": "તલ",
+     "variety": "Black",
+     "lo": 2175,
+     "mo": 2993,
+     "hi": 3790
+    },
+    {
+     "id": "sesame-white",
+     "gu": "તલ",
+     "variety": "White",
+     "lo": 2590,
+     "mo": 2875,
+     "hi": 3140
+    },
+    {
+     "id": "bengal-gram",
+     "gu": "ચણા",
+     "variety": "",
+     "lo": 1000,
+     "mo": 1223,
+     "hi": 1425
+    },
+    {
+     "id": "castor",
+     "gu": "એરંડા",
+     "variety": "",
+     "lo": 1235,
+     "mo": 1375,
+     "hi": 1505
+    },
+    {
+     "id": "cumin",
+     "gu": "જીરું",
+     "variety": "",
+     "lo": 3400,
+     "mo": 4105,
+     "hi": 4790
+    }
+   ]
+  },
+  {
+   "id": "botad-bhabarkot",
+   "gu": "બોટાદ (ભાભરકોટ)",
+   "en": "Botad(Bhabarkot)",
+   "district": "botad",
+   "region": "saurashtra-kutch",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "cotton",
+     "gu": "કપાસ",
+     "variety": "",
+     "lo": 1760,
+     "mo": 1850,
+     "hi": 1930
+    }
+   ]
+  },
+  {
+   "id": "botad-haddad",
+   "gu": "બોટાદ (હડદડ)",
+   "en": "Botad(Haddad)",
+   "district": "botad",
+   "region": "saurashtra-kutch",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "cotton",
+     "gu": "કપાસ",
+     "variety": "",
+     "lo": 1760,
+     "mo": 1860,
+     "hi": 1960
+    }
+   ]
+  },
+  {
+   "id": "bodeli",
+   "gu": "બોડેલી",
+   "en": "Bodeliu",
+   "district": "chhota-udaipur",
+   "region": "central-south-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "cotton",
+     "gu": "કપાસ",
+     "variety": "",
+     "lo": 1850,
+     "mo": 1850,
+     "hi": 1850
     }
    ]
   },
@@ -1144,6 +4150,44 @@
      "lo": 200,
      "mo": 260,
      "hi": 320
+    }
+   ]
+  },
+  {
+   "id": "bhesan",
+   "gu": "ભેસાણ",
+   "en": "Bhesan",
+   "district": "junagadh",
+   "region": "saurashtra-kutch",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "soybean",
+     "gu": "સોયાબીન",
+     "variety": "",
+     "lo": 900,
+     "mo": 1300,
+     "hi": 1500
+    },
+    {
+     "id": "groundnut",
+     "gu": "મગફળી",
+     "variety": "",
+     "lo": 900,
+     "mo": 1300,
+     "hi": 1570
+    },
+    {
+     "id": "cotton",
+     "gu": "કપાસ",
+     "variety": "",
+     "lo": 1200,
+     "mo": 1800,
+     "hi": 1980
     }
    ]
   },
@@ -1258,40 +4302,476 @@
    ]
   },
   {
-   "id": "mehsana",
-   "gu": "મહેસાણા",
-   "en": "Mehsana",
-   "district": "mehsana",
-   "region": "north-gujarat",
-   "region_gu": "ઉત્તર ગુજરાત",
-   "district_gu": "મહેસાણા",
-   "date": "2026-12-28",
+   "id": "mahuva-anaval",
+   "gu": "મહુવા (અનાવલ)",
+   "en": "Mahuva(Anaval)",
+   "district": "surat",
+   "region": "central-south-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
    "status": "reported",
    "source": "agmarknet",
    "crops": [
     {
-     "id": "mustard",
-     "gu": "રાઈ",
+     "id": "pointed-gourd",
+     "gu": "પરવળ",
      "variety": "",
-     "lo": 1600,
-     "mo": 1600,
-     "hi": 1600
+     "lo": 1080,
+     "mo": 1090,
+     "hi": 1100
+    }
+   ]
+  },
+  {
+   "id": "mehsana",
+   "gu": "મહેસાણા",
+   "en": "Mehsana(Jornang)",
+   "district": "mehsana",
+   "region": "north-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "bajra",
+     "gu": "બાજરી",
+     "variety": "",
+     "lo": 535,
+     "mo": 535,
+     "hi": 535
+    },
+    {
+     "id": "wheat",
+     "gu": "ઘઉં",
+     "variety": "",
+     "lo": 565,
+     "mo": 565,
+     "hi": 565
     },
     {
      "id": "castor",
      "gu": "એરંડા",
      "variety": "",
-     "lo": 1521,
-     "mo": 1538,
-     "hi": 1546
+     "lo": 1505,
+     "mo": 1510,
+     "hi": 1518
+    }
+   ]
+  },
+  {
+   "id": "mansa",
+   "gu": "માણસા",
+   "en": "Mansa",
+   "district": "gandhinagar",
+   "region": "north-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "cotton",
+     "gu": "કપાસ",
+     "variety": "",
+     "lo": 1700,
+     "mo": 1925,
+     "hi": 1939
+    },
+    {
+     "id": "guar-seed",
+     "gu": "ગુવાર",
+     "variety": "Whole",
+     "lo": 1300,
+     "mo": 1466,
+     "hi": 1475
+    },
+    {
+     "id": "black-gram",
+     "gu": "અડદ",
+     "variety": "",
+     "lo": 1675,
+     "mo": 1675,
+     "hi": 1675
+    },
+    {
+     "id": "bajra",
+     "gu": "બાજરી",
+     "variety": "",
+     "lo": 490,
+     "mo": 490,
+     "hi": 571
+    },
+    {
+     "id": "sunhemp",
+     "gu": "શણ",
+     "variety": "",
+     "lo": 1611,
+     "mo": 1792,
+     "hi": 1981
     },
     {
      "id": "wheat",
      "gu": "ઘઉં",
-     "variety": "Local",
-     "lo": 546,
-     "mo": 580,
+     "variety": "",
+     "lo": 530,
+     "mo": 591,
+     "hi": 611
+    },
+    {
+     "id": "castor",
+     "gu": "એરંડા",
+     "variety": "",
+     "lo": 1524,
+     "mo": 1541,
+     "hi": 1560
+    }
+   ]
+  },
+  {
+   "id": "mansa-veg",
+   "gu": "માણસા (શાકભાજી)",
+   "en": "Mansa(Manas Veg Yard)",
+   "district": "gandhinagar",
+   "region": "north-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "green-onion",
+     "gu": "લીલી ડુંગળી",
+     "variety": "",
+     "lo": 400,
+     "mo": 400,
+     "hi": 400
+    },
+    {
+     "id": "fenugreek-leaves",
+     "gu": "મેથીની ભાજી",
+     "variety": "",
+     "lo": 500,
+     "mo": 500,
      "hi": 600
+    },
+    {
+     "id": "bottle-gourd",
+     "gu": "દૂધી",
+     "variety": "",
+     "lo": 400,
+     "mo": 400,
+     "hi": 400
+    },
+    {
+     "id": "tomato",
+     "gu": "ટામેટા",
+     "variety": "",
+     "lo": 160,
+     "mo": 200,
+     "hi": 300
+    },
+    {
+     "id": "brinjal",
+     "gu": "રીંગણ",
+     "variety": "",
+     "lo": 500,
+     "mo": 500,
+     "hi": 500
+    },
+    {
+     "id": "brinjal-round-long",
+     "gu": "રીંગણ",
+     "variety": "Round/Long",
+     "lo": 300,
+     "mo": 300,
+     "hi": 500
+    },
+    {
+     "id": "cauliflower",
+     "gu": "ફુલેવર",
+     "variety": "",
+     "lo": 300,
+     "mo": 300,
+     "hi": 400
+    },
+    {
+     "id": "brinjal-round",
+     "gu": "રીંગણ",
+     "variety": "Round",
+     "lo": 500,
+     "mo": 500,
+     "hi": 600
+    },
+    {
+     "id": "cabbage",
+     "gu": "કોબી",
+     "variety": "",
+     "lo": 100,
+     "mo": 120,
+     "hi": 120
+    },
+    {
+     "id": "green-chilli",
+     "gu": "લીલા મરચા",
+     "variety": "",
+     "lo": 800,
+     "mo": 900,
+     "hi": 900
+    },
+    {
+     "id": "radish",
+     "gu": "મૂળા",
+     "variety": "",
+     "lo": 100,
+     "mo": 100,
+     "hi": 140
+    },
+    {
+     "id": "spinach",
+     "gu": "પાલક",
+     "variety": "",
+     "lo": 300,
+     "mo": 400,
+     "hi": 600
+    }
+   ]
+  },
+  {
+   "id": "modasar",
+   "gu": "મોડાસર",
+   "en": "Modasar",
+   "district": "chhota-udaipur",
+   "region": "central-south-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "cotton",
+     "gu": "કપાસ",
+     "variety": "Shanker 6 (B) 30mm FIne",
+     "lo": 1830,
+     "mo": 1850,
+     "hi": 1874
+    }
+   ]
+  },
+  {
+   "id": "morbi",
+   "gu": "મોરબી",
+   "en": "Morbi",
+   "district": "morbi",
+   "region": "saurashtra-kutch",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "cotton",
+     "gu": "કપાસ",
+     "variety": "",
+     "lo": 1801,
+     "mo": 1890,
+     "hi": 1979
+    },
+    {
+     "id": "green-chilli",
+     "gu": "લીલા મરચા",
+     "variety": "",
+     "lo": 500,
+     "mo": 600,
+     "hi": 700
+    },
+    {
+     "id": "guar",
+     "gu": "ગુવારફળી",
+     "variety": "Gwar",
+     "lo": 800,
+     "mo": 900,
+     "hi": 1000
+    },
+    {
+     "id": "tomato",
+     "gu": "ટામેટા",
+     "variety": "",
+     "lo": 160,
+     "mo": 260,
+     "hi": 360
+    },
+    {
+     "id": "bitter-gourd",
+     "gu": "કારેલા",
+     "variety": "",
+     "lo": 440,
+     "mo": 500,
+     "hi": 560
+    },
+    {
+     "id": "brinjal",
+     "gu": "રીંગણ",
+     "variety": "",
+     "lo": 200,
+     "mo": 350,
+     "hi": 500
+    },
+    {
+     "id": "bottle-gourd",
+     "gu": "દૂધી",
+     "variety": "",
+     "lo": 300,
+     "mo": 420,
+     "hi": 540
+    },
+    {
+     "id": "bajra",
+     "gu": "બાજરી",
+     "variety": "",
+     "lo": 483,
+     "mo": 500,
+     "hi": 517
+    },
+    {
+     "id": "cumin",
+     "gu": "જીરું",
+     "variety": "",
+     "lo": 3250,
+     "mo": 4000,
+     "hi": 4750
+    },
+    {
+     "id": "okra",
+     "gu": "ભીંડા",
+     "variety": "",
+     "lo": 600,
+     "mo": 750,
+     "hi": 900
+    },
+    {
+     "id": "bengal-gram",
+     "gu": "ચણા",
+     "variety": "",
+     "lo": 1371,
+     "mo": 1390,
+     "hi": 1409
+    },
+    {
+     "id": "groundnut",
+     "gu": "મગફળી",
+     "variety": "",
+     "lo": 1000,
+     "mo": 1256,
+     "hi": 1512
+    },
+    {
+     "id": "cabbage",
+     "gu": "કોબી",
+     "variety": "",
+     "lo": 100,
+     "mo": 130,
+     "hi": 160
+    },
+    {
+     "id": "lemon",
+     "gu": "લીંબુ",
+     "variety": "",
+     "lo": 500,
+     "mo": 750,
+     "hi": 1000
+    },
+    {
+     "id": "cucumber",
+     "gu": "કાકડી",
+     "variety": "",
+     "lo": 400,
+     "mo": 550,
+     "hi": 700
+    },
+    {
+     "id": "wheat",
+     "gu": "ઘઉં",
+     "variety": "",
+     "lo": 588,
+     "mo": 623,
+     "hi": 658
+    },
+    {
+     "id": "black-gram",
+     "gu": "અડદ",
+     "variety": "",
+     "lo": 1717,
+     "mo": 1721,
+     "hi": 1725
+    },
+    {
+     "id": "onion",
+     "gu": "ડુંગળી",
+     "variety": "",
+     "lo": 100,
+     "mo": 220,
+     "hi": 340
+    },
+    {
+     "id": "castor",
+     "gu": "એરંડા",
+     "variety": "",
+     "lo": 1490,
+     "mo": 1490,
+     "hi": 1490
+    }
+   ]
+  },
+  {
+   "id": "morwa-hadaf",
+   "gu": "મોરવા હડફ",
+   "en": "Morva Hafad",
+   "district": "panchmahal",
+   "region": "central-south-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "paddy",
+     "gu": "ડાંગર",
+     "variety": "",
+     "lo": 380,
+     "mo": 480,
+     "hi": 580
+    },
+    {
+     "id": "red-gram",
+     "gu": "તુવેર",
+     "variety": "Gujarat Shivling Imp",
+     "lo": 1600,
+     "mo": 1700,
+     "hi": 1800
+    },
+    {
+     "id": "wheat",
+     "gu": "ઘઉં",
+     "variety": "Deshi",
+     "lo": 480,
+     "mo": 500,
+     "hi": 520
+    },
+    {
+     "id": "maize",
+     "gu": "મકાઈ",
+     "variety": "Deshi White",
+     "lo": 450,
+     "mo": 500,
+     "hi": 550
     }
    ]
   },
@@ -1301,195 +4781,447 @@
    "en": "Rajkot",
    "district": "rajkot",
    "region": "saurashtra-kutch",
-   "region_gu": "સૌરાષ્ટ્ર અને કચ્છ",
-   "district_gu": "રાજકોટ",
-   "date": "2026-12-28",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
    "status": "reported",
    "source": "agmarknet",
    "crops": [
     {
-     "id": "dry-chilli",
-     "gu": "સૂકા મરચા",
-     "variety": "",
-     "lo": 3300,
-     "mo": 4300,
-     "hi": 5700
-    },
-    {
-     "id": "cumin",
-     "gu": "જીરું",
-     "variety": "",
-     "lo": 4401,
-     "mo": 4750,
-     "hi": 4970
-    },
-    {
-     "id": "sesame",
-     "gu": "તલ",
-     "variety": "White",
-     "lo": 2500,
-     "mo": 2860,
-     "hi": 3191
-    },
-    {
-     "id": "coriander-seed-a-1-green",
-     "gu": "ધાણા",
-     "variety": "A-1, Green",
-     "lo": 2100,
-     "mo": 2300,
-     "hi": 2440
-    },
-    {
-     "id": "coriander-seed-coriander-seed",
-     "gu": "ધાણા",
-     "variety": "Coriander Seed",
-     "lo": 2000,
-     "mo": 2250,
-     "hi": 2332
-    },
-    {
-     "id": "red-gram",
-     "gu": "તુવેર",
-     "variety": "Arhar (Whole)",
-     "lo": 1300,
-     "mo": 1815,
-     "hi": 2110
-    },
-    {
-     "id": "bengal-gram-white-whole",
-     "gu": "ચણા",
-     "variety": "White (whole)",
-     "lo": 1300,
-     "mo": 1850,
-     "hi": 2100
-    },
-    {
-     "id": "cotton",
-     "gu": "કપાસ",
-     "variety": "Narma BT Cotton",
-     "lo": 1840,
-     "mo": 1910,
-     "hi": 1996
-    },
-    {
-     "id": "garlic",
-     "gu": "લસણ",
-     "variety": "",
-     "lo": 1040,
-     "mo": 1475,
-     "hi": 1980
-    },
-    {
-     "id": "groundnut-seed",
-     "gu": "મગફળીના દાણા",
-     "variety": "",
-     "lo": 1650,
-     "mo": 1810,
-     "hi": 1980
-    },
-    {
-     "id": "black-gram",
-     "gu": "અડદ",
-     "variety": "Black Gram (Whole)",
-     "lo": 1550,
-     "mo": 1700,
-     "hi": 1880
+     "id": "bajra",
+     "gu": "બાજરી",
+     "variety": "Deshi",
+     "lo": 406,
+     "mo": 460,
+     "hi": 554
     },
     {
      "id": "green-gram",
      "gu": "મગ",
-     "variety": "Green (Whole)",
+     "variety": "",
      "lo": 1350,
-     "mo": 1711,
-     "hi": 1870
+     "mo": 1758,
+     "hi": 1858
     },
     {
-     "id": "groundnut-bold",
-     "gu": "મગફળી",
-     "variety": "Bold",
-     "lo": 1230,
-     "mo": 1535,
-     "hi": 1638
+     "id": "bengal-gram",
+     "gu": "ચણા",
+     "variety": "Desi (Whole)",
+     "lo": 1250,
+     "mo": 1455,
+     "hi": 1487
     },
     {
-     "id": "fenugreek-seed",
-     "gu": "મેથી",
-     "variety": "Methiseeds",
-     "lo": 700,
-     "mo": 1500,
-     "hi": 1635
+     "id": "black-gram",
+     "gu": "અડદ",
+     "variety": "",
+     "lo": 1500,
+     "mo": 1715,
+     "hi": 1890
     },
     {
-     "id": "groundnut-g20",
-     "gu": "મગફળી",
-     "variety": "G20",
-     "lo": 1225,
-     "mo": 1515,
-     "hi": 1590
+     "id": "coriander-seed",
+     "gu": "ધાણા",
+     "variety": "Coriander Seed",
+     "lo": 2100,
+     "mo": 2250,
+     "hi": 2300
+    },
+    {
+     "id": "jowar",
+     "gu": "જુવાર",
+     "variety": "",
+     "lo": 1040,
+     "mo": 1115,
+     "hi": 1175
+    },
+    {
+     "id": "wheat",
+     "gu": "ઘઉં",
+     "variety": "Sharbati",
+     "lo": 561,
+     "mo": 621,
+     "hi": 751
     },
     {
      "id": "mustard",
      "gu": "રાઈ",
      "variety": "",
-     "lo": 1100,
-     "mo": 1540,
-     "hi": 1569
+     "lo": 1200,
+     "mo": 1600,
+     "hi": 1638
     },
     {
-     "id": "castor",
-     "gu": "એરંડા",
-     "variety": "",
-     "lo": 1050,
-     "mo": 1490,
-     "hi": 1524
-    },
-    {
-     "id": "bengal-gram-desi-whole",
+     "id": "bengal-gram-white-whole",
      "gu": "ચણા",
-     "variety": "Desi (Whole)",
-     "lo": 1225,
-     "mo": 1450,
-     "hi": 1475
+     "variety": "White (whole)",
+     "lo": 1250,
+     "mo": 1845,
+     "hi": 2080
     },
     {
-     "id": "soybean",
-     "gu": "સોયાબીન",
-     "variety": "Soyabeen",
-     "lo": 1360,
-     "mo": 1445,
-     "hi": 1468
+     "id": "fenugreek-seed",
+     "gu": "મેથી",
+     "variety": "",
+     "lo": 900,
+     "mo": 1520,
+     "hi": 1768
     },
     {
-     "id": "jowar",
-     "gu": "જુવાર",
-     "variety": "Jowar ( White)",
-     "lo": 1045,
-     "mo": 1165,
-     "hi": 1220
-    },
-    {
-     "id": "wheat-sharbati",
-     "gu": "ઘઉં",
-     "variety": "Sharbati",
-     "lo": 535,
-     "mo": 620,
-     "hi": 670
+     "id": "cotton",
+     "gu": "કપાસ",
+     "variety": "",
+     "lo": 1830,
+     "mo": 1890,
+     "hi": 1955
     },
     {
      "id": "wheat-lokwan",
      "gu": "ઘઉં",
      "variety": "Lokwan",
-     "lo": 529,
-     "mo": 605,
-     "hi": 648
+     "lo": 541,
+     "mo": 608,
+     "hi": 636
+    },
+    {
+     "id": "sesame",
+     "gu": "તલ",
+     "variety": "White",
+     "lo": 2550,
+     "mo": 2929,
+     "hi": 3194
+    },
+    {
+     "id": "dry-chilli",
+     "gu": "સૂકા મરચા",
+     "variety": "",
+     "lo": 3100,
+     "mo": 4200,
+     "hi": 5600
+    },
+    {
+     "id": "garlic",
+     "gu": "લસણ",
+     "variety": "",
+     "lo": 1050,
+     "mo": 1550,
+     "hi": 2260
+    },
+    {
+     "id": "castor",
+     "gu": "એરંડા",
+     "variety": "",
+     "lo": 1060,
+     "mo": 1495,
+     "hi": 1524
+    },
+    {
+     "id": "groundnut",
+     "gu": "મગફળી",
+     "variety": "Bold",
+     "lo": 1200,
+     "mo": 1525,
+     "hi": 1610
+    },
+    {
+     "id": "coriander-seed-a-1-green",
+     "gu": "ધાણા",
+     "variety": "A-1, Green",
+     "lo": 2150,
+     "mo": 2325,
+     "hi": 2470
+    },
+    {
+     "id": "cumin",
+     "gu": "જીરું",
+     "variety": "",
+     "lo": 4450,
+     "mo": 4750,
+     "hi": 4880
+    },
+    {
+     "id": "groundnut-1",
+     "gu": "મગફળી",
+     "variety": "",
+     "lo": 1190,
+     "mo": 1500,
+     "hi": 1578
+    },
+    {
+     "id": "jowar-1",
+     "gu": "જુવાર",
+     "variety": "",
+     "lo": 450,
+     "mo": 490,
+     "hi": 550
+    },
+    {
+     "id": "groundnut-seed",
+     "gu": "મગફળીના દાણા",
+     "variety": "",
+     "lo": 1630,
+     "mo": 1830,
+     "hi": 2001
+    },
+    {
+     "id": "soybean",
+     "gu": "સોયાબીન",
+     "variety": "",
+     "lo": 1374,
+     "mo": 1445,
+     "hi": 1468
+    },
+    {
+     "id": "red-gram",
+     "gu": "તુવેર",
+     "variety": "Arhar (Whole)",
+     "lo": 1450,
+     "mo": 1700,
+     "hi": 2000
+    }
+   ]
+  },
+  {
+   "id": "rajkot-veg",
+   "gu": "રાજકોટ (શાકભાજી)",
+   "en": "Rajkot(Veg.Sub Yard)",
+   "district": "rajkot",
+   "region": "saurashtra-kutch",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "onion",
+     "gu": "ડુંગળી",
+     "variety": "",
+     "lo": 109,
+     "mo": 204,
+     "hi": 292
+    },
+    {
+     "id": "coriander-leaves",
+     "gu": "લીલા ધાણા",
+     "variety": "",
+     "lo": 437,
+     "mo": 524,
+     "hi": 611
+    },
+    {
+     "id": "okra",
+     "gu": "ભીંડા",
+     "variety": "",
+     "lo": 806,
+     "mo": 995,
+     "hi": 1184
+    },
+    {
+     "id": "tomato",
+     "gu": "ટામેટા",
+     "variety": "",
+     "lo": 156,
+     "mo": 234,
+     "hi": 312
+    },
+    {
+     "id": "lemon",
+     "gu": "લીંબુ",
+     "variety": "",
+     "lo": 550,
+     "mo": 785,
+     "hi": 1020
+    },
+    {
+     "id": "cluster-bean",
+     "gu": "ગુવારફળી",
+     "variety": "",
+     "lo": 792,
+     "mo": 1077,
+     "hi": 1362
+    },
+    {
+     "id": "green-chilli",
+     "gu": "લીલા મરચા",
+     "variety": "",
+     "lo": 284,
+     "mo": 430,
+     "hi": 576
+    },
+    {
+     "id": "potato",
+     "gu": "બટાકા",
+     "variety": "",
+     "lo": 62,
+     "mo": 172,
+     "hi": 283
+    },
+    {
+     "id": "brinjal",
+     "gu": "રીંગણ",
+     "variety": "",
+     "lo": 282,
+     "mo": 489,
+     "hi": 697
+    },
+    {
+     "id": "bottle-gourd",
+     "gu": "દૂધી",
+     "variety": "",
+     "lo": 310,
+     "mo": 457,
+     "hi": 605
+    },
+    {
+     "id": "green-ginger",
+     "gu": "લીલું આદુ",
+     "variety": "Green Ginger",
+     "lo": 993,
+     "mo": 1110,
+     "hi": 1227
+    }
+   ]
+  },
+  {
+   "id": "rajpipla",
+   "gu": "રાજપીપળા",
+   "en": "Rajpipla",
+   "district": "narmada",
+   "region": "central-south-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "banana",
+     "gu": "કેળા",
+     "variety": "",
+     "lo": 215,
+     "mo": 235,
+     "hi": 250
+    }
+   ]
+  },
+  {
+   "id": "rah",
+   "gu": "રાહ",
+   "en": "Tharad(Rah)",
+   "district": "vav-tharad",
+   "region": "north-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "mustard",
+     "gu": "રાઈ",
+     "variety": "",
+     "lo": 1585,
+     "mo": 1617,
+     "hi": 1650
+    }
+   ]
+  },
+  {
+   "id": "limbdi",
+   "gu": "લીંબડી",
+   "en": "Limdi",
+   "district": "surendranagar",
+   "region": "saurashtra-kutch",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "cotton",
+     "gu": "કપાસ",
+     "variety": "Shanker 6 (B) 30mm FIne",
+     "lo": 1845,
+     "mo": 1888,
+     "hi": 1931
+    }
+   ]
+  },
+  {
+   "id": "limkheda",
+   "gu": "લીમખેડા",
+   "en": "Limkheda",
+   "district": "dahod",
+   "region": "central-south-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "paddy",
+     "gu": "ડાંગર",
+     "variety": "",
+     "lo": 380,
+     "mo": 424,
+     "hi": 470
+    },
+    {
+     "id": "maize",
+     "gu": "મકાઈ",
+     "variety": "Deshi White",
+     "lo": 454,
+     "mo": 477,
+     "hi": 500
+    },
+    {
+     "id": "wheat",
+     "gu": "ઘઉં",
+     "variety": "",
+     "lo": 452,
+     "mo": 492,
+     "hi": 532
+    }
+   ]
+  },
+  {
+   "id": "vadgam",
+   "gu": "વડગામ",
+   "en": "Vadgam",
+   "district": "banaskantha",
+   "region": "north-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "guar-seed",
+     "gu": "ગુવાર",
+     "variety": "",
+     "lo": 1440,
+     "mo": 1480,
+     "hi": 1491
+    },
+    {
+     "id": "wheat",
+     "gu": "ઘઉં",
+     "variety": "",
+     "lo": 660,
+     "mo": 660,
+     "hi": 660
     },
     {
      "id": "bajra",
      "gu": "બાજરી",
-     "variety": "Deshi",
-     "lo": 462,
-     "mo": 470,
-     "hi": 503
+     "variety": "Bold",
+     "lo": 511,
+     "mo": 511,
+     "hi": 511
     }
    ]
   },
@@ -1516,56 +5248,678 @@
    ]
   },
   {
+   "id": "wadhwan",
+   "gu": "વઢવાણ",
+   "en": "Vadhvan",
+   "district": "surendranagar",
+   "region": "saurashtra-kutch",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "cabbage",
+     "gu": "કોબી",
+     "variety": "",
+     "lo": 100,
+     "mo": 150,
+     "hi": 200
+    },
+    {
+     "id": "bitter-gourd",
+     "gu": "કારેલા",
+     "variety": "",
+     "lo": 400,
+     "mo": 450,
+     "hi": 500
+    },
+    {
+     "id": "okra",
+     "gu": "ભીંડા",
+     "variety": "",
+     "lo": 600,
+     "mo": 650,
+     "hi": 700
+    },
+    {
+     "id": "fenugreek-leaves",
+     "gu": "મેથીની ભાજી",
+     "variety": "",
+     "lo": 400,
+     "mo": 500,
+     "hi": 600
+    },
+    {
+     "id": "radish",
+     "gu": "મૂળા",
+     "variety": "",
+     "lo": 100,
+     "mo": 150,
+     "hi": 200
+    },
+    {
+     "id": "green-onion",
+     "gu": "લીલી ડુંગળી",
+     "variety": "",
+     "lo": 200,
+     "mo": 250,
+     "hi": 300
+    },
+    {
+     "id": "drumstick",
+     "gu": "સરગવો",
+     "variety": "",
+     "lo": 500,
+     "mo": 600,
+     "hi": 700
+    },
+    {
+     "id": "muskmelon",
+     "gu": "શક્કરટેટી",
+     "variety": "",
+     "lo": 200,
+     "mo": 300,
+     "hi": 400
+    },
+    {
+     "id": "banana",
+     "gu": "કેળા",
+     "variety": "Medium",
+     "lo": 400,
+     "mo": 450,
+     "hi": 500
+    },
+    {
+     "id": "brinjal",
+     "gu": "રીંગણ",
+     "variety": "",
+     "lo": 400,
+     "mo": 500,
+     "hi": 600
+    },
+    {
+     "id": "guar",
+     "gu": "ગુવારફળી",
+     "variety": "Gwar",
+     "lo": 1000,
+     "mo": 1050,
+     "hi": 1100
+    },
+    {
+     "id": "lemon",
+     "gu": "લીંબુ",
+     "variety": "",
+     "lo": 700,
+     "mo": 750,
+     "hi": 800
+    },
+    {
+     "id": "french-beans",
+     "gu": "ફણસી",
+     "variety": "",
+     "lo": 200,
+     "mo": 300,
+     "hi": 400
+    },
+    {
+     "id": "beetroot",
+     "gu": "બીટ",
+     "variety": "",
+     "lo": 300,
+     "mo": 350,
+     "hi": 400
+    },
+    {
+     "id": "onion",
+     "gu": "ડુંગળી",
+     "variety": "",
+     "lo": 300,
+     "mo": 400,
+     "hi": 500
+    },
+    {
+     "id": "potato",
+     "gu": "બટાકા",
+     "variety": "",
+     "lo": 200,
+     "mo": 250,
+     "hi": 300
+    },
+    {
+     "id": "garlic",
+     "gu": "લસણ",
+     "variety": "",
+     "lo": 4000,
+     "mo": 4500,
+     "hi": 5000
+    },
+    {
+     "id": "cauliflower",
+     "gu": "ફુલેવર",
+     "variety": "",
+     "lo": 200,
+     "mo": 300,
+     "hi": 400
+    },
+    {
+     "id": "tinda",
+     "gu": "ટીંડા",
+     "variety": "",
+     "lo": 600,
+     "mo": 650,
+     "hi": 700
+    },
+    {
+     "id": "peas",
+     "gu": "વટાણા",
+     "variety": "",
+     "lo": 600,
+     "mo": 650,
+     "hi": 700
+    },
+    {
+     "id": "guava",
+     "gu": "જામફળ",
+     "variety": "",
+     "lo": 500,
+     "mo": 650,
+     "hi": 800
+    },
+    {
+     "id": "elephant-yam",
+     "gu": "સૂરણ",
+     "variety": "",
+     "lo": 800,
+     "mo": 900,
+     "hi": 1000
+    },
+    {
+     "id": "bottle-gourd",
+     "gu": "દૂધી",
+     "variety": "",
+     "lo": 200,
+     "mo": 300,
+     "hi": 400
+    },
+    {
+     "id": "cucumber",
+     "gu": "કાકડી",
+     "variety": "",
+     "lo": 400,
+     "mo": 500,
+     "hi": 600
+    },
+    {
+     "id": "green-chilli",
+     "gu": "લીલા મરચા",
+     "variety": "",
+     "lo": 400,
+     "mo": 550,
+     "hi": 600
+    },
+    {
+     "id": "spinach",
+     "gu": "પાલક",
+     "variety": "",
+     "lo": 100,
+     "mo": 150,
+     "hi": 200
+    },
+    {
+     "id": "sweet-potato",
+     "gu": "શક્કરિયાં",
+     "variety": "",
+     "lo": 600,
+     "mo": 650,
+     "hi": 700
+    },
+    {
+     "id": "coriander-leaves",
+     "gu": "લીલા ધાણા",
+     "variety": "",
+     "lo": 800,
+     "mo": 900,
+     "hi": 1000
+    },
+    {
+     "id": "carrot",
+     "gu": "ગાજર",
+     "variety": "",
+     "lo": 400,
+     "mo": 450,
+     "hi": 500
+    }
+   ]
+  },
+  {
+   "id": "wankaner",
+   "gu": "વાંકાનેર",
+   "en": "Vankaner",
+   "district": "morbi",
+   "region": "saurashtra-kutch",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "groundnut",
+     "gu": "મગફળી",
+     "variety": "",
+     "lo": 1000,
+     "mo": 1420,
+     "hi": 1800
+    },
+    {
+     "id": "jowar",
+     "gu": "જુવાર",
+     "variety": "",
+     "lo": 800,
+     "mo": 1050,
+     "hi": 1192
+    },
+    {
+     "id": "cotton",
+     "gu": "કપાસ",
+     "variety": "",
+     "lo": 1600,
+     "mo": 1880,
+     "hi": 1955
+    },
+    {
+     "id": "bengal-gram",
+     "gu": "ચણા",
+     "variety": "Desi (Whole)",
+     "lo": 1170,
+     "mo": 1360,
+     "hi": 1370
+    },
+    {
+     "id": "wheat",
+     "gu": "ઘઉં",
+     "variety": "Lokwan",
+     "lo": 500,
+     "mo": 560,
+     "hi": 610
+    },
+    {
+     "id": "cumin",
+     "gu": "જીરું",
+     "variety": "",
+     "lo": 4218,
+     "mo": 4650,
+     "hi": 4776
+    }
+   ]
+  },
+  {
+   "id": "vapi",
+   "gu": "વાપી",
+   "en": "Pardi(Vapi)",
+   "district": "valsad",
+   "region": "central-south-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "sapota",
+     "gu": "ચીકુ",
+     "variety": "",
+     "lo": 700,
+     "mo": 800,
+     "hi": 900
+    }
+   ]
+  },
+  {
+   "id": "varahi",
+   "gu": "વારાહી",
+   "en": "Varahi",
+   "district": "patan",
+   "region": "north-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "cumin",
+     "gu": "જીરું",
+     "variety": "",
+     "lo": 4001,
+     "mo": 4421,
+     "hi": 4841
+    },
+    {
+     "id": "wheat",
+     "gu": "ઘઉં",
+     "variety": "Deshi",
+     "lo": 535,
+     "mo": 535,
+     "hi": 535
+    }
+   ]
+  },
+  {
    "id": "visnagar",
    "gu": "વિસનગર",
    "en": "Visnagar",
    "district": "mehsana",
    "region": "north-gujarat",
-   "region_gu": "ઉત્તર ગુજરાત",
-   "district_gu": "મહેસાણા",
-   "date": "2026-12-28",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "wheat",
+     "gu": "ઘઉં",
+     "variety": "",
+     "lo": 525,
+     "mo": 580,
+     "hi": 635
+    },
+    {
+     "id": "bajra",
+     "gu": "બાજરી",
+     "variety": "",
+     "lo": 380,
+     "mo": 467,
+     "hi": 555
+    },
+    {
+     "id": "cotton",
+     "gu": "કપાસ",
+     "variety": "",
+     "lo": 1700,
+     "mo": 1820,
+     "hi": 1940
+    },
+    {
+     "id": "castor",
+     "gu": "એરંડા",
+     "variety": "",
+     "lo": 1429,
+     "mo": 1504,
+     "hi": 1580
+    },
+    {
+     "id": "guar-seed",
+     "gu": "ગુવાર",
+     "variety": "",
+     "lo": 1362,
+     "mo": 1436,
+     "hi": 1510
+    }
+   ]
+  },
+  {
+   "id": "vinchhiya",
+   "gu": "વીંછિયા",
+   "en": "Jasdan(Vichhiya)",
+   "district": "rajkot",
+   "region": "saurashtra-kutch",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
    "status": "reported",
    "source": "agmarknet",
    "crops": [
     {
      "id": "cotton",
      "gu": "કપાસ",
+     "variety": "Shanker 6 (B) 30mm FIne",
+     "lo": 1750,
+     "mo": 1850,
+     "hi": 1950
+    }
+   ]
+  },
+  {
+   "id": "veraval",
+   "gu": "વેરાવળ",
+   "en": "Veraval",
+   "district": "gir-somnath",
+   "region": "saurashtra-kutch",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "red-gram",
+     "gu": "તુવેર",
+     "variety": "Arhar (Whole)",
+     "lo": 1604,
+     "mo": 1900,
+     "hi": 1940
+    },
+    {
+     "id": "bengal-gram",
+     "gu": "ચણા",
      "variety": "",
-     "lo": 1700,
-     "mo": 1832,
-     "hi": 1964
+     "lo": 1371,
+     "mo": 1395,
+     "hi": 1410
+    },
+    {
+     "id": "soybean",
+     "gu": "સોયાબીન",
+     "variety": "",
+     "lo": 1401,
+     "mo": 1480,
+     "hi": 1489
+    },
+    {
+     "id": "millets",
+     "gu": "હલકા ધાન્ય",
+     "variety": "",
+     "lo": 395,
+     "mo": 505,
+     "hi": 545
+    },
+    {
+     "id": "black-gram",
+     "gu": "અડદ",
+     "variety": "",
+     "lo": 1609,
+     "mo": 1804,
+     "hi": 1900
+    },
+    {
+     "id": "wheat",
+     "gu": "ઘઉં",
+     "variety": "Medium Fine",
+     "lo": 558,
+     "mo": 599,
+     "hi": 634
+    },
+    {
+     "id": "groundnut",
+     "gu": "મગફળી",
+     "variety": "",
+     "lo": 1303,
+     "mo": 1501,
+     "hi": 1561
+    }
+   ]
+  },
+  {
+   "id": "vyara",
+   "gu": "વ્યારા",
+   "en": "Vyra",
+   "district": "tapi",
+   "region": "central-south-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "groundnut",
+     "gu": "મગફળી",
+     "variety": "",
+     "lo": 1850,
+     "mo": 1875,
+     "hi": 1900
+    },
+    {
+     "id": "bengal-gram",
+     "gu": "ચણા",
+     "variety": "Average (Whole)",
+     "lo": 1500,
+     "mo": 1525,
+     "hi": 1550
+    },
+    {
+     "id": "red-gram",
+     "gu": "તુવેર",
+     "variety": "Arhar (Whole)",
+     "lo": 1500,
+     "mo": 1525,
+     "hi": 1550
+    }
+   ]
+  },
+  {
+   "id": "sami",
+   "gu": "સમી",
+   "en": "Sami",
+   "district": "patan",
+   "region": "north-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "cumin",
+     "gu": "જીરું",
+     "variety": "",
+     "lo": 4700,
+     "mo": 4825,
+     "hi": 4900
+    },
+    {
+     "id": "wheat",
+     "gu": "ઘઉં",
+     "variety": "Deshi",
+     "lo": 450,
+     "mo": 490,
+     "hi": 500
+    },
+    {
+     "id": "isabgol",
+     "gu": "ઈસબગુલ",
+     "variety": "",
+     "lo": 2700,
+     "mo": 2900,
+     "hi": 3055
     },
     {
      "id": "castor",
      "gu": "એરંડા",
      "variety": "",
-     "lo": 1420,
-     "mo": 1495,
-     "hi": 1571
+     "lo": 1490,
+     "mo": 1500,
+     "hi": 1515
+    },
+    {
+     "id": "bengal-gram",
+     "gu": "ચણા",
+     "variety": "Average (Whole)",
+     "lo": 1250,
+     "mo": 1350,
+     "hi": 1425
+    }
+   ]
+  },
+  {
+   "id": "sidhpur",
+   "gu": "સિદ્ધપુર",
+   "en": "Siddhpur",
+   "district": "patan",
+   "region": "north-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "castor",
+     "gu": "એરંડા",
+     "variety": "",
+     "lo": 1500,
+     "mo": 1532,
+     "hi": 1565
     },
     {
      "id": "guar-seed",
      "gu": "ગુવાર",
+     "variety": "Whole",
+     "lo": 1305,
+     "mo": 1432,
+     "hi": 1560
+    },
+    {
+     "id": "mustard",
+     "gu": "રાઈ",
      "variety": "",
-     "lo": 1370,
-     "mo": 1435,
-     "hi": 1501
+     "lo": 1500,
+     "mo": 1500,
+     "hi": 1500
     },
     {
      "id": "wheat",
      "gu": "ઘઉં",
-     "variety": "",
-     "lo": 500,
-     "mo": 564,
+     "variety": "Hybrid",
+     "lo": 550,
+     "mo": 589,
      "hi": 629
     },
     {
      "id": "bajra",
      "gu": "બાજરી",
+     "variety": "Deshi",
+     "lo": 510,
+     "mo": 560,
+     "hi": 610
+    },
+    {
+     "id": "cotton",
+     "gu": "કપાસ",
+     "variety": "H.Y.4 (Unginned)",
+     "lo": 1751,
+     "mo": 1843,
+     "hi": 1935
+    },
+    {
+     "id": "jowar",
+     "gu": "જુવાર",
      "variety": "",
-     "lo": 450,
-     "mo": 494,
-     "hi": 538
+     "lo": 1100,
+     "mo": 1170,
+     "hi": 1240
+    },
+    {
+     "id": "black-gram",
+     "gu": "અડદ",
+     "variety": "Desi",
+     "lo": 1600,
+     "mo": 1600,
+     "hi": 1600
     }
    ]
   },
@@ -1575,155 +5929,35 @@
    "en": "Surat",
    "district": "surat",
    "region": "central-south-gujarat",
-   "region_gu": "મધ્ય અને દક્ષિણ ગુજરાત",
-   "district_gu": "સુરત",
-   "date": "2026-12-28",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
    "status": "reported",
    "source": "agmarknet",
    "crops": [
     {
-     "id": "rat-tail-radish",
-     "gu": "મોગરી",
+     "id": "green-banana",
+     "gu": "કાચા કેળા",
      "variety": "",
-     "lo": 1600,
-     "mo": 2300,
-     "hi": 3000
-    },
-    {
-     "id": "mango",
-     "gu": "કેરી",
-     "variety": "",
-     "lo": 2000,
-     "mo": 2300,
-     "hi": 2600
-    },
-    {
-     "id": "pointed-gourd",
-     "gu": "પરવળ",
-     "variety": "",
-     "lo": 1200,
-     "mo": 1600,
-     "hi": 2000
-    },
-    {
-     "id": "pigeon-pea-pods",
-     "gu": "તુવેરની શીંગો",
-     "variety": "",
-     "lo": 600,
-     "mo": 1150,
-     "hi": 1700
-    },
-    {
-     "id": "cowpea",
-     "gu": "ચોળા",
-     "variety": "Cowpea (Veg)",
-     "lo": 500,
-     "mo": 1050,
-     "hi": 1600
-    },
-    {
-     "id": "little-gourd",
-     "gu": "ટીંડોળા",
-     "variety": "",
-     "lo": 400,
-     "mo": 1000,
-     "hi": 1600
-    },
-    {
-     "id": "cluster-bean",
-     "gu": "ગુવારફળી",
-     "variety": "",
-     "lo": 500,
-     "mo": 1000,
-     "hi": 1500
-    },
-    {
-     "id": "surat-beans",
-     "gu": "પાપડી",
-     "variety": "",
-     "lo": 500,
-     "mo": 1000,
-     "hi": 1500
-    },
-    {
-     "id": "yam",
-     "gu": "રતાળુ",
-     "variety": "",
-     "lo": 600,
-     "mo": 980,
-     "hi": 1360
-    },
-    {
-     "id": "french-beans",
-     "gu": "ફણસી",
-     "variety": "",
-     "lo": 600,
-     "mo": 900,
-     "hi": 1200
+     "lo": 140,
+     "mo": 370,
+     "hi": 600
     },
     {
      "id": "okra",
      "gu": "ભીંડા",
-     "variety": "Bhindi",
-     "lo": 400,
-     "mo": 800,
-     "hi": 1200
-    },
-    {
-     "id": "ridge-gourd",
-     "gu": "તૂરિયાં",
      "variety": "",
      "lo": 400,
-     "mo": 800,
-     "hi": 1200
-    },
-    {
-     "id": "lemon",
-     "gu": "લીંબુ",
-     "variety": "",
-     "lo": 300,
-     "mo": 700,
+     "mo": 750,
      "hi": 1100
-    },
-    {
-     "id": "drumstick",
-     "gu": "સરગવો",
-     "variety": "",
-     "lo": 300,
-     "mo": 690,
-     "hi": 1080
     },
     {
      "id": "bitter-gourd",
      "gu": "કારેલા",
      "variety": "",
      "lo": 300,
-     "mo": 600,
-     "hi": 900
-    },
-    {
-     "id": "green-chilli",
-     "gu": "લીલા મરચા",
-     "variety": "Green Chilly",
-     "lo": 400,
-     "mo": 650,
-     "hi": 900
-    },
-    {
-     "id": "raw-turmeric",
-     "gu": "કાચી હળદર",
-     "variety": "",
-     "lo": 300,
-     "mo": 550,
-     "hi": 800
-    },
-    {
-     "id": "brinjal",
-     "gu": "રીંગણ",
-     "variety": "",
-     "lo": 300,
-     "mo": 550,
-     "hi": 800
+     "mo": 500,
+     "hi": 700
     },
     {
      "id": "capsicum",
@@ -1734,52 +5968,156 @@
      "hi": 700
     },
     {
+     "id": "brinjal",
+     "gu": "રીંગણ",
+     "variety": "",
+     "lo": 300,
+     "mo": 500,
+     "hi": 700
+    },
+    {
      "id": "cucumber",
      "gu": "કાકડી",
-     "variety": "Cucumbar",
+     "variety": "",
      "lo": 200,
-     "mo": 430,
-     "hi": 660
+     "mo": 425,
+     "hi": 650
+    },
+    {
+     "id": "green-chilli",
+     "gu": "લીલા મરચા",
+     "variety": "",
+     "lo": 400,
+     "mo": 650,
+     "hi": 900
+    },
+    {
+     "id": "rat-tail-radish",
+     "gu": "મોગરી",
+     "variety": "",
+     "lo": 1600,
+     "mo": 2300,
+     "hi": 3000
+    },
+    {
+     "id": "pointed-gourd",
+     "gu": "પરવળ",
+     "variety": "",
+     "lo": 1200,
+     "mo": 1600,
+     "hi": 2000
+    },
+    {
+     "id": "yam",
+     "gu": "રતાળુ",
+     "variety": "",
+     "lo": 600,
+     "mo": 975,
+     "hi": 1350
+    },
+    {
+     "id": "raw-turmeric",
+     "gu": "કાચી હળદર",
+     "variety": "",
+     "lo": 300,
+     "mo": 550,
+     "hi": 800
+    },
+    {
+     "id": "raw-papaya",
+     "gu": "કાચા પપૈયા",
+     "variety": "",
+     "lo": 120,
+     "mo": 220,
+     "hi": 320
+    },
+    {
+     "id": "ridge-gourd",
+     "gu": "તૂરિયાં",
+     "variety": "",
+     "lo": 400,
+     "mo": 800,
+     "hi": 1200
+    },
+    {
+     "id": "tomato",
+     "gu": "ટામેટા",
+     "variety": "",
+     "lo": 120,
+     "mo": 230,
+     "hi": 340
+    },
+    {
+     "id": "beetroot",
+     "gu": "બીટ",
+     "variety": "",
+     "lo": 300,
+     "mo": 380,
+     "hi": 460
+    },
+    {
+     "id": "elephant-yam",
+     "gu": "સૂરણ",
+     "variety": "",
+     "lo": 400,
+     "mo": 450,
+     "hi": 500
+    },
+    {
+     "id": "green-ginger",
+     "gu": "લીલું આદુ",
+     "variety": "Green Ginger",
+     "lo": 400,
+     "mo": 680,
+     "hi": 960
+    },
+    {
+     "id": "lemon",
+     "gu": "લીંબુ",
+     "variety": "",
+     "lo": 300,
+     "mo": 700,
+     "hi": 1100
     },
     {
      "id": "indian-beans",
      "gu": "વાલ",
      "variety": "",
      "lo": 300,
-     "mo": 480,
-     "hi": 660
+     "mo": 500,
+     "hi": 700
     },
     {
-     "id": "sweet-potato",
-     "gu": "શક્કરિયાં",
+     "id": "pea-pod",
+     "gu": "લીલા વટાણા",
      "variety": "",
-     "lo": 400,
-     "mo": 530,
-     "hi": 660
+     "lo": 360,
+     "mo": 410,
+     "hi": 460
     },
     {
-     "id": "onion",
-     "gu": "ડુંગળી",
+     "id": "pigeon-pea-pods",
+     "gu": "તુવેરની શીંગો",
      "variety": "",
-     "lo": 180,
-     "mo": 415,
-     "hi": 650
+     "lo": 600,
+     "mo": 1300,
+     "hi": 2000
     },
     {
-     "id": "green-banana",
-     "gu": "કાચા કેળા",
+     "id": "potato",
+     "gu": "બટાકા",
+     "variety": "",
+     "lo": 100,
+     "mo": 230,
+     "hi": 360
+    },
+    {
+     "id": "pumpkin",
+     "gu": "કોળું",
      "variety": "",
      "lo": 140,
-     "mo": 370,
-     "hi": 600
-    },
-    {
-     "id": "cauliflower",
-     "gu": "ફુલેવર",
-     "variety": "",
-     "lo": 120,
-     "mo": 360,
-     "hi": 600
+     "mo": 320,
+     "hi": 500
     },
     {
      "id": "sponge-gourd",
@@ -1787,6 +6125,86 @@
      "variety": "",
      "lo": 300,
      "mo": 450,
+     "hi": 600
+    },
+    {
+     "id": "surat-beans",
+     "gu": "પાપડી",
+     "variety": "",
+     "lo": 500,
+     "mo": 1075,
+     "hi": 1650
+    },
+    {
+     "id": "cabbage",
+     "gu": "કોબી",
+     "variety": "",
+     "lo": 80,
+     "mo": 190,
+     "hi": 300
+    },
+    {
+     "id": "cauliflower",
+     "gu": "ફુલેવર",
+     "variety": "",
+     "lo": 120,
+     "mo": 340,
+     "hi": 560
+    },
+    {
+     "id": "cluster-bean",
+     "gu": "ગુવારફળી",
+     "variety": "",
+     "lo": 500,
+     "mo": 1000,
+     "hi": 1500
+    },
+    {
+     "id": "cowpea",
+     "gu": "ચોળા",
+     "variety": "",
+     "lo": 500,
+     "mo": 1000,
+     "hi": 1500
+    },
+    {
+     "id": "drumstick",
+     "gu": "સરગવો",
+     "variety": "",
+     "lo": 300,
+     "mo": 690,
+     "hi": 1080
+    },
+    {
+     "id": "french-beans",
+     "gu": "ફણસી",
+     "variety": "",
+     "lo": 600,
+     "mo": 900,
+     "hi": 1200
+    },
+    {
+     "id": "mango",
+     "gu": "કેરી",
+     "variety": "",
+     "lo": 1800,
+     "mo": 2150,
+     "hi": 2500
+    },
+    {
+     "id": "sweet-potato",
+     "gu": "શક્કરિયાં",
+     "variety": "",
+     "lo": 400,
+     "mo": 525,
+     "hi": 650
+    },
+    {
+     "id": "bottle-gourd",
+     "gu": "દૂધી",
+     "variety": "",
+     "lo": 200,
+     "mo": 400,
      "hi": 600
     },
     {
@@ -1798,76 +6216,308 @@
      "hi": 500
     },
     {
-     "id": "pumpkin",
-     "gu": "કોળું",
-     "variety": "",
-     "lo": 140,
-     "mo": 320,
-     "hi": 500
-    },
-    {
-     "id": "bottle-gourd",
-     "gu": "દૂધી",
-     "variety": "",
-     "lo": 200,
-     "mo": 350,
-     "hi": 500
-    },
-    {
-     "id": "elephant-yam",
-     "gu": "સૂરણ",
+     "id": "little-gourd",
+     "gu": "ટીંડોળા",
      "variety": "",
      "lo": 400,
-     "mo": 450,
-     "hi": 500
+     "mo": 1000,
+     "hi": 1600
     },
     {
-     "id": "pea-pod",
-     "gu": "લીલા વટાણા",
+     "id": "onion",
+     "gu": "ડુંગળી",
      "variety": "",
-     "lo": 360,
-     "mo": 430,
-     "hi": 500
+     "lo": 180,
+     "mo": 410,
+     "hi": 640
+    }
+   ]
+  },
+  {
+   "id": "hadad",
+   "gu": "હડાદ",
+   "en": "Hadad    ",
+   "district": "banaskantha",
+   "region": "north-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "cotton",
+     "gu": "કપાસ",
+     "variety": "Shanker 6 (B) 30mm FIne",
+     "lo": 1830,
+     "mo": 1855,
+     "hi": 1874
+    }
+   ]
+  },
+  {
+   "id": "harij",
+   "gu": "હારીજ",
+   "en": "Harij",
+   "district": "patan",
+   "region": "north-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "black-gram",
+     "gu": "અડદ",
+     "variety": "",
+     "lo": 1550,
+     "mo": 1698,
+     "hi": 1846
     },
     {
-     "id": "beetroot",
-     "gu": "બીટ",
-     "variety": "",
-     "lo": 300,
-     "mo": 380,
-     "hi": 460
+     "id": "bengal-gram",
+     "gu": "ચણા",
+     "variety": "Average (Whole)",
+     "lo": 1250,
+     "mo": 1366,
+     "hi": 1481
     },
     {
-     "id": "tomato",
-     "gu": "ટામેટા",
+     "id": "castor",
+     "gu": "એરંડા",
      "variety": "",
-     "lo": 120,
-     "mo": 260,
-     "hi": 400
+     "lo": 1501,
+     "mo": 1533,
+     "hi": 1565
+    },
+    {
+     "id": "cotton-seed",
+     "gu": "કપાસિયા",
+     "variety": "",
+     "lo": 1802,
+     "mo": 1867,
+     "hi": 1934
+    },
+    {
+     "id": "cumin",
+     "gu": "જીરું",
+     "variety": "",
+     "lo": 4721,
+     "mo": 4823,
+     "hi": 4925
+    }
+   ]
+  },
+  {
+   "id": "himatnagar",
+   "gu": "હિંમતનગર",
+   "en": "Himatnagar",
+   "district": "sabarkantha",
+   "region": "north-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "bajra",
+     "gu": "બાજરી",
+     "variety": "",
+     "lo": 510,
+     "mo": 545,
+     "hi": 580
+    },
+    {
+     "id": "groundnut",
+     "gu": "મગફળી",
+     "variety": "JL-24",
+     "lo": 1540,
+     "mo": 1820,
+     "hi": 2048
+    },
+    {
+     "id": "wheat",
+     "gu": "ઘઉં",
+     "variety": "Sonalika",
+     "lo": 580,
+     "mo": 600,
+     "hi": 633
+    },
+    {
+     "id": "maize",
+     "gu": "મકાઈ",
+     "variety": "Yellow",
+     "lo": 550,
+     "mo": 560,
+     "hi": 591
+    },
+    {
+     "id": "cotton",
+     "gu": "કપાસ",
+     "variety": "",
+     "lo": 1801,
+     "mo": 1900,
+     "hi": 1924
+    },
+    {
+     "id": "black-gram",
+     "gu": "અડદ",
+     "variety": "",
+     "lo": 1450,
+     "mo": 1600,
+     "hi": 1700
+    },
+    {
+     "id": "soybean",
+     "gu": "સોયાબીન",
+     "variety": "Yellow",
+     "lo": 1425,
+     "mo": 1460,
+     "hi": 1465
+    }
+   ]
+  },
+  {
+   "id": "himatnagar-veg",
+   "gu": "હિંમતનગર (શાકભાજી)",
+   "en": "Himatnagar(Veg.Market Himatnagar)",
+   "district": "sabarkantha",
+   "region": "north-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2026-12-29",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "fenugreek-leaves",
+     "gu": "મેથીની ભાજી",
+     "variety": "",
+     "lo": 400,
+     "mo": 480,
+     "hi": 600
+    },
+    {
+     "id": "onion",
+     "gu": "ડુંગળી",
+     "variety": "",
+     "lo": 500,
+     "mo": 540,
+     "hi": 600
     },
     {
      "id": "potato",
      "gu": "બટાકા",
      "variety": "",
-     "lo": 100,
-     "mo": 230,
-     "hi": 360
+     "lo": 200,
+     "mo": 260,
+     "hi": 300
     },
     {
-     "id": "raw-papaya",
-     "gu": "કાચા પપૈયા",
+     "id": "lemon",
+     "gu": "લીંબુ",
      "variety": "",
-     "lo": 120,
-     "mo": 220,
-     "hi": 320
+     "lo": 900,
+     "mo": 950,
+     "hi": 1000
+    },
+    {
+     "id": "tomato",
+     "gu": "ટામેટા",
+     "variety": "",
+     "lo": 80,
+     "mo": 100,
+     "hi": 120
+    },
+    {
+     "id": "brinjal",
+     "gu": "રીંગણ",
+     "variety": "Round",
+     "lo": 250,
+     "mo": 340,
+     "hi": 400
     },
     {
      "id": "cabbage",
      "gu": "કોબી",
      "variety": "",
-     "lo": 80,
-     "mo": 190,
-     "hi": 300
+     "lo": 100,
+     "mo": 140,
+     "hi": 220
+    },
+    {
+     "id": "cucumber",
+     "gu": "કાકડી",
+     "variety": "",
+     "lo": 600,
+     "mo": 640,
+     "hi": 700
+    },
+    {
+     "id": "okra",
+     "gu": "ભીંડા",
+     "variety": "",
+     "lo": 800,
+     "mo": 880,
+     "hi": 1000
+    },
+    {
+     "id": "bitter-gourd",
+     "gu": "કારેલા",
+     "variety": "",
+     "lo": 700,
+     "mo": 860,
+     "hi": 900
+    },
+    {
+     "id": "bottle-gourd",
+     "gu": "દૂધી",
+     "variety": "",
+     "lo": 280,
+     "mo": 340,
+     "hi": 400
+    },
+    {
+     "id": "cauliflower",
+     "gu": "ફુલેવર",
+     "variety": "",
+     "lo": 200,
+     "mo": 260,
+     "hi": 320
+    },
+    {
+     "id": "green-chickpea",
+     "gu": "લીલા ચણા (પોપટા)",
+     "variety": "",
+     "lo": 300,
+     "mo": 380,
+     "hi": 400
+    },
+    {
+     "id": "green-chilli",
+     "gu": "લીલા મરચા",
+     "variety": "",
+     "lo": 500,
+     "mo": 540,
+     "hi": 600
+    },
+    {
+     "id": "guar",
+     "gu": "ગુવારફળી",
+     "variety": "Gwar",
+     "lo": 1200,
+     "mo": 1280,
+     "hi": 1400
+    },
+    {
+     "id": "tinda",
+     "gu": "ટીંડા",
+     "variety": "",
+     "lo": 300,
+     "mo": 360,
+     "hi": 400
     }
    ]
   }
