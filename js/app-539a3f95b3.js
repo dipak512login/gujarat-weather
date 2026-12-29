@@ -778,7 +778,7 @@ const MNOTE={gu:{alert:'ઠંડી, ગરમી, વરસાદ, ગાઢ �
   rain:'આંકડો: વરસાદની શક્યતા (%) કે અંદાજિત મિમી. પીળો 64.5 મિમી કે ગાજવીજ, નારંગી 115.6 મિમી, લાલ 204.5 મિમી (IMD ધોરણ).',fog:'પીળો: ઝાકળ કે હળવું ધુમ્મસ, નારંગી: ગાઢ ધુમ્મસ.',wind:'આંકડો: પવન કિમી/કલાક. પીળો 30, નારંગી 40, લાલ 50 કે વધુ.',aqi:'આંકડો: AQI. પીળો 101 થી, નારંગી 151 થી, લાલ 200 થી વધુ.',uv:'આંકડો: UV. પીળો 6 થી, નારંગી 8 થી, લાલ 11 થી.'},
  en:{alert:'Colour of the highest warning among cold, heat, rain, dense fog and wind. Choose "Fog/dew" to see dew.',tmin:'Number: minimum temperature. Yellow 10° or less, orange 4° or less (cold wave), red 2° or less.',tmax:'Number: maximum temperature. Yellow 40°+ (37° on the coast), orange 45° (heat wave), red 47°.',
   rain:'Number: chance of rain (%) or expected mm. Yellow 64.5 mm or thunderstorm, orange 115.6 mm, red 204.5 mm (IMD scale).',fog:'Yellow: dew or light fog; orange: dense fog.',wind:'Number: wind km/h. Yellow 30, orange 40, red 50 or more.',aqi:'Number: AQI. Yellow from 101, orange from 151, red above 200.',uv:'Number: UV. Yellow from 6, orange from 8, red from 11.'}};
-function renderState(){$('stTitle').textContent=t('stT');$('stSub').textContent=t('stS');if(!S)return;
+function renderState(){try{setTimeout(mapWhy,0)}catch(e){}$('stTitle').textContent=t('stT');$('stSub').textContent=t('stS');if(!S)return;
  const times=S.data[0].daily.time;if(MET[met].today)day=0;
  $('dayCtl').innerHTML=times.map((d,i)=>`<button class="chip" type="button" data-day="${i}" aria-pressed="${i===day}"${MET[met].today&&i>0?' disabled':''}><small>${esc(i===0?t('today'):dlab(d,{weekday:'short'}))}</small><b>${parseLocal(d).getDate()}</b></button>`).join('');$('dayCtl').style.gridTemplateColumns=`repeat(${times.length},minmax(0,1fr))`;
  $('metCtl').innerHTML=Object.keys(MET).map(m=>`<button class="chip" type="button" data-met="${m}" style="--c:${(MCOL[m]||MCOL.alert)[0]};--d:${(MCOL[m]||MCOL.alert)[1]}" aria-pressed="${m===met}" title="${esc(T[L].m[m])}">${micoH(m)}<span>${esc((L==='gu'?MSHORT:MSHORT_EN)[m]||T[L].m[m])}</span></button>`).join('');
@@ -1035,10 +1035,25 @@ function why(k,i,key){const gu=L==='gu',f=Math.round,tn=g(k,'temperature_2m_min'
  case'good':return gu?`પવન હળવો (${f(w)} km/h), વરસાદની શક્યતા ${f(p)}%, ધુમ્મસ નથી: છાંટેલી દવા પાક પર જ રહે છે.`:`Light wind (${f(w)} km/h), ${f(p)}% rain chance and no fog: spray stays on the crop.`}
  return''}
 function renderWhy(){try{renderBul()}catch(e){console.error(e)}}
-/* a tapped district on the map: one line under the map, and a button up to its bulletin */
-function mapPick(k){const el=$('mapPick');if(!el||!S)return;const gu=L==='gu',lv=lvl(k,day),al=(fullAlerts(k,day)||[]).filter(x=>x.key!=='good').slice(0,2);
- el.hidden=false;el.className='mpick sev'+lv;el.innerHTML=`<b>📍 ${esc(nm(k))}</b> <span>${lv?'⚠️':'✅'} ${esc(T[L].lv[lv])}${al.length?' · '+esc(al.map(x=>x.title).join(', ')):''}</span>
+/* Why a district has its colour in the all-warnings map view: the same rule as the colour itself (hzAll):
+   official warnings first, then cold, heat, rain, wind and dense fog. Farm advice (spraying, irrigation) is listed apart. */
+function hzWhy(k,i,lg=L){const gu=lg==='gu',f=Math.round,out=[],o=offL(k,i);if(o&&hzOff(k,i)>0)out.push(offTxt(o,lg));
+ const tn=g(k,'temperature_2m_min',i),tx=g(k,'temperature_2m_max',i),w=g(k,'wind_speed_10m_max',i),mm=rainD(k,i).mm;
+ if((HZ.tmin(k,i)??0)>0&&!(o&&hzOff(k,i,/cold/)>0))out.push(gu?`ઠંડી: લઘુતમ ${f(tn)} ડિગ્રી સેલ્સિયસ`:`Cold: minimum ${f(tn)} °C`);
+ if((HZ.tmax(k,i)??0)>0&&!(o&&hzOff(k,i,/heat/)>0))out.push(gu?`ગરમી: મહત્તમ ${f(tx)} ડિગ્રી સેલ્સિયસ`:`Heat: maximum ${f(tx)} °C`);
+ if((HZ.rain(k,i)??0)>0&&!(o&&hzOff(k,i,/rain|thunder|hail/)>0))out.push(gu?`ભારે વરસાદ: આશરે ${f(mm)} મિલીમીટર`:`Heavy rain: about ${f(mm)} mm`);
+ if((HZ.wind(k,i)??0)>0)out.push(gu?`તેજ પવન: ${f(w)} કિલોમીટર પ્રતિ કલાક`:`Strong wind: ${f(w)} km/h`);
+ if(fogL(k,i)>=2)out.push(gu?'ગાઢ ધુમ્મસ':'Dense fog');
+ return out}
+function mapPick(k){const el=$('mapPick');if(!el||!S)return;const gu=L==='gu',lv=hzAll(k,day),why=hzWhy(k,day),farm=(fullAlerts(k,day)||[]).filter(x=>x.key!=='good').map(x=>x.title).slice(0,3);
+ el.hidden=false;el.className='mpick sev'+lv;el.innerHTML=`<div style="flex:1 1 220px"><b>📍 ${esc(nm(k))}: ${lv?'⚠️':'✅'} ${esc(T[L].lv[lv])}</b>${why.length?`<div style="font-size:15px;margin-top:3px">${esc(gu?'કારણ: ':'Why: ')}${esc(why.join(' · '))}</div>`:''}${farm.length?`<div style="font-size:14px;color:var(--mut);margin-top:3px">${esc(gu?'ખેતી સલાહ: ':'Farm advice: ')}${esc(farm.join(', '))}</div>`:''}</div>
  <button type="button" id="mpUp">${gu?'આખું બુલેટિન વાંચો ↑':'Read the bulletin ↑'}</button>`;$('mpUp').onclick=()=>$('top').scrollIntoView({behavior:'smooth'})}
+/* under the map: which districts carry a colour today, and why (no tap needed) */
+function mapWhy(){const el=$('mapWhy');if(!el||!S)return;const gu=L==='gu';if(met!=='alert'){el.hidden=true;return}
+ const by={};D.forEach((x,k)=>{const lv=hzAll(k,day);if(!lv)return;const r=hzWhy(k,day).join(' · ')||'—',key=lv+'|'+r;(by[key]=by[key]||{lv,r,ks:[]}).ks.push(k)});
+ const g=Object.values(by).sort((a,b)=>b.lv-a.lv||b.ks.length-a.ks.length);
+ el.hidden=false;el.innerHTML=g.length?g.map(x=>`<p class="mwl sev${x.lv}"><b>${esc(T[L].lv[x.lv])}: ${esc(x.ks.map(k=>nm(k)).join(', '))}</b><br>${esc((gu?'કારણ: ':'Why: ')+x.r)}</p>`).join('')
+  :`<p class="mwl sev0">✅ ${esc(gu?'આ દિવસે કોઈ જિલ્લામાં હવામાનની ચેતવણી નથી.':'No weather warning in any district on this day.')}</p>`}
 
 // ---- District colour table ----------------------------------------------------------------
 let sortK='name',sortDir=1;
