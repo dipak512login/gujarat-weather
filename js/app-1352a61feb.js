@@ -741,7 +741,7 @@ const HZ={
  tmax:(k,i)=>{const v=g(k,'temperature_2m_max',i);if(v==null)return null;const c=COAST.has(D[k].slug);return Math.max(v>=47?3:v>=45?2:v>=(c?37:40)?1:0,hzOff(k,i,/heat/))},
  rain:(k,i)=>{const mm=rainD(k,i).mm,c=g(k,'weather_code',i);return Math.max(mm>=204.5?3:mm>=115.6?2:mm>=64.5||[95,96,99].includes(c)?1:0,hzOff(k,i,/rain|thunder|hail/))},
  fog:(k,i)=>fogL(k,i),
- wind:(k,i)=>{const v=g(k,'wind_speed_10m_max',i);return v==null?null:v>=50?3:v>=40?2:v>=30?1:0},
+ wind:(k,i)=>{const v=g(k,'wind_speed_10m_max',i),gs=g(k,'wind_gusts_10m_max',i);if(v==null&&gs==null)return null;/* sustained wind 30/40/50 km/h, or gusts 40/55/70 km/h: gusts of 30-35 km/h blow almost every winter day in most districts, so 40 is the first level */return Math.max(v==null?0:v>=50?3:v>=40?2:v>=30?1:0,gs==null?0:gs>=70?3:gs>=55?2:gs>=40?1:0)},
  aqi:(k,i)=>{const v=i===0?(S.data[k].aqi||{}).us_aqi:null;return v==null?null:v>200?3:v>150?2:v>100?1:0},
  uv:(k,i)=>{const v=g(k,'uv_index_max',i);return v==null?null:v>=11?3:v>=8?2:v>=6?1:0}};
 // Dew alone (fog view level 1) is farm information, not a weather warning, so it does not colour the all-warnings view.
@@ -1041,7 +1041,7 @@ function hzWhy(k,i,lg=L){const gu=lg==='gu',f=Math.round,out=[],o=offL(k,i);if(o
  if((HZ.tmin(k,i)??0)>0&&!(o&&hzOff(k,i,/cold/)>0))out.push(gu?`ઠંડી: લઘુતમ ${f(tn)} ડિગ્રી સેલ્સિયસ`:`Cold: minimum ${f(tn)} °C`);
  if((HZ.tmax(k,i)??0)>0&&!(o&&hzOff(k,i,/heat/)>0))out.push(gu?`ગરમી: મહત્તમ ${f(tx)} ડિગ્રી સેલ્સિયસ`:`Heat: maximum ${f(tx)} °C`);
  if((HZ.rain(k,i)??0)>0&&!(o&&hzOff(k,i,/rain|thunder|hail/)>0))out.push(gu?`ભારે વરસાદ: આશરે ${f(mm)} મિલીમીટર`:`Heavy rain: about ${f(mm)} mm`);
- if((HZ.wind(k,i)??0)>0)out.push(gu?`તેજ પવન: ${f(w)} કિલોમીટર પ્રતિ કલાક`:`Strong wind: ${f(w)} km/h`);
+ if((HZ.wind(k,i)??0)>0){const gs=g(k,'wind_gusts_10m_max',i);out.push(gu?`તેજ પવન: ${f(w)} કિલોમીટર પ્રતિ કલાક${gs!=null?`, ઝાટકા ${f(gs)} કિલોમીટર પ્રતિ કલાક સુધી`:''}`:`Strong wind: ${f(w)} km/h${gs!=null?`, gusts up to ${f(gs)} km/h`:''}`)}
  if(fogL(k,i)>=2)out.push(gu?'ગાઢ ધુમ્મસ':'Dense fog');
  return out}
 function mapPick(k){const el=$('mapPick');if(!el||!S)return;const gu=L==='gu',lv=hzAll(k,day),why=hzWhy(k,day),farm=(fullAlerts(k,day)||[]).filter(x=>x.key!=='good').map(x=>x.title).slice(0,3);
