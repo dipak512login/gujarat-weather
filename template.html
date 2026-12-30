@@ -697,11 +697,8 @@ function bulText(k,lg=L){if(!S)return null;const gu=lg==='gu',d=S.data[k].daily,
  if(!hot){const t1=G('temperature_2m_min',i0+1),t0=G('temperature_2m_min',i0);
   if(t1!=null){const df=t0!=null?t1-t0:0;let t=gu?`આજે રાત્રે લઘુતમ તાપમાન ${deg(t1)} રહેશે`:`Tonight's minimum will be ${deg(t1)}`;
    t+=Math.abs(df)<2?(gu?', એટલે ઠંડી ગઈ રાત જેટલી જ રહેશે.':', about the same as last night.'):df<0?(gu?`, એટલે ઠંડી ગઈ રાત કરતાં ${R(-df)} ડિગ્રી વધુ રહેશે.`:`, ${R(-df)} degrees colder than last night.`):(gu?`, એટલે ઠંડી ગઈ રાત કરતાં ${R(df)} ડિગ્રી ઓછી રહેશે.`:`, ${R(df)} degrees milder than last night.`);
-   const x=S.data[k].ext,mn=j=>j<d.time.length?G('temperature_2m_min',j):x&&x.temperature_2m_min?x.temperature_2m_min[j]:null;let ch=null;
-   for(let j=i0+2;j<i0+8;j++){const v=mn(j);if(v==null)break;if(Math.abs(v-t1)>=1.5){ch=j;break}}
-   if(ch){const up=mn(ch)>t1,e2=mn(ch+2)!=null?ch+2:ch;t+=gu?` ${day(ch-1).w}, ${day(ch-1).dt}ની રાતથી ઠંડી ધીમે ધીમે ${up?'ઘટશે':'વધશે'}, અને ${day(e2).w} સવાર સુધીમાં તાપમાન આશરે ${deg(mn(e2))} થશે.`:` From the night of ${day(ch-1).w}, ${day(ch-1).dt} it turns ${up?'milder':'colder'}, reaching about ${deg(mn(e2))} by ${day(e2).w} morning.`}
-   else t+=gu?' આગામી થોડા દિવસ ઠંડી આવી જ રહેશે.':' Nights stay much the same for the next few days.';
-   P.push([gu?'ઠંડી':'Cold',t])}}
+   P.push([gu?'ઠંડી':'Cold',t]);
+   {const x=S.data[k].ext;if(x&&x.time){const j0=Math.max(0,x.time.indexOf(d.time[i0]));const cw=coldWhen(x.time.slice(j0),(x.temperature_2m_min||[]).slice(j0),gu,false);if(cw)P.push([gu?'ઠંડી ક્યાં સુધી રહેશે':'How long the cold lasts',cw])}}}}
  else{const tx=G('temperature_2m_max',i0),t1=G('temperature_2m_max',i0+1);if(tx!=null){let t=gu?`આજે બપોરે મહત્તમ તાપમાન ${deg(tx)} રહેશે`:`Today's maximum is ${deg(tx)}`;
    t+=t1!=null&&Math.abs(t1-tx)>=2?(gu?`, અને આવતીકાલે ${deg(t1)}, એટલે ગરમી ${t1>tx?'વધશે':'ઘટશે'}.`:`; tomorrow ${deg(t1)}, so it gets ${t1>tx?'hotter':'cooler'}.`):(gu?', અને આવતીકાલે પણ ગરમી આટલી જ રહેશે.':', much the same tomorrow.');
    if(tx>=40)t+=gu?' બપોરે 12થી 4 વાગ્યા સુધી તડકામાં કામ ટાળો અને પાણી પીતા રહો.':' Avoid work in the sun from 12 to 4 pm and keep drinking water.';P.push([gu?'ગરમી':'Heat',t])}}
@@ -1485,6 +1482,24 @@ function renderTable(){$('dtTitle').textContent=t('dtT');$('dtSub').textContent=
 // ---- Written bulletin (template text from the numbers; an editor should check it) ----------
 const CITIES=[10,29,20,17,25,16,5,23];
 function listN(ks){const n=ks.map(nm);if(n.length<=1)return n.join('');return n.slice(0,-1).join(', ')+(L==='gu'?' અને ':' and ')+n[n.length-1]}
+/* "How long will the cold last?": turning points (1.5 °C or more) in the night minimum over the 16-day forecast,
+   told as at most three plain phases. Only in the cold months (November to February). */
+function coldWhen(T,a,gu,st){const n=Math.min(T.length,a.length)-1;if(n<3||a.slice(0,n+1).some(v=>v==null))return'';const mo=istNow().getMonth()+1;if(mo>2&&mo<11)return'';
+ const th=1.5,R=Math.round,MF=gu?['જાન્યુઆરી','ફેબ્રુઆરી','માર્ચ','એપ્રિલ','મે','જૂન','જુલાઈ','ઓગસ્ટ','સપ્ટેમ્બર','ઓક્ટોબર','નવેમ્બર','ડિસેમ્બર']:['January','February','March','April','May','June','July','August','September','October','November','December'];
+ const D=j=>{const z=parseLocal(T[j]);return z?`${z.getDate()} ${MF[z.getMonth()]}`:''},dg=v=>gu?`${R(v)} ડિગ્રી સેલ્સિયસ`:`${R(v)} °C`,lab=gu?(st?'રાજ્યનું સરેરાશ લઘુતમ તાપમાન':'રાત્રિનું લઘુતમ તાપમાન'):(st?'state average minimum':'night minimum');
+ const raw=a;a=a.map((v,i)=>{const w=raw.slice(Math.max(0,i-1),Math.min(n,i+1)+1);return w.reduce((s,y)=>s+y,0)/w.length});a[0]=raw[0];/* 3-day smoothing, today as it is */
+ const pv=[0];let dir=0,ex=0;for(let i=1;i<=n;i++){if(dir===0){if(a[i]-a[0]>=th){dir=1;ex=i}else if(a[0]-a[i]>=th){dir=-1;ex=i}}
+  else if(dir===1){if(a[i]>=a[ex])ex=i;else if(a[ex]-a[i]>=th){pv.push(ex);dir=-1;ex=i}}else{if(a[i]<=a[ex])ex=i;else if(a[i]-a[ex]>=th){pv.push(ex);dir=1;ex=i}}}
+ if(dir!==0)pv.push(ex);
+ for(let i=1;i<pv.length-1;)if(pv[i+1]-pv[i]<2&&pv[i+1]!==n){pv.splice(i,2)}else i++;
+ if(pv.length<2){const lo=Math.min(...a.slice(0,n+1)),hi=Math.max(...a.slice(0,n+1));return gu?`આગાહી મુજબ ${D(n)} સુધી ઠંડી લગભગ આવી જ રહેશે; ${lab} ${R(lo)} થી ${dg(hi)} વચ્ચે રહેશે.`:`The cold stays much the same until ${D(n)}; the ${lab} stays between ${R(lo)} and ${dg(hi)}.`}
+ const out=[];for(let s=0;s<Math.min(3,pv.length-1);s++){const p=pv[s],q=pv[s+1],up=a[q]>a[p],end=q===n;
+  if(s===0)out.push(gu?(up?`આગાહી મુજબ ${D(q)} સુધી ઠંડી ધીમે ધીમે ઘટશે (${lab} ${R(a[p])} થી વધીને ${dg(a[q])} થશે).`:`આગાહી મુજબ ${D(q)} સુધી ઠંડી વધશે (${lab} ${R(a[p])} થી ઘટીને ${dg(a[q])} થશે).`)
+   :(up?`The cold eases until ${D(q)} (${lab} rising from ${R(a[p])} to ${dg(a[q])}).`:`It gets colder until ${D(q)} (${lab} falling from ${R(a[p])} to ${dg(a[q])}).`));
+  else out.push(gu?(up?(end?`${D(p+1)}થી ઠંડી ફરી ઘટશે.`:`${D(p+1).split(' ')[1]===D(q).split(' ')[1]?D(p+1).split(' ')[0]:D(p+1)} થી ${D(q)} દરમિયાન ઠંડી ફરી થોડી ઘટશે.`):`${D(p+1)}થી ઠંડી ફરી વધશે${end?'':`, અને ${D(q)}ની આસપાસ સૌથી વધુ ઠંડી (${dg(a[q])}) પડશે`}.`)
+   :(up?`From ${D(p+1)} it eases again${end?'':` until ${D(q)}`}.`:`From ${D(p+1)} it turns colder again${end?'':`, coldest around ${D(q)} (${dg(a[q])})`}.`))}
+ if(pv[pv.length-1]>7||n>7)out.push(gu?'એક અઠવાડિયાથી આગળની આગાહીમાં ફેરફાર થઈ શકે છે.':'Forecasts beyond a week can change.');
+ return out.join(' ')}
 function bulletin(){const capL=(ks,n=6)=>ks.length<=n?listN(ks):(L==='gu'?`${ks.slice(0,n).map(nm).join(', ')} સહિત ${ks.length} જિલ્લા`:`${ks.length} districts (including ${ks.slice(0,n).map(nm).join(', ')})`);const idx=D.map((_,k)=>k),gu=L==='gu',f=x=>Math.round(x);
  const by=(fld,dir,i=0)=>idx.reduce((b,k)=>g(k,fld,i)!=null&&(b==null||(dir<0?g(k,fld,i)<g(b,fld,i):g(k,fld,i)>g(b,fld,i)))?k:b,null);
  const hot=by('temperature_2m_max',1),cold=by('temperature_2m_min',-1),hotL=by('temperature_2m_max',-1),coldH=by('temperature_2m_min',1);
@@ -1503,7 +1518,8 @@ function bulletin(){const capL=(ks,n=6)=>ks.length<=n?listN(ks):(L==='gu'?`${ks.
  o.push(gu?(()=>{const sw=idx.filter(k=>(HZ.wind(k,0)??0)>0),gk=by('wind_gusts_10m_max',1);return sw.length?`પવન: ${capL(sw)}માં ઝડપી પવન ફૂંકાશે. સૌથી ઝડપી પવન ${nm(gk)}માં રહેશે, જ્યાં ઝાટકા ${f(g(gk,'wind_gusts_10m_max',0))} કિલોમીટર પ્રતિ કલાક સુધી પહોંચી શકે છે.`:`પવન: મોટા ભાગના વિસ્તારમાં પવન હળવો રહેશે. સૌથી વધુ પવન ${nm(windK)}માં રહેશે: ઝડપ ${f(g(windK,'wind_speed_10m_max',0))} કિલોમીટર પ્રતિ કલાક સુધી, અને ઝાટકા ${f(g(windK,'wind_gusts_10m_max',0))} કિલોમીટર પ્રતિ કલાક સુધી.`})():`Wind: mostly light; strongest in ${nm(windK)} (up to ${f(g(windK,'wind_speed_10m_max',0))} km/h, gusts ${f(g(windK,'wind_gusts_10m_max',0))} km/h).`);
  o.push(aqK.length?(gu?`હવાની ગુણવત્તા: ${capL(aqK)}માં હવાની ગુણવત્તાનો આંક (AQI) 100થી વધુ છે. દમ અને હૃદયના દર્દીઓ, બાળકો અને વૃદ્ધોએ બહાર લાંબો સમય કસરત ન કરવી.`:`Air quality: AQI is above 100 in ${capL(aqK)}; people with asthma or heart disease, children and the elderly should limit long outdoor exercise.`):(gu?'હવાની ગુણવત્તા: મોટા ભાગના જિલ્લામાં હવા સંતોષકારક છે.':'Air quality is mostly satisfactory.'));
  const trend=Math.abs(dm)<1.5?(gu?'લગભગ સ્થિર રહેશે':'about steady'):dm>0?(gu?'થોડું વધશે, એટલે ઠંડી થોડી ઘટશે':'rising'):(gu?'ઘટશે, એટલે ઠંડી વધશે':'falling');
- o.push(gu?`આગામી દિવસો: રાત્રિનું તાપમાન ${trend}. રાજ્યનું સરેરાશ લઘુતમ તાપમાન આજે ${f(avgMin(0))} ડિગ્રી સેલ્સિયસ છે, જે ${dayN} સુધીમાં ${f(avgMin(dN))} ડિગ્રી સેલ્સિયસ થશે. ${rainLater.length?`${capL(rainLater)}માં વરસાદની શક્યતા છે.`:'આ દિવસોમાં વરસાદની કોઈ ખાસ શક્યતા નથી.'}`
+ {const X=S.data.map(z=>z.ext).filter(Boolean),T=(X[0]||{}).time||[];const av=T.map((_,i)=>{const v=X.map(x=>(x.temperature_2m_min||[])[i]).filter(v=>v!=null);return v.length===X.length&&v.length?v.reduce((s,y)=>s+y,0)/v.length:null});const cw=X.length===idx.length?coldWhen(T,av,gu,true):'';if(cw)o.push((gu?'ઠંડી ક્યાં સુધી? ':'How long will the cold last? ')+cw)}
+ o.push(gu?`આગામી દિવસો: ${rainLater.length?`${capL(rainLater)}માં વરસાદની શક્યતા છે.`:'આગામી ત્રણ દિવસમાં વરસાદની કોઈ ખાસ શક્યતા નથી.'}`
   :`Coming days: night temperatures ${trend} (state average minimum ${f(avgMin(0))}° today, ${f(avgMin(dN))}° by ${dayN}). ${rainLater.length?`Rain possible in ${capL(rainLater)}.`:'No significant rain expected.'}`);
  // Cities: a short summary first, then one compact line per city with anything special about it.
  const CI=CITIES.map(k=>({k,a:(S.data[k].aqi||{}).us_aqi,cd:dCode(k,0),rp:f(rainD(k,0).p),uv:f(g(k,'uv_index_max',0)||0),fg:Math.max(fogL(k,0),fogL(k,1))}));
