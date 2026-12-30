@@ -598,7 +598,8 @@ def main():
         crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "ગુજરાત હવામાન", "item": SITE},
             {"@type": "ListItem", "position": 2, "name": f"{name} હવામાન", "item": url}]}
-        p = src.replace('<meta charset="utf-8">',
+        src_d = re.sub(r"<!--HB-->.*?<!--/HB-->", "", src, flags=re.S)  # the Gujarat bulletin is on the home page only
+        p = src_d.replace('<meta charset="utf-8">',
                         f'<meta charset="utf-8">\n<base href="/">\n<meta name="gh-district" content="{slug}">', 1)
         p = re.sub(r"<title>.*?</title>", f"<title>{html.escape(title)}</title>", p, count=1)
         p = re.sub(r'<meta name="description" content="[^"]*">',
