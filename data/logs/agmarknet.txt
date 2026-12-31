@@ -1,13 +1,14 @@
-total 904, 100 rows per request
-fetched 904 of 904 rows in 48s
+total 853, 100 rows per request
+fetched 853 of 853 rows in 45s
 UNKNOWN market: Ahwa-Dang APMC | The Dangs
-UNKNOWN market: Deesa(Bhildi) APMC | Banaskanth
+UNKNOWN market: Chikhali APMC | Navsari
 UNKNOWN market: Dehgam(Rekhiyal) APMC | Gandhinagar
-UNKNOWN market: Dhragradhra APMC | Surendranagar
 UNKNOWN market: Garudeshwal APMC | Narmada
 UNKNOWN market: Godhra Kakanpur APMC | Panchmahals
+UNKNOWN market: Godhra(Timbaroad) APMC | Panchmahals
+UNKNOWN market: Gogamba APMC | Panchmahals
+UNKNOWN market: Gogamba(Similiya) APMC | Panchmahals
 UNKNOWN market: Khambhat(Grain Market) APMC | Anand
-UNKNOWN market: Meghraj(Rellavada) APMC | Sabarkantha
 UNKNOWN market: Nadiyad(Chaklasi) APMC | Kheda
 UNKNOWN market: Nadiyad(Piplag) APMC | Kheda
 UNKNOWN market: Sanad APMC | Ahmedabad
@@ -15,13 +16,10 @@ UNKNOWN market: Songadh(Badarpada) APMC | Surat
 UNKNOWN market: Songadh(Umrada) APMC | Surat
 UNKNOWN market: The Agricultural Produce Market Committee-Amreli | Amreli
 UNKNOWN market: Vagodiya APMC | Vadodara(Baroda)
-UNKNOWN market: Vankaner(Sub yard) APMC | Morbi
-UNKNOWN commodity: Cowpea(Lobia/Karamani)
 UNKNOWN commodity: Grapes
 UNKNOWN commodity: Kabuli Chana(Chickpeas-White)
-dropped outlier: talalagir cabbage 14 median 150
-dropped outlier: talalagir brinjal 34 median 350.0
-dropped outlier: talalagir green-chilli 70 median 650.0
-dropped outlier: talalagir okra 50 median 800
-dropped outlier: talalagir tomato 36 median 205.0
-saved 128 yards (0 with today's report), 950 prices
+UNKNOWN commodity: Taramira
+dropped outlier: talalagir cabbage 15 median 160.0
+dropped outlier: talalagir green-chilli 76 median 650.0
+dropped outlier: talalagir brinjal 37 median 420.0
+saved 131 yards (103 with today's report), 967 prices
