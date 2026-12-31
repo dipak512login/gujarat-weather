@@ -113,12 +113,14 @@ FOOT_CSS = (
     ".sf .cols{display:block}.sf h3{color:#f2c230;font-size:17px;margin:10px 0 6px}"
     ".sf ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}.sf li{margin:0}.sf li a{display:inline-block;padding:6px 12px;border:1px solid #ffffff38;border-radius:999px;background:#ffffff12;font-size:15px}.sf a{color:#fff;text-decoration:none}.sf a:hover{text-decoration:underline}"
     ".sf .bt{border-top:1px solid #ffffff2e;margin-top:14px;padding-top:12px;font-size:14px;color:#cfe0d4}.sf .bt a{color:#f2c230;font-weight:700}"
+    ".sf .wch{display:inline-block;margin:0 0 12px;background:#25d366;color:#0b2e17!important;font-weight:800;border-radius:12px;padding:10px 14px;font-size:16px;text-decoration:none}"
     ".sf .fx{display:inline-block;margin-top:8px;background:#e9b61b;color:#16231b!important;font-weight:700;border-radius:999px;padding:7px 14px}"
 )
 FOOTER = (
     '<footer class="sf" id="siteFoot"><div class="in">'
     '<div class="br"><img src="/icons/logo-192.png" alt="" width="64" height="64"><b>ગુજરાત હવામાન</b></div>'
     '<p class="tg">ગુજરાતના ખેડૂતો માટે મફત હવામાન, પાક સલાહ અને પંચાંગ: સાદી ભાષામાં, દરરોજ. જાહેરાત નહીં.</p>'
+    '<a class="wch" href="https://whatsapp.com/channel/0029VbF2trIIHphKmWQ7HA3q" rel="noopener" target="_blank">📲 WhatsApp ચેનલ ફોલો કરો: રોજનું હવામાન બુલેટિન ફોનમાં</a>'
     '<div class="cols"><div><h3>મુખ્ય સેવાઓ</h3><ul>'
     '<li><a href="/">આજનું હવામાન</a></li><li><a href="/aavtikal-nu-havaman/">આવતીકાલનું હવામાન</a></li><li><a href="/bagayat/">બાગાયતી ખેતી</a></li><li><a href="/borewell/">બોરવેલ</a></li><li><a href="/vavetar-calendar/">વાવેતર કેલેન્ડર</a></li><li><a href="/khedut-subsidy/">ખેડૂત સબસિડી</a></li><li><a href="/bajar-bhav/">આજના બજાર ભાવ</a></li><li><a href="/kesar-keri/">કેસર કેરી ભાવ</a></li><li><a href="/sadhan/">ખેડૂત સાધનો</a></li><li><a href="/helpline/">હેલ્પલાઇન</a></li>'
     '<li><a href="/chomasu-2027/">ચોમાસું 2027</a></li><li><a href="/desi-vartaro/">દેશી વરતારો</a></li><li><a href="/crop-advice/">પાક સલાહ</a></li>'
