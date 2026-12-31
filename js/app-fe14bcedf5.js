@@ -26,7 +26,7 @@ const T={gu:{
  whyT:'આગાહીના આંકડા પરથી',whyW:'કારણ',mapNote:'જિલ્લાની સીમાઓ અંદાજિત છે (જાહેર ડેટા પરથી); સત્તાવાર નકશો નથી. જિલ્લા પર ટૅપ કરો.',
  dtT:'જિલ્લાવાર હવામાન: કયા જિલ્લામાં શું?',dtS:'પવન, ધુમ્મસ, વરસાદ, તાપમાન અને વધુ: દરેક ખાનાનો રંગ તેનું સ્તર બતાવે છે. મથાળા પર ટૅપ કરી ક્રમ બદલો.',
  dc:{name:'જિલ્લો',ic:'',tmin:'લઘુ °C',tmax:'મહ °C',feel:'🤒 મહત્તમ અનુભવાતું °C',rainp:'☔ વરસાદ %',rainmm:'🌧️ વરસાદ mm',wind:'💨 મહત્તમ પવન km/h',gust:'🌬️ મહત્તમ આંચકા km/h',dir:'🧭 દિશા',rh:'💧 ભેજ %',fog:'🌫️ ધુમ્મસ',vis:'👁️ દૃશ્યતા',uv:'🔆 UV',aqi:'😷 AQI',alert:'👨‍🌾 ખેડૂત ચેતવણી',conf:'✔️ ભરોસો'},
- buT:'ગુજરાતનું હવામાન બુલેટિન',buS:'આગાહીના આંકડા પરથી આપોઆપ લખાયેલું છે.',copy:'લખાણ કૉપી કરો',copied:'કૉપી થયું',
+ buT:'ગુજરાતનું હવામાન બુલેટિન',buS:'આગાહીના આંકડા પરથી આપોઆપ લખાયેલું છે.',copy:'📋 આખું બુલેટિન કૉપી કરો',copied:'કૉપી થયું',
  bu1:'આજનું હવામાન',bu2:'શહેરો',bu3:'ખેડૂતો માટે',
  brand:'ગુજરાત હવામાન',live:'લાઇવ',old:'જૂનો ડેટા',load:'લોડ થાય છે…',upd:'છેલ્લું અપડેટ',all:'સામાન્ય',farm:'ખેડૂત',other:'English',
  feels:'અનુભવાતું',hl:(h,l)=>`આજે મહત્તમ ${h}° · લઘુતમ ${l}°`,
@@ -368,8 +368,7 @@ function bulPlain(k,lg='gu'){const b=bulText(k,lg);if(!b)return '';return b.head
 function renderBul(){const box=$('tbox');if(!box||!S)return;const k=sel,gu=L==='gu',b=bulText(k);if(!b)return;
  const COL=['#7cc290','#f2c230','#f08a24','#e0533d'],cl=s=>gu?gTxt(s):s;
  box.className='bul';
- box.innerHTML=`<div class="bh"><b>📢 ${esc(b.head)}</b><small>${esc(b.asof)}</small></div><div class="btx">${b.P.map(x=>`<p>${x[0]?`<b>${esc(x[0])}:</b> `:''}${esc(x[1])}</p>`).join('')}</div>${sayBar(k,true)}
-`}
+ box.innerHTML=`<div class="bh"><b>📢 ${esc(b.head)}</b><small>${esc(b.asof)}</small></div><div class="btx">${b.P.map(x=>`<p>${x[0]?`<b>${esc(x[0])}:</b> `:''}${esc(x[1])}</p>`).join('')}</div>${sayBar(k,true)}<a class="wchl" href="https://whatsapp.com/channel/0029VbF2trIIHphKmWQ7HA3q" rel="noopener" target="_blank">📲 રોજ સવારે હવામાન બુલેટિન WhatsApp પર મેળવો: <b>ચેનલ ફોલો કરો</b></a>`}
 function renderHeader(){
  document.documentElement.lang=L;document.title=PD&&L==='gu'&&D[sel].slug===PD?TITLE0:PD?(L==='gu'?`${D[sel].gu} હવામાન આજે | ગુજરાત હવામાન`:`${D[sel].en} weather today | Gujarat Havaman`):t('brand');$('installBtn').innerHTML='<img class="gwi" src="/icons/m/app.webp" alt="" width="30" height="30">'+(L==='gu'?'એપ':'App');$('brand').textContent=t('brand');$('menuT').textContent=L==='gu'?'બધું':'All';{const y=$('yojBtn'),n=$('newsBtn'),a=$('aboutBtn');if(y)y.innerHTML='<img class="gwi" src="/icons/m/yojana.webp" alt="" width="30" height="30">'+(L==='gu'?'સરકારી યોજના':'Govt schemes');if(n)n.innerHTML='<img class="gwi" src="/icons/m/articles.webp" alt="" width="30" height="30">'+(L==='gu'?'હવામાન લેખ':'Weather articles');if(a)a.innerHTML='<img class="gwi" src="/icons/m/about.webp" alt="" width="30" height="30">'+(L==='gu'?'વિશે':'About')}$('langBtn').innerHTML='<img class="gwi" src="/icons/m/english.webp" alt="" width="30" height="30">'+t('other');
  $('mAll').textContent=t('all');$('mFarm').textContent=t('farm');$('mAll').setAttribute('aria-pressed',MODE==='all');$('mFarm').setAttribute('aria-pressed',MODE==='farm');
@@ -1179,6 +1178,7 @@ function renderBulletin(){if(!$('bul'))return;$('buTitle').textContent=t('buT');
  const b=bulletin(),fold=!!PD;$('bul').innerHTML=(fold?`<details class="bfold"><summary>📢 ${L==='gu'?'આખા ગુજરાતનું આજનું બુલેટિન જુઓ':'Show today\'s bulletin for all Gujarat'}</summary>`:'')+`<div class="bcard" style="--c:var(--band)"><h3>🌤️ ${esc(t('bu1'))}</h3>${b.o.map(p=>`<p>${esc(p)}</p>`).join('')}</div>
  ${MODE==='farm'?'':`<div class="bcard" style="--c:#2f7fd1"><h3>🏙️ ${esc(t('bu2'))}</h3>${b.cs.map(p=>`<p>${esc(p)}</p>`).join('')}<ul>${b.c.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`}
  <div class="bcard" style="--c:var(--mus)"><h3>🌾 ${esc(t('bu3'))}</h3><ul>${b.fm.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`+(fold?'</details>':'')}
+const WCH='https://whatsapp.com/channel/0029VbF2trIIHphKmWQ7HA3q';
 function bulletinText(){const b=bulletin();return [t('buT')+' — '+t('brand'),'',t('bu1'),...b.o,'',t('bu2'),...b.cs,...b.c.map(x=>'• '+x),'',t('bu3'),...b.fm.map(x=>'• '+x),'','Data: Open-Meteo, CAMS'].join('\n')}
 
 function capSev(s){return{Extreme:3,Severe:2,Moderate:1,Minor:0}[s]??1}
@@ -1456,7 +1456,7 @@ async function shareCard(k){gcEv('card-'+D[k].slug);await Promise.race([ensureH(
 async function shareD(k){gcEv('whatsapp-'+D[k].slug);await Promise.race([ensureH(k),new Promise(r=>setTimeout(r,1500))]);const url=SITE+D[k].slug+'/?listen=1',b=bulText(k,'gu');
  const al=(fullAlerts(k,Math.max(0,S.data[k].daily.time.indexOf(ymd(istNow()))),'gu')||[]).slice(0,4);
  const tx=`📢 *${b.head}*\n\n`+b.P.map(x=>(x[0]?`*${x[0]}:* `:'')+x[1]).join('\n\n')
-  +`\n\n🔊 લિંક ખોલો અને સ્ક્રીન પર એક વાર ટચ કરો: આ બુલેટિન ગુજરાતીમાં સંભળાશે\n${url}`;
+  +`\n\n🔊 લિંક ખોલો અને સ્ક્રીન પર એક વાર ટચ કરો: આ બુલેટિન ગુજરાતીમાં સંભળાશે\n${url}\n\n📲 રોજનું બુલેટિન WhatsApp પર: ${WCH}`;
  location.href='https://wa.me/?text='+encodeURIComponent(tx)}
 if(hasTTS){speechSynthesis.getVoices();speechSynthesis.addEventListener?.('voiceschanged',()=>renderWhy())}
 
@@ -1506,8 +1506,8 @@ document.addEventListener('change',e=>{if(e.target.id==='cySel'){cySel=e.target.
 // Share today's bulletin on WhatsApp: the opening of the bulletin plus the link (WhatsApp links have a length limit).
 if($('buWa')){$('buWa').innerHTML=WA+(L==='gu'?' આ બુલેટિન WhatsApp પર મોકલો':' Share this bulletin on WhatsApp');$('buWa').style.cssText+=';font-size:16px;padding:10px 16px';
 $('buWa').addEventListener('click',()=>{gcEv('whatsapp-bulletin');let tx=bulletinText();if(tx.length>700)tx=tx.slice(0,tx.lastIndexOf('\n',700)>200?tx.lastIndexOf('\n',700):700)+'…';
- location.href='https://wa.me/?text='+encodeURIComponent('📢 '+tx+'\n\n👉 આખું બુલેટિન, તમારા જિલ્લાની આગાહી અને ખેડૂત સલાહ: '+SITE+D[sel].slug+'/')});
-$('buCopy').addEventListener('click',async()=>{const tx=bulletinText();try{await navigator.clipboard.writeText(tx);$('buCopy').textContent=t('copied')}catch(e){const r=document.createRange();r.selectNodeContents($('bul'));const sl=getSelection();sl.removeAllRanges();sl.addRange(r)}setTimeout(()=>{$('buCopy').textContent=t('copy')},2500)});}
+ location.href='https://wa.me/?text='+encodeURIComponent('📢 '+tx+'\n\n👉 આખું બુલેટિન, તમારા જિલ્લાની આગાહી અને ખેડૂત સલાહ: '+SITE+D[sel].slug+'/'+'\n📲 રોજનું બુલેટિન: '+WCH)});
+$('buCopy').addEventListener('click',async()=>{gcEv('copy-bulletin');const tx='📢 '+bulletinText().replace(/\nData: [^\n]*$/,'')+'\n\n👉 તમારા જિલ્લા અને તાલુકાની આગાહી: '+SITE+'\n📲 ચેનલ ફોલો કરો: '+WCH;try{await navigator.clipboard.writeText(tx);$('buCopy').textContent=t('copied')}catch(e){const r=document.createRange();r.selectNodeContents($('bul'));const sl=getSelection();sl.removeAllRanges();sl.addRange(r)}setTimeout(()=>{$('buCopy').textContent=t('copy')},2500)});}
 // Installable app: Android shows the install prompt; we offer it from a header button.
 let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('installBtn').hidden=false});
 document.addEventListener('click',e=>{const b=e.target.closest('.wk2 .mo');if(!b)return;const w=b.nextElementSibling;w.hidden=!w.hidden;b.setAttribute('aria-expanded',String(!w.hidden));b.textContent=(L==='gu'?(w.hidden?'વધુ ▾':'ઓછું ▴'):(w.hidden?'More ▾':'Less ▴'))});
