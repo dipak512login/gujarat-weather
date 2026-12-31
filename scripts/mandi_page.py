@@ -22,6 +22,37 @@ IST = timezone(timedelta(hours=5, minutes=30))
 WD = ["સોમ", "મંગળ", "બુધ", "ગુરુ", "શુક્ર", "શનિ", "રવિ"]
 GM = ["જાન્યુ.", "ફેબ્રુ.", "માર્ચ", "એપ્રિલ", "મે", "જૂન", "જુલાઈ", "ઑગસ્ટ", "સપ્ટે.", "ઑક્ટો.", "નવે.", "ડિસે."]
 REGIONS = [("north-gujarat", "ઉત્તર ગુજરાત"), ("saurashtra-kutch", "સૌરાષ્ટ્ર અને કચ્છ"), ("central-south-gujarat", "મધ્ય અને દક્ષિણ ગુજરાત")]
+# Gujarat's big APMCs first, in this order, region by region; every other yard after them, most crops first.
+BIG = ["unjha", "deesa", "mehsana", "patan", "palanpur", "himatnagar", "sidhpur", "visnagar", "kadi", "harij", "thara", "dhanera",
+       "rajkot", "gondal", "amreli", "jamnagar", "junagadh", "morbi", "botad", "bhavnagar", "jasdan", "mahuva", "savarkundla", "jetpur",
+       "halvad", "dhoraji", "upleta", "visavadar", "porbandar", "wadhwan", "bhuj",
+       "ahmedabad", "surat", "vadodara", "navsari", "anand", "dahod", "padra", "kapadvanj", "nadiad", "bharuch"]
+
+
+def yard_order(m):
+    return (BIG.index(m["id"]) if m["id"] in BIG else len(BIG), -len(m["crops"]), m["gu"])
+
+
+WCH = "https://whatsapp.com/channel/0029VbF2trIIHphKmWQ7HA3q"
+
+
+def channel_post(ms, crop_pages, main_date, today):
+    """Today's prices as one WhatsApp channel post: for each main crop, the three highest prices among the latest reports."""
+    fresh = [m for m in ms if m["date"] == main_date]
+    lines = [f"📈 *આજના બજાર ભાવ* ({dl(main_date, True)}) · ₹ પ્રતિ 20 કિલો (1 મણ)", ""]
+    for k in MAIN:
+        rows = [(m, c) for m in fresh for c in m["crops"] if c["id"] == k]
+        if not rows:
+            continue
+        rows.sort(key=lambda x: -x[1]["hi"])
+        top = " · ".join(f"{m['gu']} {rs(c['hi'])}" for m, c in rows[:3])
+        lines.append(f"*{crop_pages[k]['gu'] if k in crop_pages else k}:* ઊંચો ભાવ {top}")
+    lines += ["", f"બધાં {len(ms)} યાર્ડના નીચા-ઊંચા ભાવ: https://gujarathavaman.in/{BASE}/",
+              "⚠️ ભાવ માલની ગુણવત્તા પ્રમાણે બદલાય છે; વેચતાં પહેલાં યાર્ડમાં ખાતરી કરો. સ્ત્રોત: Agmarknet (ભારત સરકાર).",
+              f"📲 ચેનલ ફોલો કરો: {WCH}"]
+    return "\n".join(lines)
+
+
 MAIN = ["cotton", "groundnut", "cumin", "castor", "wheat", "sesame", "mustard", "bajra", "jowar", "green-gram", "bengal-gram", "red-gram"]
 e = html.escape
 
@@ -71,7 +102,7 @@ CSS = """
 .tools{display:grid;gap:8px;margin:12px 0}.tools input,.tools select{font:inherit;font-size:17px;padding:10px 12px;border:2px solid #cfd8d2;border-radius:12px;width:100%;box-sizing:border-box;background:#fff}
 .rg{margin:22px 0 8px;font-size:20px;color:#fff;border-radius:12px;padding:8px 14px;display:flex;justify-content:space-between;align-items:baseline}.rg small{font-size:14px;font-weight:600;opacity:.9}.rg.rg-north-gujarat{background:#2f5d8a}.rg.rg-saurashtra-kutch{background:#a3591b}.rg.rg-central-south-gujarat{background:#2e6b3c}.yc.rg-north-gujarat{border-left:6px solid #2f5d8a}.yc.rg-saurashtra-kutch{border-left:6px solid #a3591b}.yc.rg-central-south-gujarat{border-left:6px solid #2e6b3c}.yc.rg-north-gujarat .yh{background:#e8f0f8}.yc.rg-saurashtra-kutch .yh{background:#fbefe3}.yc.rg-central-south-gujarat .yh{background:#e6f2e9}.yc.rg-north-gujarat.t1 .yh{background:#dde8f4}.yc.rg-saurashtra-kutch.t1 .yh{background:#f7e4d1}.yc.rg-central-south-gujarat.t1 .yh{background:#d9ecdf}.yc.rg-north-gujarat.t2 .yh{background:#f1f5fa}.yc.rg-saurashtra-kutch.t2 .yh{background:#fdf5ec}.yc.rg-central-south-gujarat.t2 .yh{background:#eef6f0}.yc[class*=rg-] .yh{margin:-10px -14px 4px;padding:10px 14px 8px;border-radius:14px 14px 0 0}.yc[class*=rg-] .yd{margin-top:6px}
 .yc{background:#fff;border:1px solid var(--line,#dfe6e1);border-radius:16px;padding:10px 14px 6px;margin:10px 0}.yc.my{border:3px solid #e9b61b;background:#fffdf5}
-.st{font:inherit;font-size:14px;font-weight:700;border:1.5px solid #c9a227;background:#fffaf0;color:#6b4e00;border-radius:999px;padding:3px 10px;margin-left:6px;cursor:pointer}.st.on{background:#e9b61b;color:#2a1d00;border-color:#e9b61b}.st.big{font-size:16px;padding:8px 14px;margin:6px 0}.hint{font-size:15px;background:#fffaf0;border:1px dashed #c9a227;border-radius:12px;padding:9px 12px;margin:8px 0}details.pick{margin:8px 0}details.pick summary{cursor:pointer;font-weight:800;font-size:17px;color:#6b4e00;padding:6px 0}.pk{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0}.pc{font:inherit;font-size:15px;font-weight:700;border:1.5px solid #cfd8d2;background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer}.pc.on{background:#e9b61b;border-color:#e9b61b}.minew{background:#fffaf0;border:2px solid #e9b61b;border-radius:16px;padding:4px 12px 8px;margin:10px 0}.minew .sh{margin:10px 0 4px}.mc{background:#fff;border-radius:12px;padding:8px 12px;margin:8px 0;border:1px solid #efe3c0}.mch{display:flex;gap:8px;align-items:baseline}.mch b{font-size:19px}.mch span{flex:1;font-size:13.5px;color:#5b6a60}.x{font:inherit;border:0;background:#f4f1ea;border-radius:8px;padding:2px 9px;cursor:pointer}.mr{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid #f1ece0;color:inherit;text-decoration:none;font-size:16.5px}.mr b{font-size:18px;color:#17552b}.mr small{display:block;font-size:12.5px;color:#5b6a60}.mall{display:block;font-weight:700;color:#1b5632;font-size:15px;padding:6px 0 2px;text-decoration:none}.addy{margin:10px 0}.addy label{display:block;font-weight:800;font-size:17px;color:#14361f;margin-bottom:5px}.addy select{width:100%;font:inherit;font-size:17px;padding:11px 12px;border:2px solid #1b5632;border-radius:12px;background:#fff;color:#14361f}.lead{font-size:15px;color:#5b6a60;margin:2px 0 10px}.sh{font-size:20px;margin:22px 0 6px}.yh h3 a{text-decoration:none;color:#14361f}.yh h3{font-size:22px!important;font-weight:800}a.all{flex:1 1 100%;text-align:center;background:#1b5632;color:#fff;font-size:17px;font-weight:800;border-radius:12px;padding:11px;text-decoration:none}table.ct td a{font-size:18px;font-weight:800;color:#14361f;text-decoration:none}table.ct td a::after{content:' ›';color:#1b5632}.yh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}.yh h3{margin:0;font-size:19px}.yh h3 a{color:inherit}
+.st{font:inherit;font-size:14px;font-weight:700;border:1.5px solid #c9a227;background:#fffaf0;color:#6b4e00;border-radius:999px;padding:3px 10px;margin-left:6px;cursor:pointer}.st.on{background:#e9b61b;color:#2a1d00;border-color:#e9b61b}.st.big{font-size:16px;padding:8px 14px;margin:6px 0}.hint{font-size:15px;background:#fffaf0;border:1px dashed #c9a227;border-radius:12px;padding:9px 12px;margin:8px 0}details.pick{margin:8px 0}details.pick summary{cursor:pointer;font-weight:800;font-size:17px;color:#6b4e00;padding:6px 0}.pk{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0}.pc{font:inherit;font-size:15px;font-weight:700;border:1.5px solid #cfd8d2;background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer}.pc.on{background:#e9b61b;border-color:#e9b61b}.minew{background:#fffaf0;border:2px solid #e9b61b;border-radius:16px;padding:4px 12px 8px;margin:10px 0}.minew .sh{margin:10px 0 4px}.mc{background:#fff;border-radius:12px;padding:8px 12px;margin:8px 0;border:1px solid #efe3c0}.mch{display:flex;gap:8px;align-items:baseline}.mch b{font-size:19px}.mch span{flex:1;font-size:13.5px;color:#5b6a60}.x{font:inherit;border:0;background:#f4f1ea;border-radius:8px;padding:2px 9px;cursor:pointer}.mr{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid #f1ece0;color:inherit;text-decoration:none;font-size:16.5px}.mr b{font-size:18px;color:#17552b}.mr small{display:block;font-size:12.5px;color:#5b6a60}.mall{display:block;font-weight:700;color:#1b5632;font-size:15px;padding:6px 0 2px;text-decoration:none}.addy{margin:10px 0}.addy label{display:block;font-weight:800;font-size:17px;color:#14361f;margin-bottom:5px}.addy select{width:100%;font:inherit;font-size:17px;padding:11px 12px;border:2px solid #1b5632;border-radius:12px;background:#fff;color:#14361f}.cpost{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}.cpost button{font:inherit;font-size:16px;font-weight:800;background:#fff;border:2px solid #1b5632;color:#1b5632;border-radius:12px;padding:9px 14px;cursor:pointer}.cpost .wa{font-size:16px;padding:9px 14px}.lead{font-size:15px;color:#5b6a60;margin:2px 0 10px}.sh{font-size:20px;margin:22px 0 6px}.yh h3 a{text-decoration:none;color:#14361f}.yh h3{font-size:22px!important;font-weight:800}a.all{flex:1 1 100%;text-align:center;background:#1b5632;color:#fff;font-size:17px;font-weight:800;border-radius:12px;padding:11px;text-decoration:none}table.ct td a{font-size:18px;font-weight:800;color:#14361f;text-decoration:none}table.ct td a::after{content:' ›';color:#1b5632}.yh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}.yh h3{margin:0;font-size:19px}.yh h3 a{color:inherit}
 .dt{font-size:14px;font-weight:700;border-radius:999px;padding:3px 10px;background:#e3f3e8;color:#17552b;white-space:nowrap}.dt.old{background:#fdeceb;color:#8a2b14}
 .yd{font-size:14px;color:#5b6a60;margin:2px 0 6px}
 .pr{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:9px 0 7px;border-top:1px solid #eef2ef;align-items:center}.lh{display:flex;gap:14px;text-align:right}.lh span{display:block;font-size:19px;font-weight:800;line-height:1.15;min-width:72px}.lh i{display:block;font-style:normal;font-size:12px;font-weight:700;color:#5b6a60}.lh span:last-child{color:#17552b}.av{grid-column:1/-1;font-size:13.5px;color:#5b6a60;margin-top:3px}.av .up{color:#17552b;font-weight:700}.av .dn{color:#8a2b14;font-weight:700}.sum{background:#f4f7f5;border-radius:14px;padding:10px 14px;margin:10px 0}.sum p{margin:5px 0;font-size:16.5px;line-height:1.55}.sum a{color:#1b5632;font-weight:700}table.tr{border-collapse:collapse;font-size:15px;margin:6px 0}table.tr td,table.tr th{padding:4px 10px 4px 0;text-align:left}table.tr th{font-size:13px;color:#5b6a60}
@@ -231,7 +262,7 @@ def build(dists):
     cards = []
     yopts = ""
     for rid, rgu in REGIONS:
-        yards = [m for m in ms if m["region"] == rid]
+        yards = sorted((m for m in ms if m["region"] == rid), key=yard_order)
         if not yards:
             continue
         yopts += f'<optgroup label="{e(rgu)}">' + "".join(
@@ -254,6 +285,7 @@ def build(dists):
     ld_faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}
     is_today = main_date == today
+    post = channel_post(ms, crop_pages, main_date, today)
     title = (f"આજના બજાર ભાવ ગુજરાત ({dl(main_date)})" if is_today else f"બજાર ભાવ ગુજરાત ({dl(main_date)})") + ": માર્કેટ યાર્ડ ભાવ, કપાસ, જીરું, મગફળી | APMC Rates"
     desc = (f"ગુજરાતનાં {len(ms)} માર્કેટ યાર્ડના ભાવ: " + ", ".join(f"{v['gu']} {rs(max(c['hi'] for _, c in v['rows']))} સુધી" for _, v in top)
             + f" (20 કિલો, {dl(main_date)}). દરેક પાકનો નીચો અને ઊંચો ભાવ, યાર્ડની તારીખ સાથે.")
@@ -280,11 +312,13 @@ function render(){
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sy],[data-sc],[data-rc]');if(!b)return;e.preventDefault();
  if(b.dataset.sy){const i=Y.indexOf(b.dataset.sy);i<0?Y.push(b.dataset.sy):Y.splice(i,1);LS.set('gw-yards',Y)}
  else{const id=b.dataset.sc||b.dataset.rc,i=C.indexOf(id);i<0?C.push(id):C.splice(i,1);LS.set('gw-crops',C)}render()});
-$$('#all [data-x]').forEach(r=>r.classList.add('hide'));render();const ay=$('#addy');if(ay)ay.onchange=()=>{const v=ay.value;if(v&&!Y.includes(v)){Y.push(v);LS.set('gw-yards',Y)}ay.value='';render();if(v){const w=$('#mineW');if(w)w.scrollIntoView({behavior:'smooth',block:'start'})}};
+$$('#all [data-x]').forEach(r=>r.classList.add('hide'));render();const cb=$('#cpBtn');if(cb)cb.onclick=async()=>{const tx=JSON.parse($('#cpTx').textContent);try{await navigator.clipboard.writeText(tx);cb.textContent='✅ કૉપી થયું: હવે ચેનલમાં પેસ્ટ કરો'}catch(e){prompt('કૉપી કરો:',tx)}setTimeout(()=>{cb.textContent='📋 આજના મુખ્ય ભાવ કૉપી કરો'},3000)};const ay=$('#addy');if(ay)ay.onchange=()=>{const v=ay.value;if(v&&!Y.includes(v)){Y.push(v);LS.set('gw-yards',Y)}ay.value='';render();if(v){const w=$('#mineW');if(w)w.scrollIntoView({behavior:'smooth',block:'start'})}};
 const q=$('#q');if(q)q.oninput=()=>{const v=q.value.trim().toLowerCase();let n=0;$$('#all .yc').forEach(c=>{let hit=0;c.querySelectorAll('.pr').forEach(r=>{const ok=!v||r.dataset.c.toLowerCase().includes(v);r.classList.toggle('hide',!ok||(!v&&r.hasAttribute('data-x')));hit+=ok});c.classList.toggle('hide',!!v&&!hit);n+=hit&&v?1:0});$$('#all .rg').forEach(h=>{let x=h.nextElementSibling,any=0;while(x&&x.classList.contains('yc')){if(!x.classList.contains('hide'))any=1;x=x.nextElementSibling}h.classList.toggle('hide',!any)});$('#nf').classList.toggle('hide',!v||n>0)}})();"""
 
     body = f"""<h1>📈 {"આજના બજાર ભાવ" if is_today else "બજાર ભાવ"}: ગુજરાતનાં માર્કેટ યાર્ડ</h1>
 <p class="lead">{len(ms)} યાર્ડ · {sum(len(m['crops']) for m in ms)} ભાવ · મોટા ભાગના ભાવ {e(dl(main_date, True))}ના · ₹ પ્રતિ 20 કિલો (1 મણ)</p>
+<div class="cpost"><button type="button" id="cpBtn">📋 આજના મુખ્ય ભાવ કૉપી કરો</button><a class="wa" id="cpWa" href="https://wa.me/?text={urllib.parse.quote(post)}">WhatsApp પર મોકલો</a></div>
+<script type="application/json" id="cpTx">{json.dumps(post, ensure_ascii=False).replace("</", "<\\/")}</script>
 <section id="mineW" class="minew" hidden><h2 class="sh">⭐ મારા ભાવ</h2><div id="mine"></div></section>
 <div class="chips">{chips}</div>
 <div class="tools"><input id="q" type="search" placeholder="🔎 પાક શોધો (જેમ કે કપાસ, જીરું)" aria-label="પાક શોધો">
