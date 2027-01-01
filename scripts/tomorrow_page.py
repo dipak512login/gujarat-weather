@@ -50,11 +50,13 @@ details.q{border-bottom:1px solid var(--line,#dfe6e1);padding:8px 0}details.q su
 
 
 def build(dists):
-    rows = []
+    rows, mins, days = [], [], []
     for slug, en, gu, *_ in dists:
         try:
             d = json.load(open(os.path.join(ROOT, "api", "v1", slug + ".json"), encoding="utf-8"))["district"]["daily"]
             d0, d1 = d[0], d[1]
+            mins.append([x["min_c"] for x in d])
+            days = [x["date"] for x in d]
         except Exception:  # noqa: BLE001
             continue
         rows.append({"slug": slug, "en": en, "gu": gu, "date": d1["date"], "lo": _r(d1["min_c"]), "hi": _r(d1["max_c"]),
@@ -82,13 +84,29 @@ def build(dists):
              "મોટા ભાગના જિલ્લામાં તાપમાન આજ જેવું જ રહેશે.")
     summ = (f"{rain_line} સૌથી વધુ ઠંડી {cold['gu']}માં ({cold['lo']}°) અને સૌથી વધુ ગરમી {hot['gu']}માં ({hot['hi']}°) રહેશે. {trend}"
             + (f" {_list(windy)}માં પવન જોરદાર રહેશે." if windy else ""))
-    title = f"આવતીકાલનું હવામાન ({dshort}): ગુજરાતના બધા જિલ્લા | Gujarat Weather Tomorrow"
-    desc = (f"આવતીકાલે {dlabel}: {rain_line} સૌથી ઠંડું {cold['gu']} {cold['lo']}°, સૌથી ગરમ {hot['gu']} {hot['hi']}°. "
-            "બધા 34 જિલ્લાનું આવતીકાલનું લઘુતમ-મહત્તમ તાપમાન, વરસાદ, પવન અને આકાશ.")
+    cold_line = ""
+    n7 = min(len(m) for m in mins) if mins else 0
+    if dt.month in (11, 12, 1, 2) and n7 >= 5:
+        avg = [sum(m[i] for m in mins) / len(mins) for i in range(n7)]
+        lo_i = min(range(n7), key=lambda i: avg[i])
+        dd = datetime.fromisoformat(days[lo_i])
+        lo_d = f"{dd.day} {GMON[dd.month - 1]}"
+        de = datetime.fromisoformat(days[n7 - 1])
+        end_d = f"{de.day} {GMON[de.month - 1]}"
+        diff = avg[n7 - 1] - avg[0]
+        way = ("ઠંડી ધીમે ધીમે ઘટશે" if diff >= 1.5 else "ઠંડી વધશે" if diff <= -1.5 else "ઠંડી લગભગ આવી જ રહેશે")
+        cold_line = (f"આગાહી મુજબ {end_d} સુધી ગુજરાતમાં {way}. રાજ્યનું સરેરાશ લઘુતમ તાપમાન {_r(min(avg))} થી "
+                     f"{_r(max(avg))} ડિગ્રી સેલ્સિયસ વચ્ચે રહેશે" + (f", અને {lo_d}ની આસપાસ સૌથી વધુ ઠંડી રહેશે." if 0 < lo_i < n7 - 1 else "."))
+    hook = ("ક્યાં વરસાદ?" if wet else "ઠંડી ક્યાં વધુ?" if dt.month in (11, 12, 1, 2) else "ગરમી ક્યાં વધુ?" if dt.month in (3, 4, 5) else "તાપમાન, પવન")
+    title = f"આવતીકાલનું હવામાન, {dshort}: {hook} ગુજરાતના 34 જિલ્લા"
+    desc = (f"{dlabel}. {rain_line} સૌથી વધુ ઠંડી {cold['gu']}માં {cold['lo']}°, સૌથી વધુ ગરમી {hot['gu']}માં {hot['hi']}°. "
+            + (cold_line.split(". ")[0] + ". " if cold_line else "")
+            + "અમદાવાદ, સુરત, રાજકોટ, વડોદરા સહિત દરેક જિલ્લાનું તાપમાન, વરસાદ અને પવન.")
     url = SITE + SLUG + "/"
     faq = [("આવતીકાલે ગુજરાતમાં વરસાદ પડશે?", rain_line),
            ("આવતીકાલે સૌથી વધુ ઠંડી ક્યાં રહેશે?", f"{cold['gu']}માં લઘુતમ તાપમાન આશરે {cold['lo']}° રહેવાની ધારણા છે."),
            ("આવતીકાલે સૌથી વધુ ગરમી ક્યાં રહેશે?", f"{hot['gu']}માં મહત્તમ તાપમાન આશરે {hot['hi']}° રહેવાની ધારણા છે."),
+           *([("ગુજરાતમાં ઠંડી ક્યાં સુધી રહેશે?", cold_line)] if cold_line else []),
            ("આ આગાહી ક્યાંથી આવે છે?", "યુરોપના ECMWF મોડેલ (9 કિમી) પરથી, સાથે GFS, ICON, UKMO અને ECMWF AI મોડેલ અને 51 શક્યતાઓની સરખામણી. "
             "દર 3 કલાકે અપડેટ. સત્તાવાર ચેતવણી માટે IMD જુઓ.")]
     ld = [{"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": url, "inLanguage": "gu", "description": desc,
@@ -115,17 +133,24 @@ def build(dists):
                       f'<small>{e(x["sky"] or "")}</small><small style="white-space:nowrap">{rain} · 💨 {x["w"]} km/h</small></a>')
         reg_html += f'<section class="rg" id="r{REGIONS.index((rg, sl))}"><h2>📍 {e(rg)}</h2><div class="dg2">{cards}</div></section>'
     jump = "".join(f'<a href="#r{k}">{e(rg)}</a>' for k, (rg, _) in enumerate(REGIONS))
+    CITY = ["ahmedabad", "surat", "vadodara", "rajkot", "bhavnagar", "jamnagar", "junagadh", "gandhinagar", "kutch", "mehsana"]
+    city_html = "".join(
+        f'<tr><td><a href="/{x["slug"]}/">{e(x["gu"])}</a></td><td>{x["lo"]}° / {x["hi"]}°</td>'
+        f'<td>{("<span class=wet>☂ " + str(x["p"]) + "%</span>") if x["p"] >= 15 else "☂ નહીં"}</td></tr>'
+        for x in (by[c] for c in CITY if c in by))
     faq_html = "".join(f'<details class="q"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq)
     body = f"""
 <h1>📅 આવતીકાલનું ગુજરાતનું હવામાન</h1>
 <p id="stale" class="st" hidden>આ આંકડા {e(dlabel)}ના છે. નવી આગાહી થોડી વારમાં અહીં આવશે.</p>
-<div class="tw"><p class="dt">{e(dlabel)}</p><p>{e(summ)}</p></div>
+<div class="tw"><p class="dt">{e(dlabel)}</p><p>{e(summ)}</p>{f"<p>🥶 {e(cold_line)}</p>" if cold_line else ""}</div>
 <div class="hl">
  <div style="--a:#2f7fd1"><small>🥶 સૌથી વધુ ઠંડી</small><b>{e(cold['gu'])} {cold['lo']}°</b></div>
  <div style="--a:#e2603a"><small>🌡️ સૌથી વધુ ગરમી</small><b>{e(hot['gu'])} {hot['hi']}°</b></div>
  <div style="--a:#0f5aa8"><small>🌧️ વરસાદવાળા જિલ્લા</small><b>{len(wet)} / {len(rows)}</b></div>
  <div style="--a:#7b6ad1"><small>💨 જોરદાર પવન</small><b>{len(windy)} જિલ્લા</b></div>
 </div>
+<h2>મોટાં શહેરોમાં આવતીકાલનું હવામાન</h2>
+<table class="tt"><tr><th>જિલ્લો</th><th>લઘુતમ / મહત્તમ</th><th>વરસાદ</th></tr>{city_html}</table>
 <h2>જિલ્લાવાર આવતીકાલનું હવામાન</h2>
 <p class="note">વાદળી = સવારનું લઘુતમ, નારંગી = બપોરનું મહત્તમ તાપમાન. ☂ = વરસાદની શક્યતા, 💨 = પવન. જિલ્લા પર દબાવો: તાલુકાવાર, કલાકવાર અને 15 દિવસનું હવામાન.</p>
 <nav class="rj" aria-label="વિસ્તાર">{jump}</nav>{reg_html}
