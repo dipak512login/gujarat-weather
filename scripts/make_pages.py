@@ -172,9 +172,23 @@ def main():
             import hashlib
             name = "app-" + hashlib.sha1(code.encode("utf-8")).hexdigest()[:10] + ".js"
             os.makedirs(os.path.join(ROOT, "js"), exist_ok=True)
+            # Keep older copies for 3 days: a phone or the CDN may still hold a page that names the old file,
+            # and without it that page shows no live forecast. keep.json records when each name was first made.
+            kp = os.path.join(ROOT, "js", "keep.json")
+            try:
+                keep = json.load(open(kp, encoding="utf-8"))
+            except Exception:  # noqa: BLE001
+                keep = {}
+            now = time.time()
+            keep.setdefault(name, now)
             for old in glob.glob(os.path.join(ROOT, "js", "app-*.js")):
-                if os.path.basename(old) != name and os.path.basename(old) not in js_done.values():
+                b = os.path.basename(old)
+                keep.setdefault(b, now)
+                if b != name and b not in js_done.values() and now - keep[b] > 3 * 86400:
                     os.remove(old)
+                    keep.pop(b, None)
+            keep = {k: v for k, v in keep.items() if os.path.exists(os.path.join(ROOT, "js", k)) or k == name}
+            json.dump(keep, open(kp, "w", encoding="utf-8"))
             open(os.path.join(ROOT, "js", name), "w", encoding="utf-8").write(code)
             js_done[code] = name
         return page[:m.start()] + f'<script src="/js/{name}"></script>' + page[m.end():]
@@ -425,9 +439,10 @@ def main():
             d = datetime.fromisoformat(tm)
             en = (SUMMARY["data"][k] or {}).get("ens") or {}
             pr = en["p"][en["time"].index(tm)] if tm in (en.get("time") or []) else (x.get("precipitation_probability_max") or [None] * 16)[i]
-            out.append(f'<div class="r{" far" if i >= 7 else ""}"><b>{WD[d.weekday()]} {d.day} {MONS[d.month-1]}</b><span></span>'
-                       f'<span class="num"><b>{round(x["temperature_2m_max"][i])}°</b> / {round(x["temperature_2m_min"][i])}° · {WSKY(sky_of(x["weather_code"][i], (x.get("cloud_cover_mean") or [None] * 16)[i]))}</span>'
-                       f'<span class="rn num">☂ {"—" if pr is None else str(pr) + "%"}</span></div>')
+            out.append(f'<div class="r far st"><b>{WD[d.weekday()]} {d.day} {MONS[d.month-1]}</b>'
+                       f'<span class="num"><b>{round(x["temperature_2m_max"][i])}°</b> / {round(x["temperature_2m_min"][i])}°'
+                       f'<small>{WSKY(sky_of(x["weather_code"][i], (x.get("cloud_cover_mean") or [None] * 16)[i]))}</small></span>'
+                       f'<span class="rn num">વરસાદ {"—" if pr is None else str(pr) + "%"}</span></div>')
         return "".join(out)
 
     DIR8 = ["ઉત્તર", "ઈશાન", "પૂર્વ", "અગ્નિ", "દક્ષિણ", "નૈઋત્ય", "પશ્ચિમ", "વાયવ્ય"]
