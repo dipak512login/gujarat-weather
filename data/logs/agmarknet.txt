@@ -1,5 +1,5 @@
 total 875, 100 rows per request
-fetched 875 of 875 rows in 46s
+fetched 875 of 875 rows in 42s
 UNKNOWN market: Ahmedabad(Chimanbhai Patal Market Vasana) APMC | Ahmedabad
 UNKNOWN market: Garudeshwal APMC | Narmada
 UNKNOWN market: Nadiyad(Chaklasi) APMC | Kheda
@@ -8,9 +8,9 @@ UNKNOWN market: Sanad APMC | Ahmedabad
 UNKNOWN market: The Agricultural Produce Market Committee-Amreli | Amreli
 UNKNOWN market: Vankaner(Sub yard) APMC | Morbi
 UNKNOWN commodity: Field Pea
+dropped outlier: talalagir okra 50 median 805.0
+dropped outlier: talalagir cabbage 15 median 155.0
 dropped outlier: talalagir tomato 38 median 225.0
-dropped outlier: talalagir okra 50 median 755.0
-dropped outlier: talalagir cabbage 15 median 150.0
-dropped outlier: talalagir brinjal 38 median 360
-dropped outlier: talalagir green-chilli 68 median 615.0
-saved 141 yards (104 with today's report), 976 prices
+dropped outlier: talalagir brinjal 38 median 355.0
+dropped outlier: talalagir green-chilli 68 median 630
+saved 141 yards (0 with today's report), 969 prices
