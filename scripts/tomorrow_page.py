@@ -127,17 +127,35 @@ def build(dists):
         cards = ""
         for x in sorted((by[z] for z in sl if z in by), key=lambda r: r["gu"]):
             cls = "rn" if x["p"] >= 15 else "wd" if x["w"] >= 30 else ""
-            rain = f'<span class="rr">☂ {x["p"]}%</span>' if x["p"] >= 15 else "☂ નહીં"
+            rain = f'<span class="rr">વરસાદ {x["p"]}%</span>' if x["p"] >= 15 else "વરસાદ નહીં"
             cards += (f'<a class="dc2 {cls}" href="/{x["slug"]}/"><span class="n">{e(x["gu"])}<i>{_emo(x["wc"])}</i></span>'
                       f'<span class="tp"><span class="lo">{x["lo"]}°</span><span class="hi">{x["hi"]}°</span></span>'
                       f'<small>{e(x["sky"] or "")}</small><small style="white-space:nowrap">{rain} · 💨 {x["w"]} km/h</small></a>')
         reg_html += f'<section class="rg" id="r{REGIONS.index((rg, sl))}"><h2>📍 {e(rg)}</h2><div class="dg2">{cards}</div></section>'
     jump = "".join(f'<a href="#r{k}">{e(rg)}</a>' for k, (rg, _) in enumerate(REGIONS))
-    CITY = ["ahmedabad", "surat", "vadodara", "rajkot", "bhavnagar", "jamnagar", "junagadh", "gandhinagar", "kutch", "mehsana"]
-    city_html = "".join(
-        f'<tr><td><a href="/{x["slug"]}/">{e(x["gu"])}</a></td><td>{x["lo"]}° / {x["hi"]}°</td>'
-        f'<td>{("<span class=wet>☂ " + str(x["p"]) + "%</span>") if x["p"] >= 15 else "☂ નહીં"}</td></tr>'
-        for x in (by[c] for c in CITY if c in by))
+    CITY = [("ahmedabad", "ahmedabad-city", "અમદાવાદ"), ("surat", "surat-city", "સુરત"), ("vadodara", "vadodara", "વડોદરા"),
+            ("rajkot", "rajkot", "રાજકોટ"), ("bhavnagar", "bhavnagar", "ભાવનગર"), ("jamnagar", "jamnagar", "જામનગર"),
+            ("junagadh", "junagadh-city", "જૂનાગઢ"), ("gandhinagar", "gandhinagar", "ગાંધીનગર"), ("kutch", "bhuj", "ભુજ"),
+            ("mehsana", "mehsana", "મહેસાણા")]
+    try:  # the city pages' own numbers, so the table agrees with the page it links to
+        tk = json.load(open(os.path.join(ROOT, "data", "talukas.json"), encoding="utf-8"))
+        ti = tk["days"].index(date)
+    except Exception:  # noqa: BLE001
+        tk, ti = {"t": {}}, -1
+
+    def cval(d, t):
+        z = tk["t"].get(f"{d}/{t}") if ti >= 0 else None
+        if z and ti < len(z.get("mn", [])):
+            return z["mn"][ti], z["mx"][ti], z["pp"][ti]
+        return by[d]["lo"], by[d]["hi"], by[d]["p"]
+    city_html = ""
+    for d, t, cn in CITY:
+        if d not in by or not os.path.exists(os.path.join(ROOT, d, t, "index.html")):
+            continue
+        lo, hi, pp = cval(d, t)
+        rn = f'<span class="wet">વરસાદ {pp}%</span>' if pp >= 15 else "વરસાદ નહીં"
+        city_html += f'<tr><td><a href="/{d}/{t}/">{e(cn)}</a></td><td>{lo}° / {hi}°</td><td>{rn}</td></tr>'
+
     faq_html = "".join(f'<details class="q"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq)
     body = f"""
 <h1>📅 આવતીકાલનું ગુજરાતનું હવામાન</h1>
@@ -150,9 +168,9 @@ def build(dists):
  <div style="--a:#7b6ad1"><small>💨 જોરદાર પવન</small><b>{len(windy)} જિલ્લા</b></div>
 </div>
 <h2>મોટાં શહેરોમાં આવતીકાલનું હવામાન</h2>
-<table class="tt"><tr><th>જિલ્લો</th><th>લઘુતમ / મહત્તમ</th><th>વરસાદ</th></tr>{city_html}</table>
+<table class="tt"><tr><th>શહેર</th><th>લઘુતમ / મહત્તમ</th><th>વરસાદ</th></tr>{city_html}</table>
 <h2>જિલ્લાવાર આવતીકાલનું હવામાન</h2>
-<p class="note">વાદળી = સવારનું લઘુતમ, નારંગી = બપોરનું મહત્તમ તાપમાન. ☂ = વરસાદની શક્યતા, 💨 = પવન. જિલ્લા પર દબાવો: તાલુકાવાર, કલાકવાર અને 15 દિવસનું હવામાન.</p>
+<p class="note">વાદળી = સવારનું લઘુતમ, નારંગી = બપોરનું મહત્તમ તાપમાન. 💨 = પવન. જિલ્લા પર દબાવો: તાલુકાવાર, કલાકવાર અને 15 દિવસનું હવામાન.</p>
 <nav class="rj" aria-label="વિસ્તાર">{jump}</nav>{reg_html}
 <h2>સામાન્ય પ્રશ્નો</h2>{faq_html}
 <p class="note">સ્ત્રોત: ECMWF IFS 9 કિમી અને બીજાં 4 મોડેલ, Open-Meteo દ્વારા. આગાહી છે, ખાતરી નથી. સત્તાવાર ચેતવણી માટે <a href="https://mausam.imd.gov.in/" rel="noopener">IMD</a>.</p>
