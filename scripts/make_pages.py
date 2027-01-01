@@ -16,6 +16,7 @@ import glob
 import html
 import json
 import os
+import time
 import re
 from datetime import datetime, timedelta, timezone
 
@@ -116,7 +117,44 @@ def split_sitemap():
     print("sitemap groups:", {g: len(v) for g, v in groups.items()})
 
 
+RETIRE = {"bajar-bhav": "bajar-bhav/", "crop-advice": "crop-advice/", "khedut-samachar": "khedut-samachar/", "pak-havaman": "pak-havaman/"}
+GONE = ["khedut-samachar/2026-12-28-ikhedut-deadline", "khedut-samachar/2026-12-28-cold-wave-crop", "khedut-samachar/2026-12-28-groundnut-msp"]
+
+
+def moved_page(to):
+    u = SITE + to
+    return ('<!doctype html><html lang="gu"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+            f'<link rel="canonical" href="{u}"><meta http-equiv="refresh" content="0;url=/{to}"><title>ગુજરાત હવામાન</title></head>'
+            f'<body><p>આ પાનું હવે નથી. <a href="/{to}">અહીં જુઓ</a>.</p><script>location.replace("/{to}")</script></body></html>')
+
+
+def retire_stale(t0):
+    """A page that this build did not write again (a yard or crop that stopped reporting, a removed story) becomes a
+    redirect to its section, so old links and Google never meet a 404 or an old price."""
+    n = 0
+    for sec, to in RETIRE.items():
+        base = os.path.join(ROOT, sec)
+        top = os.path.join(base, "index.html")
+        if not os.path.exists(top) or os.path.getmtime(top) < t0:
+            continue  # this section was not built this time (data missing?): leave its pages alone
+        for dp, _, fs in os.walk(base):
+            if dp == base or "index.html" not in fs:
+                continue
+            f = os.path.join(dp, "index.html")
+            if os.path.getmtime(f) < t0:
+                txt = open(f, encoding="utf-8").read(400)
+                if 'http-equiv="refresh"' not in txt:
+                    open(f, "w", encoding="utf-8").write(moved_page(to)); n += 1
+    for g in GONE:
+        f = os.path.join(ROOT, g, "index.html")
+        if not os.path.exists(f):
+            os.makedirs(os.path.dirname(f), exist_ok=True)
+            open(f, "w", encoding="utf-8").write(moved_page(g.split("/")[0] + "/")); n += 1
+    print("retired pages:", n)
+
+
 def main():
+    T0 = time.time() - 5
     src = open(os.path.join(ROOT, "template.html"), encoding="utf-8").read()
 
     # The page script (about 220 KB) is the same on the home page and all district pages: serve it once as
@@ -644,6 +682,7 @@ def main():
         + "".join(f"  <url><loc>{SITE}news/tag/{t}/</loc><lastmod>{mod}</lastmod></url>\n" for t in sorted({t[0] for x in arts for t in x.get('topics', [])}))
         + f"  <url><loc>{SITE}news/</loc><lastmod>{mod}</lastmod><changefreq>daily</changefreq></url>\n"
         + f"  <url><loc>{SITE}about/</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq></url>\n</urlset>\n")
+    retire_stale(T0)
     split_sitemap()
     # GPTBot (OpenAI model training) is kept out at the publisher's choice; OAI-SearchBot (ChatGPT Search),
     # Googlebot and Bingbot stay allowed through the * rule.
