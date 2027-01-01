@@ -733,7 +733,7 @@ function renderFarm(){try{renderPstrip();markDist();renderGov();renderKS()}catch
  b.innerHTML=`<div class="farm" data-nosnippet>${cropPanel()}${irrPanel(extra)}${pashuPanel()}${spray}</div>`}
 
 function mix(a,b,p){p=Math.max(0,Math.min(1,p));const hx=x=>[1,3,5].map(j=>parseInt(x.slice(j,j+2),16));const A1=hx(a),B1=hx(b);return'#'+A1.map((v,j)=>Math.round(v+(B1[j]-v)*p).toString(16).padStart(2,'0')).join('')}
-function ink(hex){const [r,gg,b]=[1,3,5].map(j=>parseInt(hex.slice(j,j+2),16));return(0.299*r+0.587*gg+0.114*b)>150?'#14201a':'#ffffff'}
+function ink(hex){const L=[1,3,5].map(j=>{const c=parseInt(hex.slice(j,j+2),16)/255;return c<=.03928?c/12.92:((c+.055)/1.055)**2.4}),Y=.2126*L[0]+.7152*L[1]+.0722*L[2];return (Y+.05)/.0635>1.05/(Y+.05)?'#14201a':'#ffffff'}
 const aqiCol=['#4fbf6a','#f2d23a','#f39a32','#e04a3a','#8f3f97','#7e0023'];
 // Map colours follow IMD's warning colours for every view: green = no warning, yellow = be aware,
 // orange = be prepared, red = take action. Thresholds follow IMD's own criteria where IMD has them
