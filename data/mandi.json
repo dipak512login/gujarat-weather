@@ -1,9 +1,9 @@
 {
  "ok": true,
  "via": "data.gov.in (Agmarknet)",
- "updated_at_ist": "2027-01-01 15:42",
+ "updated_at_ist": "2027-01-01 15:44",
  "unit": "₹ per 20 kg",
- "checked_at": "2027-01-01T10:12:48+00:00",
+ "checked_at": "2027-01-01T10:14:36+00:00",
  "markets": [
   {
    "id": "ankleshwar",
@@ -1240,6 +1240,44 @@
    ]
   },
   {
+   "id": "khambhat",
+   "gu": "ખંભાત (અનાજ બજાર)",
+   "en": "Khambhat(Grain Market)",
+   "district": "anand",
+   "region": "central-south-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2027-01-01",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "bajra",
+     "gu": "બાજરી",
+     "variety": "",
+     "lo": 450,
+     "mo": 500,
+     "hi": 550
+    },
+    {
+     "id": "paddy",
+     "gu": "ડાંગર",
+     "variety": "",
+     "lo": 700,
+     "mo": 825,
+     "hi": 980
+    },
+    {
+     "id": "wheat",
+     "gu": "ઘઉં",
+     "variety": "",
+     "lo": 450,
+     "mo": 510,
+     "hi": 580
+    }
+   ]
+  },
+  {
    "id": "khambhat-veg",
    "gu": "ખંભાત (શાકભાજી)",
    "en": "Khambhat(Veg Yard Khambhat)",
@@ -1754,6 +1792,66 @@
      "lo": 479,
      "mo": 487,
      "hi": 489
+    }
+   ]
+  },
+  {
+   "id": "goghamba",
+   "gu": "ઘોઘંબા",
+   "en": "Gogamba",
+   "district": "panchmahal",
+   "region": "central-south-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2027-01-01",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "paddy",
+     "gu": "ડાંગર",
+     "variety": "",
+     "lo": 440,
+     "mo": 440,
+     "hi": 440
+    },
+    {
+     "id": "cotton",
+     "gu": "કપાસ",
+     "variety": "",
+     "lo": 1780,
+     "mo": 1780,
+     "hi": 1780
+    }
+   ]
+  },
+  {
+   "id": "goghamba-simaliya",
+   "gu": "ઘોઘંબા (સિમલિયા)",
+   "en": "Gogamba(Similiya)",
+   "district": "panchmahal",
+   "region": "central-south-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2027-01-01",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "maize",
+     "gu": "મકાઈ",
+     "variety": "White Local",
+     "lo": 590,
+     "mo": 590,
+     "hi": 590
+    },
+    {
+     "id": "paddy",
+     "gu": "ડાંગર",
+     "variety": "",
+     "lo": 430,
+     "mo": 430,
+     "hi": 430
     }
    ]
   },
@@ -2542,6 +2640,76 @@
    ]
   },
   {
+   "id": "deesa-bhildi",
+   "gu": "ડીસા (ભીલડી)",
+   "en": "Deesa(Bhildi)",
+   "district": "banaskantha",
+   "region": "north-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2027-01-01",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "bajra",
+     "gu": "બાજરી",
+     "variety": "",
+     "lo": 442,
+     "mo": 550,
+     "hi": 595
+    },
+    {
+     "id": "groundnut",
+     "gu": "મગફળી",
+     "variety": "",
+     "lo": 1311,
+     "mo": 1500,
+     "hi": 1711
+    },
+    {
+     "id": "sesame",
+     "gu": "તલ",
+     "variety": "",
+     "lo": 2657,
+     "mo": 2657,
+     "hi": 2657
+    },
+    {
+     "id": "wheat",
+     "gu": "ઘઉં",
+     "variety": "",
+     "lo": 564,
+     "mo": 564,
+     "hi": 564
+    },
+    {
+     "id": "rajgir",
+     "gu": "રાજગરો",
+     "variety": "",
+     "lo": 1936,
+     "mo": 2000,
+     "hi": 2021
+    },
+    {
+     "id": "black-gram",
+     "gu": "અડદ",
+     "variety": "",
+     "lo": 1590,
+     "mo": 1600,
+     "hi": 1680
+    },
+    {
+     "id": "castor",
+     "gu": "એરંડા",
+     "variety": "",
+     "lo": 1521,
+     "mo": 1521,
+     "hi": 1521
+    }
+   ]
+  },
+  {
    "id": "deesa-veg",
    "gu": "ડીસા (શાકભાજી)",
    "en": "Deesa(Deesa Veg Yard)",
@@ -3080,6 +3248,52 @@
      "lo": 570,
      "mo": 585,
      "hi": 600
+    }
+   ]
+  },
+  {
+   "id": "dehgam-rekhiyal",
+   "gu": "દહેગામ (રખિયાલ)",
+   "en": "Dehgam(Rekhiyal)",
+   "district": "gandhinagar",
+   "region": "north-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2027-01-01",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "paddy",
+     "gu": "ડાંગર",
+     "variety": "",
+     "lo": 500,
+     "mo": 515,
+     "hi": 530
+    },
+    {
+     "id": "castor",
+     "gu": "એરંડા",
+     "variety": "",
+     "lo": 1470,
+     "mo": 1485,
+     "hi": 1500
+    },
+    {
+     "id": "bajra",
+     "gu": "બાજરી",
+     "variety": "",
+     "lo": 530,
+     "mo": 540,
+     "hi": 550
+    },
+    {
+     "id": "wheat",
+     "gu": "ઘઉં",
+     "variety": "",
+     "lo": 560,
+     "mo": 570,
+     "hi": 580
     }
    ]
   },
@@ -5970,6 +6184,28 @@
    ]
   },
   {
+   "id": "meghraj-rellavada",
+   "gu": "મેઘરજ (રેલ્લાવાડા)",
+   "en": "Meghraj(Rellavada)",
+   "district": "aravalli",
+   "region": "north-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2027-01-01",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "maize",
+     "gu": "મકાઈ",
+     "variety": "Deshi White",
+     "lo": 500,
+     "mo": 525,
+     "hi": 550
+    }
+   ]
+  },
+  {
    "id": "modasar",
    "gu": "મોડાસર",
    "en": "Modasar",
@@ -6042,6 +6278,60 @@
      "lo": 570,
      "mo": 622,
      "hi": 622
+    }
+   ]
+  },
+  {
+   "id": "modasa-tintoi",
+   "gu": "મોડાસા (ટીંટોઈ)",
+   "en": "Modasa(Tintoi)",
+   "district": "aravalli",
+   "region": "north-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2027-01-01",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "black-gram",
+     "gu": "અડદ",
+     "variety": "Rajkot T-9",
+     "lo": 1350,
+     "mo": 1685,
+     "hi": 1685
+    },
+    {
+     "id": "groundnut",
+     "gu": "મગફળી",
+     "variety": "",
+     "lo": 1430,
+     "mo": 1801,
+     "hi": 1801
+    },
+    {
+     "id": "soybean",
+     "gu": "સોયાબીન",
+     "variety": "Yellow",
+     "lo": 1463,
+     "mo": 1490,
+     "hi": 1490
+    },
+    {
+     "id": "wheat",
+     "gu": "ઘઉં",
+     "variety": "Lokwan",
+     "lo": 550,
+     "mo": 601,
+     "hi": 601
+    },
+    {
+     "id": "maize",
+     "gu": "મકાઈ",
+     "variety": "Hybrid Red (Cattle Feed)",
+     "lo": 540,
+     "mo": 560,
+     "hi": 560
     }
    ]
   },
@@ -7252,6 +7542,28 @@
      "lo": 510,
      "mo": 560,
      "hi": 590
+    }
+   ]
+  },
+  {
+   "id": "waghodia",
+   "gu": "વાઘોડિયા",
+   "en": "Vagodiya",
+   "district": "vadodara",
+   "region": "central-south-gujarat",
+   "region_gu": "",
+   "district_gu": "",
+   "date": "2027-01-01",
+   "status": "reported",
+   "source": "agmarknet",
+   "crops": [
+    {
+     "id": "paddy",
+     "gu": "ડાંગર",
+     "variety": "G. R. 11",
+     "lo": 529,
+     "mo": 529,
+     "hi": 529
     }
    ]
   },

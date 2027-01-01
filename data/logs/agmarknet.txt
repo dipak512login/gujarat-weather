@@ -1,13 +1,5 @@
 total 653, 100 rows per request
-fetched 653 of 653 rows in 37s
-UNKNOWN market: Deesa(Bhildi) APMC | Banaskanth
-UNKNOWN market: Dehgam(Rekhiyal) APMC | Gandhinagar
-UNKNOWN market: Gogamba APMC | Panchmahals
-UNKNOWN market: Gogamba(Similiya) APMC | Panchmahals
-UNKNOWN market: Khambhat(Grain Market) APMC | Anand
-UNKNOWN market: Meghraj(Rellavada) APMC | Sabarkantha
-UNKNOWN market: Modasa(Tintoi) APMC | Sabarkantha
-UNKNOWN market: Vagodiya APMC | Vadodara(Baroda)
+fetched 653 of 653 rows in 32s
 UNKNOWN commodity: Cowpea(Lobia/Karamani)
 UNKNOWN commodity: Grapes
 UNKNOWN commodity: Kabuli Chana(Chickpeas-White)
@@ -18,4 +10,4 @@ dropped outlier: talalagir okra 50 median 760
 dropped outlier: talalagir brinjal 38 median 420.0
 dropped outlier: talalagir green-chilli 68 median 600
 dropped outlier: talalagir cabbage 15 median 150
-saved 131 yards (81 with today's report), 854 prices
+saved 139 yards (89 with today's report), 879 prices
