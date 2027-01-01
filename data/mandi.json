@@ -1,9 +1,9 @@
 {
  "ok": true,
  "via": "data.gov.in (Agmarknet)",
- "updated_at_ist": "2027-01-01 15:44",
+ "updated_at_ist": "2027-01-01 15:46",
  "unit": "₹ per 20 kg",
- "checked_at": "2027-01-01T10:14:36+00:00",
+ "checked_at": "2027-01-01T10:16:23+00:00",
  "markets": [
   {
    "id": "ankleshwar",
@@ -1610,6 +1610,14 @@
      "lo": 200,
      "mo": 300,
      "hi": 400
+    },
+    {
+     "id": "grapes",
+     "gu": "દ્રાક્ષ",
+     "variety": "Green",
+     "lo": 1000,
+     "mo": 2000,
+     "hi": 3000
     },
     {
      "id": "sapota",
@@ -4886,6 +4894,14 @@
      "hi": 2600
     },
     {
+     "id": "rayee",
+     "gu": "રાઈ (નાની)",
+     "variety": "Organic",
+     "lo": 1600,
+     "mo": 1600,
+     "hi": 1600
+    },
+    {
      "id": "jowar",
      "gu": "જુવાર",
      "variety": "",
@@ -6858,6 +6874,14 @@
    "source": "agmarknet",
    "crops": [
     {
+     "id": "kabuli-chana",
+     "gu": "કાબુલી ચણા",
+     "variety": "",
+     "lo": 1130,
+     "mo": 1265,
+     "hi": 1400
+    },
+    {
      "id": "jowar",
      "gu": "જુવાર",
      "variety": "",
@@ -7906,6 +7930,14 @@
      "hi": 1221
     },
     {
+     "id": "cowpea-grain",
+     "gu": "ચોળી (દાણા)",
+     "variety": "",
+     "lo": 850,
+     "mo": 973,
+     "hi": 1096
+    },
+    {
      "id": "groundnut",
      "gu": "મગફળી",
      "variety": "",
@@ -8448,6 +8480,14 @@
      "lo": 180,
      "mo": 370,
      "hi": 560
+    },
+    {
+     "id": "snake-gourd",
+     "gu": "પડવળ",
+     "variety": "",
+     "lo": 400,
+     "mo": 500,
+     "hi": 600
     },
     {
      "id": "tomato",
