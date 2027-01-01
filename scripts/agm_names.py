@@ -72,6 +72,10 @@ MARKET = {
     "Manavdar APMC": ("manavadar", "માણાવદર", "junagadh"), "Thara(Shihori) APMC": ("thara-shihori", "થરા (શિહોરી)", "banaskantha"),
     "Vijapur(Gojjariya) APMC": ("vijapur-gozariya", "વિજાપુર (ગોઝારિયા)", "mehsana"), "Vijapur(Kukarvada) APMC": ("vijapur-kukarvada", "વિજાપુર (કુકરવાડા)", "mehsana"),
     "Zalod(Sanjeli) APMC": ("sanjeli", "સંજેલી (ઝાલોદ)", "dahod"),
+    "Deesa(Bhildi) APMC": ("deesa-bhildi", "ડીસા (ભીલડી)", "banaskantha"), "Dehgam(Rekhiyal) APMC": ("dehgam-rekhiyal", "દહેગામ (રખિયાલ)", "gandhinagar"),
+    "Gogamba APMC": ("goghamba", "ઘોઘંબા", "panchmahal"), "Gogamba(Similiya) APMC": ("goghamba-simaliya", "ઘોઘંબા (સિમલિયા)", "panchmahal"),
+    "Khambhat(Grain Market) APMC": ("khambhat", "ખંભાત (અનાજ બજાર)", "anand"), "Meghraj(Rellavada) APMC": ("meghraj-rellavada", "મેઘરજ (રેલ્લાવાડા)", "aravalli"),
+    "Modasa(Tintoi) APMC": ("modasa-tintoi", "મોડાસા (ટીંટોઈ)", "aravalli"), "Vagodiya APMC": ("waghodia", "વાઘોડિયા", "vadodara"),
     "Jetpur(Dist.Rajkot) APMC": ("jetpur", "જેતપુર", "rajkot"), "Kalol APMC": ("kalol", "કલોલ", "gandhinagar"),
 }
 
