@@ -1,132 +1,37 @@
-  attempt 1 failed for https://api.open-meteo.com/v1/forecast?models=ecmwf_ifs,best_match&daily=weather_code,clou: The read operation timed out
-  attempt 2 failed for https://api.open-meteo.com/v1/forecast?models=ecmwf_ifs,best_match&daily=weather_code,clou: <urlopen error _ssl.c:1063: The handshake operation timed out>
-  attempt 3 failed for https://api.open-meteo.com/v1/forecast?models=ecmwf_ifs,best_match&daily=weather_code,clou: The read operation timed out
-  attempt 1 failed for https://api.open-meteo.com/v1/forecast?daily=weather_code,cloud_cover_mean,temperature_2m_: The read operation timed out
-  attempt 2 failed for https://api.open-meteo.com/v1/forecast?daily=weather_code,cloud_cover_mean,temperature_2m_: <urlopen error _ssl.c:1063: The handshake operation timed out>
-  attempt 3 failed for https://api.open-meteo.com/v1/forecast?daily=weather_code,cloud_cover_mean,temperature_2m_: <urlopen error _ssl.c:1063: The handshake operation timed out>
-daily: ECMWF request failed (The read operation timed out); using best_match
-Traceback (most recent call last):
-  File "/home/runner/work/gujarat-weather/gujarat-weather/scripts/fetch_weather.py", line 89, in merged
-    resp = check(get(url(FC, models=f"{MAIN},{FALLBACK}", **params)), what)
-                 ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/gujarat-weather/gujarat-weather/scripts/common.py", line 49, in get
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/urllib/request.py", line 187, in urlopen
-    return opener.open(url, data, timeout)
-           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/urllib/request.py", line 487, in open
-    response = self._open(req, data)
-  File "/usr/lib/python3.14/urllib/request.py", line 504, in _open
-    result = self._call_chain(self.handle_open, protocol, protocol +
-                              '_open', req)
-  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
-    result = func(*args)
-  File "/usr/lib/python3.14/urllib/request.py", line 1369, in https_open
-    return self.do_open(http.client.HTTPSConnection, req,
-           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                        context=self._context)
-                        ^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/urllib/request.py", line 1325, in do_open
-    r = h.getresponse()
-  File "/usr/lib/python3.14/http/client.py", line 1459, in getresponse
-    response.begin()
-    ~~~~~~~~~~~~~~^^
-  File "/usr/lib/python3.14/http/client.py", line 336, in begin
-    version, status, reason = self._read_status()
-                              ~~~~~~~~~~~~~~~~~^^
-  File "/usr/lib/python3.14/http/client.py", line 297, in _read_status
-    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
-               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/socket.py", line 725, in readinto
-    return self._sock.recv_into(b)
-           ~~~~~~~~~~~~~~~~~~~~^^^
-  File "/usr/lib/python3.14/ssl.py", line 1304, in recv_into
-    return self.read(nbytes, buffer)
-           ~~~~~~~~~^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/ssl.py", line 1138, in read
-    return self._sslobj.read(len, buffer)
-           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
-TimeoutError: The read operation timed out
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/usr/lib/python3.14/urllib/request.py", line 1321, in do_open
-    h.request(req.get_method(), req.selector, req.data, headers,
-    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-              encode_chunked=req.has_header('Transfer-encoding'))
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/http/client.py", line 1367, in request
-    self._send_request(method, url, body, headers, encode_chunked)
-    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/http/client.py", line 1413, in _send_request
-    self.endheaders(body, encode_chunked=encode_chunked)
-    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/http/client.py", line 1362, in endheaders
-    self._send_output(message_body, encode_chunked=encode_chunked)
-    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/http/client.py", line 1122, in _send_output
-    self.send(msg)
-    ~~~~~~~~~^^^^^
-  File "/usr/lib/python3.14/http/client.py", line 1066, in send
-    self.connect()
-    ~~~~~~~~~~~~^^
-  File "/usr/lib/python3.14/http/client.py", line 1508, in connect
-    self.sock = self._context.wrap_socket(self.sock,
-                ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
-                                          server_hostname=server_hostname)
-                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/ssl.py", line 455, in wrap_socket
-    return self.sslsocket_class._create(
-           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
-        sock=sock,
-        ^^^^^^^^^^
-    ...<5 lines>...
-        session=session
-        ^^^^^^^^^^^^^^^
-    )
-    ^
-  File "/usr/lib/python3.14/ssl.py", line 1076, in _create
-    self.do_handshake()
-    ~~~~~~~~~~~~~~~~~^^
-  File "/usr/lib/python3.14/ssl.py", line 1372, in do_handshake
-    self._sslobj.do_handshake()
-    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
-TimeoutError: _ssl.c:1063: The handshake operation timed out
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/home/runner/work/gujarat-weather/gujarat-weather/scripts/fetch_weather.py", line 310, in <module>
-    main()
-    ~~~~^^
-  File "/home/runner/work/gujarat-weather/gujarat-weather/scripts/fetch_weather.py", line 242, in main
-    daily, model = merged("daily", {"daily": DAILY, "current": CURRENT}, daily=",".join(DAILY),
-                   ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                          current=",".join(CURRENT), forecast_days=7)
-                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/gujarat-weather/gujarat-weather/scripts/fetch_weather.py", line 100, in merged
-    return check(get(url(FC, **params)), what), FALLBACK
-                 ~~~^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/gujarat-weather/gujarat-weather/scripts/common.py", line 49, in get
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/urllib/request.py", line 187, in urlopen
-    return opener.open(url, data, timeout)
-           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/urllib/request.py", line 487, in open
-    response = self._open(req, data)
-  File "/usr/lib/python3.14/urllib/request.py", line 504, in _open
-    result = self._call_chain(self.handle_open, protocol, protocol +
-                              '_open', req)
-  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
-    result = func(*args)
-  File "/usr/lib/python3.14/urllib/request.py", line 1369, in https_open
-    return self.do_open(http.client.HTTPSConnection, req,
-           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                        context=self._context)
-                        ^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/urllib/request.py", line 1324, in do_open
-    raise URLError(err)
-urllib.error.URLError: <urlopen error _ssl.c:1063: The handshake operation timed out>
+ensemble: kept (3.0 h old)
+saved data/d/vav-tharad.json (6 KB)
+saved data/d/banaskantha.json (6 KB)
+saved data/d/kutch.json (6 KB)
+saved data/d/patan.json (6 KB)
+saved data/d/mehsana.json (6 KB)
+saved data/d/gandhinagar.json (6 KB)
+saved data/d/sabarkantha.json (6 KB)
+saved data/d/aravalli.json (6 KB)
+saved data/d/morbi.json (6 KB)
+saved data/d/surendranagar.json (6 KB)
+saved data/d/ahmedabad.json (6 KB)
+saved data/d/kheda.json (6 KB)
+saved data/d/mahisagar.json (6 KB)
+saved data/d/panchmahal.json (6 KB)
+saved data/d/dahod.json (6 KB)
+saved data/d/devbhoomi-dwarka.json (6 KB)
+saved data/d/jamnagar.json (6 KB)
+saved data/d/rajkot.json (6 KB)
+saved data/d/botad.json (6 KB)
+saved data/d/anand.json (6 KB)
+saved data/d/vadodara.json (6 KB)
+saved data/d/chhota-udaipur.json (6 KB)
+saved data/d/porbandar.json (6 KB)
+saved data/d/junagadh.json (6 KB)
+saved data/d/amreli.json (6 KB)
+saved data/d/bhavnagar.json (6 KB)
+saved data/d/bharuch.json (6 KB)
+saved data/d/narmada.json (6 KB)
+saved data/d/gir-somnath.json (6 KB)
+saved data/d/surat.json (6 KB)
+saved data/d/tapi.json (6 KB)
+saved data/d/navsari.json (6 KB)
+saved data/d/dang.json (6 KB)
+saved data/d/valsad.json (6 KB)
+saved data/verify.json (59 KB)
+saved data/summary.json (123 KB)
