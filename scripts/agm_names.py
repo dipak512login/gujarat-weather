@@ -120,6 +120,8 @@ COMM = {  # Agmarknet commodity -> (our crop id, Gujarati). Ids match the earlie
     "Lime": ("lime", "લીંબુ (લાઈમ)"), "Cotton Seed": ("cotton-seed", "કપાસિયા"), "Kulthi(Horse Gram)": ("horse-gram", "કળથી"), "Mataki": ("moth-bean", "મઠ"),
     "Millets": ("millets", "હલકા ધાન્ય"), "Asalia": ("asalia", "અસાળિયો"), "Sanai/Sunhemp": ("sunhemp", "શણ"),
     "Gram Raw(Chholia)": ("green-chickpea", "લીલા ચણા (પોપટા)"),
+    "Cowpea(Lobia/Karamani)": ("cowpea-grain", "ચોળી (દાણા)"), "Grapes": ("grapes", "દ્રાક્ષ"), "Kabuli Chana(Chickpeas-White)": ("kabuli-chana", "કાબુલી ચણા"),
+    "Rayee": ("rayee", "રાઈ (નાની)"), "Snakeguard": ("snake-gourd", "પડવળ"),
     "Onion": ("onion", "ડુંગળી"), "Onion Green": ("green-onion", "લીલી ડુંગળી"), "Potato": ("potato", "બટાકા"), "Tomato": ("tomato", "ટામેટા"),
     "Green Chilli": ("green-chilli", "લીલા મરચા"), "Bhindi(Ladies Finger)": ("okra", "ભીંડા"), "Brinjal": ("brinjal", "રીંગણ"),
     "Cabbage": ("cabbage", "કોબી"), "Cauliflower": ("cauliflower", "ફુલેવર"), "Guar": ("guar", "ગુવારફળી"), "Cluster beans": ("cluster-bean", "ગુવારફળી"),
