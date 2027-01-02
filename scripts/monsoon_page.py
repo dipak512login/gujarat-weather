@@ -61,6 +61,12 @@ details.q{border-bottom:1px solid var(--line,#dfe6e1);padding:8px 0}details.q su
 .src{font-size:14px;color:#5b6a60}.src a{color:#1b5632}
 .dg{display:grid;gap:12px}@media(min-width:760px){.dg{grid-template-columns:1fr 1fr}}.dg figure{margin:0;background:#f7fafd;border-radius:14px;padding:8px 10px}.dg figure p{font-size:15.5px;margin:4px 0}
 .dg figcaption{display:inline-block;font-weight:800;font-size:16px;border-radius:999px;padding:3px 12px;margin:0 0 4px}.dg .lt{background:#dff0e3;color:#17552b}.dg .et{background:#fde3dc;color:#8a2b14}
+.ans{background:#fff;border:3px solid #2f7fd1;border-radius:18px;padding:14px 16px;margin:14px 0}.ans h2{font-size:22px;margin:0 0 8px;color:#0c3d73}
+.ans .sa{background:#e8f1fb;border-radius:12px;padding:10px 12px;font-size:18px;line-height:1.6;margin:0 0 10px}.ans h3{font-size:17px;margin:12px 0 4px}
+.ans p,.ans li{font-size:17px;line-height:1.6}.ans ul{padding-left:20px;margin:4px 0}.ans .tr{display:inline-block;background:#fff4d6;border:1px solid #e9b61b;border-radius:999px;padding:3px 12px;font-weight:700;font-size:15px;margin:8px 0 4px}
+.qk{display:grid;gap:10px;margin:10px 0}@media(min-width:760px){.qk{grid-template-columns:1fr 1fr}}
+.qa{background:#fff;border:1px solid var(--line,#dfe6e1);border-left:6px solid #2e9e5b;border-radius:14px;padding:12px 14px}.qa h3{font-size:18px;margin:0 0 6px}
+.qa .sa{font-size:17px;line-height:1.6;margin:0 0 6px;font-weight:600}.qa p{font-size:16px;line-height:1.6;margin:4px 0}
 ol.mj{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}ol.mj li{background:#f2f7fd;border-left:5px solid #2f7fd1;border-radius:12px;padding:8px 12px;font-size:15.5px;line-height:1.55}
 """
 
@@ -147,11 +153,14 @@ def build():
     e = html.escape
     wk_date = (E.get("weeks") or [[None]])[-1][0]
     last = max([d for d in (M["analysis_date"], wk_date) if d])
-    title = "ચોમાસું 2027: ગુજરાતમાં ચોમાસું કેવું રહેશે અને વરસાદના સંકેતો (Monsoon 2027)"
-    desc = ("ગુજરાતમાં 2027નું ચોમાસું કેવું રહેશે? અલ નીનો, લા નીના, IOD અને ભૂતકાળનાં વર્ષો પરથી વરસાદના સંકેતો, સરળ ગુજરાતીમાં. "
+    title = "ચોમાસું 2027 કેવું રહેશે? ગુજરાતમાં ચોમાસું ક્યારે બેસશે, વરસાદના સંકેતો (Monsoon 2027)"
+    desc = ("2027નું ચોમાસું કેવું રહેશે અને ગુજરાતમાં ક્યારે બેસશે? અલ નીનો, લા નીના, IMDની તારીખો અને વાવણી લાયક વરસાદના સીધા જવાબ, સરળ ગુજરાતીમાં. "
             f"દર અઠવાડિયે નવા આંકડા. અપડેટ: {gdate(last)}.")
     url = SITE + SLUG + "/"
+    MA = M.get("main") or {}
+    QK = M.get("quick") or []
     faq = M.get("faq") or []
+    faq_ld = ([(MA["q"], MA["short"] + " " + MA["gujarat"])] if MA else []) + [(x["q"], x["a"] + " " + x["more"]) for x in QK] + faq
     ld = [{"@context": "https://schema.org", "@type": "Article", "headline": title, "inLanguage": "gu", "description": desc,
            "datePublished": "2026-12-27", "dateModified": last, "mainEntityOfPage": url,
            "author": {"@type": "Organization", "name": "ગુજરાત હવામાન", "url": SITE},
@@ -159,7 +168,7 @@ def build():
                          "logo": {"@type": "ImageObject", "url": SITE + "icons/favicon-192.png"}},
            "image": SITE + "icons/share-1200x630.png"},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-              {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
+              {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq_ld]},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "ગુજરાત હવામાન", "item": SITE},
               {"@type": "ListItem", "position": 2, "name": "ચોમાસું 2027", "item": url}]}]
@@ -180,22 +189,39 @@ def build():
     fac = "".join(f'<details class="fc {x["tone"]}"><summary><span class="t {x["tone"]}">{tone[x["tone"]]}</span><span><b>{e(x["name"])}</b>'
                   f'<small>{e(x["short"])}</small></span></summary><p>{e(x["long"])}</p></details>' for x in M["factors"])
     summ = "".join(f"<li>{e(s)}</li>" for s in M["summary"])
+    main_html = ""
+    if MA:
+        main_html = (f'<div class="ans" id="kevu"><h2>🌧️ {e(MA["q"])}</h2><p class="sa"><b>ટૂંકો જવાબ:</b> {e(MA["short"])}</p>'
+                     f'<h3>📍 અત્યારે શું સ્થિતિ છે</h3><ul>{summ}</ul>'
+                     f'<h3>🗺️ ગુજરાત માટે તેનો અર્થ</h3><p>{e(MA["gujarat"])}</p>'
+                     f'<h3>👨‍🌾 ખેડૂતો અત્યારે શું કરે</h3><p>{e(M["farmer"][0])} <a href="#khedut">ખેડૂત માટેની બધી સલાહ નીચે →</a></p>'
+                     f'<h3>📅 ક્યારે પાકી ખબર પડશે</h3><ul>{"".join(f"<li>{e(w)}</li>" for w in MA["when"])}</ul>'
+                     f'<p class="tr">ભરોસો: 🟡 {e(MA["trust"])}</p>'
+                     f'<p class="src">સ્રોત: {e(MA["src"])} · છેલ્લે અપડેટ: {e(gdate(last))}. આ પેજ દરેક નવી સત્તાવાર આગાહી પછી અપડેટ થાય છે.</p></div>')
+    qk_html = "".join(
+        f'<div class="qa"><h3>❓ {e(x["q"])}</h3><p class="sa">{e(x["a"])}</p><p>{e(x["more"])}</p>'
+        + (f'<p><a href="{e(x["link"][0])}">{e(x["link"][1])}</a></p>' if x.get("link") else "")
+        + f'<p class="src">સ્રોત: {e(x["src"])}</p></div>' for x in QK)
+    if qk_html:
+        qk_html = f'<div class="cd" id="jawab"><h2>⚡ ચોમાસા 2027ના ઝડપી જવાબો</h2><div class="qk">{qk_html}</div></div>'
     farm = "".join(f"<li>{e(s)}</li>" for s in M["farmer"])
     faq_html = "".join(f'<details class="q"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq)
     srcs = "".join(f'<li><a href="{e(u)}" rel="noopener">{e(n)}</a></li>' for n, u in M["sources"])
     data = json.dumps({"weeks": (E.get("weeks") or [])[-12:], "ref": E.get("ref") or {}, "prev_record": E.get("prev_record"),
                        "first_week": E.get("first_week")}, ensure_ascii=False, separators=(",", ":"))
     body = f"""
-<h1>🌧️ ચોમાસું 2027: ગુજરાતમાં ચોમાસું કેવું રહેશે અને વરસાદના સંકેતો</h1>
+<h1>🌧️ ચોમાસું 2027 કેવું રહેશે? ગુજરાતમાં ચોમાસું ક્યારે બેસશે</h1>
 <div class="al"><p><b>⚠️ આ આગાહી નથી, લાંબા ગાળાનો સંકેત છે.</b> ચોમાસાની સત્તાવાર આગાહી IMD એપ્રિલ 2027માં આપશે. અહીં બતાવેલા સંકેત દર અઠવાડિયે બદલાઈ શકે છે.</p>
 <p class="up">અલ નીનો આંકડા: {e(gdate(wk_date)) if wk_date else '—'} · વિશ્લેષણ: {e(gdate(M['analysis_date']))} · આગામી મોટું અપડેટ: {e(gdate(M['next_big_update']))}</p></div>
+
+{main_html}
+{qk_html}
 
 <div class="cd mt"><h2>ચોમાસું મીટર</h2>{meter_svg(m['level'])}<p class="lb">{e(m['label'])}</p>
 <button type="button" class="btn" id="mb" aria-expanded="false">કેમ? જુઓ</button><p id="mw" hidden>{e(m['why'])}</p></div>
 
 <div class="wk"><p><b>📅 આ અઠવાડિયે: અલ નીનો કેટલો મજબૂત?</b></p><p class="big" id="wkv">—</p><p id="wkt"></p><p class="up" id="wkn"></p></div>
 
-<div class="cd"><h2>ટૂંકમાં</h2><ul class="sm">{summ}</ul></div>
 
 <div class="cd" id="samjo"><h2>📚 સમજો: અલ નીનો અને લા નીના એટલે શું?</h2>
 <p>ભારતથી હજારો કિમી દૂર, <b>પેસિફિક મહાસાગર</b>માં દરિયાનું પાણી ક્યારેક વધુ ગરમ, ક્યારેક વધુ ઠંડું થાય છે. તેનાથી દુનિયાના પવન અને વરસાદ બદલાય છે, અને આપણું ચોમાસું પણ.</p>
@@ -231,7 +257,7 @@ def build():
 <div class="cd"><h2>⏪ ભૂતકાળમાં મોટા અલ નીનો પછી શું થયું?</h2><div class="pp" id="pp"></div><div class="pc2" id="pc"></div><p class="up" id="ps"></p>
 <p>ત્રણેય મોટા અલ નીનો પછીના વર્ષે ભારતમાં ચોમાસું સામાન્ય કે સામાન્યથી સારું રહ્યું. પણ ત્રણ જ ઉદાહરણ છે, અને દરેક વર્ષે બીજાં પરિબળ (IOD, ચોમાસાનું આગમન) પણ અલગ હતાં.</p></div>
 
-<div class="cd" style="border:2px solid #2e9e5b"><h2>👨‍🌾 ખેડૂત માટે અત્યારે શું?</h2><ul class="sm">{farm}</ul></div>
+<div class="cd" id="khedut" style="border:2px solid #2e9e5b"><h2>👨‍🌾 ખેડૂત માટે અત્યારે શું?</h2><ul class="sm">{farm}</ul></div>
 
 <div class="cd"><h2>🌾 દેશી વરતારો</h2><p>કાતરા, હોળીની ઝાળ અને અખાત્રીજના પવન પરથી વડીલો કેવો વરતારો કાઢે છે? કાતરા જોયા હોય તો તારીખ નાખો અને 195 દિવસના નિયમ મુજબ વરસાદની તારીખ જુઓ: <a href="/desi-vartaro/">દેશી વરતારો કેલ્ક્યુલેટર →</a></p></div>
 
