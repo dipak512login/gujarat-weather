@@ -211,14 +211,14 @@ def build():
                        "first_week": E.get("first_week")}, ensure_ascii=False, separators=(",", ":"))
     body = f"""
 <h1>🌧️ ચોમાસું 2027 કેવું રહેશે? ગુજરાતમાં ચોમાસું ક્યારે બેસશે</h1>
-<div class="al"><p><b>⚠️ આ આગાહી નથી, લાંબા ગાળાનો સંકેત છે.</b> ચોમાસાની સત્તાવાર આગાહી IMD એપ્રિલ 2027માં આપશે. અહીં બતાવેલા સંકેત દર અઠવાડિયે બદલાઈ શકે છે.</p>
-<p class="up">અલ નીનો આંકડા: {e(gdate(wk_date)) if wk_date else '—'} · વિશ્લેષણ: {e(gdate(M['analysis_date']))} · આગામી મોટું અપડેટ: {e(gdate(M['next_big_update']))}</p></div>
-
-{main_html}
-{qk_html}
 
 <div class="cd mt"><h2>ચોમાસું મીટર</h2>{meter_svg(m['level'])}<p class="lb">{e(m['label'])}</p>
 <button type="button" class="btn" id="mb" aria-expanded="false">કેમ? જુઓ</button><p id="mw" hidden>{e(m['why'])}</p></div>
+{main_html}
+<div class="al"><p><b>⚠️ આ આગાહી નથી, લાંબા ગાળાનો સંકેત છે.</b> ચોમાસાની સત્તાવાર આગાહી IMD એપ્રિલ 2027માં આપશે. અહીં બતાવેલા સંકેત દર અઠવાડિયે બદલાઈ શકે છે.</p>
+<p class="up">અલ નીનો આંકડા: {e(gdate(wk_date)) if wk_date else '—'} · વિશ્લેષણ: {e(gdate(M['analysis_date']))} · આગામી મોટું અપડેટ: {e(gdate(M['next_big_update']))}</p></div>
+{qk_html}
+
 
 <div class="wk"><p><b>📅 આ અઠવાડિયે: અલ નીનો કેટલો મજબૂત?</b></p><p class="big" id="wkv">—</p><p id="wkt"></p><p class="up" id="wkn"></p></div>
 
