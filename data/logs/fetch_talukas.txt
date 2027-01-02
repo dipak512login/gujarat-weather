@@ -1,1 +1,1 @@
-talukas: data less than 6 hours old, not fetched
+saved data/talukas.json (115 KB)
